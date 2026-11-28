@@ -159,6 +159,7 @@ export declare const IdentificationSchema: z.ZodObject<{
         jobId: z.ZodUUID;
         maxRuntimeSeconds: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         mode: z.ZodString;
+        nextPollAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         notificationMessage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         statusUrl: z.ZodString;
     }, z.core.$strip>>>;

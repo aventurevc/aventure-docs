@@ -5,6 +5,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
         jobId: z.ZodUUID;
         maxRuntimeSeconds: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         mode: z.ZodString;
+        nextPollAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         notificationMessage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         statusUrl: z.ZodString;
     }, z.core.$strip>>>;
@@ -1043,6 +1044,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 jobId: string;
                 maxRuntimeSeconds?: number | null | undefined;
                 mode: string;
+                nextPollAt?: string | null | undefined;
                 notificationMessage?: string | null | undefined;
                 statusUrl: string;
             } | null | undefined;
@@ -2204,6 +2206,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 jobId: string;
                 maxRuntimeSeconds?: number | null | undefined;
                 mode: string;
+                nextPollAt?: string | null | undefined;
                 notificationMessage?: string | null | undefined;
                 statusUrl: string;
             } | null | undefined;
@@ -2400,6 +2403,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
             jobId: z.ZodUUID;
             maxRuntimeSeconds: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
             mode: z.ZodString;
+            nextPollAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             notificationMessage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             statusUrl: z.ZodString;
         }, z.core.$strip>>>;
