@@ -7,7 +7,7 @@ import { SearchModeSchema } from "../search/mode.js";
 const NaturalSearchSchemaDefinition = z.object({
     /** Optional supported model id for the written answer, which also supplies the page heading, title, and description. Leave the field out for the server's model; a value that is not a supported model id answers 422. */
     answerModel: z.string().nullish(),
-    /** Cache policy. use reuses earlier search work; bypass and refresh compute fresh results and are honored only for accounts with private-data access. */
+    /** Cache policy. use reuses earlier search work; refresh computes fresh results and replaces cached entries for signed-in accounts; bypass skips caches without replacing them and is honored only for accounts with private-data access. */
     cacheMode: SearchCacheModeSchema.default("use").optional(),
     /** auto refreshes date-sensitive queries before cache admission; cached permits ordinary cache reuse. Explicit admitted bypass or refresh wins. */
     freshness: SearchFreshnessSchema.default("auto").optional(),

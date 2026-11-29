@@ -8,7 +8,7 @@ import { SearchModeSchema } from "../search/mode.js";
 const FederatedNaturalSearchSchemaDefinition = z.object({
     /** Optional supported model id for the written answer, which also supplies the page heading, title, and description. Leave the field out for the server's model; a value that is not a supported model id answers 422. */
     answerModel: z.string().nullish(),
-    /** Cache policy. use reuses earlier search work; bypass and refresh compute fresh results and are honored only for accounts with private-data access. */
+    /** Cache policy. use reuses earlier search work; refresh computes fresh results and replaces cached entries for signed-in accounts; bypass skips caches without replacing them and is honored only for accounts with private-data access. */
     cacheMode: SearchCacheModeSchema.default("use").optional(),
     /** Explicit entity constraints for the entity scope only, as on POST /v1/search/natural/entities: caller-supplied fields override planner values. The person and news scopes ignore it. Terminal entities are suppressed only for category discovery; named and relational searches keep them, even with true. Explicit suppressNonOperating=false always includes them. */
     entityFilter: EntityFilterSchema.optional(),
