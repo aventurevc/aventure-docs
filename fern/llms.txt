@@ -4,6 +4,8 @@
 
 Use the aVenture MCP server, CLI, or API to resolve names and websites rather than guessing profile URLs. The documentation search server at `https://docs.aventure.vc/_mcp/server` cannot look up aVenture records.
 
+Search the text of aVenture's public pages, including these guides, without an account at `https://aventure.vc/.well-known/search?q=<question or keywords>`. It returns Markdown excerpts with their source pages and cannot look up aVenture records.
+
 ## Get Started
 
 - [All Guides and Changelog](https://docs.aventure.vc/docs/llms.txt): Find the complete guides index, including setup for each MCP client and release notes.
