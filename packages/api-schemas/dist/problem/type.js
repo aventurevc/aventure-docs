@@ -38,6 +38,7 @@ const ProblemTypeSchemaKnownMembers = z.enum({
     ANALYSIS_TURN_PENDING: "https://api.aventure.vc/errors/analysis-turn-pending",
     HARNESS_RUN_LEASE_MISMATCH: "https://api.aventure.vc/errors/harness-run-lease-mismatch",
     SEARCH_PHRASE_WINDOW_EXHAUSTED: "https://api.aventure.vc/errors/search-phrase-window-exhausted",
+    RESEARCH_DETAIL_REPLAY_SUPERSEDED: "https://api.aventure.vc/errors/research-detail-replay-superseded",
     SLUG_HELD_BY_RECORD: "https://api.aventure.vc/errors/slug-held-by-record",
     SLUG_HELD_BY_REDIRECT: "https://api.aventure.vc/errors/slug-held-by-redirect",
     SLUG_AMBIGUOUS: "https://api.aventure.vc/errors/slug-ambiguous",
