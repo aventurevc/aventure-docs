@@ -2,6 +2,9 @@ import { z } from "zod/v4";
 declare const BillingAdditionalUsageMutationSchemaDefinition: z.ZodObject<{
     assistantPurchaseEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     authorizationQuote: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    autoTopUpAmountCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    autoTopUpCardRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    autoTopUpEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     enabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     funding: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         PREPAID_CREDIT: "PREPAID_CREDIT";

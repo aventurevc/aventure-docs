@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 declare const BillingPaymentProfileSchemaDefinition: z.ZodObject<{
+    cardRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     freeTrialEligible: z.ZodOptional<z.ZodBoolean>;
     introductoryOfferEligible: z.ZodBoolean;
     paymentMethod: z.ZodOptional<z.ZodNullable<z.ZodObject<{

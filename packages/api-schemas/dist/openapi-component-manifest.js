@@ -89,6 +89,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "billing/additional-usage-type",
         schemaName: "BillingAdditionalUsageTypeSchema",
     },
+    BillingAutoTopUpStatus: {
+        modulePath: "billing/auto-top-up-status",
+        schemaName: "BillingAutoTopUpStatusSchema",
+    },
     BillingCatalog: { modulePath: "billing/catalog", schemaName: "BillingCatalogSchema" },
     BillingCatalogAdditionalUsage: {
         modulePath: "billing/catalog-additional-usage",

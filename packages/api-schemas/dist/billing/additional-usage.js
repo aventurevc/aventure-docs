@@ -2,9 +2,17 @@
 import { z } from "zod/v4";
 import { BillingAdditionalUsageFundingTypeSchema } from "./additional-usage-funding-type.js";
 import { BillingAdditionalUsageMeterSchema } from "./additional-usage-meter.js";
+import { BillingAutoTopUpStatusSchema } from "./auto-top-up-status.js";
 const BillingAdditionalUsageSchemaDefinition = z.object({
     /** Whether assistants may request billing changes with an exact user authorization quote. Defaults to false; only a verified first-party user session may change it. This permission neither enables usage nor buys credit. */
     assistantPurchaseEnabled: z.boolean().default(false).optional(),
+    /** Selected automatic purchase amount, in USD cents. */
+    autoTopUpAmountCents: z.number().int().nullish(),
+    /** Whether the account has a current automatic top-up authorization. */
+    autoTopUpEnabled: z.boolean().nullish(),
+    autoTopUpStatus: BillingAutoTopUpStatusSchema.nullish(),
+    /** Spendable balance below which a debit can trigger a top-up, in USD cents. */
+    autoTopUpThresholdCents: z.number().int().nullish(),
     /** Spendable prepaid credit after pending usage and invoice-line rounding reserves, in cents. */
     availableCreditCents: z.number(),
     /** True while a failed threshold invoice blocks additional usage; paying it in Billing Portal clears the block. */
@@ -17,8 +25,10 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
     meter: z.array(BillingAdditionalUsageMeterSchema),
     /** When spentCents returns to zero: the next UTC month. */
     resetAt: z.iso.datetime({ offset: true }),
-    /** Optional monthly usage spend cap in cents for either funding type. Null means no configured monthly cap, not unlimited credit or a purchase budget. */
+    /** Optional monthly usage spend cap in cents for either funding type. Null means no configured monthly cap. One-time purchases are outside the limit; automatic purchases count toward it. */
     spendCapCents: z.number().int().nullish(),
+    /** Usage and automatic purchases counted against this UTC month's limit, in exact cents. */
+    spendLimitUsedCents: z.number().nullish(),
     /** Additional usage priced this UTC month, in cents. */
     spentCents: z.number(),
     /** Priced usage not yet paid by credit or placed on an invoice, in cents; the next threshold or period invoice bills it. */

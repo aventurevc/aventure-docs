@@ -8,6 +8,8 @@ const BillingCreditPurchaseMutationSchemaDefinition = z.object({
     amountCents: z.number().int().min(500).max(100000).nullish(),
     /** Exact human authorization quotation; required for delegated API-key/OAuth purchases, preserved verbatim. */
     authorizationQuote: z.string().max(4000).nullish(),
+    /** Displayed default card revision when a first-party session changes an active automatic top-up limit with SET_CAP. */
+    autoTopUpCardRevision: z.string().nullish(),
     /** Explicit monthly usage cap decision; not a purchase budget. Required for delegated purchases. */
     capDecision: BillingCreditPurchaseCapDecisionSchema.nullish(),
     /** Credit pack to buy; its amount becomes prepaid credit. */
@@ -16,7 +18,7 @@ const BillingCreditPurchaseMutationSchemaDefinition = z.object({
     purchaseMode: BillingCreditPurchaseModeSchema.default("HOSTED_CHECKOUT").optional(),
     /** Explicitly save this hosted payment's card for future payments you authorize. Choose the billing default separately in payment settings. Defaults to false; available only for hosted Checkout and never enables assistant purchasing. */
     savePaymentMethod: z.boolean().default(false).optional(),
-    /** Positive monthly usage cap in USD cents; supply only with SET_CAP. This limits usage, not credit purchases. */
+    /** Positive monthly usage cap in USD cents; supply only with SET_CAP. One-time purchases are outside this limit. */
     spendCapCents: z.number().int().nullish(),
 });
 /**

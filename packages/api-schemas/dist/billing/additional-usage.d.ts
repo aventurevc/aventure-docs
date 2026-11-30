@@ -1,6 +1,19 @@
 import { z } from "zod/v4";
 declare const BillingAdditionalUsageSchemaDefinition: z.ZodObject<{
     assistantPurchaseEnabled: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+    autoTopUpAmountCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    autoTopUpEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    autoTopUpStatus: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        AUTHENTICATION_REQUIRED: "AUTHENTICATION_REQUIRED";
+        MONTHLY_LIMIT_REACHED: "MONTHLY_LIMIT_REACHED";
+        OFF: "OFF";
+        PAYMENT_DECLINED: "PAYMENT_DECLINED";
+        PAYMENT_METHOD_REQUIRED: "PAYMENT_METHOD_REQUIRED";
+        PROCESSING: "PROCESSING";
+        READY: "READY";
+        UNAVAILABLE: "UNAVAILABLE";
+    }>>>;
+    autoTopUpThresholdCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     availableCreditCents: z.ZodNumber;
     blocked: z.ZodBoolean;
     enabled: z.ZodBoolean;
@@ -20,6 +33,7 @@ declare const BillingAdditionalUsageSchemaDefinition: z.ZodObject<{
     }, import("./additional-usage-meter.ts").BillingAdditionalUsageMeterSchemaInput>>>;
     resetAt: z.ZodISODateTime;
     spendCapCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    spendLimitUsedCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     spentCents: z.ZodNumber;
     unbilledCents: z.ZodNumber;
 }, z.core.$strip>;

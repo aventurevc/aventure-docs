@@ -2,6 +2,10 @@ import { z } from "zod/v4";
 declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
     additionalUsage: z.ZodType<{
         assistantPurchaseEnabled?: boolean | undefined;
+        autoTopUpAmountCents?: number | null | undefined;
+        autoTopUpEnabled?: boolean | null | undefined;
+        autoTopUpStatus?: "AUTHENTICATION_REQUIRED" | "MONTHLY_LIMIT_REACHED" | "OFF" | "PAYMENT_DECLINED" | "PAYMENT_METHOD_REQUIRED" | "PROCESSING" | "READY" | "UNAVAILABLE" | null | undefined;
+        autoTopUpThresholdCents?: number | null | undefined;
         availableCreditCents: number;
         blocked: boolean;
         enabled: boolean;
@@ -14,10 +18,15 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         }[];
         resetAt: string;
         spendCapCents?: number | null | undefined;
+        spendLimitUsedCents?: number | null | undefined;
         spentCents: number;
         unbilledCents: number;
     }, import("./additional-usage.ts").BillingAdditionalUsageSchemaInput, z.core.$ZodTypeInternals<{
         assistantPurchaseEnabled?: boolean | undefined;
+        autoTopUpAmountCents?: number | null | undefined;
+        autoTopUpEnabled?: boolean | null | undefined;
+        autoTopUpStatus?: "AUTHENTICATION_REQUIRED" | "MONTHLY_LIMIT_REACHED" | "OFF" | "PAYMENT_DECLINED" | "PAYMENT_METHOD_REQUIRED" | "PROCESSING" | "READY" | "UNAVAILABLE" | null | undefined;
+        autoTopUpThresholdCents?: number | null | undefined;
         availableCreditCents: number;
         blocked: boolean;
         enabled: boolean;
@@ -30,6 +39,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         }[];
         resetAt: string;
         spendCapCents?: number | null | undefined;
+        spendLimitUsedCents?: number | null | undefined;
         spentCents: number;
         unbilledCents: number;
     }, import("./additional-usage.ts").BillingAdditionalUsageSchemaInput>>;

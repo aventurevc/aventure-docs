@@ -2,6 +2,7 @@ import { z } from "zod/v4";
 declare const BillingCreditPurchaseMutationSchemaDefinition: z.ZodObject<{
     amountCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     authorizationQuote: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    autoTopUpCardRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     capDecision: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         KEEP_CAP: "KEEP_CAP";
         NO_CAP: "NO_CAP";
