@@ -117,6 +117,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         researchly_usage_unavailable: "researchly_usage_unavailable";
         search_provider_error: "search_provider_error";
         search_provider_not_configured: "search_provider_not_configured";
+        search_sign_in_required: "search_sign_in_required";
         search_still_running: "search_still_running";
         sec_edgar_fetch_failed: "sec_edgar_fetch_failed";
         source_document_body_unavailable: "source_document_body_unavailable";

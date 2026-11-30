@@ -180,10 +180,12 @@ export const ProblemDetailSchema = z.object({
             "news_similarity_embedding_unavailable",
             /** The news page could not be read consistently; replay the request. */
             "news_page_changed",
-            /** Web search is not configured on this API. Agent action: stop; retrying cannot succeed until aVenture restores it. */
+            /** Web search is not configured on this API; stop, retries cannot succeed. */
             "search_provider_not_configured",
             /** Search provider call failed. Agent action: inspect detail and source. Provider credential or credit refusals (401, 402, or 407) are terminal: restore the provider credential or credits first. TERMINAL means refused or already retried: record the outage, never resend. TRANSIENT: retry once per Retry-After. */
             "search_provider_error",
+            /** A signed-out website search has no stored result; sign in to run it. */
+            "search_sign_in_required",
             /** aVenture stopped waiting for a web search or profile scrape the provider is still running and holds no status URL for it; it keeps running and its result is stored. Work that has a status URL answers 202 with that Location instead. Agent action: tell the requester it is taking longer than expected, then after Retry-After retry the same request; this is not a provider failure. */
             "search_still_running",
             /** A lookup was accepted as a lookup job instead of answered in the request: it asked for it with Prefer: respond-async, or its live attempt ran out of time. Agent action: poll the Location status URL after Retry-After. */
