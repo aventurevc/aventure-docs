@@ -1,5 +1,8 @@
 import { z } from "zod/v4";
 declare const ProseViolationSchemaDefinition: z.ZodObject<{
+    claim: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    field: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    fix: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     overridable: z.ZodBoolean;
     passage: z.ZodString;
     problem: z.ZodUnion<readonly [z.ZodEnum<{

@@ -14,9 +14,11 @@ const TextTypeOptionSchemaDefinition = z.object({
     privateType: z.boolean(),
     /** Advice for rewriting text that breaks this type's rules. */
     rewriteHint: z.string().nullish(),
+    /** Paragraph rules that replace paragraphShape when the subject has a terminal operating status (closed or acquired). */
+    terminalParagraphShape: ResearchParagraphShapeSchema.nullish(),
 });
 /**
- * A text type the text endpoints accept; entity rows include minWords, maxWords, rewriteHint, and paragraphShape when that type has length and paragraph rules.
+ * A text type the text endpoints accept; entity rows include minWords, maxWords, rewriteHint, paragraphShape, and terminalParagraphShape when that type has length and paragraph rules.
  *
  * @openapiSchema TextTypeOption
  * @endpoint GET /v1/entities/texts/types

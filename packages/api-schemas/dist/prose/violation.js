@@ -2,6 +2,12 @@
 import { z } from "zod/v4";
 import { ProseProblemSchema } from "./problem.js";
 const ProseViolationSchemaDefinition = z.object({
+    /** The offending claim, brief statement, or excerpt that triggered this violation when applicable. */
+    claim: z.string().nullish(),
+    /** Which request field, brief slot, or target holds this defect when pinpointable (for example, writerBrief.metaAnalysis.answer, positioning[CATEGORY], or text). */
+    field: z.string().nullish(),
+    /** Concrete repair action or supported replacement wording to resolve this violation. */
+    fix: z.string().nullish(),
     /** Whether proseOverrideReason can accept this problem; ProblemDetail.hint says when an override is allowed. */
     overridable: z.boolean(),
     /** The rejected sentence or paragraph, the whole text for a global text-contract violation, or the source URL for a legal-page source. */

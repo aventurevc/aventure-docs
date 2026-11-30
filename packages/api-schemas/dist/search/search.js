@@ -37,7 +37,7 @@ const SearchSchemaDefinition = z.object({
     retrievedFor: EntityPersonOwnerSchema.nullish(),
     /** Search text sent to the upstream web search provider, at most the search catalog's text.maxSearchTermLength characters; a longer query answers 422 naming that limit, so shorten it rather than retrying. */
     search: z.string(),
-    /** Optional label for the calling application, up to 64 characters, stored with the search for attribution and abuse review. */
+    /** Optional label for the calling application, up to 64 characters, stored with the search for attribution and abuse review. signal-gap-fill is reserved: POST /v1/web/search refuses it with 422 before any charge or provider call. */
     source: z.string().max(64).nullish(),
 });
 /**

@@ -328,6 +328,9 @@ export declare const ProblemDetailSchema: z.ZodObject<{
     path: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     properties: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<import("./json-value.ts").JsonValue, import("./json-value.ts").JsonValue, z.core.$ZodTypeInternals<import("./json-value.ts").JsonValue, import("./json-value.ts").JsonValue>>>>;
     proseViolation: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        claim?: string | null | undefined;
+        field?: string | null | undefined;
+        fix?: string | null | undefined;
         overridable: boolean;
         passage: string;
         problem: string;
@@ -335,6 +338,9 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         supportedWording?: string | null | undefined;
         unsupportedSpan?: string[] | null | undefined;
     }, import("../prose/violation.ts").ProseViolationSchemaInput, z.core.$ZodTypeInternals<{
+        claim?: string | null | undefined;
+        field?: string | null | undefined;
+        fix?: string | null | undefined;
         overridable: boolean;
         passage: string;
         problem: string;
