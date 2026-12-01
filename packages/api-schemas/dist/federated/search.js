@@ -33,6 +33,8 @@ const FederatedSearchSchemaDefinition = z.object({
     qualifier: SearchQualifierSchema.nullish(),
     /** Result sections from most to least relevant. People lead when `personLead` is true and come last otherwise. An executed entity type scope leads only when all its expanded types select one section. Remaining sections follow their best entity row's rank, then missing sections follow in Companies, Other Organizations, Products and Services, Investment Firms, Funds order. Legacy company and investor aggregates are not emitted. */
     section: z.array(FederatedSearchSectionSchema).optional(),
+    /** Signed proof that this signed-in JSON search's shareable answer was accepted for storage. Send it unchanged as the top-level shareReceipt beside entity.searchRequestId when sharing, so a share sent at once waits for the answer to be stored instead of being refused. It proves neither storage nor any right to publish. Present only on this response, never on a stored or shared answer. */
+    shareReceipt: z.string().nullish(),
 });
 /**
  * Combined entity, person, and news search results, each from that record type's own search, with the search method used for each.

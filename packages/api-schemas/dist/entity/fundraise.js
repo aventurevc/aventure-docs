@@ -1,6 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 import { EntityImageSchema } from "./image.js";
+import { FundraiseRoundLabelSchema } from "../fundraise/round-label.js";
 /**
  * Fundraise transaction metadata linked to a person investment
  *
@@ -38,7 +39,7 @@ export const EntityFundraiseSchema = z.object({
     image: EntityImageSchema,
     investorCount: z.int().nullish(),
     nameBrand: z.string(),
-    round: z.string().nullish(),
+    round: FundraiseRoundLabelSchema.nullish(),
     status: z.string().nullish(),
     valuationPostMoney: z.number().nullish(),
 });

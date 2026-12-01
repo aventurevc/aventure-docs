@@ -15694,6 +15694,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             productService: "productService";
         };
     }>>;
+    shareReceipt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type FederatedSearchDefinition = z.infer<typeof FederatedSearchSchemaDefinition>;
 export interface FederatedSearchSchemaInput extends z.input<typeof FederatedSearchSchemaDefinition> {

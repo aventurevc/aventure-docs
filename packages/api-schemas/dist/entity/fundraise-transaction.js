@@ -7,6 +7,7 @@ import { FundraiseDataConfidenceSchema } from "../fundraise/data-confidence.js";
 import { FundraiseFinancialInstrumentTypeSchema } from "../fundraise/financial-instrument-type.js";
 import { FundraiseInvestmentAttributionSchema } from "../fundraise/investment-attribution.js";
 import { FundraiseRoundFieldSchema } from "../fundraise/round-field.js";
+import { FundraiseRoundLabelSchema } from "../fundraise/round-label.js";
 const EntityFundraiseTransactionSchemaDefinition = z.object({
     amountRaised: z.number().int().nullish(),
     createdAt: z.iso.datetime({ offset: true }).nullish(),
@@ -38,12 +39,12 @@ const EntityFundraiseTransactionSchemaDefinition = z.object({
     publicSource: EntityResearchPublicSourceSchema.nullish(),
     /** Stored source-reported investor count; null when unknown. */
     rawInvestorCount: z.int().nullish(),
-    /** Stored source round label, before display derivation. */
-    rawRoundLabel: z.string().nullish(),
-    /** Display round label derived from the stored round label, round type, and financial instrument type (an 'Initial Public Offering' round of type IPO reads as IPO); it can differ from the round label written. */
-    round: z.string().nullish(),
-    /** Source-reported classification persisted for this round (e.g. Public for a SPAC Merger); it is not derived from the round label. */
-    roundType: z.string().nullish(),
+    /** Stored round label, before display derivation. */
+    rawRoundLabel: FundraiseRoundLabelSchema.nullish(),
+    /** Display round label: the stored round label, else the calculated stage. */
+    round: FundraiseRoundLabelSchema.nullish(),
+    /** Source-reported classification persisted for this round (e.g. IPO for a SPAC merger); it is not derived from the round label. */
+    roundType: FundraiseRoundLabelSchema.nullish(),
     sourceAttribution: z.array(FundraiseInvestmentAttributionSchema),
     /** Proposed fields not admitted from the cited source, including dependent fields withheld to keep retained values consistent. Stored values for these fields are unchanged; do not resend the whole round. */
     unsupportedField: z.array(FundraiseRoundFieldSchema).optional(),

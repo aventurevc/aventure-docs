@@ -2,6 +2,7 @@
 import { z } from "zod/v4";
 import { EntityFundraiseSchema } from "../entity/fundraise.js";
 import { FundraiseInvestmentAttributionSchema } from "../fundraise/investment-attribution.js";
+import { FundraiseRoundLabelSchema } from "../fundraise/round-label.js";
 import { PersonInvestedCompanySchema } from "./invested-company.js";
 const PersonInvestmentSchemaDefinition = z.object({
     amount: z.number().nullish(),
@@ -19,7 +20,7 @@ const PersonInvestmentSchemaDefinition = z.object({
     investmentDate: z.iso.datetime({ offset: true }),
     /** Investor-specific attribution for this person's participation in the fundraise round. amountInvested is a plain decimal number in the fundraise transaction currency and is not added to amount. */
     investorAttribution: FundraiseInvestmentAttributionSchema.nullish(),
-    round: z.string().nullish(),
+    round: FundraiseRoundLabelSchema.nullish(),
 });
 /**
  * A person's investment in an entity's funding round

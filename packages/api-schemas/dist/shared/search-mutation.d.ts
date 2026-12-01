@@ -3,6 +3,7 @@ declare const SharedSearchMutationSchemaDefinition: z.ZodObject<{
     id: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     query: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     searchRequestId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    shareReceipt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type SharedSearchMutationDefinition = z.infer<typeof SharedSearchMutationSchemaDefinition>;
 export interface SharedSearchMutationSchemaInput extends z.input<typeof SharedSearchMutationSchemaDefinition> {
