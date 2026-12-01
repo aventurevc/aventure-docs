@@ -76,10 +76,14 @@ declare const AgentHelpSchemaDefinition: z.ZodObject<{
                 cliCommand: string;
                 mcpTool?: string | null | undefined;
                 step: {
+                    childOrder?: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE" | null | undefined;
+                    condition?: string | null | undefined;
                     instruction: string;
                     operationId: string;
+                    parentStepKey?: string | null | undefined;
                     planTaskKey?: string[] | undefined;
                     publishesAnalysis?: boolean | undefined;
+                    requiresStepKey?: string[] | undefined;
                     stepKey?: string | undefined;
                     title?: string | null | undefined;
                 };
@@ -96,10 +100,14 @@ declare const AgentHelpSchemaDefinition: z.ZodObject<{
                 cliCommand: string;
                 mcpTool?: string | null | undefined;
                 step: {
+                    childOrder?: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE" | null | undefined;
+                    condition?: string | null | undefined;
                     instruction: string;
                     operationId: string;
+                    parentStepKey?: string | null | undefined;
                     planTaskKey?: string[] | undefined;
                     publishesAnalysis?: boolean | undefined;
+                    requiresStepKey?: string[] | undefined;
                     stepKey?: string | undefined;
                     title?: string | null | undefined;
                 };

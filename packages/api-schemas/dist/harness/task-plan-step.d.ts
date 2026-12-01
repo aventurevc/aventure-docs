@@ -3,17 +3,25 @@ declare const HarnessTaskPlanStepSchemaDefinition: z.ZodObject<{
     cliCommand: z.ZodString;
     mcpTool: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     step: z.ZodType<{
+        childOrder?: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE" | null | undefined;
+        condition?: string | null | undefined;
         instruction: string;
         operationId: string;
+        parentStepKey?: string | null | undefined;
         planTaskKey?: string[] | undefined;
         publishesAnalysis?: boolean | undefined;
+        requiresStepKey?: string[] | undefined;
         stepKey?: string | undefined;
         title?: string | null | undefined;
     }, import("./task-step.ts").HarnessTaskStepSchemaInput, z.core.$ZodTypeInternals<{
+        childOrder?: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE" | null | undefined;
+        condition?: string | null | undefined;
         instruction: string;
         operationId: string;
+        parentStepKey?: string | null | undefined;
         planTaskKey?: string[] | undefined;
         publishesAnalysis?: boolean | undefined;
+        requiresStepKey?: string[] | undefined;
         stepKey?: string | undefined;
         title?: string | null | undefined;
     }, import("./task-step.ts").HarnessTaskStepSchemaInput>>;
