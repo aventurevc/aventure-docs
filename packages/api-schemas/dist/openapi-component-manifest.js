@@ -205,6 +205,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "BillingSubscriptionMutationSchema",
     },
     BillingTierType: { modulePath: "billing/tier-type", schemaName: "BillingTierTypeSchema" },
+    BlockedEmailDomainList: {
+        modulePath: "blocked/email-domain-list",
+        schemaName: "BlockedEmailDomainListSchema",
+    },
     BlogPost: { modulePath: "blog/post", schemaName: "BlogPostSchema" },
     BlogPostType: { modulePath: "blog/post-type", schemaName: "BlogPostTypeSchema" },
     ChartBucket: { modulePath: "chart/bucket", schemaName: "ChartBucketSchema" },
