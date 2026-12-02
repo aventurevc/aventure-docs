@@ -22,7 +22,7 @@ export const ProblemDetailSchema = z.object({
     /** For a school campus lookup (NCES records), the evidence from the campus's own website that is still missing; absent for other failures. */
     campusProofRefusal: IdentificationCampusRefusalSchema.nullish(),
     circuitBreaker: z.string().nullish(),
-    /** Machine-readable secondary code on ProblemDetail.code. Agents should branch on this value when the HTTP status alone does not identify the recovery path. Many codes describe server-side conditions a caller cannot fix: surface them and stop. */
+    /** Secondary ProblemDetail.code for branching when HTTP status is insufficient; surface server-side codes and stop. */
     code: z
         .union([
         z.enum([
@@ -62,6 +62,8 @@ export const ProblemDetailSchema = z.object({
             "billing_ai_charge_window_closed",
             /** The caller's monthly allowance is spent and the next Pay as You Go Usage unit would pass the monthly spend cap or the prepaid credit left. Agent action: stop and report ProblemDetail.allowanceType, limit, used, remaining, and resetAt, then follow ProblemDetail.resolution: when prepaid credit is used up, buy credit through POST /v1/billing/credit-purchases only with the user's exact quoted approval of the amount; when the monthly cap is reached, raise spendCapCents through /v1/billing/additional-usage or wait for resetAt. */
             "billing_additional_usage_cap_reached",
+            /** Reviewed Pay as You Go Usage terms are stale; reread and review again. */
+            "billing_additional_usage_terms_changed",
             /** The prepaid credit Checkout is paid, expired, or closed. Retire this purchase intent before explicitly starting another Checkout; ambiguous transport failures and in-progress conflicts must keep the original key. */
             "billing_credit_checkout_closed",
             /** A credit grant is still being recorded; retry after it settles. */

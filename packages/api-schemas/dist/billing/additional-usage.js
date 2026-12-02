@@ -31,6 +31,8 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
     spendLimitUsedCents: z.number().nullish(),
     /** Pay as You Go Usage priced this UTC month, in cents. */
     spentCents: z.number(),
+    /** Opaque revision of the terms a user reviews: these settings, the standing automatic top-up approval, and the Pay as You Go Usage prices. Send it as expectedTermsRevision, with the plan catalog's additionalUsagePriceRevision as expectedPriceRevision, when saving reviewed terms. Spend, balance, status, and reset time never change it. Always present; optional so older readers accept responses without it. */
+    termsRevision: z.string().optional(),
     /** Priced usage not yet paid by credit or placed on an invoice, in cents; the next threshold or period invoice bills it. */
     unbilledCents: z.number(),
 });

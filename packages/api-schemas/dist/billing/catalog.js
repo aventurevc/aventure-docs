@@ -6,6 +6,8 @@ import { BillingCatalogPlanSchema } from "./catalog-plan.js";
 import { BillingCatalogTierSchema } from "./catalog-tier.js";
 const BillingCatalogSchemaDefinition = z.object({
     additionalUsage: z.array(BillingCatalogAdditionalUsageSchema),
+    /** Opaque revision of the Pay as You Go Usage prices, credit packs, and invoice increments listed here. Send it as expectedPriceRevision with expectedTermsRevision when saving reviewed Pay as You Go Usage terms. Always present; optional so older readers accept responses without it. */
+    additionalUsagePriceRevision: z.string().optional(),
     creditPack: z.array(BillingCatalogCreditPackSchema),
     /** Invoice increments a USAGE_INVOICE subscriber may choose, in cents. */
     invoiceIncrementCents: z.array(z.number().int()),

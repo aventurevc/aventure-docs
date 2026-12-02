@@ -6,6 +6,8 @@ declare const BillingAdditionalUsageMutationSchemaDefinition: z.ZodObject<{
     autoTopUpCardRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     autoTopUpEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     enabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    expectedPriceRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    expectedTermsRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     funding: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         PREPAID_CREDIT: "PREPAID_CREDIT";
         USAGE_INVOICE: "USAGE_INVOICE";

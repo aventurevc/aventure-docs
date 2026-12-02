@@ -14,6 +14,10 @@ const BillingAdditionalUsageMutationSchemaDefinition = z.object({
     autoTopUpEnabled: z.boolean().nullish(),
     /** Turn recording of usage past the monthly caps on or off. */
     enabled: z.boolean().nullish(),
+    /** The plan catalog's additionalUsagePriceRevision from the prices the user reviewed, sent with expectedTermsRevision. */
+    expectedPriceRevision: z.string().nullish(),
+    /** The termsRevision the user reviewed, sent with expectedPriceRevision; sending only one is rejected. When either is no longer current, nothing is saved and the request fails with 409 billing_additional_usage_terms_changed. Omitting both skips the check. */
+    expectedTermsRevision: z.string().nullish(),
     funding: BillingAdditionalUsageFundingTypeSchema.nullish(),
     /** Unbilled cents that trigger a USAGE_INVOICE invoice; one of the plan catalog's invoiceIncrementCents. */
     invoiceIncrementCents: z.number().int().nullish(),

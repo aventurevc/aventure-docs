@@ -7,6 +7,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         type: string;
         unitAmount: number;
     }, import("./catalog-additional-usage.ts").BillingCatalogAdditionalUsageSchemaInput>>>;
+    additionalUsagePriceRevision: z.ZodOptional<z.ZodString>;
     creditPack: z.ZodArray<z.ZodType<{
         amountCents: number;
         appStoreProductId?: string | null | undefined;

@@ -51,6 +51,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         account_exists: "account_exists";
         async_lookup_sign_in_required: "async_lookup_sign_in_required";
         billing_additional_usage_cap_reached: "billing_additional_usage_cap_reached";
+        billing_additional_usage_terms_changed: "billing_additional_usage_terms_changed";
         billing_ai_charge_window_closed: "billing_ai_charge_window_closed";
         billing_allowance_exhausted: "billing_allowance_exhausted";
         billing_complimentary_term: "billing_complimentary_term";

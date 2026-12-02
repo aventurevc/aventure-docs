@@ -35,6 +35,7 @@ declare const BillingAdditionalUsageSchemaDefinition: z.ZodObject<{
     spendCapCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     spendLimitUsedCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     spentCents: z.ZodNumber;
+    termsRevision: z.ZodOptional<z.ZodString>;
     unbilledCents: z.ZodNumber;
 }, z.core.$strip>;
 type BillingAdditionalUsageDefinition = z.infer<typeof BillingAdditionalUsageSchemaDefinition>;

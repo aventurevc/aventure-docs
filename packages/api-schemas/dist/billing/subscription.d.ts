@@ -20,6 +20,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         spendCapCents?: number | null | undefined;
         spendLimitUsedCents?: number | null | undefined;
         spentCents: number;
+        termsRevision?: string | undefined;
         unbilledCents: number;
     }, import("./additional-usage.ts").BillingAdditionalUsageSchemaInput, z.core.$ZodTypeInternals<{
         assistantPurchaseEnabled?: boolean | undefined;
@@ -41,6 +42,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         spendCapCents?: number | null | undefined;
         spendLimitUsedCents?: number | null | undefined;
         spentCents: number;
+        termsRevision?: string | undefined;
         unbilledCents: number;
     }, import("./additional-usage.ts").BillingAdditionalUsageSchemaInput>>;
     allowance: z.ZodType<{
