@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 /**
- * Prepaid additional-usage credit pack.
+ * Prepaid Pay as You Go Usage credit pack.
  *
  * @openapiSchema BillingCreditPackType
  * @endpoint GET /v1/billing/plans

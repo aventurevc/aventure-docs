@@ -21,7 +21,7 @@ const BillingAdditionalUsageMutationSchemaDefinition = z.object({
     spendCapCents: z.number().int().nullish(),
 });
 /**
- * Merge patch of additional-usage settings: omission preserves a setting and null clears it. Enabling requires funding; USAGE_INVOICE also requires invoiceIncrementCents. A permission-only initial save stays disabled with PREPAID_CREDIT and provisions nothing.
+ * Merge patch of Pay as You Go Usage settings: omission preserves a setting and null clears it. Enabling requires funding; USAGE_INVOICE also requires invoiceIncrementCents. A permission-only initial save stays disabled with PREPAID_CREDIT and provisions nothing.
  *
  * @openapiSchema BillingAdditionalUsageMutation
  * @endpoint PATCH /v1/billing/additional-usage

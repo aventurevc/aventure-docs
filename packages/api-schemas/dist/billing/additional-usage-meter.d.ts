@@ -26,7 +26,7 @@ type BillingAdditionalUsageMeterDefinition = z.infer<typeof BillingAdditionalUsa
 export interface BillingAdditionalUsageMeterSchemaInput extends z.input<typeof BillingAdditionalUsageMeterSchemaDefinition> {
 }
 /**
- * One meter's additional usage this UTC month.
+ * One meter's Pay as You Go Usage this UTC month.
  *
  * @openapiSchema BillingAdditionalUsageMeter
  * @endpoint GET /v1/billing/subscription

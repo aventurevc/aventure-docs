@@ -58,7 +58,9 @@ export const ProblemDetailSchema = z.object({
             "billing_allowance_exhausted",
             /** A complimentary term is set; only upgrading to a paid plan changes it. */
             "billing_complimentary_term",
-            /** The caller's monthly allowance is spent and the next additional-usage unit would pass the monthly spend cap or the prepaid credit left. Agent action: stop and report ProblemDetail.allowanceType, limit, used, remaining, and resetAt, then follow ProblemDetail.resolution: when prepaid credit is used up, buy credit through POST /v1/billing/credit-purchases only with the user's exact quoted approval of the amount; when the monthly cap is reached, raise spendCapCents through /v1/billing/additional-usage or wait for resetAt. */
+            /** The receipt's AI credit window has closed; read usage again and reserve. */
+            "billing_ai_charge_window_closed",
+            /** The caller's monthly allowance is spent and the next Pay as You Go Usage unit would pass the monthly spend cap or the prepaid credit left. Agent action: stop and report ProblemDetail.allowanceType, limit, used, remaining, and resetAt, then follow ProblemDetail.resolution: when prepaid credit is used up, buy credit through POST /v1/billing/credit-purchases only with the user's exact quoted approval of the amount; when the monthly cap is reached, raise spendCapCents through /v1/billing/additional-usage or wait for resetAt. */
             "billing_additional_usage_cap_reached",
             /** The prepaid credit Checkout is paid, expired, or closed. Retire this purchase intent before explicitly starting another Checkout; ambiguous transport failures and in-progress conflicts must keep the original key. */
             "billing_credit_checkout_closed",
@@ -288,7 +290,7 @@ export const ProblemDetailSchema = z.object({
             "NATURAL_SEARCH",
             /** The plan's monthly research allowance is used up. It refills at resetAt, often weeks away: stop rather than retry. */
             "BILLING_ALLOWANCE",
-            /** The additional-usage spend cap or prepaid credit is used up, counted in cents: stop rather than retry until the cap is raised or credit is added. */
+            /** The Pay as You Go Usage spend cap or prepaid credit is used up, counted in cents: stop rather than retry until the cap is raised or credit is added. */
             "BILLING_ADDITIONAL_USAGE",
         ]),
         z.string(),

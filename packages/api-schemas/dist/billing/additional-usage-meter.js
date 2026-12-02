@@ -8,7 +8,7 @@ const BillingAdditionalUsageMeterSchemaDefinition = z.object({
     type: BillingAdditionalUsageTypeSchema,
 });
 /**
- * One meter's additional usage this UTC month.
+ * One meter's Pay as You Go Usage this UTC month.
  *
  * @openapiSchema BillingAdditionalUsageMeter
  * @endpoint GET /v1/billing/subscription

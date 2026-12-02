@@ -15,7 +15,7 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
     autoTopUpThresholdCents: z.number().int().nullish(),
     /** Spendable prepaid credit after pending usage and invoice-line rounding reserves, in cents. */
     availableCreditCents: z.number(),
-    /** True while a failed threshold invoice blocks additional usage; paying it in Billing Portal clears the block. */
+    /** True while a failed threshold invoice blocks Pay as You Go Usage; paying it in Billing Portal clears the block. */
     blocked: z.boolean(),
     /** Whether usage past the monthly caps is recorded and billed. */
     enabled: z.boolean(),
@@ -29,7 +29,7 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
     spendCapCents: z.number().int().nullish(),
     /** Usage and automatic purchases counted against this UTC month's limit, in exact cents. */
     spendLimitUsedCents: z.number().nullish(),
-    /** Additional usage priced this UTC month, in cents. */
+    /** Pay as You Go Usage priced this UTC month, in cents. */
     spentCents: z.number(),
     /** Priced usage not yet paid by credit or placed on an invoice, in cents; the next threshold or period invoice bills it. */
     unbilledCents: z.number(),
