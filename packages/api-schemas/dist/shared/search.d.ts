@@ -1439,6 +1439,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     }[];
+                    hasMinimumProfile?: boolean | undefined;
                     profileStatus?: {
                         headline: string;
                         isAcquired?: boolean | null | undefined;
@@ -2226,6 +2227,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     }[];
+                    hasMinimumProfile?: boolean | undefined;
                     profileStatus?: {
                         headline: string;
                         isAcquired?: boolean | null | undefined;
@@ -3003,6 +3005,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     valuationPostMoney?: number | null | undefined;
                     valuationPreMoney?: number | null | undefined;
                 }[];
+                hasMinimumProfile?: boolean | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -3802,6 +3805,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             newsArticle: {
                 author?: string | null | undefined;
                 category?: string | null | undefined;
@@ -4602,6 +4606,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     }[];
                     computedAt?: string | null | undefined;
                 } | null | undefined;
+                hasMinimumProfile?: boolean | undefined;
                 investment: {
                     amount?: number | null | undefined;
                     company: {
@@ -7351,6 +7356,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {
@@ -9335,6 +9341,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     }[];
+                    hasMinimumProfile?: boolean | undefined;
                     profileStatus?: {
                         headline: string;
                         isAcquired?: boolean | null | undefined;
@@ -10122,6 +10129,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     }[];
+                    hasMinimumProfile?: boolean | undefined;
                     profileStatus?: {
                         headline: string;
                         isAcquired?: boolean | null | undefined;
@@ -10899,6 +10907,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     valuationPostMoney?: number | null | undefined;
                     valuationPreMoney?: number | null | undefined;
                 }[];
+                hasMinimumProfile?: boolean | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -11698,6 +11707,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             newsArticle: {
                 author?: string | null | undefined;
                 category?: string | null | undefined;
@@ -12498,6 +12508,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     }[];
                     computedAt?: string | null | undefined;
                 } | null | undefined;
+                hasMinimumProfile?: boolean | undefined;
                 investment: {
                     amount?: number | null | undefined;
                     company: {
@@ -15247,6 +15258,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {

@@ -921,6 +921,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {
@@ -2204,6 +2205,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {

@@ -1131,6 +1131,7 @@ declare const EntityListSchemaDefinition: z.ZodObject<{
         valuationPostMoney?: number | null | undefined;
         valuationPreMoney?: number | null | undefined;
     }, import("./fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput>>>;
+    hasMinimumProfile: z.ZodOptional<z.ZodBoolean>;
     profileStatus: z.ZodOptional<z.ZodObject<{
         headline: z.ZodUnion<readonly [z.ZodEnum<{
             Acquired: "Acquired";

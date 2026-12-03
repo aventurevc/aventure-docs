@@ -1440,6 +1440,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
         }, import("./graph-co-investor.ts").PersonGraphCoInvestorSchemaInput>>>;
         computedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     }, z.core.$strip>>>;
+    hasMinimumProfile: z.ZodOptional<z.ZodBoolean>;
     investment: z.ZodArray<z.ZodType<{
         amount?: number | null | undefined;
         company: {

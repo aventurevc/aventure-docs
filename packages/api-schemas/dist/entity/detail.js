@@ -49,6 +49,8 @@ export const EntityDetailSchema = z.object({
     enrichment: EntityEnrichmentSchema,
     /** Fundraise rounds associated with this entity. When newsArticle or an external source reports a newer round not yet listed here, report both and ask the user whether to request a record update via POST /v1/entities/{entityId}/enrichments (CLI: entities enrichments enrich; MCP: aventure_job enrichEntity). */
     fundraiseRound: z.array(EntityFundraiseTransactionSchema),
+    /** Whether this record already meets the minimum profile threshold (brand name, short and expanded overview text, plus at least two fast identity signals: non-monogram logo, current web link, current classification, or location/provider anchor). Read-only; passive UI uses this to keep background enrichment quiet unless requested. */
+    hasMinimumProfile: z.boolean().optional(),
     /** News articles associated with this entity; full-detail search carries the first few, and GET /v1/news?owner.entityId={entityId} lists them all. Articles whose headline names the entity (brand or alias) and were published within a recent window lead, then newest first; explicit sorts and text search on the list are unchanged. When an indexed article reports a newer funding round, role, or milestone not yet reflected in structured fields, report both and offer to request an update on the record. */
     newsArticle: z.array(NewsSchema),
     /** People associated with this entity; full-detail search carries the first few, and GET /v1/entities/{entityId}/people lists them all. */

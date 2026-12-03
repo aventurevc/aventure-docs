@@ -22,6 +22,8 @@ const PersonDetailSchemaDefinition = z.object({
     enrichment: PersonEnrichmentSchema,
     /** Precomputed person graph; present only when include names graph */
     graph: PersonGraphSchema.nullish(),
+    /** Whether this person record already meets the minimum profile threshold (full name, at least one career association or investment, plus at least one fast identity anchor: non-monogram photo, current web link, or address). Read-only; passive UI uses this to keep background enrichment quiet unless requested. */
+    hasMinimumProfile: z.boolean().optional(),
     /** Investments associated with this person. When include names investment, these are newest first, the same rows as GET /v1/people/{personId}/investments?sort=date,desc&size=200 page 0: fewer than 200 rows is the whole list, otherwise continue at page=1 with the same sort and size. */
     investment: z.array(PersonInvestmentSchema),
     /** Investor activity rollup; present only when include names investorActivity */

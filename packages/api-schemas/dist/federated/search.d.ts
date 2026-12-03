@@ -1426,6 +1426,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     valuationPostMoney?: number | null | undefined;
                     valuationPreMoney?: number | null | undefined;
                 }[];
+                hasMinimumProfile?: boolean | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -2213,6 +2214,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     valuationPostMoney?: number | null | undefined;
                     valuationPreMoney?: number | null | undefined;
                 }[];
+                hasMinimumProfile?: boolean | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -2990,6 +2992,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             profileStatus?: {
                 headline: string;
                 isAcquired?: boolean | null | undefined;
@@ -4604,6 +4607,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     valuationPostMoney?: number | null | undefined;
                     valuationPreMoney?: number | null | undefined;
                 }[];
+                hasMinimumProfile?: boolean | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -5391,6 +5395,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     valuationPostMoney?: number | null | undefined;
                     valuationPreMoney?: number | null | undefined;
                 }[];
+                hasMinimumProfile?: boolean | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -6168,6 +6173,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             profileStatus?: {
                 headline: string;
                 isAcquired?: boolean | null | undefined;
@@ -7536,6 +7542,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }, import("../entity/fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput>>>;
+        hasMinimumProfile: z.ZodOptional<z.ZodBoolean>;
         newsArticle: z.ZodArray<z.ZodObject<{
             author: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             category: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -8359,6 +8366,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {
@@ -9642,6 +9650,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {
@@ -13814,6 +13823,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {
@@ -15097,6 +15107,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {

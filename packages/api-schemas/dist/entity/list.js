@@ -18,6 +18,8 @@ const EntityListSchemaDefinition = z.object({
     enrichment: EntityEnrichmentSchema,
     /** Fundraise rounds associated with this entity */
     fundraiseRound: z.array(EntityFundraiseTransactionSchema),
+    /** Whether this record already meets the minimum profile threshold (brand name, short and expanded overview text, plus at least two fast identity signals: non-monogram logo, current web link, current classification, or location/provider anchor). Read-only; passive UI uses this to keep background enrichment quiet unless requested. */
+    hasMinimumProfile: z.boolean().optional(),
     /** Derived profile status; read-only. */
     profileStatus: EntityProfileStatusSchema.optional(),
     /** Fund manager firm or product/service provider; null otherwise. */

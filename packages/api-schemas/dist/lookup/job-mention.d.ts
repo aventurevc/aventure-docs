@@ -848,6 +848,7 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }[];
+        hasMinimumProfile?: boolean | undefined;
         profileStatus?: {
             headline: string;
             isAcquired?: boolean | null | undefined;
@@ -1618,6 +1619,7 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }[];
+        hasMinimumProfile?: boolean | undefined;
         profileStatus?: {
             headline: string;
             isAcquired?: boolean | null | undefined;

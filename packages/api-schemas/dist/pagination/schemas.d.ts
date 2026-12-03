@@ -1807,6 +1807,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }, import("../entity/fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput>>>;
+        hasMinimumProfile: z.ZodOptional<z.ZodBoolean>;
         newsArticle: z.ZodArray<z.ZodObject<{
             author: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             category: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -2630,6 +2631,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {
@@ -3913,6 +3915,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {
@@ -6674,6 +6677,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             newsArticle: {
                 author?: string | null | undefined;
                 category?: string | null | undefined;
@@ -7474,6 +7478,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     }[];
                     computedAt?: string | null | undefined;
                 } | null | undefined;
+                hasMinimumProfile?: boolean | undefined;
                 investment: {
                     amount?: number | null | undefined;
                     company: {
@@ -9185,6 +9190,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             newsArticle: {
                 author?: string | null | undefined;
                 category?: string | null | undefined;
@@ -9985,6 +9991,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     }[];
                     computedAt?: string | null | undefined;
                 } | null | undefined;
+                hasMinimumProfile?: boolean | undefined;
                 investment: {
                     amount?: number | null | undefined;
                     company: {
@@ -11708,6 +11715,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }[];
+        hasMinimumProfile?: boolean | undefined;
         profileStatus?: {
             headline: string;
             isAcquired?: boolean | null | undefined;
@@ -12478,6 +12486,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }[];
+        hasMinimumProfile?: boolean | undefined;
         profileStatus?: {
             headline: string;
             isAcquired?: boolean | null | undefined;
@@ -14179,6 +14188,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             profileStatus?: {
                 headline: string;
                 isAcquired?: boolean | null | undefined;
@@ -14963,6 +14973,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             }[];
+            hasMinimumProfile?: boolean | undefined;
             profileStatus?: {
                 headline: string;
                 isAcquired?: boolean | null | undefined;
@@ -17328,6 +17339,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {
@@ -18611,6 +18623,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {
@@ -20182,6 +20195,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {
@@ -21484,6 +21498,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 }[];
                 computedAt?: string | null | undefined;
             } | null | undefined;
+            hasMinimumProfile?: boolean | undefined;
             investment: {
                 amount?: number | null | undefined;
                 company: {
@@ -23239,6 +23254,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }[];
+        hasMinimumProfile?: boolean | undefined;
         profileStatus?: {
             headline: string;
             isAcquired?: boolean | null | undefined;
@@ -24009,6 +24025,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         }[];
+        hasMinimumProfile?: boolean | undefined;
         profileStatus?: {
             headline: string;
             isAcquired?: boolean | null | undefined;

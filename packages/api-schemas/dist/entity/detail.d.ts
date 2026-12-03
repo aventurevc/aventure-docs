@@ -1201,6 +1201,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
         valuationPostMoney?: number | null | undefined;
         valuationPreMoney?: number | null | undefined;
     }, import("./fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput>>>;
+    hasMinimumProfile: z.ZodOptional<z.ZodBoolean>;
     newsArticle: z.ZodArray<z.ZodObject<{
         author: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         category: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -2024,6 +2025,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {
@@ -3307,6 +3309,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             }[];
             computedAt?: string | null | undefined;
         } | null | undefined;
+        hasMinimumProfile?: boolean | undefined;
         investment: {
             amount?: number | null | undefined;
             company: {
