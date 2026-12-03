@@ -127,6 +127,7 @@ navigation:
               - entityResearch
               - entitySimilar
               - entityMaintenance
+              - entityCompetitorsAndProducts
           - section: People
             skip-slug: true
             contents:
