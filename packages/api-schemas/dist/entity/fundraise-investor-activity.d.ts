@@ -352,6 +352,7 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
     }, z.core.$strip>>>>;
     portfolioCompanyCount: z.ZodInt;
     publicRecipientCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    recentInvestmentCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     smallestAmountInvestedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     topInvestmentStage: z.ZodArray<z.ZodType<{
         count: number;

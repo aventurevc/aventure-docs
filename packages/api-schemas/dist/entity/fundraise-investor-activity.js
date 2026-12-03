@@ -50,6 +50,8 @@ export const EntityFundraiseInvestorActivitySchema = z.object({
     portfolioCompanyCount: z.int(),
     /** Distinct recorded recipients with current unconflicted Public ownership, or legacy Public status, excluding acquired/closed recipients; not exits. Unknown statuses are not inferred from funding. Null until the status breakdown has been calculated. */
     publicRecipientCount: z.int().nullish(),
+    /** Recorded round participations by this investor entity in the last 90 days, including managed-fund attributions; omitted for person investors. */
+    recentInvestmentCount: z.int().nullish(),
     /** Smallest single investor-level attributed amount, restricted to rounds whose transaction functional currency is USD. Null when no USD-attributed amounts exist for this investor. */
     smallestAmountInvestedUsd: z.number().nullish(),
     topInvestmentStage: z.array(StageFrequencySchema),

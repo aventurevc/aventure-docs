@@ -2289,6 +2289,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             } | null | undefined;
             portfolioCompanyCount: number;
             publicRecipientCount?: number | null | undefined;
+            recentInvestmentCount?: number | null | undefined;
             smallestAmountInvestedUsd?: number | null | undefined;
             topInvestmentStage: {
                 count: number;
@@ -3571,6 +3572,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             } | null | undefined;
             portfolioCompanyCount: number;
             publicRecipientCount?: number | null | undefined;
+            recentInvestmentCount?: number | null | undefined;
             smallestAmountInvestedUsd?: number | null | undefined;
             topInvestmentStage: {
                 count: number;

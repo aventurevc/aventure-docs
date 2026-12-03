@@ -2895,6 +2895,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 portfolioCompanyCount: number;
                 publicRecipientCount?: number | null | undefined;
+                recentInvestmentCount?: number | null | undefined;
                 smallestAmountInvestedUsd?: number | null | undefined;
                 topInvestmentStage: {
                     count: number;
@@ -4177,6 +4178,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 portfolioCompanyCount: number;
                 publicRecipientCount?: number | null | undefined;
+                recentInvestmentCount?: number | null | undefined;
                 smallestAmountInvestedUsd?: number | null | undefined;
                 topInvestmentStage: {
                     count: number;
@@ -7737,6 +7739,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     portfolioCompanyCount: number;
                     publicRecipientCount?: number | null | undefined;
+                    recentInvestmentCount?: number | null | undefined;
                     smallestAmountInvestedUsd?: number | null | undefined;
                     topInvestmentStage: {
                         count: number;
@@ -10247,6 +10250,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     portfolioCompanyCount: number;
                     publicRecipientCount?: number | null | undefined;
+                    recentInvestmentCount?: number | null | undefined;
                     smallestAmountInvestedUsd?: number | null | undefined;
                     topInvestmentStage: {
                         count: number;
@@ -17589,6 +17593,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             portfolioCompanyCount: number;
             publicRecipientCount?: number | null | undefined;
+            recentInvestmentCount?: number | null | undefined;
             smallestAmountInvestedUsd?: number | null | undefined;
             topInvestmentStage: {
                 count: number;
@@ -18871,6 +18876,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             portfolioCompanyCount: number;
             publicRecipientCount?: number | null | undefined;
+            recentInvestmentCount?: number | null | undefined;
             smallestAmountInvestedUsd?: number | null | undefined;
             topInvestmentStage: {
                 count: number;
@@ -20441,6 +20447,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 portfolioCompanyCount: number;
                 publicRecipientCount?: number | null | undefined;
+                recentInvestmentCount?: number | null | undefined;
                 smallestAmountInvestedUsd?: number | null | undefined;
                 topInvestmentStage: {
                     count: number;
@@ -21742,6 +21749,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 portfolioCompanyCount: number;
                 publicRecipientCount?: number | null | undefined;
+                recentInvestmentCount?: number | null | undefined;
                 smallestAmountInvestedUsd?: number | null | undefined;
                 topInvestmentStage: {
                     count: number;

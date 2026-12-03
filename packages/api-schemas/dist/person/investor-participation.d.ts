@@ -1186,6 +1186,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             portfolioCompanyCount: number;
             publicRecipientCount?: number | null | undefined;
+            recentInvestmentCount?: number | null | undefined;
             smallestAmountInvestedUsd?: number | null | undefined;
             topInvestmentStage: {
                 count: number;
@@ -2468,6 +2469,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             portfolioCompanyCount: number;
             publicRecipientCount?: number | null | undefined;
+            recentInvestmentCount?: number | null | undefined;
             smallestAmountInvestedUsd?: number | null | undefined;
             topInvestmentStage: {
                 count: number;
