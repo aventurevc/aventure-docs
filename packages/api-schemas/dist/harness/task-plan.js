@@ -15,6 +15,8 @@ import { HarnessTaskSchema } from "./task.js";
 export const HarnessTaskPlanSchema = z.object({
     /** Stored catalog revision this plan was read from. */
     catalogRevision: z.int().optional(),
+    /** Minimum length of the verbatim finding quote after trimming, in UTF-16 code units, when this task accepts STILL_OPERATING. */
+    findingQuoteMinLength: z.int().min(1).nullish(),
     /** Ids of the completion checks this task must pass, as listed in the completion check catalog. A run's own plan lists only the checks its accepted target owes; a check that target's entity type or funding stage excludes is omitted. */
     gateId: z.array(z.string()).optional(),
     /** Typed task inputs; required inputs must be bound before it runs. */

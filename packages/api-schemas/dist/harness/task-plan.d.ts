@@ -10,6 +10,7 @@ import { z } from "zod/v4";
  */
 export declare const HarnessTaskPlanSchema: z.ZodObject<{
     catalogRevision: z.ZodOptional<z.ZodInt>;
+    findingQuoteMinLength: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     gateId: z.ZodOptional<z.ZodArray<z.ZodString>>;
     input: z.ZodArray<z.ZodType<{
         allowedValue?: string | null | undefined;

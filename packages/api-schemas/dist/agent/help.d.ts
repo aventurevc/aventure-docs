@@ -44,6 +44,7 @@ declare const AgentHelpSchemaDefinition: z.ZodObject<{
         taskKey: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         taskPlan: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             catalogRevision: z.ZodOptional<z.ZodInt>;
+            findingQuoteMinLength: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             gateId: z.ZodOptional<z.ZodArray<z.ZodString>>;
             input: z.ZodArray<z.ZodType<{
                 allowedValue?: string | null | undefined;
