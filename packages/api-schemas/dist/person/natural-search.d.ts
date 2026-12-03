@@ -546,6 +546,7 @@ declare const PersonNaturalSearchSchemaDefinition: z.ZodObject<{
         }, z.core.$strip>>;
         isCurrent: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
         lastName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        leadInvestorOnly: z.ZodOptional<z.ZodBoolean>;
         letter: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         nameQuery: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         personId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;

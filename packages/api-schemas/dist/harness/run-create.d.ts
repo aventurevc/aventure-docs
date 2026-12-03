@@ -524,6 +524,7 @@ declare const HarnessRunCreateSchemaDefinition: z.ZodObject<{
                 } | undefined;
                 isCurrent?: boolean | null | undefined;
                 lastName?: string | null | undefined;
+                leadInvestorOnly?: boolean | undefined;
                 letter?: string | null | undefined;
                 nameQuery?: string | null | undefined;
                 personId?: string[] | undefined;
@@ -1042,6 +1043,7 @@ declare const HarnessRunCreateSchemaDefinition: z.ZodObject<{
                 } | undefined;
                 isCurrent?: boolean | null | undefined;
                 lastName?: string | null | undefined;
+                leadInvestorOnly?: boolean | undefined;
                 letter?: string | null | undefined;
                 nameQuery?: string | null | undefined;
                 personId?: string[] | undefined;

@@ -56,6 +56,8 @@ export const PersonFilterSchema = z.object({
     isCurrent: z.boolean().nullish(),
     /** Person last name. */
     lastName: z.string().nullish(),
+    /** Selects deal leads; requires investedCompany and round on POST /v1/people/search. */
+    leadInvestorOnly: z.boolean().optional(),
     /** First-name initial. */
     letter: z.string().nullish(),
     /** Name eligibility independent of search; preserve it on replay. */
