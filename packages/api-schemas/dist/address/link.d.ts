@@ -8,11 +8,15 @@ declare const AddressLinkSchemaDefinition: z.ZodObject<{
     role: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         domicile: "domicile";
         dominant: "dominant";
+        franchiseLocation: "franchiseLocation";
+        operatingLocation: "operatingLocation";
         origin: "origin";
     }>, z.ZodString]> & {
         enum: {
             domicile: "domicile";
             dominant: "dominant";
+            franchiseLocation: "franchiseLocation";
+            operatingLocation: "operatingLocation";
             origin: "origin";
         };
     }>>;

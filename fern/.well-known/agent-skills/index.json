@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Use for multi-step aVenture research: company briefs, funding and investors, portfolios, founder backgrounds, competitors, news monitoring, and resolving name lists.",
       "url": "/.well-known/agent-skills/aventure-cookbook/SKILL.md",
-      "digest": "sha256:630e83aa07d40e099c79a2220296ff74bbb7b6a38aa09c1aeda3636f0890a8b7"
+      "digest": "sha256:1a100875d88b1decb8fd6fcc63d502b4eb5c8c8fe8cb51a87fa76a465fedc8db"
     },
     {
       "name": "aventure",
@@ -34,14 +34,14 @@
       "type": "skill-md",
       "description": "Use only when asked for a competitive landscape report on a company, product, or investment firm: the field within a stated boundary, player classes, the axes buyers trade off, a sourced player table, recent funding and M&A, unmet needs, and the subject's position.",
       "url": "/.well-known/agent-skills/competitive-landscape/SKILL.md",
-      "digest": "sha256:fb48f0159ffc7b8d159c73bf7501e47541cfc4771775f40b48d32ae8f5ea5612"
+      "digest": "sha256:bf631cc6a8d628a9c31196425e0189efb1cb68afa25859017c60fea2fdd240aa"
     },
     {
       "name": "competitor-analysis",
       "type": "skill-md",
       "description": "Use only when asked for a competitor analysis of a company or product: head-to-head comparison with its closest rivals on product, total cost, customers, distribution, traction, economics, and team, with the subject's relative strength judged on evidence.",
       "url": "/.well-known/agent-skills/competitor-analysis/SKILL.md",
-      "digest": "sha256:a0c74ab2c7a27e80180b34d4d43a30099ec7610b7e49d11e2cff0b28a63ebad7"
+      "digest": "sha256:736865e664c3aa8120937085021b8c84592ae73258d8c9a92eee53803f180dca"
     },
     {
       "name": "customer-analysis",

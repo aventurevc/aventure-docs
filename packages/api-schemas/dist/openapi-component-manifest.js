@@ -1418,6 +1418,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "SearchSportsResultSchema",
     },
     SearchSportsTeam: { modulePath: "search/sports-team", schemaName: "SearchSportsTeamSchema" },
+    SearchSuggestionCatalog: {
+        modulePath: "search/suggestion-catalog",
+        schemaName: "SearchSuggestionCatalogSchema",
+    },
     SecCompany: { modulePath: "sec/company", schemaName: "SecCompanySchema" },
     SecListingProspectus: {
         modulePath: "sec/listing-prospectus",
