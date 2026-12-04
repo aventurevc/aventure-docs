@@ -235,6 +235,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
             UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
         };
     }>>;
+    portalAvailable: z.ZodOptional<z.ZodBoolean>;
     provider: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         APP_STORE: "APP_STORE";
         STRIPE: "STRIPE";
