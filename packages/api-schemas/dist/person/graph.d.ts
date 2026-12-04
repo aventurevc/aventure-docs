@@ -190,7 +190,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 endDate?: string | null | undefined;
                 id: number;
                 isCurrent: boolean;
-                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                role?: string | null | undefined;
                 startDate?: string | null | undefined;
             }[] | undefined;
             city?: {
@@ -567,7 +567,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 endDate?: string | null | undefined;
                 id: number;
                 isCurrent: boolean;
-                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                role?: string | null | undefined;
                 startDate?: string | null | undefined;
             }[] | undefined;
             city?: {

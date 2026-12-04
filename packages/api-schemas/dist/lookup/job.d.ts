@@ -277,7 +277,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -362,7 +362,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -536,7 +536,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -1083,7 +1083,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -1447,7 +1447,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -1532,7 +1532,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -1706,7 +1706,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -2253,7 +2253,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {

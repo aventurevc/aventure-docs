@@ -45,10 +45,16 @@ import { z } from "zod/v4";
  * @contractShape address.association-role
  * @contractRole canonical
  */
-export declare const AddressAssociationRoleSchema: z.ZodEnum<{
+export declare const AddressAssociationRoleSchema: z.ZodUnion<readonly [z.ZodEnum<{
     domicile: "domicile";
     dominant: "dominant";
     origin: "origin";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        domicile: "domicile";
+        dominant: "dominant";
+        origin: "origin";
+    };
+};
 export type AddressAssociationRole = z.infer<typeof AddressAssociationRoleSchema>;
 //# sourceMappingURL=association-role.d.ts.map

@@ -948,7 +948,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -1495,7 +1495,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -1742,7 +1742,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -2289,7 +2289,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -2526,7 +2526,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -3073,7 +3073,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -4151,7 +4151,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -4698,7 +4698,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -4945,7 +4945,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -5492,7 +5492,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -5729,7 +5729,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -6276,7 +6276,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -6615,7 +6615,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -6916,7 +6916,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -7670,7 +7670,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -7755,7 +7755,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -7923,7 +7923,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -8142,7 +8142,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -8721,7 +8721,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -8806,7 +8806,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -8964,7 +8964,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -9049,7 +9049,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -9217,7 +9217,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -9436,7 +9436,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -10015,7 +10015,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -10100,7 +10100,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -10372,13 +10372,13 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }, import("../address/association.ts").AddressAssociationSchemaInput, z.core.$ZodTypeInternals<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }, import("../address/association.ts").AddressAssociationSchemaInput>>>>;
                 city: z.ZodOptional<z.ZodNullable<z.ZodObject<{
@@ -10448,7 +10448,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -10816,7 +10816,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -13501,7 +13501,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -13586,7 +13586,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -13754,7 +13754,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -13973,7 +13973,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -14552,7 +14552,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -14637,7 +14637,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -14795,7 +14795,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -14880,7 +14880,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -15048,7 +15048,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -15267,7 +15267,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -15846,7 +15846,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -15931,7 +15931,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {

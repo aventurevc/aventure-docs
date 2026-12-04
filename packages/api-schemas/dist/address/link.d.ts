@@ -5,11 +5,17 @@ declare const AddressLinkSchemaDefinition: z.ZodObject<{
         entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     }, z.core.$strip>;
-    role: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+    role: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         domicile: "domicile";
         dominant: "dominant";
         origin: "origin";
-    }>>>;
+    }>, z.ZodString]> & {
+        enum: {
+            domicile: "domicile";
+            dominant: "dominant";
+            origin: "origin";
+        };
+    }>>;
 }, z.core.$strip>;
 type AddressLinkDefinition = z.infer<typeof AddressLinkSchemaDefinition>;
 export interface AddressLinkSchemaInput extends z.input<typeof AddressLinkSchemaDefinition> {

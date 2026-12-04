@@ -3,11 +3,17 @@ declare const AddressAssociationSchemaDefinition: z.ZodObject<{
     endDate: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
     id: z.ZodInt;
     isCurrent: z.ZodBoolean;
-    role: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+    role: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         domicile: "domicile";
         dominant: "dominant";
         origin: "origin";
-    }>>>;
+    }>, z.ZodString]> & {
+        enum: {
+            domicile: "domicile";
+            dominant: "dominant";
+            origin: "origin";
+        };
+    }>>;
     startDate: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
 }, z.core.$strip>;
 type AddressAssociationDefinition = z.infer<typeof AddressAssociationSchemaDefinition>;

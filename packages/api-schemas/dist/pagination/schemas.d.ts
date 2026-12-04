@@ -481,7 +481,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -665,7 +665,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -974,7 +974,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -1275,7 +1275,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -2029,7 +2029,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -2114,7 +2114,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -2282,7 +2282,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -2501,7 +2501,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -3080,7 +3080,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -3165,7 +3165,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -3323,7 +3323,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -3408,7 +3408,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -3576,7 +3576,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -3795,7 +3795,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -4374,7 +4374,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -4459,7 +4459,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -4731,13 +4731,13 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }, import("../address/association.ts").AddressAssociationSchemaInput, z.core.$ZodTypeInternals<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }, import("../address/association.ts").AddressAssociationSchemaInput>>>>;
                 city: z.ZodOptional<z.ZodNullable<z.ZodObject<{
@@ -4807,7 +4807,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -5175,7 +5175,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -6713,7 +6713,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -7252,7 +7252,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -7337,7 +7337,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -7505,7 +7505,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -7724,7 +7724,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 endDate?: string | null | undefined;
                                 id: number;
                                 isCurrent: boolean;
-                                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                                role?: string | null | undefined;
                                 startDate?: string | null | undefined;
                             }[] | undefined;
                             city?: {
@@ -8303,7 +8303,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 endDate?: string | null | undefined;
                                 id: number;
                                 isCurrent: boolean;
-                                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                                role?: string | null | undefined;
                                 startDate?: string | null | undefined;
                             }[] | undefined;
                             city?: {
@@ -8388,7 +8388,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 endDate?: string | null | undefined;
                                 id: number;
                                 isCurrent: boolean;
-                                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                                role?: string | null | undefined;
                                 startDate?: string | null | undefined;
                             }[] | undefined;
                             city?: {
@@ -8594,7 +8594,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -8661,7 +8661,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -9414,7 +9414,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -9953,7 +9953,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -10038,7 +10038,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -10206,7 +10206,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -10425,7 +10425,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 endDate?: string | null | undefined;
                                 id: number;
                                 isCurrent: boolean;
-                                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                                role?: string | null | undefined;
                                 startDate?: string | null | undefined;
                             }[] | undefined;
                             city?: {
@@ -11004,7 +11004,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 endDate?: string | null | undefined;
                                 id: number;
                                 isCurrent: boolean;
-                                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                                role?: string | null | undefined;
                                 startDate?: string | null | undefined;
                             }[] | undefined;
                             city?: {
@@ -11089,7 +11089,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 endDate?: string | null | undefined;
                                 id: number;
                                 isCurrent: boolean;
-                                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                                role?: string | null | undefined;
                                 startDate?: string | null | undefined;
                             }[] | undefined;
                             city?: {
@@ -11295,7 +11295,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -11362,7 +11362,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -12127,7 +12127,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -12674,7 +12674,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -12904,7 +12904,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -13451,7 +13451,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -13632,13 +13632,13 @@ declare const PageEntityPersonAssociationSchemaDefinition: z.ZodObject<{
                 endDate?: string | null | undefined;
                 id: number;
                 isCurrent: boolean;
-                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                role?: string | null | undefined;
                 startDate?: string | null | undefined;
             }, import("../address/association.ts").AddressAssociationSchemaInput, z.core.$ZodTypeInternals<{
                 endDate?: string | null | undefined;
                 id: number;
                 isCurrent: boolean;
-                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                role?: string | null | undefined;
                 startDate?: string | null | undefined;
             }, import("../address/association.ts").AddressAssociationSchemaInput>>>>;
             city: z.ZodOptional<z.ZodNullable<z.ZodObject<{
@@ -13775,13 +13775,13 @@ declare const PageEntityPersonAssociationSchemaDefinition: z.ZodObject<{
                 endDate?: string | null | undefined;
                 id: number;
                 isCurrent: boolean;
-                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                role?: string | null | undefined;
                 startDate?: string | null | undefined;
             }, import("../address/association.ts").AddressAssociationSchemaInput, z.core.$ZodTypeInternals<{
                 endDate?: string | null | undefined;
                 id: number;
                 isCurrent: boolean;
-                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                role?: string | null | undefined;
                 startDate?: string | null | undefined;
             }, import("../address/association.ts").AddressAssociationSchemaInput>>>>;
             city: z.ZodOptional<z.ZodNullable<z.ZodObject<{
@@ -13957,7 +13957,7 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -14325,7 +14325,7 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -14958,7 +14958,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -15505,7 +15505,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -15749,7 +15749,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -16296,7 +16296,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -17859,7 +17859,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -17944,7 +17944,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -18112,7 +18112,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -18331,7 +18331,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -18910,7 +18910,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -18995,7 +18995,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -19153,7 +19153,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -19238,7 +19238,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -19406,7 +19406,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -19625,7 +19625,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -20204,7 +20204,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -20289,7 +20289,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -20739,7 +20739,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -20824,7 +20824,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -20992,7 +20992,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -21211,7 +21211,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -21790,7 +21790,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -21875,7 +21875,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -22052,7 +22052,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -22137,7 +22137,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -22305,7 +22305,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         endDate?: string | null | undefined;
                         id: number;
                         isCurrent: boolean;
-                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        role?: string | null | undefined;
                         startDate?: string | null | undefined;
                     }[] | undefined;
                     city?: {
@@ -22524,7 +22524,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -23103,7 +23103,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -23188,7 +23188,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             endDate?: string | null | undefined;
                             id: number;
                             isCurrent: boolean;
-                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            role?: string | null | undefined;
                             startDate?: string | null | undefined;
                         }[] | undefined;
                         city?: {
@@ -23390,7 +23390,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -23475,7 +23475,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -23631,7 +23631,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -23716,7 +23716,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -24086,7 +24086,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -24633,7 +24633,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -24863,7 +24863,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {
@@ -25410,7 +25410,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
-                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    role?: string | null | undefined;
                     startDate?: string | null | undefined;
                 }[] | undefined;
                 city?: {

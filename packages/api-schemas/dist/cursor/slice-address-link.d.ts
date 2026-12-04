@@ -6,14 +6,14 @@ declare const CursorSliceAddressLinkSchemaDefinition: z.ZodObject<{
             entityId?: string | null | undefined;
             personId?: string | null | undefined;
         };
-        role?: "domicile" | "dominant" | "origin" | null | undefined;
+        role?: string | null | undefined;
     }, import("../address/link.ts").AddressLinkSchemaInput, z.core.$ZodTypeInternals<{
         id: number;
         owner: {
             entityId?: string | null | undefined;
             personId?: string | null | undefined;
         };
-        role?: "domicile" | "dominant" | "origin" | null | undefined;
+        role?: string | null | undefined;
     }, import("../address/link.ts").AddressLinkSchemaInput>>>;
     nextCursor: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
