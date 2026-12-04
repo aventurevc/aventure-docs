@@ -5,6 +5,7 @@ declare const EntitySimilaritySummarySchemaDefinition: z.ZodObject<{
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
         image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -21,6 +22,7 @@ declare const EntitySimilaritySummarySchemaDefinition: z.ZodObject<{
                 width: number;
             }[] | null | undefined;
         }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -266,7 +268,9 @@ export interface EntitySimilaritySummarySchemaInput extends z.input<typeof Entit
  * Short similar-entity card: core identity, current URL links, funding totals, and why it counts as similar. Use EntitySimilarityResult for full EntityList rows.
  *
  * @openapiSchema EntitySimilaritySummary
+ * @endpoint GET /v1/entities/{entityId}/competitors
  * @endpoint GET /v1/entities/{entityId}/similar/summary
+ * @usedBySchema EntityCompetitorLandscapeSchema
  * @usedBySchema PageEntitySimilaritySummarySchema
  * @contractShape entity.similarity-summary
  * @contractRole canonical

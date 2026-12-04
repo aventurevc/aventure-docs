@@ -11,7 +11,9 @@ import { FundingStageSchema } from "../funding/stage.js";
  * @endpoint GET /v1/entities/lookup-exact
  * @endpoint GET /v1/search/link
  * @endpoint GET /v1/entities/{entityId}
+ * @endpoint GET /v1/entities/{entityId}/competitors
  * @endpoint GET /v1/entities/{entityId}/investors
+ * @endpoint GET /v1/entities/{entityId}/product-services
  * @endpoint GET /v1/entities/{entityId}/relationships
  * @endpoint GET /v1/entities/relationships/{relationshipId}
  * @endpoint GET /v1/search/link/jobs/{jobId}
@@ -22,6 +24,8 @@ import { FundingStageSchema } from "../funding/stage.js";
  * @endpoint POST /v1/entities/search
  * @endpoint POST /v1/search
  * @endpoint POST /v1/search/shared
+ * @usedBySchema EntityCompetitorGroupSchema
+ * @usedBySchema EntityRelatedCompetitorSchema
  * @usedBySchema EntityRelationshipSchema
  * @contractShape entity.comparison-signals
  * @contractRole canonical
@@ -43,6 +47,8 @@ export const EntityComparisonSignalsSchema = z.object({
     profileStatus: EntityProfileStatusSchema.optional(),
     /** Customer types the provider sells to (current typeCustomer tags) */
     sellsTo: z.array(z.string()),
+    /** Concise provider summary text (summary text record) when known. */
+    short: z.string().nullish(),
     /** Total capital raised in USD, each round converted at its announcement-date rate; null when no round converts to USD or no funding is known */
     totalRaised: z.number().nullish(),
     /** Provider website URL when known */

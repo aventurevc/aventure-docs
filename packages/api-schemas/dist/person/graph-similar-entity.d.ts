@@ -6,6 +6,7 @@ declare const PersonGraphSimilarEntitySchemaDefinition: z.ZodObject<{
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
             image: z.ZodType<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -22,6 +23,7 @@ declare const PersonGraphSimilarEntitySchemaDefinition: z.ZodObject<{
                     width: number;
                 }[] | null | undefined;
             }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -79,6 +81,7 @@ declare const PersonGraphSimilarEntitySchemaDefinition: z.ZodObject<{
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
             image: z.ZodType<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -95,6 +98,7 @@ declare const PersonGraphSimilarEntitySchemaDefinition: z.ZodObject<{
                     width: number;
                 }[] | null | undefined;
             }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;

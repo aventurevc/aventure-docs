@@ -1,6 +1,92 @@
 import { z } from "zod/v4";
 declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
     asOf: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    buyerSignals: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        employeeCount: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            asOfDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            fact: z.ZodType<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                dateValue?: string | null | undefined;
+                decimalValue?: string | null | undefined;
+                measurementBasis?: string | null | undefined;
+                numericValue?: number | null | undefined;
+                referenceValue?: string | null | undefined;
+                reportingScope?: string | null | undefined;
+                source?: string | null | undefined;
+                textValue?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-fact-value.ts").EntityResearchFactValueSchemaInput, z.core.$ZodTypeInternals<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                dateValue?: string | null | undefined;
+                decimalValue?: string | null | undefined;
+                measurementBasis?: string | null | undefined;
+                numericValue?: number | null | undefined;
+                referenceValue?: string | null | undefined;
+                reportingScope?: string | null | undefined;
+                source?: string | null | undefined;
+                textValue?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-fact-value.ts").EntityResearchFactValueSchemaInput>>;
+            id: z.ZodString;
+        }, z.core.$strip>>>;
+        hq: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            address: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            addressLine1: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            addressLine2: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            association: z.ZodOptional<z.ZodArray<z.ZodType<{
+                endDate?: string | null | undefined;
+                id: number;
+                isCurrent: boolean;
+                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                startDate?: string | null | undefined;
+            }, import("../address/association.ts").AddressAssociationSchemaInput, z.core.$ZodTypeInternals<{
+                endDate?: string | null | undefined;
+                id: number;
+                isCurrent: boolean;
+                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                startDate?: string | null | undefined;
+            }, import("../address/association.ts").AddressAssociationSchemaInput>>>>;
+            city: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                name: z.ZodString;
+            }, z.core.$strip>>>;
+            country: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                countryCodeChar2: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                countryCodeChar3: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                name: z.ZodString;
+                unRegion: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                unSubregion: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>>;
+            countryAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            fullAddress: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            isCurrent: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isHq: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isPrimary: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            latitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            longitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            postalCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            state: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                name: z.ZodString;
+                stateAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>>;
+            stateAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            street: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        }, z.core.$strip>>>;
+        industry: z.ZodArray<z.ZodString>;
+        short: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        totalRaisedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    }, z.core.$strip>>>;
     cohortEnd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     comparisonSignals: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         acquirer: z.ZodOptional<z.ZodNullable<z.ZodObject<{
@@ -8,6 +94,7 @@ declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
             image: z.ZodType<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -24,6 +111,7 @@ declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
                     width: number;
                 }[] | null | undefined;
             }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -237,9 +325,35 @@ declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
             isTerminal: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
         }, z.core.$strip>>;
         sellsTo: z.ZodArray<z.ZodString>;
+        short: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         totalRaised: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         website: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>>;
+    counterpartEvidence: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        asOf?: string | null | undefined;
+        detail?: string | null | undefined;
+        id: number;
+        isCurrent?: boolean | null | undefined;
+        offeringId?: string | null | undefined;
+        publicSource?: {
+            lastFetchedAt?: string | null | undefined;
+            publishedAt?: string | null | undefined;
+            recordedAt: string;
+            sourceDetail: string;
+        } | null | undefined;
+    }, import("./counterpart-evidence.ts").EntityCounterpartEvidenceSchemaInput, z.core.$ZodTypeInternals<{
+        asOf?: string | null | undefined;
+        detail?: string | null | undefined;
+        id: number;
+        isCurrent?: boolean | null | undefined;
+        offeringId?: string | null | undefined;
+        publicSource?: {
+            lastFetchedAt?: string | null | undefined;
+            publishedAt?: string | null | undefined;
+            recordedAt: string;
+            sourceDetail: string;
+        } | null | undefined;
+    }, import("./counterpart-evidence.ts").EntityCounterpartEvidenceSchemaInput>>>>>;
     createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     detail: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     entity: z.ZodObject<{
@@ -247,6 +361,7 @@ declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
         image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -263,6 +378,7 @@ declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
                 width: number;
             }[] | null | undefined;
         }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -352,6 +468,156 @@ declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
         ticker: z.ZodString;
         totalDebtUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
+    matchedOffering: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodObject<{
+        defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        id: z.ZodUUID;
+        image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
+            isMonogram: boolean;
+            logo?: string | null | undefined;
+            logoSquare?: string | null | undefined;
+            logoSquareVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+            logoVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+        }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
+            isMonogram: boolean;
+            logo?: string | null | undefined;
+            logoSquare?: string | null | undefined;
+            logoSquareVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+            logoVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+        }, import("./image.ts").EntityImageSchemaInput>>;
+        lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        nameAlias: z.ZodArray<z.ZodObject<{
+            displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            name: z.ZodString;
+            type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                alternativeDba: "alternativeDba";
+                relatedLegal: "relatedLegal";
+            }>>>;
+        }, z.core.$strip>>;
+        nameBrand: z.ZodString;
+        nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+            hasAnalysis: z.ZodBoolean;
+            hasEmployees: z.ZodBoolean;
+            hasFundraising: z.ZodBoolean;
+            hasNews: z.ZodBoolean;
+            productServiceSlug: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>>>;
+        slug: z.ZodString;
+        typeRecord: z.ZodEnum<{
+            "Business Line": "Business Line";
+            Company: "Company";
+            Fund: "Fund";
+            Government: "Government";
+            "Investment Firm": "Investment Firm";
+            Nonprofit: "Nonprofit";
+            Organization: "Organization";
+            Product: "Product";
+            Service: "Service";
+        }>;
+        updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    }, z.core.$strip>>>>;
+    offering: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        id: z.ZodUUID;
+        image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
+            isMonogram: boolean;
+            logo?: string | null | undefined;
+            logoSquare?: string | null | undefined;
+            logoSquareVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+            logoVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+        }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
+            isMonogram: boolean;
+            logo?: string | null | undefined;
+            logoSquare?: string | null | undefined;
+            logoSquareVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+            logoVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
+        }, import("./image.ts").EntityImageSchemaInput>>;
+        lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        nameAlias: z.ZodArray<z.ZodObject<{
+            displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            name: z.ZodString;
+            type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                alternativeDba: "alternativeDba";
+                relatedLegal: "relatedLegal";
+            }>>>;
+        }, z.core.$strip>>;
+        nameBrand: z.ZodString;
+        nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+            hasAnalysis: z.ZodBoolean;
+            hasEmployees: z.ZodBoolean;
+            hasFundraising: z.ZodBoolean;
+            hasNews: z.ZodBoolean;
+            productServiceSlug: z.ZodArray<z.ZodString>;
+        }, z.core.$strip>>>;
+        slug: z.ZodString;
+        typeRecord: z.ZodEnum<{
+            "Business Line": "Business Line";
+            Company: "Company";
+            Fund: "Fund";
+            Government: "Government";
+            "Investment Firm": "Investment Firm";
+            Nonprofit: "Nonprofit";
+            Organization: "Organization";
+            Product: "Product";
+            Service: "Service";
+        }>;
+        updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    }, z.core.$strip>>>;
     profileStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         headline: z.ZodUnion<readonly [z.ZodEnum<{
             Acquired: "Acquired";
@@ -417,6 +683,7 @@ export interface EntityRelationshipSchemaInput extends z.input<typeof EntityRela
  * @endpoint GET /v1/search/link
  * @endpoint GET /v1/entities/{entityId}
  * @endpoint GET /v1/entities/{entityId}/investors
+ * @endpoint GET /v1/entities/{entityId}/product-services
  * @endpoint GET /v1/entities/{entityId}/relationships
  * @endpoint GET /v1/entities/relationships/{relationshipId}
  * @endpoint GET /v1/search/link/jobs/{jobId}
@@ -428,6 +695,7 @@ export interface EntityRelationshipSchemaInput extends z.input<typeof EntityRela
  * @endpoint POST /v1/search
  * @endpoint POST /v1/search/shared
  * @usedBySchema EntityDetailSchema
+ * @usedBySchema EntityProductServiceOfferingSchema
  * @usedBySchema PageEntityRelationshipSchema
  * @contractShape entity.relationship
  * @contractRole canonical

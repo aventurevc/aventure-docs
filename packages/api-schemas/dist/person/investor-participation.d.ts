@@ -210,6 +210,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -522,6 +523,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -566,6 +568,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -722,6 +725,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -766,6 +770,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -878,6 +883,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -930,6 +936,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -980,6 +987,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 dateAnnounced?: string | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -1041,6 +1049,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -1252,6 +1261,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -1494,6 +1504,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -1806,6 +1817,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -1850,6 +1862,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -2006,6 +2019,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2050,6 +2064,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2162,6 +2177,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -2214,6 +2230,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -2264,6 +2281,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 dateAnnounced?: string | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -2325,6 +2343,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2536,6 +2555,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;

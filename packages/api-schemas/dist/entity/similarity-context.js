@@ -30,6 +30,7 @@ const EntitySimilarityContextSchemaDefinition = z.object({
  *
  * @openapiSchema EntitySimilarityContext
  * @endpoint GET /v1/search/link
+ * @endpoint GET /v1/entities/{entityId}/competitors
  * @endpoint GET /v1/entities/{entityId}/similar
  * @endpoint GET /v1/entities/{entityId}/similar/summary
  * @endpoint GET /v1/search/link/jobs/{jobId}

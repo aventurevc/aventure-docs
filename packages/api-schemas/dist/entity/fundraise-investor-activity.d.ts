@@ -60,6 +60,7 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -160,6 +161,7 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;

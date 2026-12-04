@@ -6,6 +6,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -50,6 +51,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -406,6 +408,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -450,6 +453,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -596,6 +600,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -686,6 +691,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -777,6 +783,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -821,6 +828,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -1177,6 +1185,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1221,6 +1230,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1367,6 +1377,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -1457,6 +1468,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;

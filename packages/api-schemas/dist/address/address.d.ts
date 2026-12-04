@@ -7,13 +7,18 @@ import { z } from "zod/v4";
  * @endpoint GET /v1/people/lookup-exact
  * @endpoint GET /v1/search/link
  * @endpoint GET /v1/entities/{entityId}
+ * @endpoint GET /v1/entities/{entityId}/acquisitions
+ * @endpoint GET /v1/entities/{entityId}/acquisitions/{relationshipId}
  * @endpoint GET /v1/entities/{entityId}/addresses
  * @endpoint GET /v1/entities/{entityId}/addresses/{addressJoinId}
  * @endpoint GET /v1/entities/{entityId}/investors
  * @endpoint GET /v1/entities/{entityId}/investors/people
  * @endpoint GET /v1/entities/{entityId}/people
  * @endpoint GET /v1/entities/{entityId}/people/{associationId}
+ * @endpoint GET /v1/entities/{entityId}/product-services
+ * @endpoint GET /v1/entities/{entityId}/relationships
  * @endpoint GET /v1/entities/{entityId}/similar
+ * @endpoint GET /v1/entities/relationships/{relationshipId}
  * @endpoint GET /v1/entities/search/jobs/{jobId}
  * @endpoint GET /v1/lookup/jobs/{jobId}
  * @endpoint GET /v1/people/{personId}
@@ -37,6 +42,7 @@ import { z } from "zod/v4";
  * @usedBySchema EntityEnrichmentSchema
  * @usedBySchema EntityPersonAssociationSchema
  * @usedBySchema EntityProviderSchema
+ * @usedBySchema EntitySummarySignalsSchema
  * @usedBySchema PersonEnrichmentSchema
  * @usedBySchema PersonGraphCareerContextSchema
  * @contractShape address.address

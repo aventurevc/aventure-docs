@@ -58,6 +58,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -184,6 +185,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -228,6 +230,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -584,6 +587,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -628,6 +632,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -774,6 +779,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -864,6 +870,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -1221,6 +1228,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -1347,6 +1355,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -1391,6 +1400,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -1747,6 +1757,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -1791,6 +1802,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -1937,6 +1949,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -2027,6 +2040,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;

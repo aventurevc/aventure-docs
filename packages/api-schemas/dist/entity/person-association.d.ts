@@ -87,6 +87,7 @@ export declare const EntityPersonAssociationSchema: z.ZodObject<{
     entityId: z.ZodUUID;
     entityIsPublic: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     entityLogo: z.ZodType<{
+        hasOwnLogo?: boolean | null | undefined;
         isMonogram: boolean;
         logo?: string | null | undefined;
         logoSquare?: string | null | undefined;
@@ -103,6 +104,7 @@ export declare const EntityPersonAssociationSchema: z.ZodObject<{
             width: number;
         }[] | null | undefined;
     }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+        hasOwnLogo?: boolean | null | undefined;
         isMonogram: boolean;
         logo?: string | null | undefined;
         logoSquare?: string | null | undefined;

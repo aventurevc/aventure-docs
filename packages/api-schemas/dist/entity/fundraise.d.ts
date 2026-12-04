@@ -29,6 +29,7 @@ export declare const EntityFundraiseSchema: z.ZodObject<{
     dateAnnounced: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     id: z.ZodUUID;
     image: z.ZodType<{
+        hasOwnLogo?: boolean | null | undefined;
         isMonogram: boolean;
         logo?: string | null | undefined;
         logoSquare?: string | null | undefined;
@@ -45,6 +46,7 @@ export declare const EntityFundraiseSchema: z.ZodObject<{
             width: number;
         }[] | null | undefined;
     }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+        hasOwnLogo?: boolean | null | undefined;
         isMonogram: boolean;
         logo?: string | null | undefined;
         logoSquare?: string | null | undefined;

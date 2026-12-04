@@ -1,16 +1,20 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 import { EntityComparisonSignalsSchema } from "./comparison-signals.js";
+import { EntityCounterpartEvidenceSchema } from "./counterpart-evidence.js";
 import { EntitySchema } from "./entity.js";
 import { EntityPeerValuationSnapshotSchema } from "./peer-valuation-snapshot.js";
 import { EntityProfileStatusSchema } from "./profile-status.js";
 import { EntityResearchPublicSourceSchema } from "./research-public-source.js";
+import { EntitySummarySignalsSchema } from "./summary-signals.js";
 const EntityRelationshipSchemaDefinition = z.object({
     /** Source-stated effective date, preserving stored precision */
     asOf: z
         .string()
         .regex(/^(?!0000)[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01])(?:T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,9})?)?(?:Z|[+-](?:(?:0[0-9]|1[0-7]):[0-5][0-9]|18:00)))?)?)?$/)
         .nullish(),
+    /** Bounded counterpart enrichment signals (short summary, industries, HQ, total raised USD, and latest employee count), populated when includeBuyerSignals=true. */
+    buyerSignals: EntitySummarySignalsSchema.nullish(),
     /** Source-stated last month or day of an acceleratorParticipant cohort, at YYYY-MM or YYYY-MM-DD precision; asOf is the cohort start. Absent when the source states no end. */
     cohortEnd: z
         .string()
@@ -18,6 +22,8 @@ const EntityRelationshipSchemaDefinition = z.object({
         .nullish(),
     /** Competitive comparison signals for the joined entity when it is a product/service provider — sells-to, pricing model, ownership, funding, and website. Null for every other joined entity. Lets comparison surfaces render provider columns without a second per-provider fetch. */
     comparisonSignals: EntityComparisonSignalsSchema.nullish(),
+    /** Underlying relationship edges folded into this grouped counterpart row when groupByCounterpart=true. */
+    counterpartEvidence: z.array(EntityCounterpartEvidenceSchema).nullish(),
     createdAt: z.iso.datetime({ offset: true }).nullish(),
     /** Relationship-specific detail. acceleratorParticipant rows use `batch=<label>`, or `program=<name>; batch=<label>` only for a distinct sub-program. program= never repeats the accelerator name or the batch, and batch= never contains the accelerator name — the row already points to the accelerator entity. */
     detail: z.string().nullish(),
@@ -31,6 +37,10 @@ const EntityRelationshipSchemaDefinition = z.object({
     isPrimary: z.boolean().nullish(),
     /** Precomputed daily public market valuation snapshot for the joined entity when publicly quoted; absent on write responses and identity-only reads. */
     marketValuation: EntityPeerValuationSnapshotSchema.nullish(),
+    /** All vendor offerings linked to this grouped counterpart when groupByCounterpart=true. */
+    matchedOffering: z.array(EntitySchema).nullish(),
+    /** When a customer relationship surfaces on a vendor through one of its productService offerings, that offering entity. Null when connected directly to the requested entity. */
+    offering: EntitySchema.nullish(),
     /** Derived profile status of the joined entity, as its list and detail reads report it; absent on write responses, nested rows, and identity-only reads. */
     profileStatus: EntityProfileStatusSchema.nullish(),
     /** Published page behind this relationship, read from the provenance event that wrote it; absent for internal sources. */
@@ -55,6 +65,7 @@ const EntityRelationshipSchemaDefinition = z.object({
  * @endpoint GET /v1/search/link
  * @endpoint GET /v1/entities/{entityId}
  * @endpoint GET /v1/entities/{entityId}/investors
+ * @endpoint GET /v1/entities/{entityId}/product-services
  * @endpoint GET /v1/entities/{entityId}/relationships
  * @endpoint GET /v1/entities/relationships/{relationshipId}
  * @endpoint GET /v1/search/link/jobs/{jobId}
@@ -66,6 +77,7 @@ const EntityRelationshipSchemaDefinition = z.object({
  * @endpoint POST /v1/search
  * @endpoint POST /v1/search/shared
  * @usedBySchema EntityDetailSchema
+ * @usedBySchema EntityProductServiceOfferingSchema
  * @usedBySchema PageEntityRelationshipSchema
  * @contractShape entity.relationship
  * @contractRole canonical

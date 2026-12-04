@@ -454,6 +454,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "entity/comparison-signals",
         schemaName: "EntityComparisonSignalsSchema",
     },
+    EntityCompetitorGroup: {
+        modulePath: "entity/competitor-group",
+        schemaName: "EntityCompetitorGroupSchema",
+    },
+    EntityCompetitorLandscape: {
+        modulePath: "entity/competitor-landscape",
+        schemaName: "EntityCompetitorLandscapeSchema",
+    },
+    EntityCounterpartEvidence: {
+        modulePath: "entity/counterpart-evidence",
+        schemaName: "EntityCounterpartEvidenceSchema",
+    },
     EntityDetail: { modulePath: "entity/detail", schemaName: "EntityDetailSchema" },
     EntityDetailBatch: { modulePath: "entity/detail-batch", schemaName: "EntityDetailBatchSchema" },
     EntityEnrichment: { modulePath: "entity/enrichment", schemaName: "EntityEnrichmentSchema" },
@@ -612,6 +624,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "EntityPersonAssociationFilterSchema",
     },
     EntityPersonOwner: { modulePath: "entity/person-owner", schemaName: "EntityPersonOwnerSchema" },
+    EntityProductServiceCatalog: {
+        modulePath: "entity/product-service-catalog",
+        schemaName: "EntityProductServiceCatalogSchema",
+    },
+    EntityProductServiceOffering: {
+        modulePath: "entity/product-service-offering",
+        schemaName: "EntityProductServiceOfferingSchema",
+    },
     EntityProfileHeadline: {
         modulePath: "entity/profile-headline",
         schemaName: "EntityProfileHeadlineSchema",
@@ -621,6 +641,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "EntityProfileStatusSchema",
     },
     EntityProvider: { modulePath: "entity/provider", schemaName: "EntityProviderSchema" },
+    EntityRelatedCompetitor: {
+        modulePath: "entity/related-competitor",
+        schemaName: "EntityRelatedCompetitorSchema",
+    },
+    EntityRelatedCompetitorBridge: {
+        modulePath: "entity/related-competitor-bridge",
+        schemaName: "EntityRelatedCompetitorBridgeSchema",
+    },
     EntityRelationship: {
         modulePath: "entity/relationship",
         schemaName: "EntityRelationshipSchema",
@@ -672,6 +700,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "EntitySimilaritySummarySchema",
     },
     EntitySitemap: { modulePath: "entity/sitemap", schemaName: "EntitySitemapSchema" },
+    EntitySummarySignals: {
+        modulePath: "entity/summary-signals",
+        schemaName: "EntitySummarySignalsSchema",
+    },
     EntityTag: { modulePath: "entity/tag", schemaName: "EntityTagSchema" },
     EntityText: { modulePath: "entity/text", schemaName: "EntityTextSchema" },
     EntityTextBundle: { modulePath: "entity/text-bundle", schemaName: "EntityTextBundleSchema" },

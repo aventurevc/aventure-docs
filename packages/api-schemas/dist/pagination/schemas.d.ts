@@ -249,6 +249,7 @@ declare const PageEntitySchemaDefinition: z.ZodObject<{
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
         image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -265,6 +266,7 @@ declare const PageEntitySchemaDefinition: z.ZodObject<{
                 width: number;
             }[] | null | undefined;
         }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -362,6 +364,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -406,6 +409,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -449,6 +453,72 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
         announcedAt?: string | null | undefined;
         asOf?: string | null | undefined;
         completedAt?: string | null | undefined;
+        counterpartSignals?: {
+            employeeCount?: {
+                asOfDate?: string | null | undefined;
+                fact: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                    dateValue?: string | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    measurementBasis?: string | null | undefined;
+                    numericValue?: number | null | undefined;
+                    referenceValue?: string | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    source?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                };
+                id: string;
+            } | null | undefined;
+            hq?: {
+                address?: number | null | undefined;
+                addressLine1?: string | null | undefined;
+                addressLine2?: string | null | undefined;
+                association?: {
+                    endDate?: string | null | undefined;
+                    id: number;
+                    isCurrent: boolean;
+                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    startDate?: string | null | undefined;
+                }[] | undefined;
+                city?: {
+                    id?: number | null | undefined;
+                    name: string;
+                } | null | undefined;
+                country?: {
+                    countryCodeChar2?: string | null | undefined;
+                    countryCodeChar3?: string | null | undefined;
+                    id?: number | null | undefined;
+                    name: string;
+                    unRegion?: string | null | undefined;
+                    unSubregion?: string | null | undefined;
+                } | null | undefined;
+                countryAbbrev?: string | null | undefined;
+                createdAt?: string | null | undefined;
+                fullAddress?: string | null | undefined;
+                id?: number | null | undefined;
+                isCurrent?: boolean | null | undefined;
+                isHq?: boolean | null | undefined;
+                isPrimary?: boolean | null | undefined;
+                latitude?: number | null | undefined;
+                longitude?: number | null | undefined;
+                postalCode?: string | null | undefined;
+                state?: {
+                    id?: number | null | undefined;
+                    name: string;
+                    stateAbbrev?: string | null | undefined;
+                } | null | undefined;
+                stateAbbrev?: string | null | undefined;
+                street?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+            } | null | undefined;
+            industry: string[];
+            short?: string | null | undefined;
+            totalRaisedUsd?: number | null | undefined;
+        } | null | undefined;
         createdAt?: string | null | undefined;
         currency?: string | null | undefined;
         dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
@@ -478,6 +548,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -522,6 +593,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -565,6 +637,72 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
         announcedAt?: string | null | undefined;
         asOf?: string | null | undefined;
         completedAt?: string | null | undefined;
+        counterpartSignals?: {
+            employeeCount?: {
+                asOfDate?: string | null | undefined;
+                fact: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                    dateValue?: string | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    measurementBasis?: string | null | undefined;
+                    numericValue?: number | null | undefined;
+                    referenceValue?: string | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    source?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                };
+                id: string;
+            } | null | undefined;
+            hq?: {
+                address?: number | null | undefined;
+                addressLine1?: string | null | undefined;
+                addressLine2?: string | null | undefined;
+                association?: {
+                    endDate?: string | null | undefined;
+                    id: number;
+                    isCurrent: boolean;
+                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    startDate?: string | null | undefined;
+                }[] | undefined;
+                city?: {
+                    id?: number | null | undefined;
+                    name: string;
+                } | null | undefined;
+                country?: {
+                    countryCodeChar2?: string | null | undefined;
+                    countryCodeChar3?: string | null | undefined;
+                    id?: number | null | undefined;
+                    name: string;
+                    unRegion?: string | null | undefined;
+                    unSubregion?: string | null | undefined;
+                } | null | undefined;
+                countryAbbrev?: string | null | undefined;
+                createdAt?: string | null | undefined;
+                fullAddress?: string | null | undefined;
+                id?: number | null | undefined;
+                isCurrent?: boolean | null | undefined;
+                isHq?: boolean | null | undefined;
+                isPrimary?: boolean | null | undefined;
+                latitude?: number | null | undefined;
+                longitude?: number | null | undefined;
+                postalCode?: string | null | undefined;
+                state?: {
+                    id?: number | null | undefined;
+                    name: string;
+                    stateAbbrev?: string | null | undefined;
+                } | null | undefined;
+                stateAbbrev?: string | null | undefined;
+                street?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+            } | null | undefined;
+            industry: string[];
+            short?: string | null | undefined;
+            totalRaisedUsd?: number | null | undefined;
+        } | null | undefined;
         createdAt?: string | null | undefined;
         currency?: string | null | undefined;
         dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
@@ -634,6 +772,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
             image: z.ZodType<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -650,6 +789,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     width: number;
                 }[] | null | undefined;
             }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -754,6 +894,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
             image: z.ZodType<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -770,6 +911,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     width: number;
                 }[] | null | undefined;
             }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -1440,6 +1582,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1484,6 +1627,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1630,6 +1774,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1674,6 +1819,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1920,6 +2066,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -2232,6 +2379,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2276,6 +2424,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2432,6 +2581,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -2476,6 +2626,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -2588,6 +2739,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -2640,6 +2792,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -2690,6 +2843,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     dateAnnounced?: string | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -2751,6 +2905,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -2962,6 +3117,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -3204,6 +3360,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -3516,6 +3673,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -3560,6 +3718,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -3716,6 +3875,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -3760,6 +3920,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -3872,6 +4033,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -3924,6 +4086,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -3974,6 +4137,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     dateAnnounced?: string | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -4035,6 +4199,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -4246,6 +4411,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -4487,6 +4653,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
                 id: z.ZodUUID;
                 image: z.ZodType<{
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -4503,6 +4670,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         width: number;
                     }[] | null | undefined;
                 }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -4611,6 +4779,72 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
         publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         relationship: z.ZodArray<z.ZodType<{
             asOf?: string | null | undefined;
+            buyerSignals?: {
+                employeeCount?: {
+                    asOfDate?: string | null | undefined;
+                    fact: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                        dateValue?: string | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        measurementBasis?: string | null | undefined;
+                        numericValue?: number | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        source?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    };
+                    id: string;
+                } | null | undefined;
+                hq?: {
+                    address?: number | null | undefined;
+                    addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
+                    association?: {
+                        endDate?: string | null | undefined;
+                        id: number;
+                        isCurrent: boolean;
+                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        startDate?: string | null | undefined;
+                    }[] | undefined;
+                    city?: {
+                        id?: number | null | undefined;
+                        name: string;
+                    } | null | undefined;
+                    country?: {
+                        countryCodeChar2?: string | null | undefined;
+                        countryCodeChar3?: string | null | undefined;
+                        id?: number | null | undefined;
+                        name: string;
+                        unRegion?: string | null | undefined;
+                        unSubregion?: string | null | undefined;
+                    } | null | undefined;
+                    countryAbbrev?: string | null | undefined;
+                    createdAt?: string | null | undefined;
+                    fullAddress?: string | null | undefined;
+                    id?: number | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    isHq?: boolean | null | undefined;
+                    isPrimary?: boolean | null | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string | null | undefined;
+                    state?: {
+                        id?: number | null | undefined;
+                        name: string;
+                        stateAbbrev?: string | null | undefined;
+                    } | null | undefined;
+                    stateAbbrev?: string | null | undefined;
+                    street?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                industry: string[];
+                short?: string | null | undefined;
+                totalRaisedUsd?: number | null | undefined;
+            } | null | undefined;
             cohortEnd?: string | null | undefined;
             comparisonSignals?: {
                 acquirer?: {
@@ -4618,6 +4852,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -4702,9 +4937,23 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     isTerminal?: boolean | null | undefined;
                 } | undefined;
                 sellsTo: string[];
+                short?: string | null | undefined;
                 totalRaised?: number | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            counterpartEvidence?: {
+                asOf?: string | null | undefined;
+                detail?: string | null | undefined;
+                id: number;
+                isCurrent?: boolean | null | undefined;
+                offeringId?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+            }[] | null | undefined;
             createdAt?: string | null | undefined;
             detail?: string | null | undefined;
             entity: {
@@ -4712,6 +4961,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -4787,6 +5037,96 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 sharesOutstanding?: number | null | undefined;
                 ticker: string;
                 totalDebtUsd?: number | null | undefined;
+            } | null | undefined;
+            matchedOffering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            }[] | null | undefined;
+            offering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
             } | null | undefined;
             profileStatus?: {
                 headline: string;
@@ -4807,6 +5147,72 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         }, import("../entity/relationship.ts").EntityRelationshipSchemaInput, z.core.$ZodTypeInternals<{
             asOf?: string | null | undefined;
+            buyerSignals?: {
+                employeeCount?: {
+                    asOfDate?: string | null | undefined;
+                    fact: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                        dateValue?: string | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        measurementBasis?: string | null | undefined;
+                        numericValue?: number | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        source?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    };
+                    id: string;
+                } | null | undefined;
+                hq?: {
+                    address?: number | null | undefined;
+                    addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
+                    association?: {
+                        endDate?: string | null | undefined;
+                        id: number;
+                        isCurrent: boolean;
+                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        startDate?: string | null | undefined;
+                    }[] | undefined;
+                    city?: {
+                        id?: number | null | undefined;
+                        name: string;
+                    } | null | undefined;
+                    country?: {
+                        countryCodeChar2?: string | null | undefined;
+                        countryCodeChar3?: string | null | undefined;
+                        id?: number | null | undefined;
+                        name: string;
+                        unRegion?: string | null | undefined;
+                        unSubregion?: string | null | undefined;
+                    } | null | undefined;
+                    countryAbbrev?: string | null | undefined;
+                    createdAt?: string | null | undefined;
+                    fullAddress?: string | null | undefined;
+                    id?: number | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    isHq?: boolean | null | undefined;
+                    isPrimary?: boolean | null | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string | null | undefined;
+                    state?: {
+                        id?: number | null | undefined;
+                        name: string;
+                        stateAbbrev?: string | null | undefined;
+                    } | null | undefined;
+                    stateAbbrev?: string | null | undefined;
+                    street?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                industry: string[];
+                short?: string | null | undefined;
+                totalRaisedUsd?: number | null | undefined;
+            } | null | undefined;
             cohortEnd?: string | null | undefined;
             comparisonSignals?: {
                 acquirer?: {
@@ -4814,6 +5220,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -4898,9 +5305,23 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     isTerminal?: boolean | null | undefined;
                 } | undefined;
                 sellsTo: string[];
+                short?: string | null | undefined;
                 totalRaised?: number | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            counterpartEvidence?: {
+                asOf?: string | null | undefined;
+                detail?: string | null | undefined;
+                id: number;
+                isCurrent?: boolean | null | undefined;
+                offeringId?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+            }[] | null | undefined;
             createdAt?: string | null | undefined;
             detail?: string | null | undefined;
             entity: {
@@ -4908,6 +5329,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -4983,6 +5405,96 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 sharesOutstanding?: number | null | undefined;
                 ticker: string;
                 totalDebtUsd?: number | null | undefined;
+            } | null | undefined;
+            matchedOffering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            }[] | null | undefined;
+            offering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
             } | null | undefined;
             profileStatus?: {
                 headline: string;
@@ -5009,6 +5521,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -5248,6 +5761,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -5659,6 +6173,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -5703,6 +6218,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -5849,6 +6365,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -5893,6 +6410,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -6073,6 +6591,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -6144,6 +6663,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -6500,6 +7020,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -6544,6 +7065,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -6767,6 +7289,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -7079,6 +7602,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -7123,6 +7647,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -7279,6 +7804,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     foundedYear?: number | null | undefined;
                                     id: string;
                                     image: {
+                                        hasOwnLogo?: boolean | null | undefined;
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
@@ -7323,6 +7849,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     foundedYear?: number | null | undefined;
                                     id: string;
                                     image: {
+                                        hasOwnLogo?: boolean | null | undefined;
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
@@ -7435,6 +7962,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -7487,6 +8015,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -7537,6 +8066,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         dateAnnounced?: string | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -7598,6 +8128,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     foundedYear?: number | null | undefined;
                                     id: string;
                                     image: {
+                                        hasOwnLogo?: boolean | null | undefined;
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
@@ -7809,6 +8340,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         entityId: string;
                         entityIsPublic?: boolean | null | undefined;
                         entityLogo: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -8014,6 +8546,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -8100,6 +8633,72 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
             publicUrl?: string | null | undefined;
             relationship: {
                 asOf?: string | null | undefined;
+                buyerSignals?: {
+                    employeeCount?: {
+                        asOfDate?: string | null | undefined;
+                        fact: {
+                            asOfDate?: string | null | undefined;
+                            currentEligible?: boolean | null | undefined;
+                            dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                            dateValue?: string | null | undefined;
+                            decimalValue?: string | null | undefined;
+                            measurementBasis?: string | null | undefined;
+                            numericValue?: number | null | undefined;
+                            referenceValue?: string | null | undefined;
+                            reportingScope?: string | null | undefined;
+                            source?: string | null | undefined;
+                            textValue?: string | null | undefined;
+                            updatedAt?: string | null | undefined;
+                            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                        };
+                        id: string;
+                    } | null | undefined;
+                    hq?: {
+                        address?: number | null | undefined;
+                        addressLine1?: string | null | undefined;
+                        addressLine2?: string | null | undefined;
+                        association?: {
+                            endDate?: string | null | undefined;
+                            id: number;
+                            isCurrent: boolean;
+                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            startDate?: string | null | undefined;
+                        }[] | undefined;
+                        city?: {
+                            id?: number | null | undefined;
+                            name: string;
+                        } | null | undefined;
+                        country?: {
+                            countryCodeChar2?: string | null | undefined;
+                            countryCodeChar3?: string | null | undefined;
+                            id?: number | null | undefined;
+                            name: string;
+                            unRegion?: string | null | undefined;
+                            unSubregion?: string | null | undefined;
+                        } | null | undefined;
+                        countryAbbrev?: string | null | undefined;
+                        createdAt?: string | null | undefined;
+                        fullAddress?: string | null | undefined;
+                        id?: number | null | undefined;
+                        isCurrent?: boolean | null | undefined;
+                        isHq?: boolean | null | undefined;
+                        isPrimary?: boolean | null | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string | null | undefined;
+                        state?: {
+                            id?: number | null | undefined;
+                            name: string;
+                            stateAbbrev?: string | null | undefined;
+                        } | null | undefined;
+                        stateAbbrev?: string | null | undefined;
+                        street?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                    } | null | undefined;
+                    industry: string[];
+                    short?: string | null | undefined;
+                    totalRaisedUsd?: number | null | undefined;
+                } | null | undefined;
                 cohortEnd?: string | null | undefined;
                 comparisonSignals?: {
                     acquirer?: {
@@ -8107,6 +8706,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -8191,9 +8791,23 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         isTerminal?: boolean | null | undefined;
                     } | undefined;
                     sellsTo: string[];
+                    short?: string | null | undefined;
                     totalRaised?: number | null | undefined;
                     website?: string | null | undefined;
                 } | null | undefined;
+                counterpartEvidence?: {
+                    asOf?: string | null | undefined;
+                    detail?: string | null | undefined;
+                    id: number;
+                    isCurrent?: boolean | null | undefined;
+                    offeringId?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                }[] | null | undefined;
                 createdAt?: string | null | undefined;
                 detail?: string | null | undefined;
                 entity: {
@@ -8201,6 +8815,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -8277,6 +8892,96 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     ticker: string;
                     totalDebtUsd?: number | null | undefined;
                 } | null | undefined;
+                matchedOffering?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                }[] | null | undefined;
+                offering?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -8302,6 +9007,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -8586,6 +9292,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -8657,6 +9364,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -9013,6 +9721,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -9057,6 +9766,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -9280,6 +9990,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -9592,6 +10303,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -9636,6 +10348,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -9792,6 +10505,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     foundedYear?: number | null | undefined;
                                     id: string;
                                     image: {
+                                        hasOwnLogo?: boolean | null | undefined;
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
@@ -9836,6 +10550,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     foundedYear?: number | null | undefined;
                                     id: string;
                                     image: {
+                                        hasOwnLogo?: boolean | null | undefined;
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
@@ -9948,6 +10663,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -10000,6 +10716,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -10050,6 +10767,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         dateAnnounced?: string | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -10111,6 +10829,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     foundedYear?: number | null | undefined;
                                     id: string;
                                     image: {
+                                        hasOwnLogo?: boolean | null | undefined;
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
@@ -10322,6 +11041,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         entityId: string;
                         entityIsPublic?: boolean | null | undefined;
                         entityLogo: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -10527,6 +11247,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -10613,6 +11334,72 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
             publicUrl?: string | null | undefined;
             relationship: {
                 asOf?: string | null | undefined;
+                buyerSignals?: {
+                    employeeCount?: {
+                        asOfDate?: string | null | undefined;
+                        fact: {
+                            asOfDate?: string | null | undefined;
+                            currentEligible?: boolean | null | undefined;
+                            dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                            dateValue?: string | null | undefined;
+                            decimalValue?: string | null | undefined;
+                            measurementBasis?: string | null | undefined;
+                            numericValue?: number | null | undefined;
+                            referenceValue?: string | null | undefined;
+                            reportingScope?: string | null | undefined;
+                            source?: string | null | undefined;
+                            textValue?: string | null | undefined;
+                            updatedAt?: string | null | undefined;
+                            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                        };
+                        id: string;
+                    } | null | undefined;
+                    hq?: {
+                        address?: number | null | undefined;
+                        addressLine1?: string | null | undefined;
+                        addressLine2?: string | null | undefined;
+                        association?: {
+                            endDate?: string | null | undefined;
+                            id: number;
+                            isCurrent: boolean;
+                            role?: "domicile" | "dominant" | "origin" | null | undefined;
+                            startDate?: string | null | undefined;
+                        }[] | undefined;
+                        city?: {
+                            id?: number | null | undefined;
+                            name: string;
+                        } | null | undefined;
+                        country?: {
+                            countryCodeChar2?: string | null | undefined;
+                            countryCodeChar3?: string | null | undefined;
+                            id?: number | null | undefined;
+                            name: string;
+                            unRegion?: string | null | undefined;
+                            unSubregion?: string | null | undefined;
+                        } | null | undefined;
+                        countryAbbrev?: string | null | undefined;
+                        createdAt?: string | null | undefined;
+                        fullAddress?: string | null | undefined;
+                        id?: number | null | undefined;
+                        isCurrent?: boolean | null | undefined;
+                        isHq?: boolean | null | undefined;
+                        isPrimary?: boolean | null | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string | null | undefined;
+                        state?: {
+                            id?: number | null | undefined;
+                            name: string;
+                            stateAbbrev?: string | null | undefined;
+                        } | null | undefined;
+                        stateAbbrev?: string | null | undefined;
+                        street?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                    } | null | undefined;
+                    industry: string[];
+                    short?: string | null | undefined;
+                    totalRaisedUsd?: number | null | undefined;
+                } | null | undefined;
                 cohortEnd?: string | null | undefined;
                 comparisonSignals?: {
                     acquirer?: {
@@ -10620,6 +11407,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -10704,9 +11492,23 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         isTerminal?: boolean | null | undefined;
                     } | undefined;
                     sellsTo: string[];
+                    short?: string | null | undefined;
                     totalRaised?: number | null | undefined;
                     website?: string | null | undefined;
                 } | null | undefined;
+                counterpartEvidence?: {
+                    asOf?: string | null | undefined;
+                    detail?: string | null | undefined;
+                    id: number;
+                    isCurrent?: boolean | null | undefined;
+                    offeringId?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                }[] | null | undefined;
                 createdAt?: string | null | undefined;
                 detail?: string | null | undefined;
                 entity: {
@@ -10714,6 +11516,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -10790,6 +11593,96 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     ticker: string;
                     totalDebtUsd?: number | null | undefined;
                 } | null | undefined;
+                matchedOffering?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                }[] | null | undefined;
+                offering?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
                 profileStatus?: {
                     headline: string;
                     isAcquired?: boolean | null | undefined;
@@ -10815,6 +11708,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -11138,6 +12032,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -11182,6 +12077,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -11538,6 +12434,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -11582,6 +12479,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -11728,6 +12626,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -11818,6 +12717,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -11909,6 +12809,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -11953,6 +12854,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -12309,6 +13211,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -12353,6 +13256,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -12499,6 +13403,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -12589,6 +13494,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -12769,6 +13675,7 @@ declare const PageEntityPersonAssociationSchemaDefinition: z.ZodObject<{
         entityId: z.ZodUUID;
         entityIsPublic: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
         entityLogo: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -12785,6 +13692,7 @@ declare const PageEntityPersonAssociationSchemaDefinition: z.ZodObject<{
                 width: number;
             }[] | null | undefined;
         }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -13021,6 +13929,72 @@ export type PageEntityPersonAssociation = z.infer<typeof PageEntityPersonAssocia
 declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
     content: z.ZodOptional<z.ZodArray<z.ZodType<{
         asOf?: string | null | undefined;
+        buyerSignals?: {
+            employeeCount?: {
+                asOfDate?: string | null | undefined;
+                fact: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                    dateValue?: string | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    measurementBasis?: string | null | undefined;
+                    numericValue?: number | null | undefined;
+                    referenceValue?: string | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    source?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                };
+                id: string;
+            } | null | undefined;
+            hq?: {
+                address?: number | null | undefined;
+                addressLine1?: string | null | undefined;
+                addressLine2?: string | null | undefined;
+                association?: {
+                    endDate?: string | null | undefined;
+                    id: number;
+                    isCurrent: boolean;
+                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    startDate?: string | null | undefined;
+                }[] | undefined;
+                city?: {
+                    id?: number | null | undefined;
+                    name: string;
+                } | null | undefined;
+                country?: {
+                    countryCodeChar2?: string | null | undefined;
+                    countryCodeChar3?: string | null | undefined;
+                    id?: number | null | undefined;
+                    name: string;
+                    unRegion?: string | null | undefined;
+                    unSubregion?: string | null | undefined;
+                } | null | undefined;
+                countryAbbrev?: string | null | undefined;
+                createdAt?: string | null | undefined;
+                fullAddress?: string | null | undefined;
+                id?: number | null | undefined;
+                isCurrent?: boolean | null | undefined;
+                isHq?: boolean | null | undefined;
+                isPrimary?: boolean | null | undefined;
+                latitude?: number | null | undefined;
+                longitude?: number | null | undefined;
+                postalCode?: string | null | undefined;
+                state?: {
+                    id?: number | null | undefined;
+                    name: string;
+                    stateAbbrev?: string | null | undefined;
+                } | null | undefined;
+                stateAbbrev?: string | null | undefined;
+                street?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+            } | null | undefined;
+            industry: string[];
+            short?: string | null | undefined;
+            totalRaisedUsd?: number | null | undefined;
+        } | null | undefined;
         cohortEnd?: string | null | undefined;
         comparisonSignals?: {
             acquirer?: {
@@ -13028,6 +14002,7 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -13112,9 +14087,23 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
                 isTerminal?: boolean | null | undefined;
             } | undefined;
             sellsTo: string[];
+            short?: string | null | undefined;
             totalRaised?: number | null | undefined;
             website?: string | null | undefined;
         } | null | undefined;
+        counterpartEvidence?: {
+            asOf?: string | null | undefined;
+            detail?: string | null | undefined;
+            id: number;
+            isCurrent?: boolean | null | undefined;
+            offeringId?: string | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+        }[] | null | undefined;
         createdAt?: string | null | undefined;
         detail?: string | null | undefined;
         entity: {
@@ -13122,6 +14111,7 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -13197,6 +14187,96 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
             sharesOutstanding?: number | null | undefined;
             ticker: string;
             totalDebtUsd?: number | null | undefined;
+        } | null | undefined;
+        matchedOffering?: {
+            defaultCurrency?: string | null | undefined;
+            foundedYear?: number | null | undefined;
+            id: string;
+            image: {
+                hasOwnLogo?: boolean | null | undefined;
+                isMonogram: boolean;
+                logo?: string | null | undefined;
+                logoSquare?: string | null | undefined;
+                logoSquareVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                logoVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            };
+            lastModifiedAt?: string | null | undefined;
+            nameAlias: {
+                displayable?: boolean | null | undefined;
+                name: string;
+                type?: "alternativeDba" | "relatedLegal" | null | undefined;
+            }[];
+            nameBrand: string;
+            nameLegal?: string | null | undefined;
+            operatingStatus?: string | null | undefined;
+            publicId?: string | null | undefined;
+            publicUrl?: string | null | undefined;
+            sitemap?: {
+                hasAcquisitions?: boolean | undefined;
+                hasAnalysis: boolean;
+                hasEmployees: boolean;
+                hasFundraising: boolean;
+                hasNews: boolean;
+                productServiceSlug: string[];
+            } | null | undefined;
+            slug: string;
+            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+            updatedAt?: string | null | undefined;
+        }[] | null | undefined;
+        offering?: {
+            defaultCurrency?: string | null | undefined;
+            foundedYear?: number | null | undefined;
+            id: string;
+            image: {
+                hasOwnLogo?: boolean | null | undefined;
+                isMonogram: boolean;
+                logo?: string | null | undefined;
+                logoSquare?: string | null | undefined;
+                logoSquareVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                logoVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            };
+            lastModifiedAt?: string | null | undefined;
+            nameAlias: {
+                displayable?: boolean | null | undefined;
+                name: string;
+                type?: "alternativeDba" | "relatedLegal" | null | undefined;
+            }[];
+            nameBrand: string;
+            nameLegal?: string | null | undefined;
+            operatingStatus?: string | null | undefined;
+            publicId?: string | null | undefined;
+            publicUrl?: string | null | undefined;
+            sitemap?: {
+                hasAcquisitions?: boolean | undefined;
+                hasAnalysis: boolean;
+                hasEmployees: boolean;
+                hasFundraising: boolean;
+                hasNews: boolean;
+                productServiceSlug: string[];
+            } | null | undefined;
+            slug: string;
+            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+            updatedAt?: string | null | undefined;
         } | null | undefined;
         profileStatus?: {
             headline: string;
@@ -13217,6 +14297,72 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
         updatedAt?: string | null | undefined;
     }, import("../entity/relationship.ts").EntityRelationshipSchemaInput, z.core.$ZodTypeInternals<{
         asOf?: string | null | undefined;
+        buyerSignals?: {
+            employeeCount?: {
+                asOfDate?: string | null | undefined;
+                fact: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                    dateValue?: string | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    measurementBasis?: string | null | undefined;
+                    numericValue?: number | null | undefined;
+                    referenceValue?: string | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    source?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                };
+                id: string;
+            } | null | undefined;
+            hq?: {
+                address?: number | null | undefined;
+                addressLine1?: string | null | undefined;
+                addressLine2?: string | null | undefined;
+                association?: {
+                    endDate?: string | null | undefined;
+                    id: number;
+                    isCurrent: boolean;
+                    role?: "domicile" | "dominant" | "origin" | null | undefined;
+                    startDate?: string | null | undefined;
+                }[] | undefined;
+                city?: {
+                    id?: number | null | undefined;
+                    name: string;
+                } | null | undefined;
+                country?: {
+                    countryCodeChar2?: string | null | undefined;
+                    countryCodeChar3?: string | null | undefined;
+                    id?: number | null | undefined;
+                    name: string;
+                    unRegion?: string | null | undefined;
+                    unSubregion?: string | null | undefined;
+                } | null | undefined;
+                countryAbbrev?: string | null | undefined;
+                createdAt?: string | null | undefined;
+                fullAddress?: string | null | undefined;
+                id?: number | null | undefined;
+                isCurrent?: boolean | null | undefined;
+                isHq?: boolean | null | undefined;
+                isPrimary?: boolean | null | undefined;
+                latitude?: number | null | undefined;
+                longitude?: number | null | undefined;
+                postalCode?: string | null | undefined;
+                state?: {
+                    id?: number | null | undefined;
+                    name: string;
+                    stateAbbrev?: string | null | undefined;
+                } | null | undefined;
+                stateAbbrev?: string | null | undefined;
+                street?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+            } | null | undefined;
+            industry: string[];
+            short?: string | null | undefined;
+            totalRaisedUsd?: number | null | undefined;
+        } | null | undefined;
         cohortEnd?: string | null | undefined;
         comparisonSignals?: {
             acquirer?: {
@@ -13224,6 +14370,7 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -13308,9 +14455,23 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
                 isTerminal?: boolean | null | undefined;
             } | undefined;
             sellsTo: string[];
+            short?: string | null | undefined;
             totalRaised?: number | null | undefined;
             website?: string | null | undefined;
         } | null | undefined;
+        counterpartEvidence?: {
+            asOf?: string | null | undefined;
+            detail?: string | null | undefined;
+            id: number;
+            isCurrent?: boolean | null | undefined;
+            offeringId?: string | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+        }[] | null | undefined;
         createdAt?: string | null | undefined;
         detail?: string | null | undefined;
         entity: {
@@ -13318,6 +14479,7 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -13393,6 +14555,96 @@ declare const PageEntityRelationshipSchemaDefinition: z.ZodObject<{
             sharesOutstanding?: number | null | undefined;
             ticker: string;
             totalDebtUsd?: number | null | undefined;
+        } | null | undefined;
+        matchedOffering?: {
+            defaultCurrency?: string | null | undefined;
+            foundedYear?: number | null | undefined;
+            id: string;
+            image: {
+                hasOwnLogo?: boolean | null | undefined;
+                isMonogram: boolean;
+                logo?: string | null | undefined;
+                logoSquare?: string | null | undefined;
+                logoSquareVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                logoVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            };
+            lastModifiedAt?: string | null | undefined;
+            nameAlias: {
+                displayable?: boolean | null | undefined;
+                name: string;
+                type?: "alternativeDba" | "relatedLegal" | null | undefined;
+            }[];
+            nameBrand: string;
+            nameLegal?: string | null | undefined;
+            operatingStatus?: string | null | undefined;
+            publicId?: string | null | undefined;
+            publicUrl?: string | null | undefined;
+            sitemap?: {
+                hasAcquisitions?: boolean | undefined;
+                hasAnalysis: boolean;
+                hasEmployees: boolean;
+                hasFundraising: boolean;
+                hasNews: boolean;
+                productServiceSlug: string[];
+            } | null | undefined;
+            slug: string;
+            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+            updatedAt?: string | null | undefined;
+        }[] | null | undefined;
+        offering?: {
+            defaultCurrency?: string | null | undefined;
+            foundedYear?: number | null | undefined;
+            id: string;
+            image: {
+                hasOwnLogo?: boolean | null | undefined;
+                isMonogram: boolean;
+                logo?: string | null | undefined;
+                logoSquare?: string | null | undefined;
+                logoSquareVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                logoVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            };
+            lastModifiedAt?: string | null | undefined;
+            nameAlias: {
+                displayable?: boolean | null | undefined;
+                name: string;
+                type?: "alternativeDba" | "relatedLegal" | null | undefined;
+            }[];
+            nameBrand: string;
+            nameLegal?: string | null | undefined;
+            operatingStatus?: string | null | undefined;
+            publicId?: string | null | undefined;
+            publicUrl?: string | null | undefined;
+            sitemap?: {
+                hasAcquisitions?: boolean | undefined;
+                hasAnalysis: boolean;
+                hasEmployees: boolean;
+                hasFundraising: boolean;
+                hasNews: boolean;
+                productServiceSlug: string[];
+            } | null | undefined;
+            slug: string;
+            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+            updatedAt?: string | null | undefined;
         } | null | undefined;
         profileStatus?: {
             headline: string;
@@ -13611,6 +14863,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -13655,6 +14908,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -14011,6 +15265,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -14055,6 +15310,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -14201,6 +15457,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -14291,6 +15548,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -14396,6 +15654,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -14440,6 +15699,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -14796,6 +16056,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -14840,6 +16101,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -14986,6 +16248,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -15076,6 +16339,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -15220,6 +16484,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -15323,6 +16588,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -16016,6 +17282,7 @@ declare const PageInvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -16089,6 +17356,7 @@ declare const PageInvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -16628,6 +17896,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -16940,6 +18209,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -16984,6 +18254,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -17140,6 +18411,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -17184,6 +18456,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -17296,6 +18569,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -17348,6 +18622,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -17398,6 +18673,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 dateAnnounced?: string | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -17459,6 +18735,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -17670,6 +18947,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -17912,6 +19190,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -18224,6 +19503,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -18268,6 +19548,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -18424,6 +19705,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -18468,6 +19750,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -18580,6 +19863,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -18632,6 +19916,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -18682,6 +19967,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 dateAnnounced?: string | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -18743,6 +20029,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -18954,6 +20241,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -19194,6 +20482,7 @@ declare const PagePersonInvestmentSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -19244,6 +20533,7 @@ declare const PagePersonInvestmentSchemaDefinition: z.ZodObject<{
             dateAnnounced?: string | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -19291,6 +20581,7 @@ declare const PagePersonInvestmentSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -19341,6 +20632,7 @@ declare const PagePersonInvestmentSchemaDefinition: z.ZodObject<{
             dateAnnounced?: string | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -19484,6 +20776,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -19796,6 +21089,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -19840,6 +21134,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -19996,6 +21291,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -20040,6 +21336,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -20152,6 +21449,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -20204,6 +21502,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -20254,6 +21553,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     dateAnnounced?: string | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -20315,6 +21615,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -20526,6 +21827,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -20787,6 +22089,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -21099,6 +22402,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -21143,6 +22447,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -21299,6 +22604,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -21343,6 +22649,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -21455,6 +22762,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -21507,6 +22815,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -21557,6 +22866,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     dateAnnounced?: string | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -21618,6 +22928,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -21829,6 +23140,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -22115,6 +23427,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -22355,6 +23668,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -22677,6 +23991,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -22721,6 +24036,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -23077,6 +24393,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -23121,6 +24438,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -23267,6 +24585,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -23357,6 +24676,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -23448,6 +24768,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -23492,6 +24813,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             foundedYear?: number | null | undefined;
             id: string;
             image: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -23848,6 +25170,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -23892,6 +25215,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -24038,6 +25362,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -24128,6 +25453,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;

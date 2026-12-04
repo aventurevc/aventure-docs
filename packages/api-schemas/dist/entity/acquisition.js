@@ -5,6 +5,7 @@ import { EntityAcquisitionEvidenceSchema } from "./acquisition-evidence.js";
 import { EntityAcquisitionStageSchema } from "./acquisition-stage.js";
 import { EntitySchema } from "./entity.js";
 import { EntityResearchPublicSourceSchema } from "./research-public-source.js";
+import { EntitySummarySignalsSchema } from "./summary-signals.js";
 import { FundraiseDataConfidenceSchema } from "../fundraise/data-confidence.js";
 import { FundraiseTransactionStatusSchema } from "../fundraise/transaction-status.js";
 const EntityAcquisitionSchemaDefinition = z.object({
@@ -28,6 +29,8 @@ const EntityAcquisitionSchemaDefinition = z.object({
         .string()
         .regex(/^(?!0000)[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01])(?:T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,9})?)?(?:Z|[+-](?:(?:0[0-9]|1[0-7]):[0-5][0-9]|18:00)))?)?)?$/)
         .nullish(),
+    /** Compact bounded enrichment summary for the deal counterparty (relative to the requested path entity): short summary, industries, HQ, and total raised USD. */
+    counterpartSignals: EntitySummarySignalsSchema.nullish(),
     createdAt: z.iso.datetime({ offset: true }).nullish(),
     currency: z.string().nullish(),
     dataConfidence: FundraiseDataConfidenceSchema.nullish(),

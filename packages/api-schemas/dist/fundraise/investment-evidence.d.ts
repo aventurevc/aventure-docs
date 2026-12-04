@@ -21,6 +21,7 @@ declare const FundraiseInvestmentEvidenceSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -65,6 +66,7 @@ declare const FundraiseInvestmentEvidenceSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -211,6 +213,7 @@ declare const FundraiseInvestmentEvidenceSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -255,6 +258,7 @@ declare const FundraiseInvestmentEvidenceSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;

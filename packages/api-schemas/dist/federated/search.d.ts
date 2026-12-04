@@ -576,6 +576,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -620,6 +621,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -791,6 +793,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -850,6 +853,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -894,6 +898,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1250,6 +1255,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -1294,6 +1300,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -1440,6 +1447,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -1530,6 +1538,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -1638,6 +1647,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -1682,6 +1692,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -2038,6 +2049,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2082,6 +2094,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2228,6 +2241,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -2318,6 +2332,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -2416,6 +2431,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -2460,6 +2476,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -2816,6 +2833,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -2860,6 +2878,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -3006,6 +3025,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -3096,6 +3116,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -3758,6 +3779,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -3802,6 +3824,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -3973,6 +3996,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -4032,6 +4056,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -4076,6 +4101,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -4432,6 +4458,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -4476,6 +4503,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -4622,6 +4650,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -4712,6 +4741,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -4820,6 +4850,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -4864,6 +4895,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -5220,6 +5252,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -5264,6 +5297,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -5410,6 +5444,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -5500,6 +5535,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -5598,6 +5634,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -5642,6 +5679,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -5998,6 +6036,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -6042,6 +6081,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -6188,6 +6228,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -6278,6 +6319,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -6371,6 +6413,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
             image: z.ZodType<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -6387,6 +6430,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     width: number;
                 }[] | null | undefined;
             }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -6491,6 +6535,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
             image: z.ZodType<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -6507,6 +6552,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     width: number;
                 }[] | null | undefined;
             }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -7177,6 +7223,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -7221,6 +7268,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -7367,6 +7415,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -7411,6 +7460,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -7657,6 +7707,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -7969,6 +8020,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -8013,6 +8065,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -8169,6 +8222,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -8213,6 +8267,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -8325,6 +8380,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -8377,6 +8433,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -8427,6 +8484,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     dateAnnounced?: string | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -8488,6 +8546,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -8699,6 +8758,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -8941,6 +9001,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -9253,6 +9314,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -9297,6 +9359,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -9453,6 +9516,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -9497,6 +9561,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -9609,6 +9674,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -9661,6 +9727,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -9711,6 +9778,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     dateAnnounced?: string | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -9772,6 +9840,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                                 foundedYear?: number | null | undefined;
                                 id: string;
                                 image: {
+                                    hasOwnLogo?: boolean | null | undefined;
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
@@ -9983,6 +10052,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     entityId: string;
                     entityIsPublic?: boolean | null | undefined;
                     entityLogo: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -10224,6 +10294,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
                 id: z.ZodUUID;
                 image: z.ZodType<{
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -10240,6 +10311,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         width: number;
                     }[] | null | undefined;
                 }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -10348,6 +10420,72 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
         publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         relationship: z.ZodArray<z.ZodType<{
             asOf?: string | null | undefined;
+            buyerSignals?: {
+                employeeCount?: {
+                    asOfDate?: string | null | undefined;
+                    fact: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                        dateValue?: string | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        measurementBasis?: string | null | undefined;
+                        numericValue?: number | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        source?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    };
+                    id: string;
+                } | null | undefined;
+                hq?: {
+                    address?: number | null | undefined;
+                    addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
+                    association?: {
+                        endDate?: string | null | undefined;
+                        id: number;
+                        isCurrent: boolean;
+                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        startDate?: string | null | undefined;
+                    }[] | undefined;
+                    city?: {
+                        id?: number | null | undefined;
+                        name: string;
+                    } | null | undefined;
+                    country?: {
+                        countryCodeChar2?: string | null | undefined;
+                        countryCodeChar3?: string | null | undefined;
+                        id?: number | null | undefined;
+                        name: string;
+                        unRegion?: string | null | undefined;
+                        unSubregion?: string | null | undefined;
+                    } | null | undefined;
+                    countryAbbrev?: string | null | undefined;
+                    createdAt?: string | null | undefined;
+                    fullAddress?: string | null | undefined;
+                    id?: number | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    isHq?: boolean | null | undefined;
+                    isPrimary?: boolean | null | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string | null | undefined;
+                    state?: {
+                        id?: number | null | undefined;
+                        name: string;
+                        stateAbbrev?: string | null | undefined;
+                    } | null | undefined;
+                    stateAbbrev?: string | null | undefined;
+                    street?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                industry: string[];
+                short?: string | null | undefined;
+                totalRaisedUsd?: number | null | undefined;
+            } | null | undefined;
             cohortEnd?: string | null | undefined;
             comparisonSignals?: {
                 acquirer?: {
@@ -10355,6 +10493,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -10439,9 +10578,23 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     isTerminal?: boolean | null | undefined;
                 } | undefined;
                 sellsTo: string[];
+                short?: string | null | undefined;
                 totalRaised?: number | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            counterpartEvidence?: {
+                asOf?: string | null | undefined;
+                detail?: string | null | undefined;
+                id: number;
+                isCurrent?: boolean | null | undefined;
+                offeringId?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+            }[] | null | undefined;
             createdAt?: string | null | undefined;
             detail?: string | null | undefined;
             entity: {
@@ -10449,6 +10602,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -10524,6 +10678,96 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 sharesOutstanding?: number | null | undefined;
                 ticker: string;
                 totalDebtUsd?: number | null | undefined;
+            } | null | undefined;
+            matchedOffering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            }[] | null | undefined;
+            offering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
             } | null | undefined;
             profileStatus?: {
                 headline: string;
@@ -10544,6 +10788,72 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         }, import("../entity/relationship.ts").EntityRelationshipSchemaInput, z.core.$ZodTypeInternals<{
             asOf?: string | null | undefined;
+            buyerSignals?: {
+                employeeCount?: {
+                    asOfDate?: string | null | undefined;
+                    fact: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                        dateValue?: string | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        measurementBasis?: string | null | undefined;
+                        numericValue?: number | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        source?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    };
+                    id: string;
+                } | null | undefined;
+                hq?: {
+                    address?: number | null | undefined;
+                    addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
+                    association?: {
+                        endDate?: string | null | undefined;
+                        id: number;
+                        isCurrent: boolean;
+                        role?: "domicile" | "dominant" | "origin" | null | undefined;
+                        startDate?: string | null | undefined;
+                    }[] | undefined;
+                    city?: {
+                        id?: number | null | undefined;
+                        name: string;
+                    } | null | undefined;
+                    country?: {
+                        countryCodeChar2?: string | null | undefined;
+                        countryCodeChar3?: string | null | undefined;
+                        id?: number | null | undefined;
+                        name: string;
+                        unRegion?: string | null | undefined;
+                        unSubregion?: string | null | undefined;
+                    } | null | undefined;
+                    countryAbbrev?: string | null | undefined;
+                    createdAt?: string | null | undefined;
+                    fullAddress?: string | null | undefined;
+                    id?: number | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    isHq?: boolean | null | undefined;
+                    isPrimary?: boolean | null | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string | null | undefined;
+                    state?: {
+                        id?: number | null | undefined;
+                        name: string;
+                        stateAbbrev?: string | null | undefined;
+                    } | null | undefined;
+                    stateAbbrev?: string | null | undefined;
+                    street?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                industry: string[];
+                short?: string | null | undefined;
+                totalRaisedUsd?: number | null | undefined;
+            } | null | undefined;
             cohortEnd?: string | null | undefined;
             comparisonSignals?: {
                 acquirer?: {
@@ -10551,6 +10861,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -10635,9 +10946,23 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     isTerminal?: boolean | null | undefined;
                 } | undefined;
                 sellsTo: string[];
+                short?: string | null | undefined;
                 totalRaised?: number | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            counterpartEvidence?: {
+                asOf?: string | null | undefined;
+                detail?: string | null | undefined;
+                id: number;
+                isCurrent?: boolean | null | undefined;
+                offeringId?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+            }[] | null | undefined;
             createdAt?: string | null | undefined;
             detail?: string | null | undefined;
             entity: {
@@ -10645,6 +10970,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 foundedYear?: number | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -10720,6 +11046,96 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 sharesOutstanding?: number | null | undefined;
                 ticker: string;
                 totalDebtUsd?: number | null | undefined;
+            } | null | undefined;
+            matchedOffering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            }[] | null | undefined;
+            offering?: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
             } | null | undefined;
             profileStatus?: {
                 headline: string;
@@ -10746,6 +11162,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -10985,6 +11402,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -12086,6 +12504,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -12130,6 +12549,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -12774,6 +13194,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -12818,6 +13239,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -13116,6 +13538,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -13428,6 +13851,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -13472,6 +13896,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -13628,6 +14053,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -13672,6 +14098,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -13784,6 +14211,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -13836,6 +14264,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -13886,6 +14315,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 dateAnnounced?: string | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -13947,6 +14377,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -14158,6 +14589,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -14400,6 +14832,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             entityId: string;
             entityIsPublic?: boolean | null | undefined;
             entityLogo: {
+                hasOwnLogo?: boolean | null | undefined;
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
@@ -14712,6 +15145,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -14756,6 +15190,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                         foundedYear?: number | null | undefined;
                         id: string;
                         image: {
+                            hasOwnLogo?: boolean | null | undefined;
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
@@ -14912,6 +15347,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -14956,6 +15392,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -15068,6 +15505,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -15120,6 +15558,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     foundedYear?: number | null | undefined;
                     id: string;
                     image: {
+                        hasOwnLogo?: boolean | null | undefined;
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
@@ -15170,6 +15609,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 dateAnnounced?: string | null | undefined;
                 id: string;
                 image: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
@@ -15231,6 +15671,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                             foundedYear?: number | null | undefined;
                             id: string;
                             image: {
+                                hasOwnLogo?: boolean | null | undefined;
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
@@ -15442,6 +15883,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 entityId: string;
                 entityIsPublic?: boolean | null | undefined;
                 entityLogo: {
+                    hasOwnLogo?: boolean | null | undefined;
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;

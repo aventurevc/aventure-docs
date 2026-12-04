@@ -10,12 +10,14 @@ import { z } from "zod/v4";
  * @endpoint GET /v1/entities/{entityId}
  * @endpoint GET /v1/entities/{entityId}/acquisitions
  * @endpoint GET /v1/entities/{entityId}/acquisitions/{relationshipId}
+ * @endpoint GET /v1/entities/{entityId}/competitors
  * @endpoint GET /v1/entities/{entityId}/fundraise-rounds
  * @endpoint GET /v1/entities/{entityId}/fundraise-rounds/{fundraiseRoundId}
  * @endpoint GET /v1/entities/{entityId}/investments
  * @endpoint GET /v1/entities/{entityId}/investor-activity
  * @endpoint GET /v1/entities/{entityId}/investors
  * @endpoint GET /v1/entities/{entityId}/investors/people
+ * @endpoint GET /v1/entities/{entityId}/product-services
  * @endpoint GET /v1/entities/{entityId}/relationships
  * @endpoint GET /v1/entities/{entityId}/research
  * @endpoint GET /v1/entities/{entityId}/similar
@@ -45,10 +47,16 @@ import { z } from "zod/v4";
  * @usedBySchema EntityAcquisitionSchema
  * @usedBySchema EntityBrandSchema
  * @usedBySchema EntityComparisonSignalsSchema
+ * @usedBySchema EntityCompetitorGroupSchema
+ * @usedBySchema EntityCompetitorLandscapeSchema
  * @usedBySchema EntityDetailSchema
  * @usedBySchema EntityFundraiseTransactionEntitySchema
  * @usedBySchema EntityListSchema
+ * @usedBySchema EntityProductServiceCatalogSchema
+ * @usedBySchema EntityProductServiceOfferingSchema
  * @usedBySchema EntityProviderSchema
+ * @usedBySchema EntityRelatedCompetitorBridgeSchema
+ * @usedBySchema EntityRelatedCompetitorSchema
  * @usedBySchema EntityRelationshipSchema
  * @usedBySchema EntitySimilaritySummarySchema
  * @usedBySchema HarnessRunDetailSchema
@@ -65,6 +73,7 @@ export declare const EntitySchema: z.ZodObject<{
     foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     id: z.ZodUUID;
     image: z.ZodType<{
+        hasOwnLogo?: boolean | null | undefined;
         isMonogram: boolean;
         logo?: string | null | undefined;
         logoSquare?: string | null | undefined;
@@ -81,6 +90,7 @@ export declare const EntitySchema: z.ZodObject<{
             width: number;
         }[] | null | undefined;
     }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+        hasOwnLogo?: boolean | null | undefined;
         isMonogram: boolean;
         logo?: string | null | undefined;
         logoSquare?: string | null | undefined;

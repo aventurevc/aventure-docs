@@ -5,6 +5,7 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
         image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -21,6 +22,7 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
                 width: number;
             }[] | null | undefined;
         }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -78,6 +80,7 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
         image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -94,6 +97,7 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
                 width: number;
             }[] | null | undefined;
         }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -150,6 +154,92 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
     announcedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     asOf: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     completedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    counterpartSignals: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        employeeCount: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            asOfDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            fact: z.ZodType<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                dateValue?: string | null | undefined;
+                decimalValue?: string | null | undefined;
+                measurementBasis?: string | null | undefined;
+                numericValue?: number | null | undefined;
+                referenceValue?: string | null | undefined;
+                reportingScope?: string | null | undefined;
+                source?: string | null | undefined;
+                textValue?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-fact-value.ts").EntityResearchFactValueSchemaInput, z.core.$ZodTypeInternals<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                dateValue?: string | null | undefined;
+                decimalValue?: string | null | undefined;
+                measurementBasis?: string | null | undefined;
+                numericValue?: number | null | undefined;
+                referenceValue?: string | null | undefined;
+                reportingScope?: string | null | undefined;
+                source?: string | null | undefined;
+                textValue?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-fact-value.ts").EntityResearchFactValueSchemaInput>>;
+            id: z.ZodString;
+        }, z.core.$strip>>>;
+        hq: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            address: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            addressLine1: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            addressLine2: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            association: z.ZodOptional<z.ZodArray<z.ZodType<{
+                endDate?: string | null | undefined;
+                id: number;
+                isCurrent: boolean;
+                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                startDate?: string | null | undefined;
+            }, import("../address/association.ts").AddressAssociationSchemaInput, z.core.$ZodTypeInternals<{
+                endDate?: string | null | undefined;
+                id: number;
+                isCurrent: boolean;
+                role?: "domicile" | "dominant" | "origin" | null | undefined;
+                startDate?: string | null | undefined;
+            }, import("../address/association.ts").AddressAssociationSchemaInput>>>>;
+            city: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                name: z.ZodString;
+            }, z.core.$strip>>>;
+            country: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                countryCodeChar2: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                countryCodeChar3: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                name: z.ZodString;
+                unRegion: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                unSubregion: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>>;
+            countryAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            fullAddress: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            isCurrent: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isHq: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isPrimary: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            latitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            longitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            postalCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            state: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                name: z.ZodString;
+                stateAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            }, z.core.$strip>>>;
+            stateAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            street: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        }, z.core.$strip>>>;
+        industry: z.ZodArray<z.ZodString>;
+        short: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        totalRaisedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    }, z.core.$strip>>>;
     createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     dataConfidence: z.ZodOptional<z.ZodNullable<z.ZodEnum<{

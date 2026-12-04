@@ -6,7 +6,9 @@ import { z } from "zod/v4";
  * @endpoint GET /v1/entities/lookup-exact
  * @endpoint GET /v1/search/link
  * @endpoint GET /v1/entities/{entityId}
+ * @endpoint GET /v1/entities/{entityId}/competitors
  * @endpoint GET /v1/entities/{entityId}/investors
+ * @endpoint GET /v1/entities/{entityId}/product-services
  * @endpoint GET /v1/entities/{entityId}/relationships
  * @endpoint GET /v1/entities/relationships/{relationshipId}
  * @endpoint GET /v1/search/link/jobs/{jobId}
@@ -17,6 +19,8 @@ import { z } from "zod/v4";
  * @endpoint POST /v1/entities/search
  * @endpoint POST /v1/search
  * @endpoint POST /v1/search/shared
+ * @usedBySchema EntityCompetitorGroupSchema
+ * @usedBySchema EntityRelatedCompetitorSchema
  * @usedBySchema EntityRelationshipSchema
  * @contractShape entity.comparison-signals
  * @contractRole canonical
@@ -27,6 +31,7 @@ export declare const EntityComparisonSignalsSchema: z.ZodObject<{
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
         image: z.ZodType<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -43,6 +48,7 @@ export declare const EntityComparisonSignalsSchema: z.ZodObject<{
                 width: number;
             }[] | null | undefined;
         }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
+            hasOwnLogo?: boolean | null | undefined;
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
@@ -256,6 +262,7 @@ export declare const EntityComparisonSignalsSchema: z.ZodObject<{
         isTerminal: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     }, z.core.$strip>>;
     sellsTo: z.ZodArray<z.ZodString>;
+    short: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     totalRaised: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     website: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
