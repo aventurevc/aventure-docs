@@ -8,6 +8,8 @@ const EntityImageSchemaDefinition = z.object({
     isMonogram: z.boolean(),
     logo: z.string().nullish(),
     logoSquare: z.string().nullish(),
+    /** Perceptual visual hash of logoSquare (`aHash:dHash` hex pair or `sha256:` fallback) used to deduplicate identical marks stored under distinct storage paths; omitted when unavailable. */
+    logoSquareHash: z.string().nullish(),
     /** Verified variants of logoSquare's exact final master path; null means unknown, an empty array means known-empty. Use the master when absent or empty. */
     logoSquareVariant: z.array(ImageVariantSchema).nullish(),
     /** Verified variants of logo's exact final master path; null means unknown, an empty array means known-empty. Use the master when absent or empty. */

@@ -10,6 +10,7 @@ declare const SearchJudgmentSchemaDefinition: z.ZodObject<{
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
+            logoSquareHash?: string | null | undefined;
             logoSquareVariant?: {
                 contentType: string;
                 height: number;
@@ -27,6 +28,7 @@ declare const SearchJudgmentSchemaDefinition: z.ZodObject<{
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
+            logoSquareHash?: string | null | undefined;
             logoSquareVariant?: {
                 contentType: string;
                 height: number;

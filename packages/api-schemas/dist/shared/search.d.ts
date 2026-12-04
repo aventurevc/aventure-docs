@@ -154,6 +154,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     } | undefined;
                     mainProduct?: string[] | undefined;
                     noteworthyOnly?: boolean | undefined;
+                    operatingLocation?: {
+                        city?: string[] | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string[] | undefined;
+                        radiusKm?: number | null | undefined;
+                        state?: string[] | undefined;
+                    } | null | undefined;
                     operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                     originCountry?: string[] | undefined;
                     person?: string[] | undefined;
@@ -303,6 +311,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             } | undefined;
                             mainProduct?: string[] | undefined;
                             noteworthyOnly?: boolean | undefined;
+                            operatingLocation?: {
+                                city?: string[] | undefined;
+                                latitude?: number | null | undefined;
+                                longitude?: number | null | undefined;
+                                postalCode?: string[] | undefined;
+                                radiusKm?: number | null | undefined;
+                                state?: string[] | undefined;
+                            } | null | undefined;
                             operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                             originCountry?: string[] | undefined;
                             person?: string[] | undefined;
@@ -469,6 +485,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         } | undefined;
                         mainProduct?: string[] | undefined;
                         noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
                         operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                         originCountry?: string[] | undefined;
                         person?: string[] | undefined;
@@ -593,6 +617,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -638,6 +663,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -810,6 +836,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -870,6 +897,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -915,6 +943,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1272,6 +1301,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -1317,6 +1347,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -1464,6 +1495,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -1555,6 +1587,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -1664,6 +1697,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1709,6 +1743,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -2066,6 +2101,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -2111,6 +2147,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -2258,6 +2295,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -2349,6 +2387,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -2448,6 +2487,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -2493,6 +2533,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -2850,6 +2891,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -2895,6 +2937,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -3042,6 +3085,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3133,6 +3177,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -3227,6 +3272,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -3299,6 +3345,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -3638,6 +3685,29 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     urlType: string;
                 }[];
             };
+            featuredPublication?: {
+                canonicalUrl?: string | null | undefined;
+                contentId: string;
+                contentType: "blogPost" | "externalSocialPost" | "newsArticle" | "repository" | "repositoryOwner" | "researchPaper" | "webPage" | "webSite";
+                createdAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                relation?: "about" | "by" | null | undefined;
+                screenshotUrl?: string | null | undefined;
+                screenshotVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                sourceDomain?: string | null | undefined;
+                sourceName?: string | null | undefined;
+                summary?: string | null | undefined;
+                title: string;
+                topic?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+                url?: string | null | undefined;
+                year?: number | null | undefined;
+            }[] | undefined;
             fundraiseRound: {
                 amountRaised?: number | null | undefined;
                 createdAt?: string | null | undefined;
@@ -3656,6 +3726,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3701,6 +3772,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3925,6 +3997,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -4238,6 +4311,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -4283,6 +4357,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -4440,6 +4515,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
+                                        logoSquareHash?: string | null | undefined;
                                         logoSquareVariant?: {
                                             contentType: string;
                                             height: number;
@@ -4485,6 +4561,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
+                                        logoSquareHash?: string | null | undefined;
                                         logoSquareVariant?: {
                                             contentType: string;
                                             height: number;
@@ -4598,6 +4675,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -4651,6 +4729,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -4702,6 +4781,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -4764,6 +4844,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
+                                        logoSquareHash?: string | null | undefined;
                                         logoSquareVariant?: {
                                             contentType: string;
                                             height: number;
@@ -4976,6 +5057,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -5182,6 +5264,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -5342,6 +5425,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -5451,6 +5535,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -5533,6 +5618,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -5578,6 +5664,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -5643,6 +5730,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -6008,6 +6096,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         } | undefined;
                         mainProduct?: string[] | undefined;
                         noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
                         operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                         originCountry?: string[] | undefined;
                         person?: string[] | undefined;
@@ -6229,6 +6325,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             } | undefined;
                             mainProduct?: string[] | undefined;
                             noteworthyOnly?: boolean | undefined;
+                            operatingLocation?: {
+                                city?: string[] | undefined;
+                                latitude?: number | null | undefined;
+                                longitude?: number | null | undefined;
+                                postalCode?: string[] | undefined;
+                                radiusKm?: number | null | undefined;
+                                state?: string[] | undefined;
+                            } | null | undefined;
                             operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                             originCountry?: string[] | undefined;
                             person?: string[] | undefined;
@@ -6395,6 +6499,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         } | undefined;
                         mainProduct?: string[] | undefined;
                         noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
                         operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                         originCountry?: string[] | undefined;
                         person?: string[] | undefined;
@@ -6518,6 +6630,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -6563,6 +6676,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -6862,6 +6976,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -7175,6 +7290,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -7220,6 +7336,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -7377,6 +7494,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -7422,6 +7540,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -7535,6 +7654,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -7588,6 +7708,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -7639,6 +7760,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -7701,6 +7823,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -7913,6 +8036,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -8279,6 +8403,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     } | undefined;
                     mainProduct?: string[] | undefined;
                     noteworthyOnly?: boolean | undefined;
+                    operatingLocation?: {
+                        city?: string[] | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string[] | undefined;
+                        radiusKm?: number | null | undefined;
+                        state?: string[] | undefined;
+                    } | null | undefined;
                     operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                     originCountry?: string[] | undefined;
                     person?: string[] | undefined;
@@ -8428,6 +8560,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             } | undefined;
                             mainProduct?: string[] | undefined;
                             noteworthyOnly?: boolean | undefined;
+                            operatingLocation?: {
+                                city?: string[] | undefined;
+                                latitude?: number | null | undefined;
+                                longitude?: number | null | undefined;
+                                postalCode?: string[] | undefined;
+                                radiusKm?: number | null | undefined;
+                                state?: string[] | undefined;
+                            } | null | undefined;
                             operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                             originCountry?: string[] | undefined;
                             person?: string[] | undefined;
@@ -8594,6 +8734,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         } | undefined;
                         mainProduct?: string[] | undefined;
                         noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
                         operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                         originCountry?: string[] | undefined;
                         person?: string[] | undefined;
@@ -8718,6 +8866,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -8763,6 +8912,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -8935,6 +9085,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -8995,6 +9146,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -9040,6 +9192,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -9397,6 +9550,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -9442,6 +9596,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -9589,6 +9744,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -9680,6 +9836,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -9789,6 +9946,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -9834,6 +9992,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -10191,6 +10350,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -10236,6 +10396,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -10383,6 +10544,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -10474,6 +10636,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -10573,6 +10736,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -10618,6 +10782,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -10975,6 +11140,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -11020,6 +11186,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -11167,6 +11334,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -11258,6 +11426,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -11352,6 +11521,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -11424,6 +11594,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -11763,6 +11934,29 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     urlType: string;
                 }[];
             };
+            featuredPublication?: {
+                canonicalUrl?: string | null | undefined;
+                contentId: string;
+                contentType: "blogPost" | "externalSocialPost" | "newsArticle" | "repository" | "repositoryOwner" | "researchPaper" | "webPage" | "webSite";
+                createdAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                relation?: "about" | "by" | null | undefined;
+                screenshotUrl?: string | null | undefined;
+                screenshotVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                sourceDomain?: string | null | undefined;
+                sourceName?: string | null | undefined;
+                summary?: string | null | undefined;
+                title: string;
+                topic?: string | null | undefined;
+                updatedAt?: string | null | undefined;
+                url?: string | null | undefined;
+                year?: number | null | undefined;
+            }[] | undefined;
             fundraiseRound: {
                 amountRaised?: number | null | undefined;
                 createdAt?: string | null | undefined;
@@ -11781,6 +11975,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -11826,6 +12021,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -12050,6 +12246,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -12363,6 +12560,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -12408,6 +12606,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -12565,6 +12764,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
+                                        logoSquareHash?: string | null | undefined;
                                         logoSquareVariant?: {
                                             contentType: string;
                                             height: number;
@@ -12610,6 +12810,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
+                                        logoSquareHash?: string | null | undefined;
                                         logoSquareVariant?: {
                                             contentType: string;
                                             height: number;
@@ -12723,6 +12924,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -12776,6 +12978,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -12827,6 +13030,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -12889,6 +13093,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                         isMonogram: boolean;
                                         logo?: string | null | undefined;
                                         logoSquare?: string | null | undefined;
+                                        logoSquareHash?: string | null | undefined;
                                         logoSquareVariant?: {
                                             contentType: string;
                                             height: number;
@@ -13101,6 +13306,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -13307,6 +13513,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -13467,6 +13674,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -13576,6 +13784,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -13658,6 +13867,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -13703,6 +13913,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -13768,6 +13979,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -14133,6 +14345,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         } | undefined;
                         mainProduct?: string[] | undefined;
                         noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
                         operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                         originCountry?: string[] | undefined;
                         person?: string[] | undefined;
@@ -14354,6 +14574,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             } | undefined;
                             mainProduct?: string[] | undefined;
                             noteworthyOnly?: boolean | undefined;
+                            operatingLocation?: {
+                                city?: string[] | undefined;
+                                latitude?: number | null | undefined;
+                                longitude?: number | null | undefined;
+                                postalCode?: string[] | undefined;
+                                radiusKm?: number | null | undefined;
+                                state?: string[] | undefined;
+                            } | null | undefined;
                             operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                             originCountry?: string[] | undefined;
                             person?: string[] | undefined;
@@ -14520,6 +14748,14 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         } | undefined;
                         mainProduct?: string[] | undefined;
                         noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
                         operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                         originCountry?: string[] | undefined;
                         person?: string[] | undefined;
@@ -14643,6 +14879,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -14688,6 +14925,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -14987,6 +15225,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -15300,6 +15539,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -15345,6 +15585,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -15502,6 +15743,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -15547,6 +15789,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -15660,6 +15903,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -15713,6 +15957,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -15764,6 +16009,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -15826,6 +16072,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                                     isMonogram: boolean;
                                     logo?: string | null | undefined;
                                     logoSquare?: string | null | undefined;
+                                    logoSquareHash?: string | null | undefined;
                                     logoSquareVariant?: {
                                         contentType: string;
                                         height: number;
@@ -16038,6 +16285,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;

@@ -163,6 +163,14 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
             } | undefined;
             mainProduct?: string[] | undefined;
             noteworthyOnly?: boolean | undefined;
+            operatingLocation?: {
+                city?: string[] | undefined;
+                latitude?: number | null | undefined;
+                longitude?: number | null | undefined;
+                postalCode?: string[] | undefined;
+                radiusKm?: number | null | undefined;
+                state?: string[] | undefined;
+            } | null | undefined;
             operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
             originCountry?: string[] | undefined;
             person?: string[] | undefined;
@@ -312,6 +320,14 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     } | undefined;
                     mainProduct?: string[] | undefined;
                     noteworthyOnly?: boolean | undefined;
+                    operatingLocation?: {
+                        city?: string[] | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string[] | undefined;
+                        radiusKm?: number | null | undefined;
+                        state?: string[] | undefined;
+                    } | null | undefined;
                     operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                     originCountry?: string[] | undefined;
                     person?: string[] | undefined;
@@ -478,6 +494,14 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 } | undefined;
                 mainProduct?: string[] | undefined;
                 noteworthyOnly?: boolean | undefined;
+                operatingLocation?: {
+                    city?: string[] | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string[] | undefined;
+                    radiusKm?: number | null | undefined;
+                    state?: string[] | undefined;
+                } | null | undefined;
                 operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                 originCountry?: string[] | undefined;
                 person?: string[] | undefined;
@@ -682,6 +706,14 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
             } | undefined;
             mainProduct?: string[] | undefined;
             noteworthyOnly?: boolean | undefined;
+            operatingLocation?: {
+                city?: string[] | undefined;
+                latitude?: number | null | undefined;
+                longitude?: number | null | undefined;
+                postalCode?: string[] | undefined;
+                radiusKm?: number | null | undefined;
+                state?: string[] | undefined;
+            } | null | undefined;
             operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
             originCountry?: string[] | undefined;
             person?: string[] | undefined;
@@ -831,6 +863,14 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     } | undefined;
                     mainProduct?: string[] | undefined;
                     noteworthyOnly?: boolean | undefined;
+                    operatingLocation?: {
+                        city?: string[] | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string[] | undefined;
+                        radiusKm?: number | null | undefined;
+                        state?: string[] | undefined;
+                    } | null | undefined;
                     operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                     originCountry?: string[] | undefined;
                     person?: string[] | undefined;
@@ -997,6 +1037,14 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 } | undefined;
                 mainProduct?: string[] | undefined;
                 noteworthyOnly?: boolean | undefined;
+                operatingLocation?: {
+                    city?: string[] | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string[] | undefined;
+                    radiusKm?: number | null | undefined;
+                    state?: string[] | undefined;
+                } | null | undefined;
                 operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
                 originCountry?: string[] | undefined;
                 person?: string[] | undefined;
@@ -1121,6 +1169,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1166,6 +1215,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1352,6 +1402,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1397,6 +1448,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1569,6 +1621,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -1618,6 +1671,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -1687,6 +1741,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -1732,6 +1787,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -2089,6 +2145,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -2134,6 +2191,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -2281,6 +2339,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -2372,6 +2431,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -2478,6 +2538,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -2523,6 +2584,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -2880,6 +2942,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -2925,6 +2988,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3072,6 +3136,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -3163,6 +3228,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3272,6 +3338,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -3317,6 +3384,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -3674,6 +3742,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3719,6 +3788,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3866,6 +3936,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -3957,6 +4028,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -4055,6 +4127,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -4100,6 +4173,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -4457,6 +4531,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -4502,6 +4577,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -4649,6 +4725,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -4740,6 +4817,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -4839,6 +4917,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4884,6 +4963,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -5241,6 +5321,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -5286,6 +5367,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -5433,6 +5515,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -5524,6 +5607,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -5616,6 +5700,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -5661,6 +5746,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -6018,6 +6104,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -6063,6 +6150,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -6210,6 +6298,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -6301,6 +6390,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;

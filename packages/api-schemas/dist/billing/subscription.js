@@ -31,7 +31,7 @@ const BillingSubscriptionSchemaDefinition = z.object({
     periodStart: z.iso.datetime({ offset: true }).nullish(),
     /** Paid plan and billing cycle; absent without a paid subscription */
     plan: BillingPlanTypeSchema.nullish(),
-    /** Whether the Stripe billing portal opens for this account: a Stripe Customer is linked and the App Store does not bill the plan. Answered from local records, so it never waits on Stripe; true does not imply a card on file. */
+    /** A local hint for showing the web "Manage payment methods" control: a Stripe Customer is linked, the App Store does not bill the plan, and this deployment's Stripe credentials pass local checks. Answered from local records without contacting Stripe, so it does not prove a portal session can or cannot open and does not imply a card on file. */
     portalAvailable: z.boolean().optional(),
     /** Who bills the continuing paid subscription, including one past due or paused: STRIPE (managed on the web) or APP_STORE; absent without one */
     provider: z.enum(["STRIPE", "APP_STORE"]).nullish(),

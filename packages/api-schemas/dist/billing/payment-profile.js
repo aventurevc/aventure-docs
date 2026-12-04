@@ -10,7 +10,7 @@ const BillingPaymentProfileSchemaDefinition = z.object({
     introductoryOfferEligible: z.boolean(),
     /** Selected default card: subscription default, otherwise customer invoice default; absent when neither selects a card. */
     paymentMethod: BillingPaymentMethodSchema.nullish(),
-    /** Whether the Stripe billing portal is available. */
+    /** Local hint for showing the web "Manage payment methods" control; it does not prove a billing portal session can or cannot open. */
     portalAvailable: z.boolean().optional(),
 });
 /**

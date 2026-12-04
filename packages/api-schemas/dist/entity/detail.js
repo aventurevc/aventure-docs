@@ -11,6 +11,7 @@ import { EntityResearchSchema } from "./research.js";
 import { EntitySitemapSchema } from "./sitemap.js";
 import { NewsSchema } from "../news/news.js";
 import { PersonDetailSchema } from "../person/detail.js";
+import { PublicationSchema } from "../publication/publication.js";
 import { SearchAnswerSchema } from "../search/answer.js";
 import { UniqueIdSchema } from "../unique/id.js";
 /**
@@ -47,6 +48,8 @@ export const EntityDetailSchema = z.object({
     coveringRunId: z.uuid().nullish(),
     /** Entity enrichment: addresses, classification, funding summary, text, and URL links. */
     enrichment: EntityEnrichmentSchema,
+    /** Curated, deduplicated publications prepared for the entity overview surface: embedding-deduplicated recent news with clean summaries and visually diverse official library and blog pages across distinct site sections and route families. Empty in search and list projections. */
+    featuredPublication: z.array(PublicationSchema).optional(),
     /** Fundraise rounds associated with this entity. When newsArticle or an external source reports a newer round not yet listed here, report both and ask the user whether to request a record update via POST /v1/entities/{entityId}/enrichments (CLI: entities enrichments enrich; MCP: aventure_job enrichEntity). */
     fundraiseRound: z.array(EntityFundraiseTransactionSchema),
     /** Whether this record already meets the minimum profile threshold (brand name, short and expanded overview text, plus at least two fast identity signals: non-monogram logo, current web link, current classification, or location/provider anchor). Read-only; passive UI uses this to keep background enrichment quiet unless requested. */

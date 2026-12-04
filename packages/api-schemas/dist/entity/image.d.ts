@@ -4,6 +4,7 @@ declare const EntityImageSchemaDefinition: z.ZodObject<{
     isMonogram: z.ZodBoolean;
     logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
         contentType: string;
         height: number;

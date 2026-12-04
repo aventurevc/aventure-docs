@@ -1049,6 +1049,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "NewsSubscriptionTestEventSchema",
     },
     NewsTitleMention: { modulePath: "news/title-mention", schemaName: "NewsTitleMentionSchema" },
+    OperatingLocationFilter: {
+        modulePath: "operating/location-filter",
+        schemaName: "OperatingLocationFilterSchema",
+    },
     PageableObject: { modulePath: "pageable/object", schemaName: "PageableObjectSchema" },
     PageBlogPost: { modulePath: "pagination/schemas", schemaName: "PageBlogPostSchema" },
     PageClassification: {

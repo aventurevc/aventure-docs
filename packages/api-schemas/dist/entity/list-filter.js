@@ -10,6 +10,7 @@ import { EntityTypeSchema } from "./type.js";
 import { EntityUniqueIdFilterSchema } from "./unique-id-filter.js";
 import { EntityUrlTypeSchema } from "./url-type.js";
 import { IntRangeSchema } from "../int/range.js";
+import { OperatingLocationFilterSchema } from "../operating/location-filter.js";
 import { StandardizedClassificationFilterSchema } from "../standardized/classification-filter.js";
 import { UrlMatchModeSchema } from "../url/match-mode.js";
 /**
@@ -82,9 +83,11 @@ export const EntityListFilterSchema = z.strictObject({
     mainProduct: z.array(z.string()).optional(),
     /** When true, only operating companies or business lines with a real logo, founding year, and current headquarters that had notable activity in the last 48 hours. */
     noteworthyOnly: z.boolean().optional(),
+    /** Filter by any current operating physical location (HQ, storefront, or franchise; excludes domicile-only). */
+    operatingLocation: OperatingLocationFilterSchema.nullish(),
     /** Operating states; omit for all. */
     operatingStatus: z.array(EntityOperatingStatusSchema).optional(),
-    /** Countries an entity is from: its headquarters country or the country of its current origin (founding) address, never a legal seat alone. What a nationality adjective (Colombian startups) means; headquartersCountry is only where it is based now. */
+    /** Countries an entity is from: HQ or current origin address (not legal seat alone). */
     originCountry: z.array(z.string()).optional(),
     /** Associated person, matched by name. */
     person: z.array(z.string()).optional(),

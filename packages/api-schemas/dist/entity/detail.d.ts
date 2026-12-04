@@ -32,6 +32,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
+            logoSquareHash?: string | null | undefined;
             logoSquareVariant?: {
                 contentType: string;
                 height: number;
@@ -49,6 +50,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
+            logoSquareHash?: string | null | undefined;
             logoSquareVariant?: {
                 contentType: string;
                 height: number;
@@ -154,6 +156,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
+            logoSquareHash?: string | null | undefined;
             logoSquareVariant?: {
                 contentType: string;
                 height: number;
@@ -171,6 +174,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
             isMonogram: boolean;
             logo?: string | null | undefined;
             logoSquare?: string | null | undefined;
+            logoSquareHash?: string | null | undefined;
             logoSquareVariant?: {
                 contentType: string;
                 height: number;
@@ -824,6 +828,51 @@ export declare const EntityDetailSchema: z.ZodObject<{
             urlType: string;
         }[];
     }, import("./enrichment.ts").EntityEnrichmentSchemaInput>>;
+    featuredPublication: z.ZodOptional<z.ZodArray<z.ZodType<{
+        canonicalUrl?: string | null | undefined;
+        contentId: string;
+        contentType: "blogPost" | "externalSocialPost" | "newsArticle" | "repository" | "repositoryOwner" | "researchPaper" | "webPage" | "webSite";
+        createdAt?: string | null | undefined;
+        publishedAt?: string | null | undefined;
+        relation?: "about" | "by" | null | undefined;
+        screenshotUrl?: string | null | undefined;
+        screenshotVariant?: {
+            contentType: string;
+            height: number;
+            path: string;
+            width: number;
+        }[] | null | undefined;
+        sourceDomain?: string | null | undefined;
+        sourceName?: string | null | undefined;
+        summary?: string | null | undefined;
+        title: string;
+        topic?: string | null | undefined;
+        updatedAt?: string | null | undefined;
+        url?: string | null | undefined;
+        year?: number | null | undefined;
+    }, import("../publication/publication.ts").PublicationSchemaInput, z.core.$ZodTypeInternals<{
+        canonicalUrl?: string | null | undefined;
+        contentId: string;
+        contentType: "blogPost" | "externalSocialPost" | "newsArticle" | "repository" | "repositoryOwner" | "researchPaper" | "webPage" | "webSite";
+        createdAt?: string | null | undefined;
+        publishedAt?: string | null | undefined;
+        relation?: "about" | "by" | null | undefined;
+        screenshotUrl?: string | null | undefined;
+        screenshotVariant?: {
+            contentType: string;
+            height: number;
+            path: string;
+            width: number;
+        }[] | null | undefined;
+        sourceDomain?: string | null | undefined;
+        sourceName?: string | null | undefined;
+        summary?: string | null | undefined;
+        title: string;
+        topic?: string | null | undefined;
+        updatedAt?: string | null | undefined;
+        url?: string | null | undefined;
+        year?: number | null | undefined;
+    }, import("../publication/publication.ts").PublicationSchemaInput>>>>;
     fundraiseRound: z.ZodArray<z.ZodType<{
         amountRaised?: number | null | undefined;
         createdAt?: string | null | undefined;
@@ -842,6 +891,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -887,6 +937,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -1034,6 +1085,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -1079,6 +1131,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -1326,6 +1379,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -1639,6 +1693,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1684,6 +1739,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -1841,6 +1897,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -1886,6 +1943,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -1999,6 +2057,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -2052,6 +2111,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -2103,6 +2163,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -2165,6 +2226,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -2377,6 +2439,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -2620,6 +2683,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -2933,6 +2997,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -2978,6 +3043,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                             isMonogram: boolean;
                             logo?: string | null | undefined;
                             logoSquare?: string | null | undefined;
+                            logoSquareHash?: string | null | undefined;
                             logoSquareVariant?: {
                                 contentType: string;
                                 height: number;
@@ -3135,6 +3201,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -3180,6 +3247,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -3293,6 +3361,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -3346,6 +3415,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                         isMonogram: boolean;
                         logo?: string | null | undefined;
                         logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
                         logoSquareVariant?: {
                             contentType: string;
                             height: number;
@@ -3397,6 +3467,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -3459,6 +3530,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                                 isMonogram: boolean;
                                 logo?: string | null | undefined;
                                 logoSquare?: string | null | undefined;
+                                logoSquareHash?: string | null | undefined;
                                 logoSquareVariant?: {
                                     contentType: string;
                                     height: number;
@@ -3671,6 +3743,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -3913,6 +3986,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -3930,6 +4004,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4112,6 +4187,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -4221,6 +4297,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4303,6 +4380,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4348,6 +4426,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4480,6 +4559,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -4589,6 +4669,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4671,6 +4752,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4716,6 +4798,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                 isMonogram: boolean;
                 logo?: string | null | undefined;
                 logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
                 logoSquareVariant?: {
                     contentType: string;
                     height: number;
@@ -4781,6 +4864,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;
@@ -5021,6 +5105,7 @@ export declare const EntityDetailSchema: z.ZodObject<{
                     isMonogram: boolean;
                     logo?: string | null | undefined;
                     logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
                     logoSquareVariant?: {
                         contentType: string;
                         height: number;

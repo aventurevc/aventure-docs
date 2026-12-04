@@ -178,6 +178,14 @@ export declare const PersonFilterSchema: z.ZodObject<{
             }, z.core.$strip>>;
             mainProduct: z.ZodOptional<z.ZodArray<z.ZodString>>;
             noteworthyOnly: z.ZodOptional<z.ZodBoolean>;
+            operatingLocation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                city: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                latitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                longitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                postalCode: z.ZodOptional<z.ZodArray<z.ZodString>>;
+                radiusKm: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                state: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            }, z.core.$strip>>>;
             operatingStatus: z.ZodOptional<z.ZodArray<z.ZodEnum<{
                 Acquired: "Acquired";
                 "Acquired Subsidiary": "Acquired Subsidiary";
@@ -448,6 +456,14 @@ export declare const PersonFilterSchema: z.ZodObject<{
         }, z.core.$strip>>;
         mainProduct: z.ZodOptional<z.ZodArray<z.ZodString>>;
         noteworthyOnly: z.ZodOptional<z.ZodBoolean>;
+        operatingLocation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            city: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            latitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            longitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            postalCode: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            radiusKm: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            state: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        }, z.core.$strip>>>;
         operatingStatus: z.ZodOptional<z.ZodArray<z.ZodEnum<{
             Acquired: "Acquired";
             "Acquired Subsidiary": "Acquired Subsidiary";
