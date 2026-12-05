@@ -78,7 +78,7 @@ navigation:
         contents:
           - page: Authentication
             path: docs/pages/authentication.mdx
-          - page: Plans and Usage
+          - page: API Pricing
             path: docs/pages/plans-and-usage.mdx
           - page: Pagination and Filtering
             path: docs/pages/pagination-and-filtering.mdx

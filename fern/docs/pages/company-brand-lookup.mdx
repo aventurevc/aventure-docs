@@ -173,7 +173,7 @@ Errors use the problem detail body described in [Errors](/errors).
 | `400` | You sent none of `url`, `slug`, and `entityId`, or more than one | Send exactly one |
 | `404` | No company owns that URL, slug, or ID | Check the spelling, or [identify the company by name](/lookup) |
 | `409` | More than one company owns that URL | Pick one of the ids in `details.candidateEntityId` and look it up by `entityId` |
-| `429` | You used this month's brand views | Wait the `Retry-After` seconds, upgrade, or turn on additional usage; [usage limits](/errors#usage-limits) covers each case |
+| `429` | You used this month's brand views | Wait the `Retry-After` seconds, or use Pay as You Go credit; [usage limits](/errors#usage-limits) covers each case |
 
 ## Pricing and Usage
 
@@ -181,18 +181,11 @@ Each distinct company you look up counts as one brand view per calendar month
 (UTC). Looking up the same company again that month is free, whichever
 identifier you use.
 
-| Plan | Brand views included each month |
-|------|-------------------------------|
-| Essential | 250 |
-| AI Plus | 5,000 |
-| AI Pro | 50,000 |
-
-On AI Plus and AI Pro with additional usage turned on, each brand view past the
-included amount costs $0.001. Without additional usage, a lookup past the
-included amount answers `429` until the allowance resets. The `allowance.entityBrand`
-field of `GET /v1/billing/subscription` shows how many brand views you have
-used this month. [Plans and usage](/plans-and-usage) covers every allowance
-and how to upgrade.
+[API pricing](/plans-and-usage) lists the brand views each plan includes, the
+price of a brand view past the allowance, and who can pay for it. The
+`allowance.entityBrand` field of `GET /v1/billing/subscription` shows how many
+brand views you have used this month. Without Pay as You Go usage, a lookup past
+the included amount answers `429` until the allowance resets.
 
 ## Pick the Right Read
 
