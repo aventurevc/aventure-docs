@@ -4,13 +4,11 @@ subtitle: One prompt connects your AI app or coding agent and checks that it wor
 slug: agent-setup
 ---
 
-Paste this prompt into Claude, ChatGPT, Cursor, Codex, or any assistant that can add an MCP server or run terminal commands. Your agent reads this page and follows the steps below. You need an [aVenture account](https://aventure.vc/sign-up); the free plan works.
+Paste this prompt into Claude, ChatGPT, Cursor, Codex, or any assistant in an app that supports MCP connectors or can run terminal commands. Your agent reads this page and follows the steps below. You need an [aVenture account](https://aventure.vc/sign-up); the free plan works.
 
 <div className="mcp-prompt">
 
-```text title="Agent setup prompt" wordWrap
-Set up aVenture for me. Fetch https://docs.aventure.vc/agent-setup.md and follow its instructions.
-```
+<Markdown src="/snippets/agent-setup-prompt.mdx" />
 
 </div>
 
@@ -24,7 +22,7 @@ If this session already has the aVenture MCP tool `aventure_read`, or a terminal
 
 ### 2. Connect the MCP Server
 
-Use this path if you can add an MCP server or connector. Check the server names and URLs already configured first. If a server named `aventure` points anywhere other than `https://mcp.aventure.vc/mcp`, report the conflict and stop without changing it.
+Use this path if the app supports an MCP server or connector. Check the server names and URLs already configured first. If a server named `aventure` points anywhere other than `https://mcp.aventure.vc/mcp`, report the conflict and stop without changing it.
 
 - **Server URL:** `https://mcp.aventure.vc/mcp`
 - **Transport:** Streamable HTTP
@@ -46,6 +44,8 @@ Fetch the guide for this app and follow its setup steps:
 | Perplexity | https://docs.aventure.vc/mcp/perplexity.md |
 | Researchly | https://docs.aventure.vc/mcp/researchly.md |
 | Another MCP client | https://docs.aventure.vc/mcp.md |
+
+If only the user can add a connector, explain the guide’s setup steps in plain words and wait for them to finish, then go to step 4. If the app requires a new chat, as ChatGPT does, tell the user to open one, select the connector, and paste the same prompt again.
 
 When sign-in is needed, tell the user which menu to open and wait for them to finish.
 

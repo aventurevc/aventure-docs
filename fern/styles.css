@@ -458,6 +458,23 @@ html[data-native-back-button="true"] [data-cmdk-fern-header] {
   }
 }
 
+.agent-setup .agent-setup-copy[hidden],
+.agent-setup-source {
+  display: none;
+}
+
+.agent-setup-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .agent-setup-copy svg {
   width: 18px;
   height: 18px;
