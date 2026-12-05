@@ -20,9 +20,9 @@
     const label = button.querySelector("span");
     const manual = panel.querySelector(".agent-setup-manual");
     const status = panel.querySelector(".agent-setup-status");
-    clearTimeout(timers.get(button));
     try {
       await navigator.clipboard.writeText(prompt);
+      clearTimeout(timers.get(button));
       button.setAttribute("data-copied", "");
       label.textContent = "Copied";
       manual.removeAttribute("data-shown");
@@ -33,6 +33,7 @@
         status.textContent = "";
       }, 2000));
     } catch {
+      clearTimeout(timers.get(button));
       button.removeAttribute("data-copied");
       label.textContent = "Copy prompt";
       status.textContent = "Copy failed. Select the prompt and copy it manually.";
