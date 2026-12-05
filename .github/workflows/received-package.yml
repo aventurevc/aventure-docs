@@ -74,16 +74,22 @@ jobs:
       - name: Verify the requested package commit
         if: github.event_name == 'workflow_dispatch'
         run: '[ "$(git rev-parse HEAD)" = "$SOURCE_SHA" ]'
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-      - uses: fern-api/setup-fern-cli@v1
+      # The configured Fern version, installed without install scripts: its @scarf/scarf
+      # dependency runs a telemetry postinstall that npm warns about.
+      - name: Install the configured Fern CLI
+        run: npm install -g --ignore-scripts "fern-api@$(node -p 'require("./fern/fern.config.json").version')"
       - name: Validate the unified OpenAPI input
+        env:
+          # An unauthenticated check skips Fern's redirects validation and warns about it.
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
         run: |
           test -s openapi/openapi.json
           test ! -e fern/apis/openapi/openapi.json
           jq -e '.openapi and .info.version and (.paths | type == "object" and length > 0)' openapi/openapi.json
-          fern check --local
+          fern check --warnings
           bash -n scripts/check-docs-site.sh
       - name: Pack and install the received public schema package
         run: |
