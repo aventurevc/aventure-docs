@@ -1,11 +1,17 @@
 // The delegated listener also handles panels mounted by client navigation.
 (() => {
   const timers = new WeakMap();
-  const reveal = () => document.querySelectorAll('.agent-setup-copy[hidden]').forEach((button) => {
-    button.hidden = false;
-  });
-  new MutationObserver(reveal).observe(document.documentElement, { childList: true, subtree: true });
-  reveal();
+  const selector = '.agent-setup-copy[hidden]';
+  const reveal = (button) => { button.hidden = false; };
+  new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node.matches?.(selector)) reveal(node);
+        node.querySelectorAll?.(selector).forEach(reveal);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  document.querySelectorAll(selector).forEach(reveal);
   document.addEventListener("click", async (event) => {
     const button = event.target.closest?.("button.agent-setup-copy");
     if (!button) return;
@@ -21,17 +27,19 @@
       label.textContent = "Copied";
       manual.removeAttribute("data-shown");
       status.textContent = "Prompt copied to clipboard";
+      timers.set(button, setTimeout(() => {
+        button.removeAttribute("data-copied");
+        label.textContent = "Copy prompt";
+        status.textContent = "";
+      }, 2000));
     } catch {
       button.removeAttribute("data-copied");
       label.textContent = "Copy prompt";
-      manual.querySelector("code").textContent = prompt;
-      manual.setAttribute("data-shown", "");
       status.textContent = "Copy failed. Select the prompt and copy it manually.";
+      const code = manual.querySelector("code");
+      code.textContent = prompt;
+      manual.replaceChildren(document.createTextNode(status.textContent), code);
+      manual.setAttribute("data-shown", "");
     }
-    timers.set(button, setTimeout(() => {
-      button.removeAttribute("data-copied");
-      label.textContent = "Copy prompt";
-      status.textContent = "";
-    }, 2000));
   });
 })();

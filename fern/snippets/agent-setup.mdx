@@ -7,7 +7,7 @@
   </ul>
   <p className="agent-setup-title">Set up with a prompt</p>
   <p className="agent-setup-text">Paste this into your agent to fetch the official aVenture setup instructions:</p>
-  <button type="button" className="agent-setup-copy" hidden aria-label="Copy prompt">
+  <button type="button" className="agent-setup-copy" hidden>
     <svg className="agent-setup-icon-idle" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
     <svg className="agent-setup-icon-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
     <span>Copy prompt</span>
@@ -16,6 +16,6 @@
     <Markdown src="/snippets/agent-setup-prompt.mdx" />
   </div>
   <span className="agent-setup-status" role="status"></span>
-  <p className="agent-setup-manual">Copy failed. Select the prompt and copy it manually.<code></code></p>
+  <p className="agent-setup-manual"><code></code></p>
   <p className="agent-setup-view">Or <a href="/agent-setup">view the agent setup prompt</a> in your browser.</p>
 </div>
