@@ -1,5 +1,6 @@
 // The delegated listener also handles panels mounted by client navigation.
 (() => {
+  const COPIED = "Prompt copied to clipboard";
   const timers = new WeakMap();
   const selector = '.agent-setup-copy[hidden]';
   const reveal = (button) => { button.hidden = false; };
@@ -26,7 +27,8 @@
       button.setAttribute("data-copied", "");
       label.textContent = "Copied";
       manual.removeAttribute("data-shown");
-      status.textContent = "Prompt copied to clipboard";
+      // A repeat copy alternates a zero-width space so screen readers announce it again.
+      status.textContent = status.textContent === COPIED ? `${COPIED}\u200B` : COPIED;
       timers.set(button, setTimeout(() => {
         button.removeAttribute("data-copied");
         label.textContent = "Copy prompt";

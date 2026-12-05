@@ -24,7 +24,7 @@ If this session already has the aVenture MCP tool `aventure_read`, or a terminal
 
 Use this path if the app supports an MCP server or connector. Check the server names and URLs already configured first. If you cannot read the existing connector list, ask the user to check it in settings.
 
-- If an `aventure` connector already points to `https://mcp.aventure.vc/mcp`, ask the user to select it in this chat and sign in if asked, then go to step 4. If the app requires a new chat, use the handoff below.
+- If an `aventure` connector already points to `https://mcp.aventure.vc/mcp`, use the app's guide below to enable it, select it in this chat, and sign in if asked. Gemini CLI, for example, needs `/mcp enable aventure` for a disabled server. If the app requires a new chat, use the handoff below.
 - If no `aventure` connector exists, add one using the app's guide below.
 - If an `aventure` connector points elsewhere, report the conflict and stop without changing it.
 
@@ -32,7 +32,7 @@ Use this path if the app supports an MCP server or connector. Check the server n
 - **Transport:** Streamable HTTP
 - **Authentication:** OAuth sign-in in the browser with automatic client registration. Leave the client ID and secret blank.
 
-If no connector exists, fetch the guide for this app and follow its setup steps:
+Fetch the guide for this app and follow its steps to add, enable, or sign in to the connector:
 
 | App | Guide |
 |---|---|
@@ -49,7 +49,7 @@ If no connector exists, fetch the guide for this app and follow its setup steps:
 | Researchly | https://docs.aventure.vc/mcp/researchly.md |
 | Another MCP client | https://docs.aventure.vc/mcp.md |
 
-If no connector exists and only the user can add one, explain the guide’s setup steps in plain words and wait for the user to add it. When sign-in is needed, tell the user which menu to open and wait for them to finish.
+If only the user can add or enable the connector, explain the guide’s steps in plain words and wait for the user to finish. When sign-in is needed, tell the user which menu to open and wait for them to finish.
 
 If the app requires a new chat, as ChatGPT does, tell the user to open a new chat, select the existing or newly added connector, sign in if asked, and paste the same prompt there. End this attempt. Otherwise, run step 4 only if the connector's tools are available in this chat. If they are not, tell the user to check the connector's installation and selection in the app.
 
@@ -58,7 +58,7 @@ If the app requires a new chat, as ChatGPT does, tell the user to open a new cha
 Use this path if you can run terminal commands and cannot add an MCP server. Install `@aventurevc/aventure-cli` with npm (Node.js 24.22.1 or later). Choose the sign-in path for the terminal:
 
 - On the user's own computer, run `aventure auth login` so the user can approve sign-in in their browser.
-- Over SSH, in a container, or anywhere the user's browser cannot reach this machine, run `aventure auth login --no-browser` in a background or interactive terminal whose output you can read while it runs. Relay the approval link and code to the user right away, then wait for the command to report sign-in before going to step 4. If device authorization is unavailable, follow the reported error.
+- Over SSH, in a container, or anywhere the user's browser cannot reach this machine, run `aventure auth login --no-browser` in a background or interactive terminal whose output you can read while it runs. Relay the approval link and code to the user right away, with the CLI's warning that the page approves with the aVenture account already signed in there. Ask the user to confirm both the account and the code before approving, then wait for the command to report sign-in before going to step 4. If device authorization is unavailable, follow the reported error. The API-key fallback, `aventure auth login --key --no-browser`, prints its approval link only in an interactive terminal, so run it in one.
 
 The [CLI quickstart sign-in instructions](/cli#set-up-by-hand) cover these paths and the API-key fallback.
 
