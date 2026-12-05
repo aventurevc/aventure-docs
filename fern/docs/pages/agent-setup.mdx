@@ -1,0 +1,71 @@
+---
+title: Set Up aVenture With an AI Agent
+subtitle: One prompt connects your AI app or coding agent and checks that it works
+slug: agent-setup
+---
+
+Paste this prompt into Claude, ChatGPT, Cursor, Codex, or any assistant that can add an MCP server or run terminal commands. Your agent reads this page and follows the steps below. You need an [aVenture account](https://aventure.vc/sign-up); the free plan works.
+
+<div className="mcp-prompt">
+
+```text title="Agent setup prompt" wordWrap
+Set up aVenture for me. Fetch https://docs.aventure.vc/agent-setup.md and follow its instructions.
+```
+
+</div>
+
+## Instructions for Your Agent
+
+You are connecting this app to aVenture, a research database of private companies, people, funding rounds, investors, and news. Work through the steps in order. Never ask for a password, API key, or token: the user signs in to aVenture in their own browser.
+
+### 1. Reuse What Already Works
+
+If this session already has the aVenture MCP tool `aventure_read`, or a terminal where `aventure auth status` reports a signed-in account, skip to step 4.
+
+### 2. Connect the MCP Server
+
+Use this path if you can add an MCP server or connector. Check the server names and URLs already configured first. If a server named `aventure` points anywhere other than `https://mcp.aventure.vc/mcp`, report the conflict and stop without changing it.
+
+- **Server URL:** `https://mcp.aventure.vc/mcp`
+- **Transport:** Streamable HTTP
+- **Authentication:** OAuth sign-in in the browser with automatic client registration. Leave the client ID and secret blank.
+
+Fetch the guide for this app and follow its setup steps:
+
+| App | Guide |
+|---|---|
+| Claude | https://docs.aventure.vc/mcp/claude.md |
+| Claude Code | https://docs.aventure.vc/mcp/claude-code.md |
+| ChatGPT | https://docs.aventure.vc/mcp/chatgpt.md |
+| Codex | https://docs.aventure.vc/mcp/codex.md |
+| Cursor | https://docs.aventure.vc/mcp/cursor.md |
+| Gemini | https://docs.aventure.vc/mcp/gemini.md |
+| Gemini CLI | https://docs.aventure.vc/mcp/gemini-cli.md |
+| Antigravity CLI | https://docs.aventure.vc/mcp/antigravity-cli.md |
+| Grok | https://docs.aventure.vc/mcp/grok.md |
+| Perplexity | https://docs.aventure.vc/mcp/perplexity.md |
+| Researchly | https://docs.aventure.vc/mcp/researchly.md |
+| Another MCP client | https://docs.aventure.vc/mcp.md |
+
+When sign-in is needed, tell the user which menu to open and wait for them to finish.
+
+### 3. Or Install the CLI
+
+Use this path if you can run terminal commands and cannot add an MCP server. Follow https://docs.aventure.vc/cli.md: install `@aventurevc/aventure-cli` with npm (Node.js 24.22.1 or later), then run `aventure auth login` so the user can approve the sign-in in their browser.
+
+### 4. Check the Connection
+
+Read the aVenture record for stripe.com and return the company name and `publicUrl` from that record.
+
+- **MCP:** call `aventure_read` with `operationId` `getEntityLookup` and query `{"urlDomain":"stripe.com"}`.
+- **CLI:** run `aventure entities lookup-exact get --url https://stripe.com`.
+
+Do not use the web or memory for this check. If either value is missing or the call fails, report the exact error.
+
+### 5. Find the Research Skills
+
+aVenture publishes agent skills for company, investor, and founder research. The manifest at https://docs.aventure.vc/.well-known/agent-skills/index.json lists each skill with the address of its `SKILL.md` file. Read it when a task needs a market, competitor, or portfolio report.
+
+### 6. Tell the User What to Try
+
+Report which path you set up and the result of the check. Then suggest a first question, such as “Who founded Ramp?” or “Find seed-stage climate software companies in Austin.”

@@ -21,6 +21,8 @@ navigation:
         contents:
           - page: Welcome
             path: docs/pages/welcome.mdx
+          - page: Set Up With an AI Agent
+            path: docs/pages/agent-setup.mdx
           - section: AI Apps (MCP)
             path: docs/pages/mcp-quickstart.mdx
             collapsed: true
@@ -227,6 +229,8 @@ css:
 js:
   - path: native-back-button.js
     strategy: beforeInteractive
+  - path: agent-setup.js
+    strategy: afterInteractive
 typography:
   headingsFont:
     name: Crimson Pro
