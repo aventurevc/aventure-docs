@@ -16,6 +16,10 @@
 #    returns 404 for every skill path, so an unserved manifest is reported as
 #    a warning until the host serves it; a served manifest is verified strictly.
 # 6. The Markdown quickstart points to the data MCP and links to client guides.
+# 7. Every concrete `redirects:` source in fern/docs.yml answers 3xx with its
+#    destination. An empty list fails. Parameterized sources (`:name`) and
+#    entries whose docs.yml comment says they only work behind an edge proxy
+#    are listed by name as not checked. Prints redirects_checked=N.
 # Requires Node.js 24 and Bash; site verification also needs cmp, curl, jq,
 # shasum. Exit 1 on any discrepancy.
 set -euo pipefail
@@ -213,6 +217,58 @@ else
   # host defect this repository cannot fix, so warn without failing the publish.
   echo "warning: agent_skill_index_fetch=FAILED (host does not serve the uploaded skill paths)"
   echo agent_skill_index_served=false
+fi
+
+# --- 7. redirects declared in fern/docs.yml ---------------------------------
+# Emit "source<TAB>destination<TAB>edge" per entry; edge=1 for entries in a
+# comment block saying they only take effect behind an edge proxy.
+awk '
+  /^redirects:/ { in_block = 1; next }
+  in_block && /^[^ #]/ { in_block = 0 }
+  !in_block { next }
+  /^[[:space:]]*#/ { if (seen_entry) edge = 0; seen_entry = 0; if ($0 ~ /behind an edge proxy/) edge = 1; next }
+  /^[[:space:]]*- source:/ { sub(/^[^:]*:[[:space:]]*/, ""); gsub(/^"|"$/, ""); src = $0; seen_entry = 1; next }
+  /^[[:space:]]*destination:/ { sub(/^[^:]*:[[:space:]]*/, ""); gsub(/^"|"$/, ""); printf "%s\t%s\t%s\n", src, $0, edge }
+' "$ROOT/fern/docs.yml" > "$TMP/redirects"
+redirects_declared=$(wc -l < "$TMP/redirects" | tr -d ' ')
+printf 'redirects_declared=%s\n' "$redirects_declared"
+if [ "$redirects_declared" -eq 0 ]; then
+  echo "redirects_checked=0 (fern/docs.yml declares no redirects or the layout changed)"
+  fail=1
+else
+  awk -F'\t' '$1 ~ /:/ || $3 == 1 { print $1 }' "$TMP/redirects" > "$TMP/redirects_skipped"
+  awk -F'\t' '$1 !~ /:/ && $3 != 1' "$TMP/redirects" > "$TMP/redirects_concrete"
+  mkdir -p "$TMP/redirectfetch"
+  check_redirect() {
+    local source="$1" destination="$2" out status location want
+    out="$TMP/redirectfetch/$(printf '%s' "$source" | shasum -a 256 | cut -d' ' -f1)"
+    read -r status location < <(curl -sS -o /dev/null --retry 3 --retry-delay 2 --retry-all-errors \
+      --max-time 30 -w '%{http_code} %{redirect_url}\n' "$BASE$source" || echo "000 ")
+    # A relative destination is served on whichever host answered; compare its path.
+    case "$destination" in
+      /*) location="/${location#*://*/}" ;;
+    esac
+    want="$destination"
+    if [[ "$status" =~ ^30[1278]$ ]] && [ "$location" = "$want" ]; then
+      printf '%s\n' "$source" > "$out.ok"
+    else
+      printf '%s status=%s location=%s expected=%s\n' "$source" "$status" "$location" "$want" > "$out.bad"
+    fi
+  }
+  export -f check_redirect
+  export BASE TMP
+  while IFS=$'\t' read -r source destination _; do
+    printf '%s\0%s\0' "$source" "$destination"
+  done < "$TMP/redirects_concrete" | xargs -0 -n 2 -P 8 bash -c 'check_redirect "$1" "$2"' _
+  cat "$TMP"/redirectfetch/*.bad > "$TMP/redirects_bad" 2>/dev/null || : > "$TMP/redirects_bad"
+  printf 'redirects_checked=%s\n' "$(find "$TMP/redirectfetch" -name '*.ok' | wc -l | tr -d ' ')"
+  report redirects_failed "$TMP/redirects_bad"
+  printf 'redirects_not_checked=%s\n' "$(wc -l < "$TMP/redirects_skipped" | tr -d ' ')"
+  sed 's/^/  not checked (parameterized or edge-proxy only): /' "$TMP/redirects_skipped"
+  if [ "$(find "$TMP/redirectfetch" -name '*.ok' | wc -l)" -eq 0 ]; then
+    echo "redirects_checked=0: no concrete redirect was verified"
+    fail=1
+  fi
 fi
 
 if [ "$fail" -eq 0 ]; then echo RESULT=PASS; else echo RESULT=FAIL; fi
