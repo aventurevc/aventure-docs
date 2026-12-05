@@ -102,8 +102,8 @@ profile views, or web searches, the API answers `429` with `code`
   "title": "Usage limit reached",
   "status": 429,
   "code": "billing_allowance_exhausted",
-  "detail": "Usage limit reached: your Essential plan includes 15 company profile views per month, and you have used them all.",
-  "hint": "Upgrade now at https://aventure.vc/settings/subscription (plans: https://aventure.vc/pricing). In the aVenture CLI, the `billing plans list` command shows monthly and annual prices; in an MCP client, ask your assistant to upgrade. Otherwise the allowance refills at 2026-10-01T00:00Z.",
+  "detail": "Usage limit reached: your Free plan includes 15 company and person profile views in total per month, and you have used them all.",
+  "hint": "AI Plus is $49/mo and AI Pro is $199/mo. Start or change a plan at https://aventure.vc/pricing?plan=PLUS_MONTHLY; manage a current plan at https://aventure.vc/settings/subscription. Otherwise the allowance refills at 2026-10-01T00:00Z.",
   "allowanceType": "ENTITY_VIEW",
   "limitType": "BILLING_ALLOWANCE",
   "limit": 15,
@@ -114,12 +114,21 @@ profile views, or web searches, the API answers `429` with `code`
 }
 ```
 
-Stop sending that kind of request instead of retrying. Upgrade from
-[subscription settings](https://aventure.vc/settings/subscription), from the CLI,
-or from your MCP client as described in
-[When you reach a limit](/plans-and-usage#when-you-reach-a-limit), or wait for
-`resetAt`. `resolution.endpoint` names the call that starts the upgrade:
-checkout for the free plan, a plan change for a paid one.
+Stop sending that kind of request instead of retrying. `resolution.endpoint`
+and `hint` suggest a next call; they neither check your balance nor tell you
+whether usable credit exists. A balance too small to cover one unit can still
+produce a plan-change suggestion. Read `additionalUsage` and
+`creditPurchasable` from `GET /v1/billing/subscription` and branch on those:
+
+- Pay as You Go usage is off and `availableCreditCents` covers a unit: turn
+  prepaid usage on, or wait for `resetAt`.
+- Pay as You Go usage is off and the balance does not cover a unit: if
+  `creditPurchasable` is `true`, add credit and turn prepaid usage on; if it is
+  `false`, do not buy credit. In either case you can wait for `resetAt` or move
+  to a plan with a larger allowance.
+
+[When you reach a limit](/plans-and-usage#when-you-reach-a-limit) gives the
+steps for each.
 
 With additional usage turned on, a `429` with `code`
 `billing_additional_usage_cap_reached` can mean either. In both cases,
@@ -130,8 +139,9 @@ With additional usage turned on, a `429` with `code`
   [subscription settings](https://aventure.vc/settings/subscription) or wait for
   `resetAt`.
 - **Prepaid credit exhausted:** `resolution.endpoint` is
-  `/v1/billing/credit-purchases`. Add credit through
-  `POST /v1/billing/credit-purchases`, or switch to `USAGE_INVOICE` with
+  `/v1/billing/credit-purchases`. When `creditPurchasable` is `true`, add credit
+  through `POST /v1/billing/credit-purchases`; either way, you can switch to
+  `USAGE_INVOICE` with
   `PATCH /v1/billing/additional-usage` if you have
   an eligible paid Stripe plan. [Plans and usage](/plans-and-usage#when-you-reach-a-limit)
   explains purchase authorization and payment options.

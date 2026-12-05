@@ -22,7 +22,7 @@ Search the text of aVenture's public pages, including these guides, without an a
 - [News Alerts](https://docs.aventure.vc/news-alerts): Subscribe a webhook to a company and receive each new article as a signed `entity.news.published` event; list, test, and unsubscribe from the API, CLI, or MCP Events.
 - [Call MCP Tools Directly](https://docs.aventure.vc/mcp-tools): Name the operation, place each input, and read tool answers from your own code or prompts.
 - [Authentication](https://docs.aventure.vc/authentication): Create an API key and sign in from the CLI or an MCP client.
-- [Plans and Usage](https://docs.aventure.vc/plans-and-usage): What counts against your plan's allowances and how to upgrade.
+- [API Pricing](https://docs.aventure.vc/plans-and-usage): Included usage by plan, Pay as You Go prices, and how to add credit.
 - [Pagination and Filtering](https://docs.aventure.vc/pagination-and-filtering): Page through results and combine filters.
 - [Asynchronous Requests](https://docs.aventure.vc/async-requests): Send `Prefer: respond-async` on a lookup, web search, or link search to get a 202 and a job to poll instead of waiting.
 - [Errors](https://docs.aventure.vc/errors): Interpret error responses, rate limits, and plan usage limits.

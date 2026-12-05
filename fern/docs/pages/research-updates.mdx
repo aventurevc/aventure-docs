@@ -16,24 +16,91 @@ aVenture profile.
 
 Take the id from `match.owner` on a `MATCHED` answer, from the candidate the
 user chose on `NEEDS_REVIEW`, or from an [article lookup's](/lookup-articles)
-`shell` that has no `enrichmentRunId`. When a run
-for the same record is already queued or running, the call returns that run
-instead of starting and charging another.
+`shell` that has no `enrichmentRunId`. When you repeat the same request, for
+example after a timeout, and your earlier run for that record is still queued or
+running, the call returns that run instead of starting and charging another. A
+record that another account's run already covers depends on whether you send a
+`userPrompt` (your own instruction for the research); see "A record already
+covered" below. Repeating your own earlier request returns your own run, as
+described above. One narrow case differs from a new instruction: if you already
+funded participation in another account's active run and you repeat the same
+nonblank `userPrompt`, the call returns that existing run (HTTP `200` with its
+original id) and files nothing new. A first-time join of such a run files no run
+of yours, yet it can still reserve research usage from your allowance.
 
-The batch call files one run per distinct id, companies first, and returns one
-outcome per record in request order: its `run`, or a `refusal` of `NOT_FOUND`
-for an unknown id or `ALLOWANCE_EXHAUSTED` once your research allowance runs
-out. Runs filed before the allowance ran out stay queued. A list longer than
-the batch limit is refused before any run is filed.
+The batch call attempts every selected record and does not stop at the first
+refusal. It files one run per distinct id, companies first, and returns one
+outcome per record in request order: its `run` (newly filed or reused), or a
+`refusal`. Runs filed before a refusal stay queued. Only the first records up to
+the batch limit are attempted; the records beyond it get no outcome at all.
+When the call succeeds, compare the returned outcomes with the ids you sent
+before resending anything. Three cases differ:
+
+- **Partial filing:** the call succeeds, and the outcome list holds a `run` for
+  each record that was filed or reused and a `refusal` for each that was not.
+  Some refusals are retryable and some are not:
+  - `ALLOWANCE_EXHAUSTED`, `SUBSCRIPTION_REQUIRED`, and `TURN_CAPPED` can
+    succeed on a later attempt, after the allowance refills or is funded, the
+    invoice is paid, or the queued run accepts edits. Resend those records then.
+    These outcomes apply to records refused after the batch was admitted. A
+    batch from an account whose continuing subscription is past due and beyond
+    its payment grace is refused as a whole: the call answers `402` with
+    `subscription_past_due`, returns no outcome list, and files no runs.
+  - `NOT_FOUND` and `AMBIGUOUS` will refuse again until you correct the id or
+    choose the record.
+- **Ids omitted by the batch limit:** a record beyond the limit has no outcome,
+  neither `run` nor `refusal`. It was never attempted, so resend it in a new
+  call.
+- **A record already covered** (someone else's run is queued or running for it,
+  or it was researched within the last 24 hours). The result depends on whether
+  the request carries an effective instruction: a nonblank shared `userPrompt`,
+  or, in a batch, a nonblank per-record instruction for that record. Either one
+  is enough.
+  - **No effective instruction:** nothing is filed for you, and the call answers
+    `429` with a problem body instead of an outcome list. A single-record call
+    answers the same way and has no `filedRunId`. In a batch the other records
+    are still attempted.
+  - **An effective instruction, first request:** the call is accepted. A fresh
+    filing creates a new run: it queues behind active research on the record, or,
+    when only a recent completion covers the record, starts now. A first-time
+    join of a waiting run that can still take your instruction creates no run of
+    yours: the call returns that waiting run's id and can still reserve research
+    usage from your allowance. Filing a new run reserves one unit of research
+    usage, from your included allowance or, once that is used up, from your
+    prepaid credit or eligible invoice funding. The unit is charged when the run completes its analysis or
+    makes its first other research write; a run that ends before either releases
+    the reservation and is not charged.
+  - **An effective instruction, identical retry:** when you already have a run
+    for that record and send the same request again, the call answers `200` with
+    your original run id. No second run is filed and nothing more is charged.
+  When a `429` carries `filedRunId`, it lists the runs the batch returned,
+  whether newly filed or reused; when none returned a run, `filedRunId` is
+  absent, so do not assume it is present. Read it if it is there, reconcile those
+  runs, and resend only the records they do not cover.
 
 Each new run uses one company or person research from your plan's monthly
-allowance: AI Plus includes 30 of each, and AI Pro includes 270 of each. Past the
-allowance, runs continue only if you turned on additional usage, at \$2.50 per
-company and \$0.65 per person research. Otherwise a single-record call answers
-`429` with a usage-limit message and upgrade links, and the batch call marks the
-remaining records `ALLOWANCE_EXHAUSTED`. Essential does not include research
-access; an eligible paid subscription is required.
-[Plans and usage](/plans-and-usage) explains allowances and additional usage.
+allowance. Past the allowance, runs continue when Pay as You Go usage is on and
+funded, with or without a subscription. Otherwise the outcome depends on where
+the refusal happens:
+
+- **Single-record call:** answers `429` with `billing_allowance_exhausted`, or
+  with `billing_additional_usage_cap_reached` when funding is on but the credit
+  or the monthly cap cannot cover the run. If an unpaid usage invoice or plan
+  renewal blocks paid usage for a subscriber with no included research left, it
+  answers `402` with `subscription_past_due` instead.
+- **Batch call, record refused after the batch was admitted:** the record is
+  marked `ALLOWANCE_EXHAUSTED` for either of those two reasons. If an unpaid
+  usage invoice or plan renewal blocks that record's paid usage, the record is
+  marked `SUBSCRIPTION_REQUIRED` instead, while other records, including those
+  still covered by the included allowance, can be filed in the same call.
+- **Batch call, account past due before any record is attempted:** when the
+  continuing subscription is past due and beyond its payment grace, the whole
+  batch answers `402` with `subscription_past_due`, returns no outcome list, and
+  files no runs.
+
+[API pricing](/plans-and-usage) lists each
+plan's research allowance, the price per request, and
+[what to do for each response](/plans-and-usage#when-you-reach-a-limit).
 
 Check a run's progress with `GET /v1/research/runs/{runId}` (CLI:
 `aventure research runs get --run-id "$RUN_ID"`), using the `id` of the

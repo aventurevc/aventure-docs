@@ -1,96 +1,313 @@
 ---
-title: Plans and Usage
-subtitle: What your plan includes, what counts against it, and how to upgrade
+title: API Pricing
+subtitle: Included usage by plan, Pay as You Go prices, and how to add credit
 slug: plans-and-usage
-keywords: usage, allowance, subscription, pricing, upgrade, limit
+keywords: API pricing, pay as you go, prepaid credit, usage, allowance, subscription, limit
 ---
 
-API, CLI, and MCP calls all draw on the same account. [Sign up free](https://aventure.vc/sign-up) or upgrade on the [pricing page](https://aventure.vc/pricing).
+API, CLI, and MCP calls draw on the same account, the same allowances, and the
+same credit balance.
 
-## Plans
+## Use the API Without a Subscription
 
-| Tier | Price | Company research requests / mo | Person research requests / mo | Company profile views / mo | Person profile views / mo | Web searches / mo | Brand lookups / mo |
-|---|---|---|---|---|---|---|---|
-| Essential (free) | \$0 | 0 | 0 | 15 | 15 | 25 | 250 |
-| AI Plus | \$49/mo or \$490/yr | 30 | 30 | 500 | 500 | 200 | 5,000 |
-| AI Pro | \$199/mo or \$1,999/yr | 270 | 270 | 5,000 | 5,000 | 1,000 | 50,000 |
+You do not need a subscription to use the API. A Free account can add prepaid
+credit and spend it on an eligible metered request once that request's monthly
+allowance is used. Credit never changes your plan: a Free account that holds
+credit stays on Free.
 
-Expert adds custom reports, a CRM integration, and a dedicated analyst;
+1. [Create an account](https://aventure.vc/sign-up) and an
+   [API key](/authentication#create-an-api-key).
+2. [Add credit](#add-credit-and-confirm-it-arrived) on the website or with
+   `POST /v1/billing/credit-purchases`.
+3. [Confirm the credit arrived](#add-credit-and-confirm-it-arrived).
+4. Read your [balance and settings](#balance-caps-and-funding). Credit is spent
+   only while `additionalUsage.enabled` is `true` and `additionalUsage.funding`
+   is `PREPAID_CREDIT`, which is the only funding a Free account can use. If
+   either differs,
+   [turn prepaid usage on](#turn-prepaid-usage-on); until then the credit stays
+   unspent.
+5. Send the request. When its included allowance is used, the request is
+   priced at its [Pay as You Go unit price](#pay-as-you-go-prices) and paid
+   from your balance.
+
+Credit covers the meters in the [price table](#pay-as-you-go-prices) that a Free
+account can spend on; it does not buy Researchly messages or
+[features the plan does not include](#what-counts-and-what-credit-does-not-unlock).
+An eligible paid Stripe plan can instead fund usage by invoice, which needs no
+credit balance.
+
+<a id="plans"></a>
+
+## Included Usage by Plan
+
+Read the current plans, prices, and allowances from `GET /v1/billing/plans`,
+which needs no authentication. The tables show its recurring prices and
+allowances. It also lists the introductory price, which is an amount, not a
+promise. Whether your account can receive that price is a separate answer: read
+`introductoryOfferEligible` from `GET /v1/billing/subscription/payment-profile`
+while signed in, and budget for the recurring price when it is `false`.
+
+| | Free | AI Plus | AI Pro |
+|---|---|---|---|
+| Recurring price | \$0 | \$49/mo or \$490/yr | \$199/mo or \$1,999/yr |
+| Company research requests / mo | 0 | 25 | 250 |
+| Person research requests / mo | 0 | 25 | 250 |
+| Company profile views / mo | 15, shared with person views | 500 | 5,000 |
+| Person profile views / mo | 15, shared with company views | 500 | 5,000 |
+| Company brand lookups / mo | 250 | 5,000 | 50,000 |
+| Web searches / mo | 25 | 200 | 1,000 |
+| Researchly messages / mo | 0 | 100 | 500 |
+| Name lookups / day | 5 | No daily limit | No daily limit |
+| Plain-English searches / day | 5 | No daily limit | No daily limit |
+
+Monthly allowances reset at the start of each calendar month (UTC). Daily
+allowances reset at the start of each UTC day.
+
+Accepted startups hold the AI Plus allowances through an admission-only plan
+that is not sold. Paid plans also include features the Free plan does not, such
+as link search and page reads; the
+[pricing page](https://aventure.vc/pricing) compares plans. Expert adds custom
+reports, a CRM integration, and a dedicated analyst;
 [contact sales](https://aventure.vc/forms/contact) for its price.
 
-- The free plan includes 20 name identifications (lookups) per day and a daily
-  allowance of plain-English company and people searches; more need AI Plus or
-  AI Pro.
-- AI Plus removes the daily caps on plain-English questions and name lookup in
-  the API, CLI, and MCP server, and adds link search, page reads, competitor, provider, and investor-activity questions, saved lists,
-  unlimited search results, and industry briefs. Its research requests fill or
-  refresh a company or person profile, including its Analysis tab.
-- Pay Per Use: with or without a subscription, buy prepaid credit in any amount
-  from \$5 to \$1,000 on the website. Overage unit prices: company research \$2.50, person research \$0.65,
-  profile view \$0.025, web search \$0.025, company brand lookup \$0.001.
-- The same sign-in works on the website, the iPhone, iPad, and Mac apps, the
-  CLI (`aventure`, npm `@aventurevc/aventure-cli`), and the MCP server
-  (`@aventurevc/mcp-server`, hosted at `https://mcp.aventure.vc/mcp`).
+## Pay as You Go Prices
 
-## What Counts
+Usage past an included monthly allowance is priced per unit in US dollars.
+`GET /v1/billing/plans` returns the same prices in cents as `additionalUsage`.
 
-- **Company and person profile views** count one view per record, per calendar
-  month (UTC). Reading the same record again that month is free.
+| Usage | Price per unit |
+|---|---|
+| Company research request | \$2.50 |
+| Person research request | \$0.65 |
+| Company or person profile view | \$0.025 |
+| Web search | \$0.025 |
+| Company brand lookup | \$0.001 |
+| Researchly message past the plan's monthly limit | \$0.35 |
+
+A Free account can spend prepaid credit on every row except Researchly
+messages: the Free plan includes none, so the Researchly price applies only to a
+paid plan's messages past its monthly limit.
+
+<a id="what-counts"></a>
+
+## What Counts and What Credit Does Not Unlock
+
+Included units are used first. Credit pays only for units past the allowance
+of the same meter.
+
+- **Research requests** count one company or person research per new run. The
+  Free plan includes none, so with credit each Free-plan request is paid at the
+  price above. Zero included requests does not mean a request cannot be bought.
+- **Profile views** count one view per record, per calendar month (UTC).
+  Reading the same record again that month is free. The Free plan's 15 views
+  are one pool for company and person records together; each paid plan counts
+  company and person views separately.
 - **Company brand lookups** count one brand view per company, per calendar
-  month (UTC), on a separate allowance from profile views; the
-  [company brand lookup](/company-brand-lookup) lists each plan's amount.
+  month (UTC), on a separate allowance from profile views. The
+  [company brand lookup guide](/company-brand-lookup) covers them.
 - **Web searches** count one each.
-- **Plain-English searches** have no monthly allowance. The free plan includes
-  a daily allowance of them; past it, they answer `402` with `code`
-  `subscription_required`. Every plan is also rate-limited per account: a `429`
-  with `limitType` `NATURAL_SEARCH` means wait the `Retry-After` seconds, not
-  upgrade.
-- **Research requests** count against the allowance for adding or updating a
-  company or person. Research requires a paid plan that includes research requests.
-  Prepaid credit only extends that plan's allowance when additional usage is on.
-- **Features outside your plan**, such as link search or page reads on the
-  free plan, answer `402` with `code` `subscription_required`. Buying credit
-  does not unlock paid features or remove the free plan's daily caps on
-  plain-English searches and name lookups.
+- **Plain-English searches** have no monthly allowance. Every plan is
+  rate-limited per account: a `429` with `limitType` `NATURAL_SEARCH` means
+  wait the `Retry-After` seconds.
 
-Allowances reset at the start of each calendar month (UTC).
+Credit does not unlock paid features, and it does not lift the Free plan's
+daily name-lookup and search allowances. Those requests answer `402` with
+`code` `subscription_required`. Rate limits apply to every account whatever
+its balance.
+
+## Add Credit and Confirm It Arrived
+
+Buy one credit pack (`USD_25`, `USD_50`, `USD_100`, or `USD_250`) or any amount
+from \$5 to \$1,000. On the website, use
+[billing settings](https://aventure.vc/settings/subscription). Through the API,
+call `POST /v1/billing/credit-purchases` with:
+
+- An `Idempotency-Key` header of 1 to 255 characters. Retrying with the same
+  key and identical terms resumes the same payment, including bank
+  authentication. Reusing a key with different terms is refused. Choose a new
+  key when an unpaid hosted checkout has expired.
+- Exactly one of `pack` or `amountCents`. `amountCents` is a whole number of US
+  cents from 500 to 100000.
+- A `purchaseMode`: `HOSTED_CHECKOUT` (the default) returns a payment page
+  `url`; `ATTACHED_CARD` charges your default saved card.
+
+API keys and OAuth tokens act on your behalf, so their purchases also need:
+
+- Assistant purchasing turned on in your
+  [billing settings](https://aventure.vc/settings/subscription). It is off by
+  default, only a signed-in web session can change it, and it does not itself
+  buy credit or turn usage on.
+- `authorizationQuote`: the account holder's own words approving the amount and
+  the cap decision, sent verbatim. The API stores whatever text you send as the
+  holder's authorization, so ask the holder and send their reply; never write
+  it yourself.
+- `capDecision`: `KEEP_CAP`, `SET_CAP` with `spendCapCents`, or `NO_CAP`. This
+  is the monthly usage cap described under
+  [balance, caps, and funding](#balance-caps-and-funding), not a purchase
+  budget; purchases are outside it.
+
+The curl command and the CLI command below are alternatives for one purchase;
+run one of them. Both read the holder's words from `AUTHORIZATION_QUOTE`, which
+you set yourself, after the holder has replied, to their exact words. Each
+command checks the quote before it sends anything and stops while it is unset
+or empty.
+
+```bash
+export IDEMPOTENCY_KEY="$(uuidgen)"
+```
+
+With curl, `jq` encodes the quote as a JSON string. The body is built and
+checked first, so no request starts without it:
+
+```bash
+BODY="$(jq -n --arg quote "${AUTHORIZATION_QUOTE:?set the words the account holder replied with}" \
+  '{pack: "USD_25", authorizationQuote: $quote, capDecision: "KEEP_CAP"}')" &&
+curl -X POST "https://api.aventure.vc/v1/billing/credit-purchases" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  --data-binary "$BODY"
+```
+
+With the CLI:
+
+```bash
+aventure billing credit-purchases create --pack USD_25 \
+  --idempotency-key "$IDEMPOTENCY_KEY" \
+  --authorization-quote "${AUTHORIZATION_QUOTE:?set the words the account holder replied with}" \
+  --cap-decision KEEP_CAP
+```
+
+Use a new `Idempotency-Key` only for a different purchase.
+
+A pack returns `201` with the purchase `id` and a payment `url`. A custom
+amount or an attached-card purchase returns `200` with the purchase's current
+state. Whatever the status code, if the response has a `url`, open it and pay;
+a hosted-checkout purchase of a custom amount returns `200` with its `url`
+while checkout is open.
+
+An attached-card purchase has no `url`. When the bank requires authentication,
+its `status` is `AUTHENTICATION_REQUIRED` and the response carries
+`paymentClientSecret` and `publishableKey`. Use them with Stripe.js to finish
+authentication on that same payment, then read the purchase as described below.
+Do not start a second purchase for it.
+
+Payment alone does not mean the credit arrived, and neither does your balance
+changing, because usage also changes it. Read the purchase with
+`GET /v1/billing/credit-purchases/{purchaseId}` (CLI:
+`aventure billing credit-purchases get --purchase-id "$PURCHASE_ID"`). Its
+`grantedAt` is set once the credit is added to your account; that is the only
+confirmation. `status` is `PENDING`, `AUTHENTICATION_REQUIRED`, `PROCESSING`,
+`PAID`, or `FAILED`. `closedAt` is set when the purchase was closed.
+
+`GET /v1/billing/subscription` returns `creditPurchasable`, which is `true`
+when the account can buy credit now. It is `false` while a subscription billed
+through the App Store continues, and while a continuing plan cannot fund new
+charges, such as one that is past due, unpaid, or paused.
+
+## Balance, Caps, and Funding
+
+Read your balance with `GET /v1/billing/subscription` (CLI:
+`aventure billing subscription get`). The `additionalUsage` object holds:
+
+- `availableCreditCents`: spendable prepaid credit in US cents, after reserves
+  for usage that is still pending.
+- `spentCents`: Pay as You Go usage priced this UTC month, in cents.
+- `unbilledCents`: priced usage not yet paid from credit or placed on an
+  invoice.
+- `enabled`, `funding`, and `spendCapCents`: your settings.
+- `blocked`: `true` while an unpaid usage invoice stops new Pay as You Go
+  usage.
+- `resetAt`: when `spentCents` returns to zero, the start of the next UTC
+  month.
+
+Change the settings with `PATCH /v1/billing/additional-usage`:
+
+- `funding` is `PREPAID_CREDIT`, which spends purchased credit and stops when
+  it runs out, or `USAGE_INVOICE`, which bills an invoice each time unbilled
+  usage reaches `invoiceIncrementCents` (\$25, \$50, \$100, or \$250). An
+  invoice can exceed that amount by the usage recorded while it was created.
+  Invoice funding needs an eligible paid Stripe plan.
+- `spendCapCents` is an optional monthly cap on usage spend for either funding
+  type. Sending `null` clears it. Reaching it stops Pay as You Go usage until
+  `resetAt`.
+- Automatic top-up buys a credit pack when the balance falls below a
+  threshold. It needs prepaid funding on, a monthly cap, and a pack amount.
+  Only a signed-in web session can authorize it or change its terms.
+- A call from an API key or OAuth token also needs assistant purchasing turned
+  on, and needs `authorizationQuote` with your exact words when it turns usage
+  on or changes funding or caps.
+
+### Turn Prepaid Usage On
+
+To spend credit, send a merge patch with the content type
+`application/merge-patch+json`. The first command below is for a first-party
+signed-in session only; an API key or OAuth token is refused without the
+holder's authorization, so it uses the second command. Both leave the existing
+monthly cap unchanged.
+
+```bash
+curl -X PATCH "https://api.aventure.vc/v1/billing/additional-usage" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/merge-patch+json" \
+  -d '{"enabled": true, "funding": "PREPAID_CREDIT"}'
+```
+
+A call from an API key or OAuth token also needs assistant purchasing turned on
+and sends `authorizationQuote`: the account holder's own words approving
+prepaid funding and the cap decision, which are separate from any purchase
+authorization. Send a different reply for this change than for a purchase. Set
+`ADDITIONAL_USAGE_QUOTE` to those words after the holder has replied:
+
+```bash
+BODY="$(jq -n --arg quote "${ADDITIONAL_USAGE_QUOTE:?set the words the account holder replied with}" \
+  '{enabled: true, funding: "PREPAID_CREDIT", authorizationQuote: $quote}')" &&
+curl -X PATCH "https://api.aventure.vc/v1/billing/additional-usage" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/merge-patch+json" \
+  --data-binary "$BODY"
+```
 
 ## When You Reach a Limit
 
-When an allowance runs out, the API answers `429` with `code`
-`billing_allowance_exhausted`. The message names the limit you reached and how
-to upgrade. Upgrade in either of two places:
+A metered request stops when included usage is spent and credit cannot pay for
+it. The error names the cause. `resolution.endpoint` is a suggested next call,
+not a check of your balance: read `additionalUsage` and `creditPurchasable` from
+`GET /v1/billing/subscription` before buying credit, and buy only when
+`creditPurchasable` is `true`.
+
+| Cause | Response | Fix |
+|---|---|---|
+| Included allowance used and Pay as You Go usage is off | `429`, `code` `billing_allowance_exhausted`, with `limit`, `used`, `remaining`, `resetAt`, and `Retry-After`. `resolution.endpoint` is `/v1/billing/additional-usage`, `/v1/billing/checkout-sessions` (Free), or `/v1/billing/plan-changes` (paid). | Wait for `resetAt`. Or read `additionalUsage` and `creditPurchasable` from `GET /v1/billing/subscription`: if `availableCreditCents` covers one unit, [turn prepaid usage on](#turn-prepaid-usage-on); otherwise, only when `creditPurchasable` is `true`, [add credit](#add-credit-and-confirm-it-arrived) first. A plan change is optional. |
+| Prepaid credit used up | `429`, `code` `billing_additional_usage_cap_reached`, `resolution.endpoint` `/v1/billing/credit-purchases` | When `creditPurchasable` is `true`, [add credit](#add-credit-and-confirm-it-arrived). When it is `false`, wait for `resetAt` or change plan. |
+| Monthly spend cap reached | `429`, `code` `billing_additional_usage_cap_reached`, `resolution.endpoint` `/v1/billing/additional-usage`, with `resetAt` and `Retry-After` | Raise `spendCapCents`, or wait for `resetAt`. |
+| A usage invoice or a plan renewal is unpaid | `402`, `code` `subscription_past_due` | Update the payment method in [billing settings](https://aventure.vc/settings/subscription). |
+| Free daily lookup or search allowance used, or a feature the plan does not include | `402`, `code` `subscription_required` | Wait for the daily reset, or move to a plan that includes it. Credit does not change this. |
+| Per-account rate limit | `429` with a `limitType` such as `NATURAL_SEARCH` | Wait the `Retry-After` seconds. |
+
+Stop sending a request that returns `billing_allowance_exhausted` instead of
+retrying it; its `resetAt` can be weeks away. The [errors guide](/errors)
+describes every field.
+
+### Upgrade a Plan
 
 - **Website**: [subscription settings](https://aventure.vc/settings/subscription)
   shows your plan, your usage, and every plan you can move to.
 - **CLI**: `aventure billing plans list` lists plans with monthly and annual
-  prices. `aventure billing plan-changes create --plan <plan>` upgrades a paid
-  plan using the card already on file. From the free plan,
+  prices. `aventure billing plan-changes create --plan <plan>` upgrades a
+  plan billed through Stripe using the card already on file. A subscription
+  billed through the App Store changes only in your Apple Account's
+  subscription settings, and the CLI refuses it. From the Free plan,
   `aventure billing checkout-sessions create --plan <plan>` returns a checkout
   link where you enter a card.
 
 Over MCP, your assistant can list aVenture plans, but it cannot change your
 plan; upgrade on the website or with the CLI.
 
-If an upgrade needs a payment you have not made yet, the response includes a
-payment link to finish it. You can also turn on additional usage in
-[subscription settings](https://aventure.vc/settings/subscription) to continue
-eligible requests past their allowance, subject to your monthly usage cap if set.
-`PREPAID_CREDIT` uses purchased credit without a subscription; `USAGE_INVOICE`
-requires an eligible paid Stripe plan. Credit does not change plan entitlements.
+## Credit Terms
 
-Buy prepaid credit on the website or through `POST /v1/billing/credit-purchases`.
-Choose a pack or an amount from 500 to 100000 USD cents. `HOSTED_CHECKOUT` opens
-a payment page; `ATTACHED_CARD` charges the existing default saved card. Send a
-required `Idempotency-Key` header; retrying with the same key and identical
-terms resumes the same payment.
-`GET /v1/billing/credit-purchases/{purchaseId}` returns its status.
-
-For a delegated purchase, such as an OAuth or API-key call by an assistant,
-the user must first enable assistant purchasing in web settings. The request
-must preserve the user's exact `authorizationQuote` verbatim and include an
-explicit `capDecision` to keep, set (`SET_CAP` with `spendCapCents`), or clear
-the monthly usage cap. The cap
-limits usage, not the credit purchase. Delegated changes to additional usage
-settings also require permission, and the user's exact authorization quote
-when they turn usage on or change funding or limits.
+The [Terms of Service](https://aventure.vc/terms) govern prepaid credit.
+Purchased credit does not expire while your account exists, payments including
+credit packs are non-refundable except as the Terms or applicable law require,
+and unused credit is forfeited when you delete your account except where the
+law requires it to be preserved.

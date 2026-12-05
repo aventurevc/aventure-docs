@@ -30,7 +30,7 @@ The `/v1/lookup` operation returns the identification shape shown below. Send
 the clues as a JSON body.
 
 A name that is exactly a record's id, handle, registry id, or slug settles on every
-plan. Any other name counts against the free plan's 20 lookups a day; past those it answers `402` with `code` `subscription_required` until the next UTC day, and [AI Plus or AI Pro](https://aventure.vc/pricing) lifts the limit. On every plan, `GET /v1/entities/lookup-exact`
+plan. Any other name counts against the free plan's daily lookups; past those it answers `402` with `code` `subscription_required` until the next UTC day, and [AI Plus or AI Pro](/plans-and-usage#included-usage-by-plan) lifts the limit. On every plan, `GET /v1/entities/lookup-exact`
 (CLI: `aventure entities lookup-exact get`) returns the record for an exact website,
 domain, or slug.
 
