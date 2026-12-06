@@ -155,6 +155,7 @@ navigation:
             contents:
               - search
               - naturalSearch
+              - webSearch
               - directory
               - semanticSimilarity:
                   - endpoint: GET /v1/entities/{entityId}/trending-news
