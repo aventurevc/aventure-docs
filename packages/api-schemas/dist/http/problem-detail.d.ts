@@ -55,6 +55,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         billing_additional_usage_terms_changed: "billing_additional_usage_terms_changed";
         billing_ai_charge_window_closed: "billing_ai_charge_window_closed";
         billing_allowance_exhausted: "billing_allowance_exhausted";
+        billing_checkout_offer_unavailable: "billing_checkout_offer_unavailable";
         billing_complimentary_term: "billing_complimentary_term";
         billing_credit_checkout_closed: "billing_credit_checkout_closed";
         billing_credit_grant_in_flight: "billing_credit_grant_in_flight";

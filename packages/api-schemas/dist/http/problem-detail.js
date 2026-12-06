@@ -70,6 +70,8 @@ export const ProblemDetailSchema = z.object({
             "billing_credit_grant_in_flight",
             /** Checkout refused: the account already has a continuing Stripe subscription. Agent action: change its plan with POST /v1/billing/plan-changes; never retry Checkout. */
             "billing_plan_change_required",
+            /** The named trial offer does not apply; retry without it, never as is. */
+            "billing_checkout_offer_unavailable",
             /** A signed-out purchase named an email that already belongs to an account. Agent action: sign that account in with its email code, then subscribe signed in; never retry the signed-out purchase for that email. */
             "account_exists",
             /** Record-detail reads are at capacity. Agent action: back off and retry later; this is a service capacity condition, not a caller throttle. */

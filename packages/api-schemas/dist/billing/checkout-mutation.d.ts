@@ -1,5 +1,8 @@
 import { z } from "zod/v4";
 declare const BillingCheckoutMutationSchemaDefinition: z.ZodObject<{
+    offer: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        ONBOARDING_TRIAL: "ONBOARDING_TRIAL";
+    }>>>;
     plan: z.ZodUnion<readonly [z.ZodEnum<{
         PLUS_MONTHLY: "PLUS_MONTHLY";
         PLUS_YEARLY: "PLUS_YEARLY";

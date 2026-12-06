@@ -123,6 +123,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "billing/checkout-mutation",
         schemaName: "BillingCheckoutMutationSchema",
     },
+    BillingCheckoutOffer: {
+        modulePath: "billing/checkout-offer",
+        schemaName: "BillingCheckoutOfferSchema",
+    },
     BillingCheckoutUiMode: {
         modulePath: "billing/checkout-ui-mode",
         schemaName: "BillingCheckoutUiModeSchema",
