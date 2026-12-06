@@ -38,9 +38,7 @@ export declare const UniqueIdTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     ein: "ein";
     euid: "euid";
     fdicCert: "fdicCert";
-    federalAgencyCode: "federalAgencyCode";
     firmCrd: "firmCrd";
-    folk: "folk";
     franceSiren: "franceSiren";
     holdingCompanyRssd: "holdingCompanyRssd";
     indiaCin: "indiaCin";
@@ -68,13 +66,9 @@ export declare const UniqueIdTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     polandRegon: "polandRegon";
     portugalNipc: "portugalNipc";
     rssd: "rssd";
-    samUei: "samUei";
     secAdviserFileNumber: "secAdviserFileNumber";
     secCik: "secCik";
     secPrivateFundId: "secPrivateFundId";
-    signalNfxCompany: "signalNfxCompany";
-    signalNfxFirm: "signalNfxFirm";
-    signalNfxPerson: "signalNfxPerson";
     spainCif: "spainCif";
     swedenOrganisationsnummer: "swedenOrganisationsnummer";
     swissUid: "swissUid";
@@ -98,9 +92,7 @@ export declare const UniqueIdTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         ein: "ein";
         euid: "euid";
         fdicCert: "fdicCert";
-        federalAgencyCode: "federalAgencyCode";
         firmCrd: "firmCrd";
-        folk: "folk";
         franceSiren: "franceSiren";
         holdingCompanyRssd: "holdingCompanyRssd";
         indiaCin: "indiaCin";
@@ -128,13 +120,9 @@ export declare const UniqueIdTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         polandRegon: "polandRegon";
         portugalNipc: "portugalNipc";
         rssd: "rssd";
-        samUei: "samUei";
         secAdviserFileNumber: "secAdviserFileNumber";
         secCik: "secCik";
         secPrivateFundId: "secPrivateFundId";
-        signalNfxCompany: "signalNfxCompany";
-        signalNfxFirm: "signalNfxFirm";
-        signalNfxPerson: "signalNfxPerson";
         spainCif: "spainCif";
         swedenOrganisationsnummer: "swedenOrganisationsnummer";
         swissUid: "swissUid";

@@ -15,7 +15,7 @@ const MentionLookupSchemaDefinition = z.object({
     profileAutoEnrich: z.boolean().nullish(),
     /** Publisher reading state, available before the first name settles; a continuation is present only after its durable job commits. */
     sourceRead: LookupSourceReadSchema.nullish(),
-    /** True when the page names more than this answer holds: more names than one live lookup reads, or a body longer than the read limit. A lookup job with maxNames reads every name. */
+    /** True when the page names more than this answer holds: more names than one live lookup reads, a body longer than the read limit, or a page that could not be read, whose names come only from the words its URL spells. A lookup job with maxNames reads every name. */
     truncated: z.boolean().optional(),
 });
 /**

@@ -2,6 +2,8 @@
 import { z } from "zod/v4";
 import { BillingPlanTypeSchema } from "./plan-type.js";
 const BillingCheckoutSchemaDefinition = z.object({
+    /** Opaque identity of this Checkout attempt; never a provider identifier. */
+    attempt: z.string().nullish(),
     /** Checkout Session client secret for Stripe.js initCheckout; set for ELEMENTS */
     clientSecret: z.string().nullish(),
     /** When the Checkout Session stops accepting payment */

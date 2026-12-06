@@ -53,12 +53,6 @@ const UniqueIdTypeSchemaKnownMembers = z.enum([
     "rssd",
     "holdingCompanyRssd",
     "naicCompanyCode",
-    "samUei",
-    "federalAgencyCode",
-    "signalNfxFirm",
-    "signalNfxPerson",
-    "signalNfxCompany",
-    "folk",
 ]);
 /**
  * External identifier type that maps an owner to a well-known registry id.

@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 declare const BillingCheckoutSchemaDefinition: z.ZodObject<{
+    attempt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     clientSecret: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     expiresAt: z.ZodISODateTime;
     plan: z.ZodUnion<readonly [z.ZodEnum<{

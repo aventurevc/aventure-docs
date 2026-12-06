@@ -212,9 +212,11 @@ export const ProblemDetailSchema = z.object({
             "inference_provider_error",
             /** Text write job ended: stop polling; resubmit if TRANSIENT, else report. */
             "text_write_job_ended",
-            /** Inference provider returned empty body. Retry once; inspect config if persistent. */
+            /** Logo import was canceled or stopped; read mutationNotApplied. */
+            "logo_import_job_ended",
+            /** Inference provider sent an empty body; retry once, then check config. */
             "INFERENCE_PROVIDER_RESPONSE_EMPTY",
-            /** Inference provider returned empty body. Retry once; inspect config if persistent. */
+            /** Inference provider sent an empty body; retry once, then check config. */
             "inference_provider_response_empty",
             /** Inference provider returned invalid JSON; prompt or schema may need adjustment. */
             "INFERENCE_PROVIDER_INVALID_JSON",
@@ -244,6 +246,8 @@ export const ProblemDetailSchema = z.object({
             "vault_owner_cannot_leave",
             /** The last active admin cannot leave until another admin exists. */
             "vault_last_admin_cannot_leave",
+            /** Account was deleted or revoked. Sign in again with an active account. */
+            "account_revoked",
         ]),
         z.string().max(128),
     ])
