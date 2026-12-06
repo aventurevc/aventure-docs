@@ -44,11 +44,11 @@ import { ClassificationSchema } from "../classification/classification.js";
 export const EntityTagSchema = z.intersection(ClassificationSchema, z.object({
     /** Classification bucket key; tag search and the classification catalog accept this value as `type`. */
     bucket: z.string().nullish(),
-    /** Id of this classification on the entity; null in catalog and search results. */
+    /** ID of the existing classification join on this entity, not the catalog tag ID. Null in catalog and search results. */
     classificationId: z.int().nullish(),
     /** Tag creation timestamp, not the time the entity received this tag. */
     createdAt: z.iso.datetime({ offset: true }).nullish(),
-    /** Classification tag id. */
+    /** Catalog tag ID. To create an editorial classification on an entity, copy this id into tagId and copy name from the same active tag row with writable=true. */
     id: z.int(),
     /** In catalog and search results, whether the tag is active; in entity classification responses, whether the classification is current for the entity. */
     isCurrent: z.boolean().nullish(),

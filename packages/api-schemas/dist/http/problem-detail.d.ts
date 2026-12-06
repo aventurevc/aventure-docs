@@ -69,8 +69,13 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         caller_admission_expired: "caller_admission_expired";
         clerk_m2m_unavailable: "clerk_m2m_unavailable";
         clerk_oauth_unavailable: "clerk_oauth_unavailable";
+        command_line_sign_in_unavailable: "command_line_sign_in_unavailable";
         cvc_inherited_headcount: "cvc_inherited_headcount";
         ein_tax_owner_unverified: "ein_tax_owner_unverified";
+        email_confirmation_account_held: "email_confirmation_account_held";
+        email_confirmation_code_expired: "email_confirmation_code_expired";
+        email_confirmation_code_incorrect: "email_confirmation_code_incorrect";
+        email_confirmation_required: "email_confirmation_required";
         entity_name_casing_rejected: "entity_name_casing_rejected";
         fundraise_evidence_unsupported: "fundraise_evidence_unsupported";
         geocode_provider_error: "geocode_provider_error";

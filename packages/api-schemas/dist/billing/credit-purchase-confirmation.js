@@ -21,6 +21,7 @@ const BillingCreditPurchaseConfirmationSchemaDefinition = z.object({
  * @openapiSchema BillingCreditPurchaseConfirmation
  * @endpoint GET /v1/billing/credit-purchases/{purchaseId}
  * @endpoint POST /v1/billing/credit-purchases
+ * @endpoint POST /v1/billing/credit-purchases/{purchaseId}/settle
  * @contractShape billing.credit-purchase-confirmation
  * @contractRole canonical
  */

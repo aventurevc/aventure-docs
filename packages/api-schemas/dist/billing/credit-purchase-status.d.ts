@@ -5,6 +5,7 @@ import { z } from "zod/v4";
  * @openapiSchema BillingCreditPurchaseStatus
  * @endpoint GET /v1/billing/credit-purchases/{purchaseId}
  * @endpoint POST /v1/billing/credit-purchases
+ * @endpoint POST /v1/billing/credit-purchases/{purchaseId}/settle
  * @usedBySchema BillingCreditPurchaseConfirmationSchema
  * @usedBySchema BillingCreditPurchaseSchema
  * @contractShape billing.credit-purchase-status

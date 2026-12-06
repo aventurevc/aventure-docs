@@ -74,6 +74,16 @@ export const ProblemDetailSchema = z.object({
             "billing_checkout_offer_unavailable",
             /** A signed-out purchase named an email that already belongs to an account. Agent action: sign that account in with its email code, then subscribe signed in; never retry the signed-out purchase for that email. */
             "account_exists",
+            /** Email not confirmed; confirm the Clerk email code, then retry. */
+            "email_confirmation_required",
+            /** Wrong confirmation code; ask again. Five wrong ones end the code. */
+            "email_confirmation_code_incorrect",
+            /** No live confirmation code (unsent, expired or used); request a new one. */
+            "email_confirmation_code_expired",
+            /** The account holds an identifier or address that confirming cannot remove; support resolves it. Do not retry. */
+            "email_confirmation_account_held",
+            /** Command-line sign-in is not available for this account (its email was confirmed after a clean-up). Create an API key and sign in with it. */
+            "command_line_sign_in_unavailable",
             /** Record-detail reads are at capacity. Agent action: back off and retry later; this is a service capacity condition, not a caller throttle. */
             "origin_detail_capacity",
             /** A record-detail read was refused because the serving instance is restarting. Agent action: retry shortly; the retry reaches a healthy instance. */

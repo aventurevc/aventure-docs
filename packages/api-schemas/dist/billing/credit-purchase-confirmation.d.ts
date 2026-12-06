@@ -34,6 +34,7 @@ export interface BillingCreditPurchaseConfirmationSchemaInput extends z.input<ty
  * @openapiSchema BillingCreditPurchaseConfirmation
  * @endpoint GET /v1/billing/credit-purchases/{purchaseId}
  * @endpoint POST /v1/billing/credit-purchases
+ * @endpoint POST /v1/billing/credit-purchases/{purchaseId}/settle
  * @contractShape billing.credit-purchase-confirmation
  * @contractRole canonical
  */
