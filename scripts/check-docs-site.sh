@@ -23,6 +23,8 @@
 # Requires Node.js 24 and Bash; site verification also needs cmp, curl, jq,
 # shasum. Exit 1 on any discrepancy.
 set -euo pipefail
+# Pin byte-order collation so sort, uniq, and comm agree regardless of the caller's locale.
+export LC_ALL=C
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 node --input-type=module - "$ROOT/fern/docs/pages" <<'NODE'
