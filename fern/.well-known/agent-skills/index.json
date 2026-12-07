@@ -48,7 +48,7 @@
       "type": "archive",
       "description": "Identifies a company's customers from public evidence. Use for who buys or uses a product, current adoption, named accounts, buying roles and motives, and evidence-backed purchase rankings. For full buyer persona profiles use buyer-persona-analysis; for a tiered inventory of what a product is used for, use-case-analysis; for what published testimonials and case studies prove, testimonial-case-study-analysis.",
       "url": "/.well-known/agent-skills/customer-analysis.tgz",
-      "digest": "sha256:9c683e72e1676f19e40e9f417445b0667e2db00fd9cd2c96f1d1bdbd498bfac2"
+      "digest": "sha256:70024ca7fc600564cc2093296a964ffe76fb3d5492b82c455a3a67aa4f5eee86"
     },
     {
       "name": "fundraising-environment",
