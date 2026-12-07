@@ -11,7 +11,7 @@ const SearchInterpretationSchemaDefinition = z.object({
     confidence: ConfidenceSchema,
     /** Requested and executed search strategy. */
     execution: SearchModeExecutionSchema,
-    /** True when the semantic fallback replaced an untranslatable planner result with a semantic search over the original query, or when a plan that matched no entity was relaxed into one that did. */
+    /** True when a fallback replaced the planned search: semantic for an untranslatable plan, keyword when no plan returned or none matched, or a relaxed plan. `execution.modeUsed` names the search that ran. */
     fallbackUsed: z.boolean(),
     /** Canonical entity filter generated from the natural-language query. */
     filter: EntityListFilterSchema,

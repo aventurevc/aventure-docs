@@ -38,7 +38,7 @@ export const ProblemDetailSchema = z.object({
             "async_lookup_sign_in_required",
             /** Credential already binds its run; resend without the research claim. */
             "research_binding_conflicts_with_run",
-            /** The news ingest catalog revision a scheduler pinned was discarded. The caller's run is stale: leave the article for the next run, which reads the served revision. */
+            /** Pinned news catalog discarded. Leave the article for the next run. */
             "news_catalog_revision_discarded",
             /** Missing required role: report requiredRole and stop; do not retry. */
             "not_authorized",
