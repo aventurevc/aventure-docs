@@ -146,11 +146,8 @@ navigation:
               - teams
               - portfolio
               - dataTables
-              - section: Portfolio Updates
-                skip-slug: true
-                contents:
-                  - portfolioUpdates
-                  - incomingUpdates
+              - portfolioUpdates
+              - incomingUpdates
           - section: News and Content
             skip-slug: true
             contents:
