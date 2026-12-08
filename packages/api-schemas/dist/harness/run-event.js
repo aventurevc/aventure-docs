@@ -18,13 +18,7 @@ const HarnessRunEventSchemaDefinition = z.object({
  * One ordered run stream-log entry
  *
  * @openapiSchema HarnessRunEvent
- * @endpoint GET /v1/entities/{entityId}/analysis-replay
- * @endpoint GET /v1/research/runs/{runId}/events
- * @endpoint POST /v1/research/runs/{runId}/turns
- * @usedBySchema CursorSliceHarnessRunEventSchema
- * @usedBySchema EntityAnalysisReplaySchema
  * @contractShape harness.run-event
  * @contractRole canonical
  */
 export const HarnessRunEventSchema = HarnessRunEventSchemaDefinition;
-//# sourceMappingURL=run-event.js.map

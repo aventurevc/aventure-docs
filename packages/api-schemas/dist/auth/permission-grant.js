@@ -8,11 +8,7 @@ const AuthPermissionGrantSchemaDefinition = z.object({
  * Auth permission grant
  *
  * @openapiSchema AuthPermissionGrant
- * @endpoint GET /v1/auth/me/permissions
- * @endpoint POST /v1/auth/me/permissions
- * @usedBySchema AuthOperationAuthorizationSchema
  * @contractShape auth.permission-grant
  * @contractRole canonical
  */
 export const AuthPermissionGrantSchema = AuthPermissionGrantSchemaDefinition;
-//# sourceMappingURL=permission-grant.js.map

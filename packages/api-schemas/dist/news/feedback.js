@@ -18,9 +18,7 @@ const NewsFeedbackSchemaDefinition = z.object({
  * Feedback submission for a news article
  *
  * @openapiSchema NewsFeedback
- * @endpoint POST /v1/news/feedback
  * @contractShape news.feedback
  * @contractRole canonical
  */
 export const NewsFeedbackSchema = NewsFeedbackSchemaDefinition;
-//# sourceMappingURL=feedback.js.map

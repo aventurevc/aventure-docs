@@ -7,9 +7,7 @@ const CursorSliceSharedDirectoryListSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema CursorSliceSharedDirectoryList
- * @endpoint GET /v1/directory/shared
  * @contractShape cursor.slice-shared-directory-list
  * @contractRole canonical
  */
 export const CursorSliceSharedDirectoryListSchema = CursorSliceSharedDirectoryListSchemaDefinition;
-//# sourceMappingURL=slice-shared-directory-list.js.map

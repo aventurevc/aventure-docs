@@ -5,7 +5,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema EntityClassificationInactiveTagOverride
  * @standardProblemResponse
- * @usedBySchema ClassificationInactiveTagDetailsSchema
  * @contractShape entity.classification-inactive-tag-override
  * @contractRole canonical
  */
@@ -13,4 +12,3 @@ export const EntityClassificationInactiveTagOverrideSchema = z.enum([
     "REACTIVATE",
     "ATTACH_INACTIVE",
 ]);
-//# sourceMappingURL=classification-inactive-tag-override.js.map

@@ -22,14 +22,9 @@ export interface SignalFamilyScoreSchemaInput extends z.input<typeof SignalFamil
  * One signal family's combined, time-decayed weight in an estimate, with its strongest evidence class and how many observations it combined.
  *
  * @openapiSchema SignalFamilyScore
- * @endpoint GET /v1/entities/{entityId}/headcount-estimate
- * @endpoint GET /v1/entities/{entityId}/revenue-estimate
- * @usedBySchema EntityHeadcountEstimateSchema
- * @usedBySchema EntityRevenueEstimateSchema
  * @contractShape signal.family-score
  * @contractRole canonical
  */
 export declare const SignalFamilyScoreSchema: z.ZodType<SignalFamilyScoreDefinition, SignalFamilyScoreSchemaInput>;
 export type SignalFamilyScore = z.infer<typeof SignalFamilyScoreSchema>;
 export {};
-//# sourceMappingURL=family-score.d.ts.map

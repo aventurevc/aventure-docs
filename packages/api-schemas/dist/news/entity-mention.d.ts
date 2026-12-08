@@ -35,17 +35,9 @@ export interface NewsEntityMentionSchemaInput extends z.input<typeof NewsEntityM
  * Public entities one news article links to, in link order.
  *
  * @openapiSchema NewsEntityMention
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema FederatedSearchSchema
  * @contractShape news.entity-mention
  * @contractRole canonical
  */
 export declare const NewsEntityMentionSchema: z.ZodType<NewsEntityMentionDefinition, NewsEntityMentionSchemaInput>;
 export type NewsEntityMention = z.infer<typeof NewsEntityMentionSchema>;
 export {};
-//# sourceMappingURL=entity-mention.d.ts.map

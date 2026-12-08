@@ -6,9 +6,7 @@ const IncomingUpdateCollaboratorSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema IncomingUpdateCollaboratorInput
- * @endpoint POST /v1/incoming-updates/{recipientId}/collaborators
  * @contractShape incoming.update-collaborator
  * @contractRole canonical
  */
 export const IncomingUpdateCollaboratorSchema = IncomingUpdateCollaboratorSchemaDefinition;
-//# sourceMappingURL=update-collaborator.js.map

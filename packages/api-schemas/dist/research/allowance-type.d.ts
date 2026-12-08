@@ -4,9 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema ResearchAllowanceType
  * @standardProblemResponse
- * @usedBySchema BillingCatalogAllowanceSchema
- * @usedBySchema HarnessRunSchema
- * @usedBySchema ProblemDetailSchema
  * @contractShape research.allowance-type
  * @contractRole canonical
  */
@@ -28,4 +25,3 @@ export declare const ResearchAllowanceTypeSchema: z.ZodUnion<readonly [z.ZodEnum
     };
 };
 export type ResearchAllowanceType = z.infer<typeof ResearchAllowanceTypeSchema>;
-//# sourceMappingURL=allowance-type.d.ts.map

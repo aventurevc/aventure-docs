@@ -862,20 +862,9 @@ export interface SearchInterpretationSchemaInput extends z.input<typeof SearchIn
  * Structured interpretation of a natural-language entity search: canonical filter, sort, confidence, and any unsupported constraint the planner could not translate.
  *
  * @openapiSchema SearchInterpretation
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema NaturalSearchResultSchema
- * @usedBySchema ResearchRunSearchContextSchema
  * @contractShape search.interpretation
  * @contractRole canonical
  */
 export declare const SearchInterpretationSchema: z.ZodType<SearchInterpretationDefinition, SearchInterpretationSchemaInput>;
 export type SearchInterpretation = z.infer<typeof SearchInterpretationSchema>;
 export {};
-//# sourceMappingURL=interpretation.d.ts.map

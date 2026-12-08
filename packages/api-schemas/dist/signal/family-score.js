@@ -15,12 +15,7 @@ const SignalFamilyScoreSchemaDefinition = z.object({
  * One signal family's combined, time-decayed weight in an estimate, with its strongest evidence class and how many observations it combined.
  *
  * @openapiSchema SignalFamilyScore
- * @endpoint GET /v1/entities/{entityId}/headcount-estimate
- * @endpoint GET /v1/entities/{entityId}/revenue-estimate
- * @usedBySchema EntityHeadcountEstimateSchema
- * @usedBySchema EntityRevenueEstimateSchema
  * @contractShape signal.family-score
  * @contractRole canonical
  */
 export const SignalFamilyScoreSchema = SignalFamilyScoreSchemaDefinition;
-//# sourceMappingURL=family-score.js.map

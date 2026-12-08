@@ -36,11 +36,7 @@ const GithubRepoSchemaDefinition = z.object({
  * GitHub repository synced for an entity or person from their current github URL links. githubId is GitHub's stable numeric repository id; rows are replaced per owner on each sync, so counts and timestamps reflect the last sync.
  *
  * @openapiSchema GithubRepo
- * @endpoint GET /v1/entities/{entityId}/repositories
- * @endpoint GET /v1/people/{personId}/repositories
- * @usedBySchema PageGithubRepoSchema
  * @contractShape github.repo
  * @contractRole canonical
  */
 export const GithubRepoSchema = GithubRepoSchemaDefinition;
-//# sourceMappingURL=repo.js.map

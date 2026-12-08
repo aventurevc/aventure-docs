@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Product surface where a sellable billing plan variant is displayed.
  *
  * @openapiSchema BillingSurfaceType
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogPlanSchema
  * @contractShape billing.surface-type
  * @contractRole canonical
  */
@@ -30,4 +28,3 @@ export declare const BillingSurfaceTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type BillingSurfaceType = z.infer<typeof BillingSurfaceTypeSchema>;
-//# sourceMappingURL=surface-type.d.ts.map

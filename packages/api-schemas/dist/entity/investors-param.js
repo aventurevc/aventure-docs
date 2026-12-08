@@ -19,4 +19,3 @@ export const EntityInvestorsParamSchema = PageParamSchema.extend({
     /** Permit generated monogram fallback */
     permitMonogram: z.boolean().optional(),
 });
-//# sourceMappingURL=investors-param.js.map

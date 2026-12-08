@@ -12,13 +12,9 @@ export interface SearchRelatedQuestionSchemaInput extends z.input<typeof SearchR
  * One "People also ask" question Google shows for the query
  *
  * @openapiSchema SearchRelatedQuestion
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.related-question
  * @contractRole canonical
  */
 export declare const SearchRelatedQuestionSchema: z.ZodType<SearchRelatedQuestionDefinition, SearchRelatedQuestionSchemaInput>;
 export type SearchRelatedQuestion = z.infer<typeof SearchRelatedQuestionSchema>;
 export {};
-//# sourceMappingURL=related-question.d.ts.map

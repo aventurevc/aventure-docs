@@ -7,10 +7,6 @@ import { EntityTypeSchema } from "./type.js";
  * Entity filter metadata
  *
  * @openapiSchema EntityFilterMeta
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterEntrySchema
  * @contractShape entity.filter-meta
  * @contractRole canonical
  */
@@ -22,4 +18,3 @@ export const EntityFilterMetaSchema = z.object({
     /** UI metadata for rendering entity filter controls */
     ui: EntityFilterUiMetaSchema.nullish(),
 });
-//# sourceMappingURL=filter-meta.js.map

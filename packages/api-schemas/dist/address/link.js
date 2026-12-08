@@ -13,10 +13,7 @@ const AddressLinkSchemaDefinition = z.object({
  * One current or historical owner association to an address
  *
  * @openapiSchema AddressLink
- * @endpoint GET /v1/addresses/{addressId}/links
- * @usedBySchema CursorSliceAddressLinkSchema
  * @contractShape address.link
  * @contractRole canonical
  */
 export const AddressLinkSchema = AddressLinkSchemaDefinition;
-//# sourceMappingURL=link.js.map

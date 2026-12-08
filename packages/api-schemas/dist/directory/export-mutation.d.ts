@@ -889,11 +889,9 @@ export interface DirectoryExportMutationSchemaInput extends z.input<typeof Direc
  * Export a directory page or an ordered selection of at most 100 records.
  *
  * @openapiSchema DirectoryExportMutation
- * @endpoint POST /v1/directory/exports
  * @contractShape directory.export-mutation
  * @contractRole canonical
  */
 export declare const DirectoryExportMutationSchema: z.ZodType<DirectoryExportMutationDefinition, DirectoryExportMutationSchemaInput>;
 export type DirectoryExportMutation = z.infer<typeof DirectoryExportMutationSchema>;
 export {};
-//# sourceMappingURL=export-mutation.d.ts.map

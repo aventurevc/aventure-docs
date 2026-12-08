@@ -8,10 +8,6 @@ import { WriterPositioningSchema } from "./positioning.js";
  * Finished research analysis for a governed prose write. The writer may phrase only the selected output claims and supplied judgments.
  *
  * @openapiSchema WriterBrief
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisSectionMutationSchema
- * @usedBySchema HarnessTaskInputBindingSchema
  * @contractShape writer.brief
  * @contractRole canonical
  */
@@ -27,4 +23,3 @@ export const WriterBriefSchema = z.object({
     /** Positioning decisions selected by research. Put each decision and all its cited claims in one paragraph. A listed decision stays in that paragraph; an unlisted decision goes to the paragraph of its first cited claim. */
     positioning: z.array(WriterPositioningSchema),
 });
-//# sourceMappingURL=brief.js.map

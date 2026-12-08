@@ -3,20 +3,6 @@ import { z } from "zod/v4";
  * Precomputed peer-group averages, medians, ranges, and sample counts combining the subject (when publicly valued) and its active outgoing comparablePeer targets.
  *
  * @openapiSchema EntityPeerMultipleSummary
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/research
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityMarketMultipleSchema
  * @contractShape entity.peer-multiple-summary
  * @contractRole canonical
  */
@@ -114,4 +100,3 @@ export declare const EntityPeerMultipleSummarySchema: z.ZodObject<{
 export interface EntityPeerMultipleSummarySchemaInput extends z.input<typeof EntityPeerMultipleSummarySchema> {
 }
 export type EntityPeerMultipleSummary = z.infer<typeof EntityPeerMultipleSummarySchema>;
-//# sourceMappingURL=peer-multiple-summary.d.ts.map

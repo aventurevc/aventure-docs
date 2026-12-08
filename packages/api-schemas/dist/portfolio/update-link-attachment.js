@@ -8,12 +8,7 @@ const PortfolioUpdateLinkAttachmentSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateLinkAttachmentInput
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
- * @usedBySchema IncomingUpdateDraftMutationSchema
- * @usedBySchema IncomingUpdateSubmitSchema
  * @contractShape portfolio.update-link-attachment
  * @contractRole canonical
  */
 export const PortfolioUpdateLinkAttachmentSchema = PortfolioUpdateLinkAttachmentSchemaDefinition;
-//# sourceMappingURL=update-link-attachment.js.map

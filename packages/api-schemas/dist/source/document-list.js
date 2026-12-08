@@ -26,11 +26,7 @@ const SourceDocumentListSchemaDefinition = z.object({
  * A stored source document's metadata, without its content.
  *
  * @openapiSchema SourceDocumentList
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape source.document-list
  * @contractRole canonical
  */
 export const SourceDocumentListSchema = SourceDocumentListSchemaDefinition;
-//# sourceMappingURL=document-list.js.map

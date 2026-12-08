@@ -4,14 +4,7 @@ import { z } from "zod/v4";
  * Subscribable event name
  *
  * @openapiSchema NewsSubscriptionEvent
- * @endpoint GET /v1/news/subscriptions
- * @endpoint PUT /v1/news/subscriptions
- * @endpoint DELETE /v1/news/subscriptions
- * @usedBySchema NewsPublishedEventSchema
- * @usedBySchema NewsSubscriptionKeySchema
- * @usedBySchema NewsSubscriptionSchema
  * @contractShape news.subscription-event
  * @contractRole canonical
  */
 export const NewsSubscriptionEventSchema = z.enum(["entity.news.published"]);
-//# sourceMappingURL=subscription-event.js.map

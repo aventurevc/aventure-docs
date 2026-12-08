@@ -418,19 +418,9 @@ export interface FundraiseInvestmentEvidenceSchemaInput extends z.input<typeof F
  * A funding round, the investor's part in it, and the sources for each.
  *
  * @openapiSchema FundraiseInvestmentEvidence
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema SearchInvestmentSchema
  * @contractShape fundraise.investment-evidence
  * @contractRole canonical
  */
 export declare const FundraiseInvestmentEvidenceSchema: z.ZodType<FundraiseInvestmentEvidenceDefinition, FundraiseInvestmentEvidenceSchemaInput>;
 export type FundraiseInvestmentEvidence = z.infer<typeof FundraiseInvestmentEvidenceSchema>;
 export {};
-//# sourceMappingURL=investment-evidence.d.ts.map

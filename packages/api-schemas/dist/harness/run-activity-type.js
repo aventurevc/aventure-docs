@@ -13,10 +13,7 @@ const HarnessRunActivityTypeSchemaKnownMembers = z.enum([
  * Reader-facing activity category
  *
  * @openapiSchema HarnessRunActivityType
- * @endpoint GET /v1/research/runs/{runId}/events
- * @usedBySchema HarnessRunActivitySchema
  * @contractShape harness.run-activity-type
  * @contractRole canonical
  */
 export const HarnessRunActivityTypeSchema = Object.assign(z.union([HarnessRunActivityTypeSchemaKnownMembers, z.string()]), { enum: HarnessRunActivityTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=run-activity-type.js.map

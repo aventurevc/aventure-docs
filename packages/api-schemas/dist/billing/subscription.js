@@ -55,9 +55,7 @@ const BillingSubscriptionSchemaDefinition = z.object({
  * Current plan (Free, Startups, AI Plus, AI Pro, or Unlimited), subscription status, and monthly usage.
  *
  * @openapiSchema BillingSubscription
- * @endpoint GET /v1/billing/subscription
  * @contractShape billing.subscription
  * @contractRole canonical
  */
 export const BillingSubscriptionSchema = BillingSubscriptionSchemaDefinition;
-//# sourceMappingURL=subscription.js.map

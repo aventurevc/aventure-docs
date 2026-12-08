@@ -13,12 +13,9 @@ export interface PortfolioCompanyBatchEntrySchemaInput extends z.input<typeof Po
 }
 /**
  * @openapiSchema PortfolioCompanyBatchEntry
- * @endpoint POST /v1/teams/{teamId}/portfolio/batch
- * @usedBySchema PortfolioCompanyBatchImportSchema
  * @contractShape portfolio.company-batch-entry
  * @contractRole canonical
  */
 export declare const PortfolioCompanyBatchEntrySchema: z.ZodType<PortfolioCompanyBatchEntryDefinition, PortfolioCompanyBatchEntrySchemaInput>;
 export type PortfolioCompanyBatchEntry = z.infer<typeof PortfolioCompanyBatchEntrySchema>;
 export {};
-//# sourceMappingURL=company-batch-entry.d.ts.map

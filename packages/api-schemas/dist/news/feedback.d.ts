@@ -12,11 +12,9 @@ export interface NewsFeedbackSchemaInput extends z.input<typeof NewsFeedbackSche
  * Feedback submission for a news article
  *
  * @openapiSchema NewsFeedback
- * @endpoint POST /v1/news/feedback
  * @contractShape news.feedback
  * @contractRole canonical
  */
 export declare const NewsFeedbackSchema: z.ZodType<NewsFeedbackDefinition, NewsFeedbackSchemaInput>;
 export type NewsFeedback = z.infer<typeof NewsFeedbackSchema>;
 export {};
-//# sourceMappingURL=feedback.d.ts.map

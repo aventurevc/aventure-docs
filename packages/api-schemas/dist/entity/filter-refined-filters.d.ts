@@ -104,11 +104,9 @@ export interface EntityFilterRefinedFiltersSchemaInput extends z.input<typeof En
  * Refined filters
  *
  * @openapiSchema EntityFilterRefinedFilters
- * @endpoint POST /v1/entities/filters/refine
  * @contractShape entity.filter-refined-filters
  * @contractRole canonical
  */
 export declare const EntityFilterRefinedFiltersSchema: z.ZodType<EntityFilterRefinedFiltersDefinition, EntityFilterRefinedFiltersSchemaInput>;
 export type EntityFilterRefinedFilters = z.infer<typeof EntityFilterRefinedFiltersSchema>;
 export {};
-//# sourceMappingURL=filter-refined-filters.d.ts.map

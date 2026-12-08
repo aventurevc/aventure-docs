@@ -1416,18 +1416,9 @@ export interface PersonNaturalSearchResultSchemaInput extends z.input<typeof Per
  * Result of a natural-language people search: how the query was interpreted, and the resulting page of people.
  *
  * @openapiSchema PersonNaturalSearchResult
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema FederatedSearchSchema
  * @contractShape person.natural-search-result
  * @contractRole canonical
  */
 export declare const PersonNaturalSearchResultSchema: z.ZodType<PersonNaturalSearchResultDefinition, PersonNaturalSearchResultSchemaInput>;
 export type PersonNaturalSearchResult = z.infer<typeof PersonNaturalSearchResultSchema>;
 export {};
-//# sourceMappingURL=natural-search-result.d.ts.map

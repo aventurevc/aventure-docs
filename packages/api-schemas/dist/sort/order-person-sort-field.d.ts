@@ -23,18 +23,9 @@ export interface SortOrderPersonSortFieldSchemaInput extends z.input<typeof Sort
  * Single sort term: which enumerated sort field to use and whether direction is descending.
  *
  * @openapiSchema SortOrderPersonSortField
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema SearchOrderingPersonSortFieldSchema
  * @contractShape sort.order-person-sort-field
  * @contractRole canonical
  */
 export declare const SortOrderPersonSortFieldSchema: z.ZodType<SortOrderPersonSortFieldDefinition, SortOrderPersonSortFieldSchemaInput>;
 export type SortOrderPersonSortField = z.infer<typeof SortOrderPersonSortFieldSchema>;
 export {};
-//# sourceMappingURL=order-person-sort-field.d.ts.map

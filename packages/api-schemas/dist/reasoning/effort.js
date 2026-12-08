@@ -12,15 +12,7 @@ const ReasoningEffortSchemaKnownMembers = z.enum([
  * Reasoning effort level, lowest to highest: `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. A model receives the nearest level it supports.
  *
  * @openapiSchema ReasoningEffort
- * @endpoint POST /v1/content/search
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @usedBySchema FederatedNaturalSearchSchema
- * @usedBySchema NaturalSearchSchema
  * @contractShape reasoning.effort
  * @contractRole canonical
  */
 export const ReasoningEffortSchema = Object.assign(z.union([ReasoningEffortSchemaKnownMembers, z.string()]), { enum: ReasoningEffortSchemaKnownMembers.enum });
-//# sourceMappingURL=effort.js.map

@@ -10,9 +10,7 @@ const BlockedEmailDomainListSchemaDefinition = z.object({
  * Active blocked email domains and prefix rules enforced at signup.
  *
  * @openapiSchema BlockedEmailDomainList
- * @endpoint GET /v1/auth/blocked-email-domains
  * @contractShape blocked.email-domain-list
  * @contractRole canonical
  */
 export const BlockedEmailDomainListSchema = BlockedEmailDomainListSchemaDefinition;
-//# sourceMappingURL=email-domain-list.js.map

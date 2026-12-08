@@ -29,4 +29,3 @@ export const EntityPeopleParamSchema = PageParamSchema.extend({
     /** Search term filter */
     search: z.string().optional(),
 });
-//# sourceMappingURL=people-param.js.map

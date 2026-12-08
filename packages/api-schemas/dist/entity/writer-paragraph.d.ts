@@ -27,12 +27,9 @@ export interface EntityWriterParagraphSchemaInput extends z.input<typeof EntityW
  * One planned entity-text paragraph without framework sections.
  *
  * @openapiSchema EntityWriterParagraph
- * @endpoint POST /v1/research/runs
- * @usedBySchema EntityWriterBriefSchema
  * @contractShape entity.writer-paragraph
  * @contractRole canonical
  */
 export declare const EntityWriterParagraphSchema: z.ZodType<EntityWriterParagraphDefinition, EntityWriterParagraphSchemaInput>;
 export type EntityWriterParagraph = z.infer<typeof EntityWriterParagraphSchema>;
 export {};
-//# sourceMappingURL=writer-paragraph.d.ts.map

@@ -21,22 +21,9 @@ export interface PortfolioUpdateSlotSchemaInput extends z.input<typeof Portfolio
 }
 /**
  * @openapiSchema PortfolioUpdateSlot
- * @endpoint GET /v1/incoming-updates/{recipientId}
- * @endpoint GET /v1/portfolio-update-recipients/{recipientId}
- * @endpoint GET /v1/portfolio-updates/{updateId}
- * @endpoint GET /v1/teams/{teamId}/portfolio-updates
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
- * @endpoint PATCH /v1/portfolio-updates/{updateId}
- * @usedBySchema IncomingUpdateDetailSchema
- * @usedBySchema PortfolioUpdateRecipientDetailSchema
- * @usedBySchema PortfolioUpdateSchema
  * @contractShape portfolio.update-slot
  * @contractRole canonical
  */
 export declare const PortfolioUpdateSlotSchema: z.ZodType<PortfolioUpdateSlotDefinition, PortfolioUpdateSlotSchemaInput>;
 export type PortfolioUpdateSlot = z.infer<typeof PortfolioUpdateSlotSchema>;
 export {};
-//# sourceMappingURL=update-slot.d.ts.map

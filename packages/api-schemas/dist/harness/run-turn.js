@@ -13,9 +13,7 @@ const HarnessRunTurnSchemaDefinition = z.object({
  * One conversation turn; set exactly one of text or invocation
  *
  * @openapiSchema HarnessRunTurn
- * @endpoint POST /v1/research/runs/{runId}/turns
  * @contractShape harness.run-turn
  * @contractRole canonical
  */
 export const HarnessRunTurnSchema = HarnessRunTurnSchemaDefinition;
-//# sourceMappingURL=run-turn.js.map

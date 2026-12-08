@@ -14,12 +14,7 @@ const RegistryFilingAddressSchemaDefinition = z.object({
  * One address a registry filing states.
  *
  * @openapiSchema RegistryFilingAddress
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema RegistryFilingSchema
  * @contractShape registry.filing-address
  * @contractRole canonical
  */
 export const RegistryFilingAddressSchema = RegistryFilingAddressSchemaDefinition;
-//# sourceMappingURL=filing-address.js.map

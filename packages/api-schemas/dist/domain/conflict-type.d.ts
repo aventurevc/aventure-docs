@@ -4,13 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema DomainConflictType
  * @standardProblemResponse
- * @usedBySchema ClassificationInactiveTagDetailsSchema
- * @usedBySchema DomainConflictDetailsSchema
- * @usedBySchema DuplicateCreateReviewSchema
- * @usedBySchema IdentificationSchema
- * @usedBySchema NewsSourceUrlConflictSchema
- * @usedBySchema StrictUrlLookupConflictSchema
- * @usedBySchema UrlDuplicateConflictSchema
  * @contractShape domain.conflict-type
  * @contractRole canonical
  */
@@ -30,4 +23,3 @@ export declare const DomainConflictTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type DomainConflictType = z.infer<typeof DomainConflictTypeSchema>;
-//# sourceMappingURL=conflict-type.d.ts.map

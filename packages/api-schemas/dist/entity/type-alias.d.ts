@@ -14,11 +14,9 @@ export interface EntityTypeAliasSchemaInput extends z.input<typeof EntityTypeAli
  * An entity type, its accepted alternative spellings, and how its public pages are addressed.
  *
  * @openapiSchema EntityTypeAlias
- * @endpoint GET /v1/entities/types
  * @contractShape entity.type-alias
  * @contractRole canonical
  */
 export declare const EntityTypeAliasSchema: z.ZodType<EntityTypeAliasDefinition, EntityTypeAliasSchemaInput>;
 export type EntityTypeAlias = z.infer<typeof EntityTypeAliasSchema>;
 export {};
-//# sourceMappingURL=type-alias.d.ts.map

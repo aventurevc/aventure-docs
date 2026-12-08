@@ -3,25 +3,6 @@ import { z } from "zod/v4";
  * Compact bounded enrichment summary for entity tab rows: short summary, current industries, operating headquarters, total funding raised in USD, and latest employee count.
  *
  * @openapiSchema EntitySummarySignals
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/acquisitions
- * @endpoint GET /v1/entities/{entityId}/acquisitions/{relationshipId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/product-services
- * @endpoint GET /v1/entities/{entityId}/relationships
- * @endpoint GET /v1/entities/relationships/{relationshipId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityAcquisitionSchema
- * @usedBySchema EntityRelationshipSchema
  * @contractShape entity.summary-signals
  * @contractRole canonical
  */
@@ -114,4 +95,3 @@ export declare const EntitySummarySignalsSchema: z.ZodObject<{
 export interface EntitySummarySignalsSchemaInput extends z.input<typeof EntitySummarySignalsSchema> {
 }
 export type EntitySummarySignals = z.infer<typeof EntitySummarySignalsSchema>;
-//# sourceMappingURL=summary-signals.d.ts.map

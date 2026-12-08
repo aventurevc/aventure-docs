@@ -248,11 +248,9 @@ export interface EntityFilterSearchSchemaInput extends z.input<typeof EntityFilt
  * Record representing a filter search request
  *
  * @openapiSchema EntityFilterSearch
- * @endpoint POST /v1/entities/filters/search
  * @contractShape entity.filter-search
  * @contractRole canonical
  */
 export declare const EntityFilterSearchSchema: z.ZodType<EntityFilterSearchDefinition, EntityFilterSearchSchemaInput>;
 export type EntityFilterSearch = z.infer<typeof EntityFilterSearchSchema>;
 export {};
-//# sourceMappingURL=filter-search.d.ts.map

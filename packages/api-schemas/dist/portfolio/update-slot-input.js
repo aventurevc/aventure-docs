@@ -14,10 +14,7 @@ const PortfolioUpdateSlotInputSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateSlotInput
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
- * @usedBySchema PortfolioUpdateCreateSchema
  * @contractShape portfolio.update-slot-input
  * @contractRole canonical
  */
 export const PortfolioUpdateSlotInputSchema = PortfolioUpdateSlotInputSchemaDefinition;
-//# sourceMappingURL=update-slot-input.js.map

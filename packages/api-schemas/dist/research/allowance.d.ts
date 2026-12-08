@@ -27,15 +27,9 @@ export interface ResearchAllowanceSchemaInput extends z.input<typeof ResearchAll
  * Usage allowance for one meter in its accounting period
  *
  * @openapiSchema ResearchAllowance
- * @endpoint GET /v1/billing/ai-credits
- * @endpoint GET /v1/billing/subscription
- * @endpoint POST /v1/directory/exports
- * @usedBySchema DirectoryExportSchema
- * @usedBySchema ResearchAllowanceUsageSchema
  * @contractShape research.allowance
  * @contractRole canonical
  */
 export declare const ResearchAllowanceSchema: z.ZodType<ResearchAllowanceDefinition, ResearchAllowanceSchemaInput>;
 export type ResearchAllowance = z.infer<typeof ResearchAllowanceSchema>;
 export {};
-//# sourceMappingURL=allowance.d.ts.map

@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Which part of the help material a citation comes from.
  *
  * @openapiSchema HelpSourceType
- * @endpoint POST /v1/help
- * @usedBySchema HelpCitationSchema
  * @contractShape help.source-type
  * @contractRole canonical
  */
@@ -28,4 +26,3 @@ export declare const HelpSourceTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type HelpSourceType = z.infer<typeof HelpSourceTypeSchema>;
-//# sourceMappingURL=source-type.d.ts.map

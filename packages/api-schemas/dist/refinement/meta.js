@@ -14,10 +14,7 @@ const RefinementMetaSchemaDefinition = z.object({
  * Meta
  *
  * @openapiSchema RefinementMeta
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterRefinedFiltersSchema
  * @contractShape refinement.meta
  * @contractRole canonical
  */
 export const RefinementMetaSchema = RefinementMetaSchemaDefinition;
-//# sourceMappingURL=meta.js.map

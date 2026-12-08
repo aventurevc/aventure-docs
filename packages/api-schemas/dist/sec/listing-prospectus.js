@@ -4,8 +4,6 @@ import { z } from "zod/v4";
  * The final IPO prospectus a registrant filed on SEC EDGAR.
  *
  * @openapiSchema SecListingProspectus
- * @endpoint GET /v1/entities/sec
- * @usedBySchema SecCompanySchema
  * @contractShape sec.listing-prospectus
  * @contractRole canonical
  */
@@ -19,4 +17,3 @@ export const SecListingProspectusSchema = z.object({
     /** SEC form type of the prospectus. */
     form: z.string(),
 });
-//# sourceMappingURL=listing-prospectus.js.map

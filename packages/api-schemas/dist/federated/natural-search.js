@@ -33,9 +33,7 @@ const FederatedNaturalSearchSchemaDefinition = z.object({
  * Natural-language search across companies, people, and news, plus optional per-scope entity constraints and page sizes.
  *
  * @openapiSchema FederatedNaturalSearch
- * @endpoint POST /v1/search
  * @contractShape federated.natural-search
  * @contractRole canonical
  */
 export const FederatedNaturalSearchSchema = FederatedNaturalSearchSchemaDefinition;
-//# sourceMappingURL=natural-search.js.map

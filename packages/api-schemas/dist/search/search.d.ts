@@ -54,13 +54,9 @@ export interface SearchSchemaInput extends z.input<typeof SearchSchemaDefinition
  * Live web search request with cache controls
  *
  * @openapiSchema Search
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.search
  * @contractRole canonical
  */
 export declare const SearchSchema: z.ZodType<SearchDefinition, SearchSchemaInput>;
 export type Search = z.infer<typeof SearchSchema>;
 export {};
-//# sourceMappingURL=search.d.ts.map

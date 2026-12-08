@@ -5,8 +5,6 @@ import { ResearchRunReportParagraphSchema } from "./run-report-paragraph.js";
  * Written research with evidence for each paragraph
  *
  * @openapiSchema ResearchRunReport
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema HarnessRunDetailSchema
  * @contractShape research.run-report
  * @contractRole canonical
  */
@@ -14,4 +12,3 @@ export const ResearchRunReportSchema = z.object({
     /** Cited paragraphs in reading order */
     paragraph: z.array(ResearchRunReportParagraphSchema),
 });
-//# sourceMappingURL=run-report.js.map

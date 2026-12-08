@@ -6,13 +6,6 @@ import { HarnessTaskNoWriteOutcomeSchema } from "./task-no-write-outcome.js";
  * Server admission for one terminal transition
  *
  * @openapiSchema HarnessRunTerminalDecision
- * @endpoint GET /v1/research/runs
- * @endpoint GET /v1/research/runs/{runId}
- * @endpoint POST /v1/enrichments
- * @endpoint POST /v1/entities/{entityId}/enrichments
- * @endpoint POST /v1/people/{personId}/enrichments
- * @endpoint POST /v1/research/runs
- * @usedBySchema HarnessRunSchema
  * @contractShape harness.run-terminal-decision
  * @contractRole canonical
  */
@@ -38,4 +31,3 @@ export const HarnessRunTerminalDecisionSchema = z.object({
     /** Canonical provenance event that admitted suppression */
     suppressionProvenanceEventId: z.number().int().nullish(),
 });
-//# sourceMappingURL=run-terminal-decision.js.map

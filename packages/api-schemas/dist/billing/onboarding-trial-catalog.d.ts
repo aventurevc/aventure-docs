@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Onboarding trial length and target plan offered after initial account setup.
  *
  * @openapiSchema BillingOnboardingTrialCatalog
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.onboarding-trial-catalog
  * @contractRole canonical
  */
@@ -50,4 +48,3 @@ export declare const BillingOnboardingTrialCatalogSchema: z.ZodObject<{
 export interface BillingOnboardingTrialCatalogSchemaInput extends z.input<typeof BillingOnboardingTrialCatalogSchema> {
 }
 export type BillingOnboardingTrialCatalog = z.infer<typeof BillingOnboardingTrialCatalogSchema>;
-//# sourceMappingURL=onboarding-trial-catalog.d.ts.map

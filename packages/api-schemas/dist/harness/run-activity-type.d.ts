@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Reader-facing activity category
  *
  * @openapiSchema HarnessRunActivityType
- * @endpoint GET /v1/research/runs/{runId}/events
- * @usedBySchema HarnessRunActivitySchema
  * @contractShape harness.run-activity-type
  * @contractRole canonical
  */
@@ -28,4 +26,3 @@ export declare const HarnessRunActivityTypeSchema: z.ZodUnion<readonly [z.ZodEnu
     };
 };
 export type HarnessRunActivityType = z.infer<typeof HarnessRunActivityTypeSchema>;
-//# sourceMappingURL=run-activity-type.d.ts.map

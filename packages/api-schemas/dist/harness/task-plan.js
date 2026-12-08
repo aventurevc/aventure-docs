@@ -7,8 +7,6 @@ import { HarnessTaskSchema } from "./task.js";
  * One catalog task's typed inputs and ordered steps with derived CLI commands and MCP tools, read from the stated catalog revision.
  *
  * @openapiSchema HarnessTaskPlan
- * @endpoint POST /v1/help
- * @usedBySchema HelpResolutionSchema
  * @contractShape harness.task-plan
  * @contractRole canonical
  */
@@ -30,4 +28,3 @@ export const HarnessTaskPlanSchema = z.object({
     /** Agent-task catalog key. */
     taskKey: z.string().optional(),
 });
-//# sourceMappingURL=task-plan.js.map

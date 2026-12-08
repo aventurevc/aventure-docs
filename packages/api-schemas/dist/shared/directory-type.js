@@ -4,16 +4,7 @@ import { z } from "zod/v4";
  * Public directory page whose filtered view is shared.
  *
  * @openapiSchema SharedDirectoryType
- * @endpoint GET /v1/directory/shared
- * @endpoint GET /v1/directory/shared/slug/{slug}
- * @endpoint POST /v1/directory/exports
- * @endpoint POST /v1/directory/shared
- * @usedBySchema DirectoryExportMutationSchema
- * @usedBySchema DirectoryExportSchema
- * @usedBySchema SharedDirectoryListSchema
- * @usedBySchema SharedDirectoryMutationSchema
  * @contractShape shared.directory-type
  * @contractRole canonical
  */
 export const SharedDirectoryTypeSchema = z.enum(["companies", "investors", "people"]);
-//# sourceMappingURL=directory-type.js.map

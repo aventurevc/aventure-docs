@@ -16,13 +16,7 @@ const EntityAnalysisFigureSchemaDefinition = z.object({
  * One figure illustrating its section; every cell is a verbatim excerpt of a section quote.
  *
  * @openapiSchema EntityAnalysisFigure
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisSectionMutationSchema
- * @usedBySchema EntityAnalysisSectionSchema
  * @contractShape entity.analysis-figure
  * @contractRole canonical
  */
 export const EntityAnalysisFigureSchema = EntityAnalysisFigureSchemaDefinition;
-//# sourceMappingURL=analysis-figure.js.map

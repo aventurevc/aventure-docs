@@ -52,14 +52,9 @@ export interface VaultTableSchemaInput extends z.input<typeof VaultTableSchemaDe
 }
 /**
  * @openapiSchema VaultTable
- * @endpoint GET /v1/tables/{tableId}
- * @endpoint GET /v1/teams/{teamId}/tables
- * @endpoint POST /v1/teams/{teamId}/tables
- * @endpoint PATCH /v1/tables/{tableId}
  * @contractShape vault.table
  * @contractRole canonical
  */
 export declare const VaultTableSchema: z.ZodType<VaultTableDefinition, VaultTableSchemaInput>;
 export type VaultTable = z.infer<typeof VaultTableSchema>;
 export {};
-//# sourceMappingURL=table.d.ts.map

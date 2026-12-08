@@ -5,9 +5,7 @@ const PortfolioUpdateRecipientAdditionSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateRecipientAddition
- * @endpoint POST /v1/portfolio-updates/{updateId}/recipients
  * @contractShape portfolio.update-recipient-addition
  * @contractRole canonical
  */
 export const PortfolioUpdateRecipientAdditionSchema = PortfolioUpdateRecipientAdditionSchemaDefinition;
-//# sourceMappingURL=update-recipient-addition.js.map

@@ -3,11 +3,6 @@ import { z } from "zod/v4";
  * Research-selected category, buyer, approach, differentiation, or alternative.
  *
  * @openapiSchema WriterPositioningElement
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterParagraphSchema
- * @usedBySchema WriterParagraphSchema
- * @usedBySchema WriterPositioningSchema
  * @contractShape writer.positioning-element
  * @contractRole canonical
  */
@@ -27,4 +22,3 @@ export declare const WriterPositioningElementSchema: z.ZodUnion<readonly [z.ZodE
     };
 };
 export type WriterPositioningElement = z.infer<typeof WriterPositioningElementSchema>;
-//# sourceMappingURL=positioning-element.d.ts.map

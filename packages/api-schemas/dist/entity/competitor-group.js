@@ -13,12 +13,7 @@ const EntityCompetitorGroupSchemaDefinition = z.object({
  * Provider-rolled-up direct competitor holding provider core, comparison signals, matching rival products, and matched subject offerings.
  *
  * @openapiSchema EntityCompetitorGroup
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @endpoint GET /v1/entities/{entityId}/product-services
- * @usedBySchema EntityCompetitorLandscapeSchema
- * @usedBySchema EntityProductServiceCatalogSchema
  * @contractShape entity.competitor-group
  * @contractRole canonical
  */
 export const EntityCompetitorGroupSchema = EntityCompetitorGroupSchemaDefinition;
-//# sourceMappingURL=competitor-group.js.map

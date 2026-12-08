@@ -5,9 +5,6 @@ import { SearchSportsTeamSchema } from "./sports-team.js";
  * Google's spotlight for one game the query names
  *
  * @openapiSchema SearchSportsResult
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.sports-result
  * @contractRole canonical
  */
@@ -21,4 +18,3 @@ export const SearchSportsResultSchema = z.object({
     /** Venue or stadium */
     venue: z.string().nullish(),
 });
-//# sourceMappingURL=sports-result.js.map

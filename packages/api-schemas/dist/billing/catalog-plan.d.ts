@@ -75,12 +75,9 @@ export interface BillingCatalogPlanSchemaInput extends z.input<typeof BillingCat
  * One Checkout plan and its recurring price.
  *
  * @openapiSchema BillingCatalogPlan
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.catalog-plan
  * @contractRole canonical
  */
 export declare const BillingCatalogPlanSchema: z.ZodType<BillingCatalogPlanDefinition, BillingCatalogPlanSchemaInput>;
 export type BillingCatalogPlan = z.infer<typeof BillingCatalogPlanSchema>;
 export {};
-//# sourceMappingURL=catalog-plan.d.ts.map

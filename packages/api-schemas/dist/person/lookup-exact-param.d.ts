@@ -32,4 +32,3 @@ export declare const PersonLookupExactParamSchema: z.ZodObject<{
     urlType: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type PersonLookupExactParam = z.infer<typeof PersonLookupExactParamSchema>;
-//# sourceMappingURL=lookup-exact-param.d.ts.map

@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Finished research analysis for a governed prose write. The writer may phrase only the selected output claims and supplied judgments.
  *
  * @openapiSchema WriterBrief
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisSectionMutationSchema
- * @usedBySchema HarnessTaskInputBindingSchema
  * @contractShape writer.brief
  * @contractRole canonical
  */
@@ -110,4 +106,3 @@ export declare const WriterBriefSchema: z.ZodObject<{
 export interface WriterBriefSchemaInput extends z.input<typeof WriterBriefSchema> {
 }
 export type WriterBrief = z.infer<typeof WriterBriefSchema>;
-//# sourceMappingURL=brief.d.ts.map

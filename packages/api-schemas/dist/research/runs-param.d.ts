@@ -21,4 +21,3 @@ export declare const ResearchRunsParamSchema: z.ZodObject<{
     }>>;
 }, z.core.$strip>;
 export type ResearchRunsParam = z.infer<typeof ResearchRunsParamSchema>;
-//# sourceMappingURL=runs-param.d.ts.map

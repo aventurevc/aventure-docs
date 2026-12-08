@@ -19,11 +19,9 @@ export interface AuthOperationFilterSchemaInput extends z.input<typeof AuthOpera
  * Bounded generated API operations to authorize for the current session.
  *
  * @openapiSchema AuthOperationFilter
- * @endpoint POST /v1/auth/me/permissions
  * @contractShape auth.operation-filter
  * @contractRole canonical
  */
 export declare const AuthOperationFilterSchema: z.ZodType<AuthOperationFilterDefinition, AuthOperationFilterSchemaInput>;
 export type AuthOperationFilter = z.infer<typeof AuthOperationFilterSchema>;
 export {};
-//# sourceMappingURL=operation-filter.d.ts.map

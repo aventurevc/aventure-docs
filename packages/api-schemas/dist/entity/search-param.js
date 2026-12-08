@@ -23,4 +23,3 @@ export const EntitySearchParamSchema = PageParamSchema.extend({
     /** Allow generated monogram logos in results. */
     permitMonogram: z.boolean().optional(),
 });
-//# sourceMappingURL=search-param.js.map

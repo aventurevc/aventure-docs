@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Finished entity-text research analysis and section-free paragraph plan.
  *
  * @openapiSchema EntityWriterBrief
- * @endpoint POST /v1/research/runs
- * @usedBySchema HarnessTaskInputBindingSchema
  * @contractShape entity.writer-brief
  * @contractRole canonical
  */
@@ -100,4 +98,3 @@ export declare const EntityWriterBriefSchema: z.ZodObject<{
 export interface EntityWriterBriefSchemaInput extends z.input<typeof EntityWriterBriefSchema> {
 }
 export type EntityWriterBrief = z.infer<typeof EntityWriterBriefSchema>;
-//# sourceMappingURL=writer-brief.d.ts.map

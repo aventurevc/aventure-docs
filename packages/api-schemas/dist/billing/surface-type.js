@@ -14,10 +14,7 @@ const BillingSurfaceTypeSchemaKnownMembers = z.enum([
  * Product surface where a sellable billing plan variant is displayed.
  *
  * @openapiSchema BillingSurfaceType
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogPlanSchema
  * @contractShape billing.surface-type
  * @contractRole canonical
  */
 export const BillingSurfaceTypeSchema = Object.assign(z.union([BillingSurfaceTypeSchemaKnownMembers, z.string()]), { enum: BillingSurfaceTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=surface-type.js.map

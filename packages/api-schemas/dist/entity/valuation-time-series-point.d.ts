@@ -39,12 +39,9 @@ export interface EntityValuationTimeSeriesPointSchemaInput extends z.input<typeo
  * A single valuation datapoint. `valuationPostMoney` is the canonical charted value; filled when directly recorded or safely derivable from pre-money + amount raised (same currency only). `derivation` explains whether the value was stored or inferred. Only `researchDetail` points have a `detailId` and can be changed here; `fundraiseRound` points are changed through fundraise-round commands.
  *
  * @openapiSchema EntityValuationTimeSeriesPoint
- * @endpoint GET /v1/entities/{entityId}/valuations
- * @usedBySchema PageEntityValuationTimeSeriesPointSchema
  * @contractShape entity.valuation-time-series-point
  * @contractRole canonical
  */
 export declare const EntityValuationTimeSeriesPointSchema: z.ZodType<EntityValuationTimeSeriesPointDefinition, EntityValuationTimeSeriesPointSchemaInput>;
 export type EntityValuationTimeSeriesPoint = z.infer<typeof EntityValuationTimeSeriesPointSchema>;
 export {};
-//# sourceMappingURL=valuation-time-series-point.d.ts.map

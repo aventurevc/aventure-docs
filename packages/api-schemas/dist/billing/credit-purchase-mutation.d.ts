@@ -28,11 +28,9 @@ export interface BillingCreditPurchaseMutationSchemaInput extends z.input<typeof
  * Buy USD prepaid credit with exactly one amount selector; no default amount is charged.
  *
  * @openapiSchema BillingCreditPurchaseMutation
- * @endpoint POST /v1/billing/credit-purchases
  * @contractShape billing.credit-purchase-mutation
  * @contractRole canonical
  */
 export declare const BillingCreditPurchaseMutationSchema: z.ZodType<BillingCreditPurchaseMutationDefinition, BillingCreditPurchaseMutationSchemaInput>;
 export type BillingCreditPurchaseMutation = z.infer<typeof BillingCreditPurchaseMutationSchema>;
 export {};
-//# sourceMappingURL=credit-purchase-mutation.d.ts.map

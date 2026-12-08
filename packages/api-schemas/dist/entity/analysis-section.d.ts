@@ -58,14 +58,9 @@ export interface EntityAnalysisSectionSchemaInput extends z.input<typeof EntityA
  * One unverified analysis section; replace it by its snippet type key.
  *
  * @openapiSchema EntityAnalysisSection
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisDraftSchema
  * @contractShape entity.analysis-section
  * @contractRole canonical
  */
 export declare const EntityAnalysisSectionSchema: z.ZodType<EntityAnalysisSectionDefinition, EntityAnalysisSectionSchemaInput>;
 export type EntityAnalysisSection = z.infer<typeof EntityAnalysisSectionSchema>;
 export {};
-//# sourceMappingURL=analysis-section.d.ts.map

@@ -14,10 +14,7 @@ const PersonInvestorParticipationSchemaDefinition = z.object({
  * Person investor with round participation labels and count
  *
  * @openapiSchema PersonInvestorParticipation
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @usedBySchema PagePersonInvestorParticipationSchema
  * @contractShape person.investor-participation
  * @contractRole canonical
  */
 export const PersonInvestorParticipationSchema = PersonInvestorParticipationSchemaDefinition;
-//# sourceMappingURL=investor-participation.js.map

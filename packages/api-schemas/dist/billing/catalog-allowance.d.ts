@@ -26,12 +26,9 @@ export interface BillingCatalogAllowanceSchemaInput extends z.input<typeof Billi
  * A tier's monthly cap for one allowance.
  *
  * @openapiSchema BillingCatalogAllowance
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogTierSchema
  * @contractShape billing.catalog-allowance
  * @contractRole canonical
  */
 export declare const BillingCatalogAllowanceSchema: z.ZodType<BillingCatalogAllowanceDefinition, BillingCatalogAllowanceSchemaInput>;
 export type BillingCatalogAllowance = z.infer<typeof BillingCatalogAllowanceSchema>;
 export {};
-//# sourceMappingURL=catalog-allowance.d.ts.map

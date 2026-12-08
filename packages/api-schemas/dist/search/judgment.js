@@ -15,16 +15,7 @@ const SearchJudgmentSchemaDefinition = z.object({
  * An entity that answers a competitor, market, or provider question, with the judged probability that it does.
  *
  * @openapiSchema SearchJudgment
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema NaturalSearchResultSchema
  * @contractShape search.judgment
  * @contractRole canonical
  */
 export const SearchJudgmentSchema = SearchJudgmentSchemaDefinition;
-//# sourceMappingURL=judgment.js.map

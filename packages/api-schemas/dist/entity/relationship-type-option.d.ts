@@ -23,11 +23,9 @@ export interface EntityRelationshipTypeOptionSchemaInput extends z.input<typeof 
  * Published relationship catalog row. Directional values use sourceRole and targetRole to name sourceEntityId and targetEntityId.
  *
  * @openapiSchema EntityRelationshipTypeOption
- * @endpoint GET /v1/entities/relationships/types
  * @contractShape entity.relationship-type-option
  * @contractRole canonical
  */
 export declare const EntityRelationshipTypeOptionSchema: z.ZodType<EntityRelationshipTypeOptionDefinition, EntityRelationshipTypeOptionSchemaInput>;
 export type EntityRelationshipTypeOption = z.infer<typeof EntityRelationshipTypeOptionSchema>;
 export {};
-//# sourceMappingURL=relationship-type-option.d.ts.map

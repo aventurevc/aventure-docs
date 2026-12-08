@@ -29,4 +29,3 @@ export declare const EntityInvestorActivityParamSchema: z.ZodObject<{
     size: z.ZodOptional<z.ZodInt>;
 }, z.core.$strip>;
 export type EntityInvestorActivityParam = z.infer<typeof EntityInvestorActivityParamSchema>;
-//# sourceMappingURL=investor-activity-param.d.ts.map

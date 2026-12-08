@@ -14,11 +14,9 @@ export interface NewsFeedbackAcknowledgementSchemaInput extends z.input<typeof N
  * Feedback acknowledgment for news articles - non-mutating response
  *
  * @openapiSchema NewsFeedbackAcknowledgement
- * @endpoint POST /v1/news/feedback
  * @contractShape news.feedback-acknowledgement
  * @contractRole canonical
  */
 export declare const NewsFeedbackAcknowledgementSchema: z.ZodType<NewsFeedbackAcknowledgementDefinition, NewsFeedbackAcknowledgementSchemaInput>;
 export type NewsFeedbackAcknowledgement = z.infer<typeof NewsFeedbackAcknowledgementSchema>;
 export {};
-//# sourceMappingURL=feedback-acknowledgement.d.ts.map

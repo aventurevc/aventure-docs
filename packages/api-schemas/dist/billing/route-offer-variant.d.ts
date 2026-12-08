@@ -48,12 +48,9 @@ export interface BillingRouteOfferVariantSchemaInput extends z.input<typeof Bill
  * Named pricing experiment variant bound to a marketing route.
  *
  * @openapiSchema BillingRouteOfferVariant
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingRouteOfferSchema
  * @contractShape billing.route-offer-variant
  * @contractRole canonical
  */
 export declare const BillingRouteOfferVariantSchema: z.ZodType<BillingRouteOfferVariantDefinition, BillingRouteOfferVariantSchemaInput>;
 export type BillingRouteOfferVariant = z.infer<typeof BillingRouteOfferVariantSchema>;
 export {};
-//# sourceMappingURL=route-offer-variant.d.ts.map

@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * Current state of automatic prepaid credit purchases.
  *
  * @openapiSchema BillingAutoTopUpStatus
- * @endpoint GET /v1/billing/subscription
- * @endpoint PATCH /v1/billing/additional-usage
- * @usedBySchema BillingAdditionalUsageSchema
  * @contractShape billing.auto-top-up-status
  * @contractRole canonical
  */
@@ -20,4 +17,3 @@ export declare const BillingAutoTopUpStatusSchema: z.ZodEnum<{
     UNAVAILABLE: "UNAVAILABLE";
 }>;
 export type BillingAutoTopUpStatus = z.infer<typeof BillingAutoTopUpStatusSchema>;
-//# sourceMappingURL=auto-top-up-status.d.ts.map

@@ -40,16 +40,7 @@ const FederatedSearchSchemaDefinition = z.object({
  * Combined entity, person, and news search results, each from that record type's own search, with the search method used for each.
  *
  * @openapiSchema FederatedSearch
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema LinkSearchSchema
- * @usedBySchema SharedSearchSchema
  * @contractShape federated.search
  * @contractRole canonical
  */
 export const FederatedSearchSchema = FederatedSearchSchemaDefinition;
-//# sourceMappingURL=search.js.map

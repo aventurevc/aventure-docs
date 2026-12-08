@@ -12,11 +12,7 @@ const NewsAnalysisSourceReferenceSchemaDefinition = z.object({
  * A source supporting the analysis: its URL and a verbatim quote from it.
  *
  * @openapiSchema NewsAnalysisSourceReference
- * @endpoint GET /v1/news/lookup
- * @endpoint GET /v1/news/{newsId}
- * @usedBySchema NewsAnalysisSectionSchema
  * @contractShape news.analysis-source-reference
  * @contractRole canonical
  */
 export const NewsAnalysisSourceReferenceSchema = NewsAnalysisSourceReferenceSchemaDefinition;
-//# sourceMappingURL=analysis-source-reference.js.map

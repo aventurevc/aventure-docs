@@ -50,8 +50,6 @@ const PageBlogPostSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageBlogPost
- * @endpoint GET /v1/entities/{entityId}/blog-posts
- * @endpoint GET /v1/people/{personId}/blog-posts
  * @contractShape pagination.page-blog-post
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -72,7 +70,6 @@ const PageClassificationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageClassification
- * @endpoint GET /v1/entities/classifications/tags
  * @contractShape pagination.page-classification
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -93,7 +90,6 @@ const PageEmployeeCountSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEmployeeCount
- * @endpoint GET /v1/entities/{entityId}/employee-counts
  * @contractShape pagination.page-employee-count
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -114,7 +110,6 @@ const PageEntitySchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntity
- * @endpoint GET /v1/news/{newsId}/related-entities
  * @contractShape pagination.page-entity
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -135,7 +130,6 @@ const PageEntityAcquisitionSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityAcquisition
- * @endpoint GET /v1/entities/{entityId}/acquisitions
  * @contractShape pagination.page-entity-acquisition
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -156,8 +150,6 @@ const PageEntityDetailSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityDetail
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/search
  * @contractShape pagination.page-entity-detail
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -178,7 +170,6 @@ const PageEntityFundraiseInvestorJoinSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityFundraiseInvestorJoin
- * @endpoint GET /v1/entities/{entityId}/fundraise-investor-joins
  * @contractShape pagination.page-entity-fundraise-investor-join
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -199,8 +190,6 @@ const PageEntityFundraiseTransactionSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityFundraiseTransaction
- * @endpoint GET /v1/entities/{entityId}/fundraise-rounds
- * @endpoint GET /v1/entities/{entityId}/investments
  * @contractShape pagination.page-entity-fundraise-transaction
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -221,7 +210,6 @@ const PageEntityInvestorParticipationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityInvestorParticipation
- * @endpoint GET /v1/entities/{entityId}/investors
  * @contractShape pagination.page-entity-investor-participation
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -242,8 +230,6 @@ const PageEntityListSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityList
- * @endpoint GET /v1/entities/search/jobs/{jobId}
- * @endpoint POST /v1/entities/search
  * @contractShape pagination.page-entity-list
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -264,8 +250,6 @@ const PageEntityPersonAssociationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityPersonAssociation
- * @endpoint GET /v1/entities/{entityId}/people
- * @endpoint GET /v1/people/{personId}/entities
  * @contractShape pagination.page-entity-person-association
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -286,7 +270,6 @@ const PageEntityRelationshipSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityRelationship
- * @endpoint GET /v1/entities/{entityId}/relationships
  * @contractShape pagination.page-entity-relationship
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -307,7 +290,6 @@ const PageEntityResearchDetailSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityResearchDetail
- * @endpoint GET /v1/entities/{entityId}/research-details
  * @contractShape pagination.page-entity-research-detail
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -328,7 +310,6 @@ const PageEntityResearchSnippetSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityResearchSnippet
- * @endpoint GET /v1/entities/{entityId}/research-snippets
  * @contractShape pagination.page-entity-research-snippet
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -349,7 +330,6 @@ const PageEntitySimilarityResultSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntitySimilarityResult
- * @endpoint GET /v1/entities/{entityId}/similar
  * @contractShape pagination.page-entity-similarity-result
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -370,7 +350,6 @@ const PageEntitySimilaritySummarySchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntitySimilaritySummary
- * @endpoint GET /v1/entities/{entityId}/similar/summary
  * @contractShape pagination.page-entity-similarity-summary
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -391,7 +370,6 @@ const PageEntityTextSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityText
- * @endpoint GET /v1/entities/{entityId}/texts
  * @contractShape pagination.page-entity-text
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -412,8 +390,6 @@ const PageEntityUrlLinkSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityUrlLink
- * @endpoint GET /v1/entities/{entityId}/urls
- * @endpoint GET /v1/people/{personId}/urls
  * @contractShape pagination.page-entity-url-link
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -434,7 +410,6 @@ const PageEntityValuationTimeSeriesPointSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageEntityValuationTimeSeriesPoint
- * @endpoint GET /v1/entities/{entityId}/valuations
  * @contractShape pagination.page-entity-valuation-time-series-point
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -455,8 +430,6 @@ const PageGithubRepoSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageGithubRepo
- * @endpoint GET /v1/entities/{entityId}/repositories
- * @endpoint GET /v1/people/{personId}/repositories
  * @contractShape pagination.page-github-repo
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -477,7 +450,6 @@ const PageHarnessRunSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageHarnessRun
- * @endpoint GET /v1/research/runs
  * @contractShape pagination.page-harness-run
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -498,25 +470,6 @@ const PageInvestorPortfolioRecipientSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageInvestorPortfolioRecipient
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investor-activity
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investor-activity
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema InvestorPortfolioSchema
  * @contractShape pagination.page-investor-portfolio-recipient
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -537,25 +490,6 @@ const PageInvestorPortfolioSectorSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageInvestorPortfolioSector
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investor-activity
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investor-activity
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema InvestorPortfolioSchema
  * @contractShape pagination.page-investor-portfolio-sector
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -576,8 +510,6 @@ const PageNewsSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageNews
- * @endpoint GET /v1/news
- * @endpoint GET /v1/entities/{entityId}/trending-news
  * @contractShape pagination.page-news
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -598,7 +530,6 @@ const PagePersonSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PagePerson
- * @endpoint POST /v1/people/search
  * @contractShape pagination.page-person
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -619,7 +550,6 @@ const PagePersonDetailSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PagePersonDetail
- * @endpoint POST /v1/people/lookup-batch
  * @contractShape pagination.page-person-detail
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -640,7 +570,6 @@ const PagePersonInvestmentSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PagePersonInvestment
- * @endpoint GET /v1/people/{personId}/investments
  * @contractShape pagination.page-person-investment
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -661,7 +590,6 @@ const PagePersonInvestorParticipationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PagePersonInvestorParticipation
- * @endpoint GET /v1/entities/{entityId}/investors/people
  * @contractShape pagination.page-person-investor-participation
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -682,7 +610,6 @@ const PagePersonSimilarityResultSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PagePersonSimilarityResult
- * @endpoint GET /v1/people/{personId}/similar
  * @contractShape pagination.page-person-similarity-result
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -703,8 +630,6 @@ const PagePublicationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PagePublication
- * @endpoint GET /v1/content
- * @endpoint POST /v1/content/search
  * @contractShape pagination.page-publication
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -719,14 +644,6 @@ const PageResultEntityListSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageResultEntityList
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema NaturalSearchResultSchema
  * @contractShape pagination.page-result-entity-list
  * @contractRole canonical
  */
@@ -740,13 +657,6 @@ const PageResultNewsSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageResultNews
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema FederatedSearchSchema
  * @contractShape pagination.page-result-news
  * @contractRole canonical
  */
@@ -760,14 +670,6 @@ const PageResultPersonSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageResultPerson
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonNaturalSearchResultSchema
  * @contractShape pagination.page-result-person
  * @contractRole canonical
  */
@@ -787,11 +689,8 @@ const PageUniqueIdSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PageUniqueId
- * @endpoint GET /v1/entities/{entityId}/unique-ids
- * @endpoint GET /v1/people/{personId}/unique-ids
  * @contractShape pagination.page-unique-id
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
  */
 export const PageUniqueIdSchema = PageUniqueIdSchemaDefinition;
-//# sourceMappingURL=schemas.js.map

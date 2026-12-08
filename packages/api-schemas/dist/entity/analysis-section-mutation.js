@@ -25,9 +25,7 @@ const EntityAnalysisSectionMutationSchemaDefinition = z.object({
  * Replace a private analysis section with paragraphs or a finished writer brief.
  *
  * @openapiSchema EntityAnalysisSectionMutation
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
  * @contractShape entity.analysis-section-mutation
  * @contractRole canonical
  */
 export const EntityAnalysisSectionMutationSchema = EntityAnalysisSectionMutationSchemaDefinition;
-//# sourceMappingURL=analysis-section-mutation.js.map

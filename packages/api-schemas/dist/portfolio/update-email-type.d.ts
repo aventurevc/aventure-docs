@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Category of email sent for a portfolio update campaign.
  *
  * @openapiSchema PortfolioUpdateEmailType
- * @endpoint GET /v1/portfolio-updates/{updateId}/emails
- * @usedBySchema PortfolioUpdateEmailDeliverySchema
  * @contractShape portfolio.update-email-type
  * @contractRole canonical
  */
@@ -26,4 +24,3 @@ export declare const PortfolioUpdateEmailTypeSchema: z.ZodUnion<readonly [z.ZodE
     };
 };
 export type PortfolioUpdateEmailType = z.infer<typeof PortfolioUpdateEmailTypeSchema>;
-//# sourceMappingURL=update-email-type.d.ts.map

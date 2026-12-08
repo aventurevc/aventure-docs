@@ -319,13 +319,9 @@ export interface EntityAcquisitionSchemaInput extends z.input<typeof EntityAcqui
  * Canonical acquisition event: scoped entity is acquired, acquirerEntity is buyer.
  *
  * @openapiSchema EntityAcquisition
- * @endpoint GET /v1/entities/{entityId}/acquisitions
- * @endpoint GET /v1/entities/{entityId}/acquisitions/{relationshipId}
- * @usedBySchema PageEntityAcquisitionSchema
  * @contractShape entity.acquisition
  * @contractRole canonical
  */
 export declare const EntityAcquisitionSchema: z.ZodType<EntityAcquisitionDefinition, EntityAcquisitionSchemaInput>;
 export type EntityAcquisition = z.infer<typeof EntityAcquisitionSchema>;
 export {};
-//# sourceMappingURL=acquisition.d.ts.map

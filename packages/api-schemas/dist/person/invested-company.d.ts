@@ -89,28 +89,9 @@ export interface PersonInvestedCompanySchemaInput extends z.input<typeof PersonI
  * Company metadata associated with a person investment
  *
  * @openapiSchema PersonInvestedCompany
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investments
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonInvestmentSchema
  * @contractShape person.invested-company
  * @contractRole canonical
  */
 export declare const PersonInvestedCompanySchema: z.ZodType<PersonInvestedCompanyDefinition, PersonInvestedCompanySchemaInput>;
 export type PersonInvestedCompany = z.infer<typeof PersonInvestedCompanySchema>;
 export {};
-//# sourceMappingURL=invested-company.d.ts.map

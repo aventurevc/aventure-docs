@@ -31,11 +31,7 @@ const EntityTextSchemaDefinition = z.object({
  * A text record, such as a description, of an entity or person.
  *
  * @openapiSchema EntityText
- * @endpoint GET /v1/entities/{entityId}/texts
- * @endpoint GET /v1/entities/{entityId}/texts/{textId}
- * @usedBySchema PageEntityTextSchema
  * @contractShape entity.text
  * @contractRole canonical
  */
 export const EntityTextSchema = EntityTextSchemaDefinition;
-//# sourceMappingURL=text.js.map

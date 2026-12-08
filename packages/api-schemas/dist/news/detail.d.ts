@@ -138,12 +138,9 @@ export interface NewsDetailSchemaInput extends z.input<typeof NewsDetailSchemaDe
  * A news article with all of its detail fields.
  *
  * @openapiSchema NewsDetail
- * @endpoint GET /v1/news/lookup
- * @endpoint GET /v1/news/{newsId}
  * @contractShape news.detail
  * @contractRole canonical
  */
 export declare const NewsDetailSchema: z.ZodType<NewsDetailDefinition, NewsDetailSchemaInput>;
 export type NewsDetail = z.infer<typeof NewsDetailSchema>;
 export {};
-//# sourceMappingURL=detail.d.ts.map

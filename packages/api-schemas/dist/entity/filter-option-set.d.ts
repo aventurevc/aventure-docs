@@ -202,12 +202,9 @@ export interface EntityFilterOptionSetSchemaInput extends z.input<typeof EntityF
  * Available filter options for list endpoints
  *
  * @openapiSchema EntityFilterOptionSet
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
  * @contractShape entity.filter-option-set
  * @contractRole canonical
  */
 export declare const EntityFilterOptionSetSchema: z.ZodType<EntityFilterOptionSetDefinition, EntityFilterOptionSetSchemaInput>;
 export type EntityFilterOptionSet = z.infer<typeof EntityFilterOptionSetSchema>;
 export {};
-//# sourceMappingURL=filter-option-set.d.ts.map

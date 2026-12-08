@@ -20,10 +20,7 @@ const SharedDirectorySchemaDefinition = z.object({
  * A saved public directory view and its page copy.
  *
  * @openapiSchema SharedDirectory
- * @endpoint GET /v1/directory/shared/slug/{slug}
- * @endpoint POST /v1/directory/shared
  * @contractShape shared.directory
  * @contractRole canonical
  */
 export const SharedDirectorySchema = SharedDirectorySchemaDefinition;
-//# sourceMappingURL=directory.js.map

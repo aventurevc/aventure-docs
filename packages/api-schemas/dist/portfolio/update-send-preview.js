@@ -12,9 +12,7 @@ const PortfolioUpdateSendPreviewSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateSendPreview
- * @endpoint GET /v1/portfolio-updates/{updateId}/preview
  * @contractShape portfolio.update-send-preview
  * @contractRole canonical
  */
 export const PortfolioUpdateSendPreviewSchema = PortfolioUpdateSendPreviewSchemaDefinition;
-//# sourceMappingURL=update-send-preview.js.map

@@ -5,11 +5,7 @@ const LookupSourceReadPhaseSchemaKnownMembers = z.enum(["READING", "MATCHING"]);
  * Observed source-reading activity; unknown future phases retain their supplied copy.
  *
  * @openapiSchema LookupSourceReadPhase
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema LookupSourceReadSchema
  * @contractShape lookup.source-read-phase
  * @contractRole canonical
  */
 export const LookupSourceReadPhaseSchema = Object.assign(z.union([LookupSourceReadPhaseSchemaKnownMembers, z.string()]), { enum: LookupSourceReadPhaseSchemaKnownMembers.enum });
-//# sourceMappingURL=source-read-phase.js.map

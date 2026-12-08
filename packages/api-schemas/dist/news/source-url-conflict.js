@@ -16,9 +16,7 @@ const NewsSourceUrlConflictSchemaDefinition = z.object({
  *
  * @openapiSchema NewsSourceUrlConflict
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape news.source-url-conflict
  * @contractRole canonical
  */
 export const NewsSourceUrlConflictSchema = NewsSourceUrlConflictSchemaDefinition;
-//# sourceMappingURL=source-url-conflict.js.map

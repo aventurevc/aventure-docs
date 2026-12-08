@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Resolution of a request to a catalog task or an operation, clarification between candidates, or an abstention.
  *
  * @openapiSchema HelpResolution
- * @endpoint POST /v1/help
- * @usedBySchema AgentHelpSchema
  * @contractShape help.resolution
  * @contractRole canonical
  */
@@ -117,4 +115,3 @@ export declare const HelpResolutionSchema: z.ZodObject<{
 export interface HelpResolutionSchemaInput extends z.input<typeof HelpResolutionSchema> {
 }
 export type HelpResolution = z.infer<typeof HelpResolutionSchema>;
-//# sourceMappingURL=resolution.d.ts.map

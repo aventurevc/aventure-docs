@@ -2925,12 +2925,9 @@ export interface PersonInvestorParticipationSchemaInput extends z.input<typeof P
  * Person investor with round participation labels and count
  *
  * @openapiSchema PersonInvestorParticipation
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @usedBySchema PagePersonInvestorParticipationSchema
  * @contractShape person.investor-participation
  * @contractRole canonical
  */
 export declare const PersonInvestorParticipationSchema: z.ZodType<PersonInvestorParticipationDefinition, PersonInvestorParticipationSchemaInput>;
 export type PersonInvestorParticipation = z.infer<typeof PersonInvestorParticipationSchema>;
 export {};
-//# sourceMappingURL=investor-participation.d.ts.map

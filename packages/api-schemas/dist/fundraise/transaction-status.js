@@ -14,11 +14,7 @@ const FundraiseTransactionStatusSchemaKnownMembers = z.enum([
  * Fundraise transaction status label
  *
  * @openapiSchema FundraiseTransactionStatus
- * @endpoint GET /v1/entities/{entityId}/acquisitions
- * @endpoint GET /v1/entities/{entityId}/acquisitions/{relationshipId}
- * @usedBySchema EntityAcquisitionSchema
  * @contractShape fundraise.transaction-status
  * @contractRole canonical
  */
 export const FundraiseTransactionStatusSchema = Object.assign(z.union([FundraiseTransactionStatusSchemaKnownMembers, z.string()]), { enum: FundraiseTransactionStatusSchemaKnownMembers.enum });
-//# sourceMappingURL=transaction-status.js.map

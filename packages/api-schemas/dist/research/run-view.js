@@ -4,9 +4,7 @@ import { z } from "zod/v4";
  * Shape of a research run listing: FULL pages full run rows; SUMMARY returns compact rows for polling
  *
  * @openapiSchema ResearchRunView
- * @endpoint GET /v1/research/runs
  * @contractShape research.run-view
  * @contractRole canonical
  */
 export const ResearchRunViewSchema = z.enum(["FULL", "SUMMARY"]);
-//# sourceMappingURL=run-view.js.map

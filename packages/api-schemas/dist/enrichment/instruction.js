@@ -11,10 +11,7 @@ const EnrichmentInstructionSchemaDefinition = z.object({
  * Instructions appended to the shared userPrompt for exactly one selected record
  *
  * @openapiSchema EnrichmentInstruction
- * @endpoint POST /v1/enrichments
- * @usedBySchema EnrichmentBatchSchema
  * @contractShape enrichment.instruction
  * @contractRole canonical
  */
 export const EnrichmentInstructionSchema = EnrichmentInstructionSchemaDefinition;
-//# sourceMappingURL=instruction.js.map

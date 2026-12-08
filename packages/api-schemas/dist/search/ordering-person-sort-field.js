@@ -12,16 +12,7 @@ const SearchOrderingPersonSortFieldSchemaDefinition = z.object({
  * Ordering applied to a search result page: an optional relevance rank that precedes the sortable-column terms.
  *
  * @openapiSchema SearchOrderingPersonSortField
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonSearchInterpretationSchema
  * @contractShape search.ordering-person-sort-field
  * @contractRole canonical
  */
 export const SearchOrderingPersonSortFieldSchema = SearchOrderingPersonSortFieldSchemaDefinition;
-//# sourceMappingURL=ordering-person-sort-field.js.map

@@ -11,14 +11,7 @@ const BillingTierTypeSchemaKnownMembers = z.enum([
  * Subscription tier that sets an account's monthly caps and included features.
  *
  * @openapiSchema BillingTierType
- * @endpoint GET /v1/billing/plans
- * @endpoint GET /v1/billing/subscription
- * @usedBySchema BillingCatalogPlanSchema
- * @usedBySchema BillingCatalogTierSchema
- * @usedBySchema BillingOnboardingTrialCatalogSchema
- * @usedBySchema BillingSubscriptionSchema
  * @contractShape billing.tier-type
  * @contractRole canonical
  */
 export const BillingTierTypeSchema = Object.assign(z.union([BillingTierTypeSchemaKnownMembers, z.string()]), { enum: BillingTierTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=tier-type.js.map

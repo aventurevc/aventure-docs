@@ -17,9 +17,7 @@ const DirectoryExportSchemaDefinition = z.object({
  * A metered directory page with ordered headers and text cells; absent values are empty strings.
  *
  * @openapiSchema DirectoryExport
- * @endpoint POST /v1/directory/exports
  * @contractShape directory.export
  * @contractRole canonical
  */
 export const DirectoryExportSchema = DirectoryExportSchemaDefinition;
-//# sourceMappingURL=export.js.map

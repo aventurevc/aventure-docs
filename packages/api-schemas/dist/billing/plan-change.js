@@ -17,9 +17,7 @@ const BillingPlanChangeSchemaDefinition = z.object({
  * Plan change outcome: an immediate change applies now with a prorated invoice, a period-end change waits for the current period end.
  *
  * @openapiSchema BillingPlanChange
- * @endpoint POST /v1/billing/plan-changes
  * @contractShape billing.plan-change
  * @contractRole canonical
  */
 export const BillingPlanChangeSchema = BillingPlanChangeSchemaDefinition;
-//# sourceMappingURL=plan-change.js.map

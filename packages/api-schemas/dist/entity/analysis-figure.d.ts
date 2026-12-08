@@ -36,15 +36,9 @@ export interface EntityAnalysisFigureSchemaInput extends z.input<typeof EntityAn
  * One figure illustrating its section; every cell is a verbatim excerpt of a section quote.
  *
  * @openapiSchema EntityAnalysisFigure
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisSectionMutationSchema
- * @usedBySchema EntityAnalysisSectionSchema
  * @contractShape entity.analysis-figure
  * @contractRole canonical
  */
 export declare const EntityAnalysisFigureSchema: z.ZodType<EntityAnalysisFigureDefinition, EntityAnalysisFigureSchemaInput>;
 export type EntityAnalysisFigure = z.infer<typeof EntityAnalysisFigureSchema>;
 export {};
-//# sourceMappingURL=analysis-figure.d.ts.map

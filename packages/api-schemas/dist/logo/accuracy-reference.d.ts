@@ -10,14 +10,9 @@ export interface LogoAccuracyReferenceSchemaInput extends z.input<typeof LogoAcc
  * A reference mark from the target's own surface and its distance to the candidate
  *
  * @openapiSchema LogoAccuracyReference
- * @endpoint GET /v1/entities/{entityId}/logo
- * @endpoint GET /v1/news/{newsId}/thumbnail
- * @endpoint GET /v1/people/{personId}/photo
- * @usedBySchema LogoAccuracySchema
  * @contractShape logo.accuracy-reference
  * @contractRole canonical
  */
 export declare const LogoAccuracyReferenceSchema: z.ZodType<LogoAccuracyReferenceDefinition, LogoAccuracyReferenceSchemaInput>;
 export type LogoAccuracyReference = z.infer<typeof LogoAccuracyReferenceSchema>;
 export {};
-//# sourceMappingURL=accuracy-reference.d.ts.map

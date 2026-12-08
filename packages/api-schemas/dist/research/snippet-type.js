@@ -36,9 +36,7 @@ const ResearchSnippetTypeSchemaDefinition = z.object({
  * A research snippet type and the rules text written to it must meet.
  *
  * @openapiSchema ResearchSnippetType
- * @endpoint GET /v1/entities/research-snippets/types
  * @contractShape research.snippet-type
  * @contractRole canonical
  */
 export const ResearchSnippetTypeSchema = ResearchSnippetTypeSchemaDefinition;
-//# sourceMappingURL=snippet-type.js.map

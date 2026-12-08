@@ -17,9 +17,7 @@ const UniqueIdTypeAliasSchemaDefinition = z.object({
  * An identifier type with its label, accepted spellings, whether it applies to entities or people, and its format pattern.
  *
  * @openapiSchema UniqueIdTypeAlias
- * @endpoint GET /v1/unique-ids/types
  * @contractShape unique.id-type-alias
  * @contractRole canonical
  */
 export const UniqueIdTypeAliasSchema = UniqueIdTypeAliasSchemaDefinition;
-//# sourceMappingURL=id-type-alias.js.map

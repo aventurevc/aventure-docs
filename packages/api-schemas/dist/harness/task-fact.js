@@ -4,8 +4,6 @@ import { z } from "zod/v4";
  * One source-bound fact the requester asks the task run to research.
  *
  * @openapiSchema HarnessTaskFact
- * @endpoint POST /v1/research/runs
- * @usedBySchema HarnessTaskInputBindingSchema
  * @contractShape harness.task-fact
  * @contractRole canonical
  */
@@ -17,4 +15,3 @@ export const HarnessTaskFactSchema = z.object({
     /** The single fact to research; non-blank and bounded by the task-input text limit. */
     statement: z.string(),
 });
-//# sourceMappingURL=task-fact.js.map

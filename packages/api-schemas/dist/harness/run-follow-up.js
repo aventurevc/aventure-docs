@@ -5,8 +5,6 @@ import { HarnessRunFollowUpAdmissionSchema } from "./run-follow-up-admission.js"
  * Follow-up runs this run started, and whether all of them have been filed
  *
  * @openapiSchema HarnessRunFollowUp
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema HarnessRunDetailSchema
  * @contractShape harness.run-follow-up
  * @contractRole canonical
  */
@@ -18,4 +16,3 @@ export const HarnessRunFollowUpSchema = z.object({
     /** Ids of follow-up runs this run started directly; read each one's detail to find its own follow-ups */
     runId: z.array(z.uuid()),
 });
-//# sourceMappingURL=run-follow-up.js.map

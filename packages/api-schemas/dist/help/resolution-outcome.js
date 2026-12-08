@@ -4,8 +4,6 @@ import { z } from "zod/v4";
  * Outcome of a resolve request.
  *
  * @openapiSchema HelpResolutionOutcome
- * @endpoint POST /v1/help
- * @usedBySchema HelpResolutionSchema
  * @contractShape help.resolution-outcome
  * @contractRole canonical
  */
@@ -15,4 +13,3 @@ export const HelpResolutionOutcomeSchema = z.enum([
     "CLARIFY",
     "ABSTAIN",
 ]);
-//# sourceMappingURL=resolution-outcome.js.map

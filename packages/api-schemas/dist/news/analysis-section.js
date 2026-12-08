@@ -12,11 +12,7 @@ const NewsAnalysisSectionSchemaDefinition = z.object({
  * One accepted analysis step and its cited interpretation.
  *
  * @openapiSchema NewsAnalysisSection
- * @endpoint GET /v1/news/lookup
- * @endpoint GET /v1/news/{newsId}
- * @usedBySchema NewsAnalysisSchema
  * @contractShape news.analysis-section
  * @contractRole canonical
  */
 export const NewsAnalysisSectionSchema = NewsAnalysisSectionSchemaDefinition;
-//# sourceMappingURL=analysis-section.js.map

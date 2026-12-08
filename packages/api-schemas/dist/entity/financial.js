@@ -20,22 +20,7 @@ const EntityFinancialSchemaDefinition = z.object({
  * Stored financial facts for one exact year and period
  *
  * @openapiSchema EntityFinancial
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/research
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityResearchSchema
  * @contractShape entity.financial
  * @contractRole canonical
  */
 export const EntityFinancialSchema = EntityFinancialSchemaDefinition;
-//# sourceMappingURL=financial.js.map

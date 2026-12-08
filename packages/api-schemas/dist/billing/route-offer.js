@@ -12,10 +12,7 @@ const BillingRouteOfferSchemaDefinition = z.object({
  * Maps a page route to its marketed plan codes and optional experiment variants.
  *
  * @openapiSchema BillingRouteOffer
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.route-offer
  * @contractRole canonical
  */
 export const BillingRouteOfferSchema = BillingRouteOfferSchemaDefinition;
-//# sourceMappingURL=route-offer.js.map

@@ -1320,6 +1320,60 @@ declare const EntityListSchemaDefinition: z.ZodObject<{
             fundManagerFirm: "fundManagerFirm";
             productService: "productService";
         }>;
+        researchDetail: z.ZodOptional<z.ZodArray<z.ZodType<{
+            asOfDate?: string | null | undefined;
+            currentEligible?: boolean | null | undefined;
+            decimalValue?: string | null | undefined;
+            derivedRange?: {
+                asOfDate: string;
+                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                monthsFromNow: number;
+                targetDate: string;
+            } | null | undefined;
+            discreteValue?: number | null | undefined;
+            entityId: string;
+            id: number;
+            measurementBasis?: string | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            reportingScope?: string | null | undefined;
+            textValue?: string | null | undefined;
+            typeResearchDetail: string;
+            updatedAt?: string | null | undefined;
+            valueResearchDetail?: string | null | undefined;
+            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+        }, import("./research-detail.ts").EntityResearchDetailSchemaInput, z.core.$ZodTypeInternals<{
+            asOfDate?: string | null | undefined;
+            currentEligible?: boolean | null | undefined;
+            decimalValue?: string | null | undefined;
+            derivedRange?: {
+                asOfDate: string;
+                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                monthsFromNow: number;
+                targetDate: string;
+            } | null | undefined;
+            discreteValue?: number | null | undefined;
+            entityId: string;
+            id: number;
+            measurementBasis?: string | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            reportingScope?: string | null | undefined;
+            textValue?: string | null | undefined;
+            typeResearchDetail: string;
+            updatedAt?: string | null | undefined;
+            valueResearchDetail?: string | null | undefined;
+            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+        }, import("./research-detail.ts").EntityResearchDetailSchemaInput>>>>;
+        shortDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>>;
     research: z.ZodType<{
         acceleratorParticipation: {
@@ -1534,27 +1588,9 @@ export interface EntityListSchemaInput extends z.input<typeof EntityListSchemaDe
  * Entity row returned by list and batch-list reads. It includes core identity, additional data, research details, accelerator participation, funding rounds, and which profile pages exist (core.sitemap), but not the relationship, newsArticle, person, and research snippet sections that detail reads return. List rows show only current classifications; to see past ones, call the entity classifications endpoint with includeInactive=true. Addresses are a few current locations, not every office; use the entity addresses endpoint to list every office and association.
  *
  * @openapiSchema EntityList
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}/similar
- * @endpoint GET /v1/entities/search/jobs/{jobId}
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/lookup/mentions
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntitySimilarityResultSchema
- * @usedBySchema LookupJobMentionSchema
- * @usedBySchema NaturalSearchResultSchema
- * @usedBySchema PageEntityListSchema
- * @usedBySchema PageResultEntityListSchema
  * @contractShape entity.list
  * @contractRole canonical
  */
 export declare const EntityListSchema: z.ZodType<EntityListDefinition, EntityListSchemaInput>;
 export type EntityList = z.infer<typeof EntityListSchema>;
 export {};
-//# sourceMappingURL=list.d.ts.map

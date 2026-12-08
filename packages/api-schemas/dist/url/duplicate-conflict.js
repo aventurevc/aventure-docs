@@ -26,9 +26,7 @@ const UrlDuplicateConflictSchemaDefinition = z.object({
  *
  * @openapiSchema UrlDuplicateConflict
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape url.duplicate-conflict
  * @contractRole canonical
  */
 export const UrlDuplicateConflictSchema = UrlDuplicateConflictSchemaDefinition;
-//# sourceMappingURL=duplicate-conflict.js.map

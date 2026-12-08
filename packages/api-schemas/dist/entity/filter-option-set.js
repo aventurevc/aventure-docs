@@ -14,10 +14,7 @@ const EntityFilterOptionSetSchemaDefinition = z.object({
  * Available filter options for list endpoints
  *
  * @openapiSchema EntityFilterOptionSet
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
  * @contractShape entity.filter-option-set
  * @contractRole canonical
  */
 export const EntityFilterOptionSetSchema = EntityFilterOptionSetSchemaDefinition;
-//# sourceMappingURL=filter-option-set.js.map

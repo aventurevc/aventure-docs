@@ -7,9 +7,7 @@ const CursorSliceHarnessRunEventSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema CursorSliceHarnessRunEvent
- * @endpoint GET /v1/research/runs/{runId}/events
  * @contractShape cursor.slice-harness-run-event
  * @contractRole canonical
  */
 export const CursorSliceHarnessRunEventSchema = CursorSliceHarnessRunEventSchemaDefinition;
-//# sourceMappingURL=slice-harness-run-event.js.map

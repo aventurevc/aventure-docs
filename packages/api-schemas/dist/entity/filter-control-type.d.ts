@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Kind of control to draw for this filter
  *
  * @openapiSchema EntityFilterControlType
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterEntrySchema
  * @contractShape entity.filter-control-type
  * @contractRole canonical
  */
@@ -17,4 +13,3 @@ export declare const EntityFilterControlTypeSchema: z.ZodEnum<{
     range: "range";
 }>;
 export type EntityFilterControlType = z.infer<typeof EntityFilterControlTypeSchema>;
-//# sourceMappingURL=filter-control-type.d.ts.map

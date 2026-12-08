@@ -9,9 +9,7 @@ const AgentTaskPresetCatalogSchemaDefinition = z.object({
  * Research presets available to the caller.
  *
  * @openapiSchema AgentTaskPresetCatalog
- * @endpoint GET /v1/research/runs/presets
  * @contractShape agent.task-preset-catalog
  * @contractRole canonical
  */
 export const AgentTaskPresetCatalogSchema = AgentTaskPresetCatalogSchemaDefinition;
-//# sourceMappingURL=task-preset-catalog.js.map

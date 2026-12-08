@@ -61,4 +61,3 @@ export declare const OpenApiReadPostconditionSchema: z.ZodObject<{
     omittedIn: z.ZodLiteral<"public">;
 }, z.core.$strict>;
 export type OpenApiReadPostcondition = z.infer<typeof OpenApiReadPostconditionSchema>;
-//# sourceMappingURL=openapi-metadata.d.ts.map

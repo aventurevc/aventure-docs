@@ -19,4 +19,3 @@ export declare const EntitySimilarParamSchema: z.ZodObject<{
     typeRecord: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 export type EntitySimilarParam = z.infer<typeof EntitySimilarParamSchema>;
-//# sourceMappingURL=similar-param.d.ts.map

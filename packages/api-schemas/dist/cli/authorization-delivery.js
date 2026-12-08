@@ -5,8 +5,6 @@ import { CliAuthorizationEncryptionAlgorithmSchema } from "./authorization-encry
  * RSA-wrapped AES-256-GCM delivery of one API-key secret
  *
  * @openapiSchema CliAuthorizationDelivery
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/poll
- * @usedBySchema CliAuthorizationPollSchema
  * @contractShape cli.authorization-delivery
  * @contractRole canonical
  */
@@ -22,4 +20,3 @@ export const CliAuthorizationDeliverySchema = z.object({
     /** Base64-encoded RSA-OAEP-wrapped AES key */
     wrappedKey: z.string(),
 });
-//# sourceMappingURL=authorization-delivery.js.map

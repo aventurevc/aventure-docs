@@ -10,12 +10,9 @@ export interface PortfolioUpdateSendOutcomeSchemaInput extends z.input<typeof Po
 }
 /**
  * @openapiSchema PortfolioUpdateSendOutcome
- * @endpoint POST /v1/portfolio-updates/{updateId}/remind
- * @endpoint POST /v1/portfolio-updates/{updateId}/send
  * @contractShape portfolio.update-send-outcome
  * @contractRole canonical
  */
 export declare const PortfolioUpdateSendOutcomeSchema: z.ZodType<PortfolioUpdateSendOutcomeDefinition, PortfolioUpdateSendOutcomeSchemaInput>;
 export type PortfolioUpdateSendOutcome = z.infer<typeof PortfolioUpdateSendOutcomeSchema>;
 export {};
-//# sourceMappingURL=update-send-outcome.d.ts.map

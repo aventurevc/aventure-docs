@@ -28,9 +28,7 @@ const NewsSubscriptionDetailSchemaDefinition = z.object({
  * One of the caller's news subscriptions and its delivery state.
  *
  * @openapiSchema NewsSubscriptionDetail
- * @endpoint GET /v1/news/subscriptions
  * @contractShape news.subscription-detail
  * @contractRole canonical
  */
 export const NewsSubscriptionDetailSchema = NewsSubscriptionDetailSchemaDefinition;
-//# sourceMappingURL=subscription-detail.js.map

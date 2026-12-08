@@ -18,9 +18,7 @@ const BillingCheckoutSchemaDefinition = z.object({
  * Checkout Session destination or client secret and expiry without provider identifiers.
  *
  * @openapiSchema BillingCheckout
- * @endpoint POST /v1/billing/checkout-sessions
  * @contractShape billing.checkout
  * @contractRole canonical
  */
 export const BillingCheckoutSchema = BillingCheckoutSchemaDefinition;
-//# sourceMappingURL=checkout.js.map

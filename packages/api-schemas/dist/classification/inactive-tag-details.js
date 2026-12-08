@@ -17,9 +17,7 @@ const ClassificationInactiveTagDetailsSchemaDefinition = z.object({
  *
  * @openapiSchema ClassificationInactiveTagDetails
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape classification.inactive-tag-details
  * @contractRole canonical
  */
 export const ClassificationInactiveTagDetailsSchema = ClassificationInactiveTagDetailsSchemaDefinition;
-//# sourceMappingURL=inactive-tag-details.js.map

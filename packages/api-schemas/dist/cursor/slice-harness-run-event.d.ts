@@ -22,11 +22,9 @@ export interface CursorSliceHarnessRunEventSchemaInput extends z.input<typeof Cu
 }
 /**
  * @openapiSchema CursorSliceHarnessRunEvent
- * @endpoint GET /v1/research/runs/{runId}/events
  * @contractShape cursor.slice-harness-run-event
  * @contractRole canonical
  */
 export declare const CursorSliceHarnessRunEventSchema: z.ZodType<CursorSliceHarnessRunEventDefinition, CursorSliceHarnessRunEventSchemaInput>;
 export type CursorSliceHarnessRunEvent = z.infer<typeof CursorSliceHarnessRunEventSchema>;
 export {};
-//# sourceMappingURL=slice-harness-run-event.d.ts.map

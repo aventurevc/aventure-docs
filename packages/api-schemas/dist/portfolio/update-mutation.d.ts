@@ -22,11 +22,9 @@ export interface PortfolioUpdateMutationSchemaInput extends z.input<typeof Portf
 }
 /**
  * @openapiSchema PortfolioUpdateMutation
- * @endpoint PATCH /v1/portfolio-updates/{updateId}
  * @contractShape portfolio.update-mutation
  * @contractRole canonical
  */
 export declare const PortfolioUpdateMutationSchema: z.ZodType<PortfolioUpdateMutationDefinition, PortfolioUpdateMutationSchemaInput>;
 export type PortfolioUpdateMutation = z.infer<typeof PortfolioUpdateMutationSchema>;
 export {};
-//# sourceMappingURL=update-mutation.d.ts.map

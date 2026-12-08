@@ -22,11 +22,9 @@ export interface CursorSliceAddressLinkSchemaInput extends z.input<typeof Cursor
 }
 /**
  * @openapiSchema CursorSliceAddressLink
- * @endpoint GET /v1/addresses/{addressId}/links
  * @contractShape cursor.slice-address-link
  * @contractRole canonical
  */
 export declare const CursorSliceAddressLinkSchema: z.ZodType<CursorSliceAddressLinkDefinition, CursorSliceAddressLinkSchemaInput>;
 export type CursorSliceAddressLink = z.infer<typeof CursorSliceAddressLinkSchema>;
 export {};
-//# sourceMappingURL=slice-address-link.d.ts.map

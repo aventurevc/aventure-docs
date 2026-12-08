@@ -6,10 +6,6 @@ import { SearchDuplicateCandidateScoreSchema } from "../search/duplicate-candida
  * One existing record considered as the subject.
  *
  * @openapiSchema IdentificationCandidate
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema IdentificationSchema
  * @contractShape identification.candidate
  * @contractRole canonical
  */
@@ -39,4 +35,3 @@ export const IdentificationCandidateSchema = z.object({
     /** The record's current primary website URL as stored. Compare it to the subject's own url before trusting a same-name match; domainAgreement already does. */
     website: z.string().nullish(),
 });
-//# sourceMappingURL=candidate.js.map

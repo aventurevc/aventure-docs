@@ -7,8 +7,6 @@ import { HelpResolutionOutcomeSchema } from "./resolution-outcome.js";
  * Resolution of a request to a catalog task or an operation, clarification between candidates, or an abstention.
  *
  * @openapiSchema HelpResolution
- * @endpoint POST /v1/help
- * @usedBySchema AgentHelpSchema
  * @contractShape help.resolution
  * @contractRole canonical
  */
@@ -26,4 +24,3 @@ export const HelpResolutionSchema = z.object({
     /** The chosen task's plan for TASK_PLAN when the caller may read catalog task plans; absent otherwise. */
     taskPlan: HarnessTaskPlanSchema.nullish(),
 });
-//# sourceMappingURL=resolution.js.map

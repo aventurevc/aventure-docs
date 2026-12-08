@@ -41,12 +41,9 @@ export interface VaultTableEntrySchemaInput extends z.input<typeof VaultTableEnt
 }
 /**
  * @openapiSchema VaultTableEntry
- * @endpoint GET /v1/tables/{tableId}/entries
- * @endpoint PUT /v1/tables/{tableId}/entries
  * @contractShape vault.table-entry
  * @contractRole canonical
  */
 export declare const VaultTableEntrySchema: z.ZodType<VaultTableEntryDefinition, VaultTableEntrySchemaInput>;
 export type VaultTableEntry = z.infer<typeof VaultTableEntrySchema>;
 export {};
-//# sourceMappingURL=table-entry.d.ts.map

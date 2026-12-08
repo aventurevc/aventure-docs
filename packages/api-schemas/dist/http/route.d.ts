@@ -16,4 +16,3 @@ export declare function pathWithoutQuery(path: string): string;
  * a raw or percent-encoded `{name}` segment matches nothing, because it never filled the parameter.
  */
 export declare function routeTemplateMatches(template: string, path: string): boolean;
-//# sourceMappingURL=route.d.ts.map

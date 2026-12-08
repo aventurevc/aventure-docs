@@ -14,11 +14,7 @@ const SearchRelatedQuestionSchemaDefinition = z.object({
  * One "People also ask" question Google shows for the query
  *
  * @openapiSchema SearchRelatedQuestion
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.related-question
  * @contractRole canonical
  */
 export const SearchRelatedQuestionSchema = SearchRelatedQuestionSchemaDefinition;
-//# sourceMappingURL=related-question.js.map

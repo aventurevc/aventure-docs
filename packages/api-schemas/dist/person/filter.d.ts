@@ -3,25 +3,6 @@ import { z } from "zod/v4";
  * Filters for listing and searching people, used by the GET, POST, and batch people endpoints.
  *
  * @openapiSchema PersonFilter
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/directory/shared/slug/{slug}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/directory/exports
- * @endpoint POST /v1/directory/shared
- * @endpoint POST /v1/people/search
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema DirectoryExportMutationSchema
- * @usedBySchema PersonNaturalSearchSchema
- * @usedBySchema PersonSearchInterpretationSchema
- * @usedBySchema SearchInterpretationSchema
- * @usedBySchema SharedDirectoryMutationSchema
- * @usedBySchema SharedDirectorySchema
  * @contractShape person.filter
  * @contractRole canonical
  */
@@ -606,4 +587,3 @@ export declare const PersonFilterSchema: z.ZodObject<{
 export interface PersonFilterSchemaInput extends z.input<typeof PersonFilterSchema> {
 }
 export type PersonFilter = z.infer<typeof PersonFilterSchema>;
-//# sourceMappingURL=filter.d.ts.map

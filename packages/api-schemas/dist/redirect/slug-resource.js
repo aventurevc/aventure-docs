@@ -5,11 +5,7 @@ import { z } from "zod/v4";
  *
  * @openapiSchema SlugResource
  * @standardProblemResponse
- * @usedBySchema CurrentSlugOwnerSchema
- * @usedBySchema RedirectSlugPathSchema
- * @usedBySchema SlugLocationSchema
  * @contractShape redirect.slug-resource
  * @contractRole canonical
  */
 export const SlugResourceSchema = z.enum(["entity", "person", "news", "blog", "content"]);
-//# sourceMappingURL=slug-resource.js.map

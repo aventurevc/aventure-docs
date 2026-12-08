@@ -15,9 +15,7 @@ const EnrichmentSchemaDefinition = z.object({
  * One requested record's batch enrichment outcome: the filed run or the refusal
  *
  * @openapiSchema Enrichment
- * @endpoint POST /v1/enrichments
  * @contractShape enrichment.enrichment
  * @contractRole canonical
  */
 export const EnrichmentSchema = EnrichmentSchemaDefinition;
-//# sourceMappingURL=enrichment.js.map

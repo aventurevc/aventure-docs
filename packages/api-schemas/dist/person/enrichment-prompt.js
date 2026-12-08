@@ -8,9 +8,7 @@ const PersonEnrichmentPromptSchemaDefinition = z.object({
  * Optional steering prompt for one person enrichment run
  *
  * @openapiSchema PersonEnrichmentPrompt
- * @endpoint POST /v1/people/{personId}/enrichments
  * @contractShape person.enrichment-prompt
  * @contractRole canonical
  */
 export const PersonEnrichmentPromptSchema = PersonEnrichmentPromptSchemaDefinition;
-//# sourceMappingURL=enrichment-prompt.js.map

@@ -15,11 +15,9 @@ export interface AgentSuggestionListSchemaInput extends z.input<typeof AgentSugg
  * Prepared suggested-question buttons for the Agent tab. Empty when no recent public funding or news records qualify.
  *
  * @openapiSchema AgentSuggestionList
- * @endpoint GET /v1/agent/suggestions
  * @contractShape agent.suggestion-list
  * @contractRole canonical
  */
 export declare const AgentSuggestionListSchema: z.ZodType<AgentSuggestionListDefinition, AgentSuggestionListSchemaInput>;
 export type AgentSuggestionList = z.infer<typeof AgentSuggestionListSchema>;
 export {};
-//# sourceMappingURL=suggestion-list.d.ts.map

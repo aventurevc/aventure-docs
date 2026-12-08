@@ -17,9 +17,7 @@ const VaultTableEntryMutationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema VaultTableEntryMutation
- * @endpoint PUT /v1/tables/{tableId}/entries
  * @contractShape vault.table-entry-mutation
  * @contractRole canonical
  */
 export const VaultTableEntryMutationSchema = VaultTableEntryMutationSchemaDefinition;
-//# sourceMappingURL=table-entry-mutation.js.map

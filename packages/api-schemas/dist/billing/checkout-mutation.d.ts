@@ -34,11 +34,9 @@ export interface BillingCheckoutMutationSchemaInput extends z.input<typeof Billi
  * Caller-selected plan and Checkout presentation for server-owned Checkout creation.
  *
  * @openapiSchema BillingCheckoutMutation
- * @endpoint POST /v1/billing/checkout-sessions
  * @contractShape billing.checkout-mutation
  * @contractRole canonical
  */
 export declare const BillingCheckoutMutationSchema: z.ZodType<BillingCheckoutMutationDefinition, BillingCheckoutMutationSchemaInput>;
 export type BillingCheckoutMutation = z.infer<typeof BillingCheckoutMutationSchema>;
 export {};
-//# sourceMappingURL=checkout-mutation.d.ts.map

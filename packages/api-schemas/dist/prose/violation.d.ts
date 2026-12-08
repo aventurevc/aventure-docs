@@ -62,11 +62,9 @@ export interface ProseViolationSchemaInput extends z.input<typeof ProseViolation
  *
  * @openapiSchema ProseViolation
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape prose.violation
  * @contractRole canonical
  */
 export declare const ProseViolationSchema: z.ZodType<ProseViolationDefinition, ProseViolationSchemaInput>;
 export type ProseViolation = z.infer<typeof ProseViolationSchema>;
 export {};
-//# sourceMappingURL=violation.d.ts.map

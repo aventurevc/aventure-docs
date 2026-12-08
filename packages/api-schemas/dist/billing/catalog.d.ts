@@ -147,11 +147,9 @@ export interface BillingCatalogSchemaInput extends z.input<typeof BillingCatalog
  * Every self-serve subscription tier with its monthly allowance caps and free daily allowances, every plan Checkout sells, onboarding trial metadata, route-to-plan bindings, and the prices of eligible usage past those caps. The operator-granted Startups and Unlimited tiers are not sold through Checkout and are omitted.
  *
  * @openapiSchema BillingCatalog
- * @endpoint GET /v1/billing/plans
  * @contractShape billing.catalog
  * @contractRole canonical
  */
 export declare const BillingCatalogSchema: z.ZodType<BillingCatalogDefinition, BillingCatalogSchemaInput>;
 export type BillingCatalog = z.infer<typeof BillingCatalogSchema>;
 export {};
-//# sourceMappingURL=catalog.d.ts.map

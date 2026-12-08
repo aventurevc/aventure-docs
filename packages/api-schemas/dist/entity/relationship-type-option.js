@@ -29,9 +29,7 @@ const EntityRelationshipTypeOptionSchemaDefinition = z.object({
  * Published relationship catalog row. Directional values use sourceRole and targetRole to name sourceEntityId and targetEntityId.
  *
  * @openapiSchema EntityRelationshipTypeOption
- * @endpoint GET /v1/entities/relationships/types
  * @contractShape entity.relationship-type-option
  * @contractRole canonical
  */
 export const EntityRelationshipTypeOptionSchema = EntityRelationshipTypeOptionSchemaDefinition;
-//# sourceMappingURL=relationship-type-option.js.map

@@ -57,9 +57,7 @@ const EntityRevenueEstimateSchemaDefinition = z.object({
  * An entity's current annual revenue estimate: revenue model, pre-revenue probability, percentiles, drivers, and the evidence class, confidence, and per-family signals behind it.
  *
  * @openapiSchema EntityRevenueEstimate
- * @endpoint GET /v1/entities/{entityId}/revenue-estimate
  * @contractShape entity.revenue-estimate
  * @contractRole canonical
  */
 export const EntityRevenueEstimateSchema = EntityRevenueEstimateSchemaDefinition;
-//# sourceMappingURL=revenue-estimate.js.map

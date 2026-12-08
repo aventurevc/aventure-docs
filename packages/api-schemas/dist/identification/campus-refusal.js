@@ -11,9 +11,7 @@ const IdentificationCampusRefusalSchemaKnownMembers = z.enum([
  *
  * @openapiSchema IdentificationCampusRefusal
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape identification.campus-refusal
  * @contractRole canonical
  */
 export const IdentificationCampusRefusalSchema = Object.assign(z.union([IdentificationCampusRefusalSchemaKnownMembers, z.string()]), { enum: IdentificationCampusRefusalSchemaKnownMembers.enum });
-//# sourceMappingURL=campus-refusal.js.map

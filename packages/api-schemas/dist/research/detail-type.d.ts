@@ -52,11 +52,9 @@ export interface ResearchDetailTypeSchemaInput extends z.input<typeof ResearchDe
  * Research detail type published for API, CLI, and MCP help
  *
  * @openapiSchema ResearchDetailType
- * @endpoint GET /v1/entities/research-details/types
  * @contractShape research.detail-type
  * @contractRole canonical
  */
 export declare const ResearchDetailTypeSchema: z.ZodType<ResearchDetailTypeDefinition, ResearchDetailTypeSchemaInput>;
 export type ResearchDetailType = z.infer<typeof ResearchDetailTypeSchema>;
 export {};
-//# sourceMappingURL=detail-type.d.ts.map

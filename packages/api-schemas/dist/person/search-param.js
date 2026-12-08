@@ -21,4 +21,3 @@ export const PersonSearchParamSchema = PageParamSchema.extend({
     /** When false, monogram fallback logos are stripped from the response. Defaults to true. */
     permitMonogram: z.boolean().optional(),
 });
-//# sourceMappingURL=search-param.js.map

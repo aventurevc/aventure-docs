@@ -12,12 +12,7 @@ const ChartBucketSchemaDefinition = z.object({
  * Typed bucket for range histogram charts
  *
  * @openapiSchema ChartBucket
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterEntrySchema
  * @contractShape chart.bucket
  * @contractRole canonical
  */
 export const ChartBucketSchema = ChartBucketSchemaDefinition;
-//# sourceMappingURL=bucket.js.map

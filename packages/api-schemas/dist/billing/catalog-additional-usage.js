@@ -10,10 +10,7 @@ const BillingCatalogAdditionalUsageSchemaDefinition = z.object({
  * Price of one unit of usage past a paid tier's monthly cap.
  *
  * @openapiSchema BillingCatalogAdditionalUsage
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.catalog-additional-usage
  * @contractRole canonical
  */
 export const BillingCatalogAdditionalUsageSchema = BillingCatalogAdditionalUsageSchemaDefinition;
-//# sourceMappingURL=catalog-additional-usage.js.map

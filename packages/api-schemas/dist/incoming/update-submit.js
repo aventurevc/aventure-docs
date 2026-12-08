@@ -15,9 +15,7 @@ const IncomingUpdateSubmitSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema IncomingUpdateSubmit
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
  * @contractShape incoming.update-submit
  * @contractRole canonical
  */
 export const IncomingUpdateSubmitSchema = IncomingUpdateSubmitSchemaDefinition;
-//# sourceMappingURL=update-submit.js.map

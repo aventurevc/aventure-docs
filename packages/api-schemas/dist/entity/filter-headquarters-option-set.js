@@ -5,10 +5,6 @@ import { EntityFilterHeadquartersCountrySchema } from "./filter-headquarters-cou
  * Headquarters option hierarchy
  *
  * @openapiSchema EntityFilterHeadquartersOptionSet
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterUiMetaSchema
  * @contractShape entity.filter-headquarters-option-set
  * @contractRole canonical
  */
@@ -16,4 +12,3 @@ export const EntityFilterHeadquartersOptionSetSchema = z.object({
     /** Countries with their states and cities */
     country: z.array(EntityFilterHeadquartersCountrySchema),
 });
-//# sourceMappingURL=filter-headquarters-option-set.js.map

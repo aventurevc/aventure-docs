@@ -18,11 +18,7 @@ const HelpCitationSchemaDefinition = z.object({
  * A single corpus document the help answer is grounded in.
  *
  * @openapiSchema HelpCitation
- * @endpoint POST /v1/help
- * @usedBySchema AgentHelpSchema
- * @usedBySchema HelpResolutionSchema
  * @contractShape help.citation
  * @contractRole canonical
  */
 export const HelpCitationSchema = HelpCitationSchemaDefinition;
-//# sourceMappingURL=citation.js.map

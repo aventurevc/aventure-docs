@@ -11,13 +11,7 @@ const WriterPositioningElementSchemaKnownMembers = z.enum([
  * Research-selected category, buyer, approach, differentiation, or alternative.
  *
  * @openapiSchema WriterPositioningElement
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterParagraphSchema
- * @usedBySchema WriterParagraphSchema
- * @usedBySchema WriterPositioningSchema
  * @contractShape writer.positioning-element
  * @contractRole canonical
  */
 export const WriterPositioningElementSchema = Object.assign(z.union([WriterPositioningElementSchemaKnownMembers, z.string()]), { enum: WriterPositioningElementSchemaKnownMembers.enum });
-//# sourceMappingURL=positioning-element.js.map

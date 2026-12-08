@@ -13,13 +13,7 @@ const BillingAdditionalUsageTypeSchemaKnownMembers = z.enum([
  * One metered allowance an eligible account may fund past its included cap.
  *
  * @openapiSchema BillingAdditionalUsageType
- * @endpoint GET /v1/billing/plans
- * @endpoint GET /v1/billing/subscription
- * @endpoint PATCH /v1/billing/additional-usage
- * @usedBySchema BillingAdditionalUsageMeterSchema
- * @usedBySchema BillingCatalogAdditionalUsageSchema
  * @contractShape billing.additional-usage-type
  * @contractRole canonical
  */
 export const BillingAdditionalUsageTypeSchema = Object.assign(z.union([BillingAdditionalUsageTypeSchemaKnownMembers, z.string()]), { enum: BillingAdditionalUsageTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=additional-usage-type.js.map

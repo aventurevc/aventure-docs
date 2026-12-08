@@ -12,9 +12,7 @@ const NewsSubscriptionTestEventSchemaDefinition = z.object({
  * The receiver's answer to one signed sample entity.news.published event.
  *
  * @openapiSchema NewsSubscriptionTestEvent
- * @endpoint POST /v1/news/subscriptions/{subscriptionId}/test-events
  * @contractShape news.subscription-test-event
  * @contractRole canonical
  */
 export const NewsSubscriptionTestEventSchema = NewsSubscriptionTestEventSchemaDefinition;
-//# sourceMappingURL=subscription-test-event.js.map

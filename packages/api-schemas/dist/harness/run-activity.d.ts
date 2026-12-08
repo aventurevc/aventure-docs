@@ -30,11 +30,9 @@ export interface HarnessRunActivitySchemaInput extends z.input<typeof HarnessRun
  * One ordered reader-facing run activity
  *
  * @openapiSchema HarnessRunActivity
- * @endpoint GET /v1/research/runs/{runId}/events
  * @contractShape harness.run-activity
  * @contractRole canonical
  */
 export declare const HarnessRunActivitySchema: z.ZodType<HarnessRunActivityDefinition, HarnessRunActivitySchemaInput>;
 export type HarnessRunActivity = z.infer<typeof HarnessRunActivitySchema>;
 export {};
-//# sourceMappingURL=run-activity.d.ts.map

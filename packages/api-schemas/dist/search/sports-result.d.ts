@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * Google's spotlight for one game the query names
  *
  * @openapiSchema SearchSportsResult
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.sports-result
  * @contractRole canonical
  */
@@ -24,4 +21,3 @@ export declare const SearchSportsResultSchema: z.ZodObject<{
 export interface SearchSportsResultSchemaInput extends z.input<typeof SearchSportsResultSchema> {
 }
 export type SearchSportsResult = z.infer<typeof SearchSportsResultSchema>;
-//# sourceMappingURL=sports-result.d.ts.map

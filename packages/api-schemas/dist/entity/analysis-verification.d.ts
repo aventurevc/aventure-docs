@@ -1,10 +1,6 @@
 import { z } from "zod/v4";
 /**
  * @openapiSchema EntityAnalysisVerification
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisDraftSchema
  * @contractShape entity.analysis-verification
  * @contractRole canonical
  */
@@ -47,4 +43,3 @@ export declare const EntityAnalysisVerificationSchema: z.ZodObject<{
 export interface EntityAnalysisVerificationSchemaInput extends z.input<typeof EntityAnalysisVerificationSchema> {
 }
 export type EntityAnalysisVerification = z.infer<typeof EntityAnalysisVerificationSchema>;
-//# sourceMappingURL=analysis-verification.d.ts.map

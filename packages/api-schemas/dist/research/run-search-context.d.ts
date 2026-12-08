@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * The original search request and the interpretation the reader wants checked.
  *
  * @openapiSchema ResearchRunSearchContext
- * @endpoint POST /v1/research/runs
- * @usedBySchema HarnessRunCreateSchema
  * @contractShape research.run-search-context
  * @contractRole canonical
  */
@@ -1117,4 +1115,3 @@ export declare const ResearchRunSearchContextSchema: z.ZodObject<{
 export interface ResearchRunSearchContextSchemaInput extends z.input<typeof ResearchRunSearchContextSchema> {
 }
 export type ResearchRunSearchContext = z.infer<typeof ResearchRunSearchContextSchema>;
-//# sourceMappingURL=run-search-context.d.ts.map

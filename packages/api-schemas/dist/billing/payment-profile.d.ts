@@ -18,11 +18,9 @@ export interface BillingPaymentProfileSchemaInput extends z.input<typeof Billing
  * The caller's card on file, paid introductory discount eligibility, and eligibility for a free trial on a new Stripe Checkout, read live from Stripe.
  *
  * @openapiSchema BillingPaymentProfile
- * @endpoint GET /v1/billing/subscription/payment-profile
  * @contractShape billing.payment-profile
  * @contractRole canonical
  */
 export declare const BillingPaymentProfileSchema: z.ZodType<BillingPaymentProfileDefinition, BillingPaymentProfileSchemaInput>;
 export type BillingPaymentProfile = z.infer<typeof BillingPaymentProfileSchema>;
 export {};
-//# sourceMappingURL=payment-profile.d.ts.map

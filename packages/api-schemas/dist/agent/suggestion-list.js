@@ -9,9 +9,7 @@ const AgentSuggestionListSchemaDefinition = z.object({
  * Prepared suggested-question buttons for the Agent tab. Empty when no recent public funding or news records qualify.
  *
  * @openapiSchema AgentSuggestionList
- * @endpoint GET /v1/agent/suggestions
  * @contractShape agent.suggestion-list
  * @contractRole canonical
  */
 export const AgentSuggestionListSchema = AgentSuggestionListSchemaDefinition;
-//# sourceMappingURL=suggestion-list.js.map

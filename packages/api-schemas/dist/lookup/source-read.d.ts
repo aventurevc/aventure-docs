@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * The shared article, post, or profile, or the caller's own captured document, being read, and what the server is doing with it now.
  *
  * @openapiSchema LookupSourceRead
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema LookupJobSchema
- * @usedBySchema MentionLookupSchema
  * @contractShape lookup.source-read
  * @contractRole canonical
  */
@@ -51,4 +47,3 @@ export declare const LookupSourceReadSchema: z.ZodObject<{
 export interface LookupSourceReadSchemaInput extends z.input<typeof LookupSourceReadSchema> {
 }
 export type LookupSourceRead = z.infer<typeof LookupSourceReadSchema>;
-//# sourceMappingURL=source-read.d.ts.map

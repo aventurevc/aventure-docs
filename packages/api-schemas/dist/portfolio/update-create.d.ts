@@ -33,11 +33,9 @@ export interface PortfolioUpdateCreateSchemaInput extends z.input<typeof Portfol
 }
 /**
  * @openapiSchema PortfolioUpdateCreate
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
  * @contractShape portfolio.update-create
  * @contractRole canonical
  */
 export declare const PortfolioUpdateCreateSchema: z.ZodType<PortfolioUpdateCreateDefinition, PortfolioUpdateCreateSchemaInput>;
 export type PortfolioUpdateCreate = z.infer<typeof PortfolioUpdateCreateSchema>;
 export {};
-//# sourceMappingURL=update-create.d.ts.map

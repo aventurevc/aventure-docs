@@ -12,9 +12,7 @@ const EntityFilterRefinedFiltersSchemaDefinition = z.object({
  * Refined filters
  *
  * @openapiSchema EntityFilterRefinedFilters
- * @endpoint POST /v1/entities/filters/refine
  * @contractShape entity.filter-refined-filters
  * @contractRole canonical
  */
 export const EntityFilterRefinedFiltersSchema = EntityFilterRefinedFiltersSchemaDefinition;
-//# sourceMappingURL=filter-refined-filters.js.map

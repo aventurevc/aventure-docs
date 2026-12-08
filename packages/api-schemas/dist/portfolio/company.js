@@ -23,12 +23,7 @@ const PortfolioCompanySchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioCompany
- * @endpoint GET /v1/portfolio-companies/{portfolioCompanyId}
- * @endpoint GET /v1/teams/{teamId}/portfolio
- * @endpoint POST /v1/teams/{teamId}/portfolio
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}
  * @contractShape portfolio.company
  * @contractRole canonical
  */
 export const PortfolioCompanySchema = PortfolioCompanySchemaDefinition;
-//# sourceMappingURL=company.js.map

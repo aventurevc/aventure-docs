@@ -10,14 +10,9 @@ export interface PortfolioUpdateLinkAttachmentSchemaInput extends z.input<typeof
 }
 /**
  * @openapiSchema PortfolioUpdateLinkAttachmentInput
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
- * @usedBySchema IncomingUpdateDraftMutationSchema
- * @usedBySchema IncomingUpdateSubmitSchema
  * @contractShape portfolio.update-link-attachment
  * @contractRole canonical
  */
 export declare const PortfolioUpdateLinkAttachmentSchema: z.ZodType<PortfolioUpdateLinkAttachmentDefinition, PortfolioUpdateLinkAttachmentSchemaInput>;
 export type PortfolioUpdateLinkAttachment = z.infer<typeof PortfolioUpdateLinkAttachmentSchema>;
 export {};
-//# sourceMappingURL=update-link-attachment.d.ts.map

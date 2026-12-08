@@ -12,10 +12,7 @@ const ResearchRunReportSourceSchemaDefinition = z.object({
  * A page and verbatim evidence supporting a report paragraph
  *
  * @openapiSchema ResearchRunReportSource
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema ResearchRunReportParagraphSchema
  * @contractShape research.run-report-source
  * @contractRole canonical
  */
 export const ResearchRunReportSourceSchema = ResearchRunReportSourceSchemaDefinition;
-//# sourceMappingURL=run-report-source.js.map

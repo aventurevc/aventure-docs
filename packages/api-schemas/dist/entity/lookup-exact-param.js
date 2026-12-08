@@ -52,4 +52,3 @@ export const EntityLookupExactParamSchema = z.object({
     /** URL type qualifier. List the accepted tokens with GET /v1/url-types (CLI: url-types list). */
     urlType: z.string().optional(),
 });
-//# sourceMappingURL=lookup-exact-param.js.map

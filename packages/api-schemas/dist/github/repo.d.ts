@@ -26,13 +26,9 @@ export interface GithubRepoSchemaInput extends z.input<typeof GithubRepoSchemaDe
  * GitHub repository synced for an entity or person from their current github URL links. githubId is GitHub's stable numeric repository id; rows are replaced per owner on each sync, so counts and timestamps reflect the last sync.
  *
  * @openapiSchema GithubRepo
- * @endpoint GET /v1/entities/{entityId}/repositories
- * @endpoint GET /v1/people/{personId}/repositories
- * @usedBySchema PageGithubRepoSchema
  * @contractShape github.repo
  * @contractRole canonical
  */
 export declare const GithubRepoSchema: z.ZodType<GithubRepoDefinition, GithubRepoSchemaInput>;
 export type GithubRepo = z.infer<typeof GithubRepoSchema>;
 export {};
-//# sourceMappingURL=repo.d.ts.map

@@ -4,22 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema EntityPersonOwner
  * @standardProblemResponse
- * @usedBySchema AddressLinkSchema
- * @usedBySchema BlogPostSchema
- * @usedBySchema ContactDetailSchema
- * @usedBySchema EnrichmentInstructionSchema
- * @usedBySchema EnrichmentSchema
- * @usedBySchema EntityFundraiseInvestorJoinSchema
- * @usedBySchema EntityTextSchema
- * @usedBySchema EntityUrlLinkSchema
- * @usedBySchema IdentificationCandidateSchema
- * @usedBySchema IdentificationSchema
- * @usedBySchema LookupJobMentionSchema
- * @usedBySchema SearchInvestmentSchema
- * @usedBySchema SearchSchema
- * @usedBySchema UniqueIdSchema
- * @usedBySchema UrlDuplicateConflictSchema
- * @usedBySchema UrlDuplicateJoinSchema
  * @contractShape entity.person-owner
  * @contractRole canonical
  */
@@ -30,4 +14,3 @@ export declare const EntityPersonOwnerSchema: z.ZodObject<{
 export interface EntityPersonOwnerSchemaInput extends z.input<typeof EntityPersonOwnerSchema> {
 }
 export type EntityPersonOwner = z.infer<typeof EntityPersonOwnerSchema>;
-//# sourceMappingURL=person-owner.d.ts.map

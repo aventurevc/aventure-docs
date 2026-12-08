@@ -3,25 +3,6 @@ import { z } from "zod/v4";
  * The current entity a fund or product/service is offered by: a fund's manager organization, a product/service's provider, through its current primary relationship to a live, publicly listed provider. Null on every other entity type.
  *
  * @openapiSchema EntityProvider
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/similar
- * @endpoint GET /v1/entities/search/jobs/{jobId}
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/lookup/mentions
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityDetailSchema
- * @usedBySchema EntityListSchema
  * @contractShape entity.provider
  * @contractRole canonical
  */
@@ -155,8 +136,61 @@ export declare const EntityProviderSchema: z.ZodObject<{
         fundManagerFirm: "fundManagerFirm";
         productService: "productService";
     }>;
+    researchDetail: z.ZodOptional<z.ZodArray<z.ZodType<{
+        asOfDate?: string | null | undefined;
+        currentEligible?: boolean | null | undefined;
+        decimalValue?: string | null | undefined;
+        derivedRange?: {
+            asOfDate: string;
+            bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+            monthsFromNow: number;
+            targetDate: string;
+        } | null | undefined;
+        discreteValue?: number | null | undefined;
+        entityId: string;
+        id: number;
+        measurementBasis?: string | null | undefined;
+        publicSource?: {
+            lastFetchedAt?: string | null | undefined;
+            publishedAt?: string | null | undefined;
+            recordedAt: string;
+            sourceDetail: string;
+        } | null | undefined;
+        reportingScope?: string | null | undefined;
+        textValue?: string | null | undefined;
+        typeResearchDetail: string;
+        updatedAt?: string | null | undefined;
+        valueResearchDetail?: string | null | undefined;
+        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+    }, import("./research-detail.ts").EntityResearchDetailSchemaInput, z.core.$ZodTypeInternals<{
+        asOfDate?: string | null | undefined;
+        currentEligible?: boolean | null | undefined;
+        decimalValue?: string | null | undefined;
+        derivedRange?: {
+            asOfDate: string;
+            bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+            monthsFromNow: number;
+            targetDate: string;
+        } | null | undefined;
+        discreteValue?: number | null | undefined;
+        entityId: string;
+        id: number;
+        measurementBasis?: string | null | undefined;
+        publicSource?: {
+            lastFetchedAt?: string | null | undefined;
+            publishedAt?: string | null | undefined;
+            recordedAt: string;
+            sourceDetail: string;
+        } | null | undefined;
+        reportingScope?: string | null | undefined;
+        textValue?: string | null | undefined;
+        typeResearchDetail: string;
+        updatedAt?: string | null | undefined;
+        valueResearchDetail?: string | null | undefined;
+        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+    }, import("./research-detail.ts").EntityResearchDetailSchemaInput>>>>;
+    shortDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 export interface EntityProviderSchemaInput extends z.input<typeof EntityProviderSchema> {
 }
 export type EntityProvider = z.infer<typeof EntityProviderSchema>;
-//# sourceMappingURL=provider.d.ts.map

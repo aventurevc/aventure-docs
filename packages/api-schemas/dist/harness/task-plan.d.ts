@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * One catalog task's typed inputs and ordered steps with derived CLI commands and MCP tools, read from the stated catalog revision.
  *
  * @openapiSchema HarnessTaskPlan
- * @endpoint POST /v1/help
- * @usedBySchema HelpResolutionSchema
  * @contractShape harness.task-plan
  * @contractRole canonical
  */
@@ -93,4 +91,3 @@ export declare const HarnessTaskPlanSchema: z.ZodObject<{
 export interface HarnessTaskPlanSchemaInput extends z.input<typeof HarnessTaskPlanSchema> {
 }
 export type HarnessTaskPlan = z.infer<typeof HarnessTaskPlanSchema>;
-//# sourceMappingURL=task-plan.d.ts.map

@@ -23,14 +23,9 @@ export interface WriterGapSchemaInput extends z.input<typeof WriterGapSchemaDefi
  * A known evidence gap or conflict.
  *
  * @openapiSchema WriterGap
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterMetaAnalysisSchema
- * @usedBySchema WriterMetaAnalysisSchema
  * @contractShape writer.gap
  * @contractRole canonical
  */
 export declare const WriterGapSchema: z.ZodType<WriterGapDefinition, WriterGapSchemaInput>;
 export type WriterGap = z.infer<typeof WriterGapSchema>;
 export {};
-//# sourceMappingURL=gap.d.ts.map

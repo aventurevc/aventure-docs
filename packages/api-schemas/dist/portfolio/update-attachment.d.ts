@@ -25,17 +25,9 @@ export interface PortfolioUpdateAttachmentSchemaInput extends z.input<typeof Por
 }
 /**
  * @openapiSchema PortfolioUpdateAttachment
- * @endpoint GET /v1/incoming-updates/{recipientId}
- * @endpoint GET /v1/portfolio-update-recipients/{recipientId}
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
- * @usedBySchema IncomingUpdateDetailSchema
- * @usedBySchema PortfolioUpdateRecipientDetailSchema
  * @contractShape portfolio.update-attachment
  * @contractRole canonical
  */
 export declare const PortfolioUpdateAttachmentSchema: z.ZodType<PortfolioUpdateAttachmentDefinition, PortfolioUpdateAttachmentSchemaInput>;
 export type PortfolioUpdateAttachment = z.infer<typeof PortfolioUpdateAttachmentSchema>;
 export {};
-//# sourceMappingURL=update-attachment.d.ts.map

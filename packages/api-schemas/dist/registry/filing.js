@@ -7,10 +7,6 @@ import { UniqueIdMutationSchema } from "../unique/id-mutation.js";
  * Facts a government registry filing (SEC Form D, IRS, HRSA, NPPES) states about the organization. A lookup weighs each stored record's former names, addresses, team, registry ids, and founded year against them and matches without any model call only at about 220:1 odds. Invalid for a person lookup.
  *
  * @openapiSchema RegistryFiling
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema IdentificationSubjectSchema
  * @contractShape registry.filing
  * @contractRole canonical
  */
@@ -28,4 +24,3 @@ export const RegistryFilingSchema = z.object({
     /** Registry ids the filing states, such as secCik, ein, or npi. A record holding the same non-EIN id is strong evidence; an EIN is a reported tax assertion, never independent identity evidence. Filing or claiming a source requires verified tax-owner evidence before any write; unresolved EINs return review. A record holding a different exclusive id of the same type is a different filer. */
     uniqueId: z.array(UniqueIdMutationSchema).max(5).optional(),
 });
-//# sourceMappingURL=filing.js.map

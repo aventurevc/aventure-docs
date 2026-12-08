@@ -10,12 +10,7 @@ const EntityAnalysisFigureCellSchemaDefinition = z.object({
  * A verbatim excerpt of one section citation's quote.
  *
  * @openapiSchema EntityAnalysisFigureCell
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisFigureEntrySchema
  * @contractShape entity.analysis-figure-cell
  * @contractRole canonical
  */
 export const EntityAnalysisFigureCellSchema = EntityAnalysisFigureCellSchemaDefinition;
-//# sourceMappingURL=analysis-figure-cell.js.map

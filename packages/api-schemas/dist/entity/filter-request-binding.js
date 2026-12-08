@@ -5,10 +5,6 @@ import { EntityFilterRequestValueShapeSchema } from "./filter-request-value-shap
  * Property path and value shape in the canonical EntityFilter JSON body.
  *
  * @openapiSchema EntityFilterRequestBinding
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterMetaSchema
  * @contractShape entity.filter-request-binding
  * @contractRole canonical
  */
@@ -20,4 +16,3 @@ export const EntityFilterRequestBindingSchema = z.object({
     /** Shape of the value at path; ranges are arrays of inclusive bound objects. */
     valueShape: EntityFilterRequestValueShapeSchema,
 });
-//# sourceMappingURL=filter-request-binding.js.map

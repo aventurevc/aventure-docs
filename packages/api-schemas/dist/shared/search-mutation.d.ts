@@ -12,11 +12,9 @@ export interface SharedSearchMutationSchemaInput extends z.input<typeof SharedSe
  * Publish a query under a stable client UUID; retries return the same saved answer.
  *
  * @openapiSchema SharedSearchMutation
- * @endpoint POST /v1/search/shared
  * @contractShape shared.search-mutation
  * @contractRole canonical
  */
 export declare const SharedSearchMutationSchema: z.ZodType<SharedSearchMutationDefinition, SharedSearchMutationSchemaInput>;
 export type SharedSearchMutation = z.infer<typeof SharedSearchMutationSchema>;
 export {};
-//# sourceMappingURL=search-mutation.d.ts.map

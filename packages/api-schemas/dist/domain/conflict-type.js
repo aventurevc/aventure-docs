@@ -12,15 +12,7 @@ const DomainConflictTypeSchemaKnownMembers = z.enum([
  *
  * @openapiSchema DomainConflictType
  * @standardProblemResponse
- * @usedBySchema ClassificationInactiveTagDetailsSchema
- * @usedBySchema DomainConflictDetailsSchema
- * @usedBySchema DuplicateCreateReviewSchema
- * @usedBySchema IdentificationSchema
- * @usedBySchema NewsSourceUrlConflictSchema
- * @usedBySchema StrictUrlLookupConflictSchema
- * @usedBySchema UrlDuplicateConflictSchema
  * @contractShape domain.conflict-type
  * @contractRole canonical
  */
 export const DomainConflictTypeSchema = Object.assign(z.union([DomainConflictTypeSchemaKnownMembers, z.string()]), { enum: DomainConflictTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=conflict-type.js.map

@@ -32,30 +32,9 @@ export interface PersonGraphMemberSchemaInput extends z.input<typeof PersonGraph
  * Short person card with the person's title at the entity
  *
  * @openapiSchema PersonGraphMember
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/graph
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonGraphCareerContextSchema
- * @usedBySchema PersonGraphCoInvestorSchema
- * @usedBySchema PersonGraphSimilarEntitySchema
  * @contractShape person.graph-member
  * @contractRole canonical
  */
 export declare const PersonGraphMemberSchema: z.ZodType<PersonGraphMemberDefinition, PersonGraphMemberSchemaInput>;
 export type PersonGraphMember = z.infer<typeof PersonGraphMemberSchema>;
 export {};
-//# sourceMappingURL=graph-member.d.ts.map

@@ -4,10 +4,6 @@ import { z } from "zod/v4";
  * CLI authorization terminal explanation
  *
  * @openapiSchema CliAuthorizationTerminalReason
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/acknowledge
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/poll
- * @usedBySchema CliAuthorizationPollSchema
- * @usedBySchema CliAuthorizationSchema
  * @contractShape cli.authorization-terminal-reason
  * @contractRole canonical
  */
@@ -25,4 +21,3 @@ export const CliAuthorizationTerminalReasonSchema = z.enum([
     "Credential delivery encryption failed",
     "Credential issuance finalization was lost",
 ]);
-//# sourceMappingURL=authorization-terminal-reason.js.map

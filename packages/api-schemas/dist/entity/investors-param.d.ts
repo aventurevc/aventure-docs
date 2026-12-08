@@ -18,4 +18,3 @@ export declare const EntityInvestorsParamSchema: z.ZodObject<{
     permitMonogram: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
 export type EntityInvestorsParam = z.infer<typeof EntityInvestorsParamSchema>;
-//# sourceMappingURL=investors-param.d.ts.map

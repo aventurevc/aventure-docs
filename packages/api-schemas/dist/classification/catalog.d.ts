@@ -107,11 +107,9 @@ export interface ClassificationCatalogSchemaInput extends z.input<typeof Classif
  * Full active entity classification taxonomy in one payload. Inactive tags are omitted.
  *
  * @openapiSchema ClassificationCatalog
- * @endpoint GET /v1/entities/classifications/catalog
  * @contractShape classification.catalog
  * @contractRole canonical
  */
 export declare const ClassificationCatalogSchema: z.ZodType<ClassificationCatalogDefinition, ClassificationCatalogSchemaInput>;
 export type ClassificationCatalog = z.infer<typeof ClassificationCatalogSchema>;
 export {};
-//# sourceMappingURL=catalog.d.ts.map

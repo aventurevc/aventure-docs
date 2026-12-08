@@ -279,11 +279,9 @@ export interface BillingSubscriptionSchemaInput extends z.input<typeof BillingSu
  * Current plan (Free, Startups, AI Plus, AI Pro, or Unlimited), subscription status, and monthly usage.
  *
  * @openapiSchema BillingSubscription
- * @endpoint GET /v1/billing/subscription
  * @contractShape billing.subscription
  * @contractRole canonical
  */
 export declare const BillingSubscriptionSchema: z.ZodType<BillingSubscriptionDefinition, BillingSubscriptionSchemaInput>;
 export type BillingSubscription = z.infer<typeof BillingSubscriptionSchema>;
 export {};
-//# sourceMappingURL=subscription.d.ts.map

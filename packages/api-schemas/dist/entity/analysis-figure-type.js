@@ -10,12 +10,7 @@ const EntityAnalysisFigureTypeSchemaKnownMembers = z.enum([
  * Figure layout: COMPARISON matrix of parties by attribute, dated TIMELINE, ordered FLOW of steps, or METRIC key figures.
  *
  * @openapiSchema EntityAnalysisFigureType
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisFigureSchema
  * @contractShape entity.analysis-figure-type
  * @contractRole canonical
  */
 export const EntityAnalysisFigureTypeSchema = Object.assign(z.union([EntityAnalysisFigureTypeSchemaKnownMembers, z.string()]), { enum: EntityAnalysisFigureTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=analysis-figure-type.js.map

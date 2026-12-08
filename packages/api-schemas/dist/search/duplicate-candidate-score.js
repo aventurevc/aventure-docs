@@ -30,10 +30,7 @@ const SearchDuplicateCandidateScoreSchemaDefinition = z.object({
  *
  * @openapiSchema SearchDuplicateCandidateScore
  * @standardProblemResponse
- * @usedBySchema DuplicateCreateReviewSchema
- * @usedBySchema IdentificationCandidateSchema
  * @contractShape search.duplicate-candidate-score
  * @contractRole canonical
  */
 export const SearchDuplicateCandidateScoreSchema = SearchDuplicateCandidateScoreSchemaDefinition;
-//# sourceMappingURL=duplicate-candidate-score.js.map

@@ -37,9 +37,7 @@ const CliAuthorizationSchemaDefinition = z.object({
  * Browser-approved CLI authorization metadata. Secret poll and encrypted-delivery material are exposed only by their dedicated one-time response contracts.
  *
  * @openapiSchema CliAuthorization
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/acknowledge
  * @contractShape cli.authorization
  * @contractRole canonical
  */
 export const CliAuthorizationSchema = CliAuthorizationSchemaDefinition;
-//# sourceMappingURL=authorization.js.map

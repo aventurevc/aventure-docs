@@ -617,18 +617,9 @@ export interface PersonSearchInterpretationSchemaInput extends z.input<typeof Pe
  * Structured interpretation of a natural-language people search: canonical filter, sort, confidence, and any unsupported constraint the planner could not translate exactly.
  *
  * @openapiSchema PersonSearchInterpretation
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonNaturalSearchResultSchema
  * @contractShape person.search-interpretation
  * @contractRole canonical
  */
 export declare const PersonSearchInterpretationSchema: z.ZodType<PersonSearchInterpretationDefinition, PersonSearchInterpretationSchemaInput>;
 export type PersonSearchInterpretation = z.infer<typeof PersonSearchInterpretationSchema>;
 export {};
-//# sourceMappingURL=search-interpretation.d.ts.map

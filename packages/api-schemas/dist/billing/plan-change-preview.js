@@ -20,9 +20,7 @@ const BillingPlanChangePreviewSchemaDefinition = z.object({
  * Preview of POST /v1/billing/plan-changes for the same plan: the amount charged on confirmation, when the plan takes effect, the renewal price after it, and the card that pays.
  *
  * @openapiSchema BillingPlanChangePreview
- * @endpoint POST /v1/billing/plan-change-previews
  * @contractShape billing.plan-change-preview
  * @contractRole canonical
  */
 export const BillingPlanChangePreviewSchema = BillingPlanChangePreviewSchemaDefinition;
-//# sourceMappingURL=plan-change-preview.js.map

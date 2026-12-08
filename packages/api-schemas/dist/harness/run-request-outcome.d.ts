@@ -27,12 +27,9 @@ export interface HarnessRunRequestOutcomeSchemaInput extends z.input<typeof Harn
  * One distinct change the requester asked for and what the run did about it
  *
  * @openapiSchema HarnessRunRequestOutcome
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema HarnessRunProgressSchema
  * @contractShape harness.run-request-outcome
  * @contractRole canonical
  */
 export declare const HarnessRunRequestOutcomeSchema: z.ZodType<HarnessRunRequestOutcomeDefinition, HarnessRunRequestOutcomeSchemaInput>;
 export type HarnessRunRequestOutcome = z.infer<typeof HarnessRunRequestOutcomeSchema>;
 export {};
-//# sourceMappingURL=run-request-outcome.d.ts.map

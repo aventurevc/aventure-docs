@@ -23,10 +23,7 @@ const ContactDetailSchemaDefinition = z.object({
  * One email address or phone number of a company or person. A signed-in subscriber reads the contacts of a publicly visible record through the metered list routes; a caller who may edit the owner also sees opted-out (suppressed) rows.
  *
  * @openapiSchema ContactDetail
- * @endpoint GET /v1/entities/{entityId}/contact-details
- * @endpoint GET /v1/people/{personId}/contact-details
  * @contractShape contact.detail
  * @contractRole canonical
  */
 export const ContactDetailSchema = ContactDetailSchemaDefinition;
-//# sourceMappingURL=detail.js.map

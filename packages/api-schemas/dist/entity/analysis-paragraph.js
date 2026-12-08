@@ -10,13 +10,7 @@ const EntityAnalysisParagraphSchemaDefinition = z.object({
  * A single paragraph of analysis.
  *
  * @openapiSchema EntityAnalysisParagraph
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisSectionMutationSchema
- * @usedBySchema EntityAnalysisSectionSchema
  * @contractShape entity.analysis-paragraph
  * @contractRole canonical
  */
 export const EntityAnalysisParagraphSchema = EntityAnalysisParagraphSchemaDefinition;
-//# sourceMappingURL=analysis-paragraph.js.map

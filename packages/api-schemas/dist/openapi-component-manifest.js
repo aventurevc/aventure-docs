@@ -1758,4 +1758,3 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     WriterScope: { modulePath: "writer/scope", schemaName: "WriterScopeSchema" },
 });
-//# sourceMappingURL=openapi-component-manifest.js.map

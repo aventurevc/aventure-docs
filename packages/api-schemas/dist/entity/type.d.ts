@@ -4,18 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema EntityType
  * @standardProblemResponse
- * @usedBySchema EntityFilterMetaSchema
- * @usedBySchema EntityFilterSchema
- * @usedBySchema EntityListFilterSchema
- * @usedBySchema EntityPersonAssociationSchema
- * @usedBySchema EntitySchema
- * @usedBySchema EntityTypeGroupMembershipSchema
- * @usedBySchema IdentificationSubjectSchema
- * @usedBySchema NewsResolvedEntityLinkSchema
- * @usedBySchema PersonListArrayFilterSchema
- * @usedBySchema ResearchDetailTypeSchema
- * @usedBySchema ResearchSnippetTypeSchema
- * @usedBySchema SearchDuplicateCandidateScoreSchema
  * @contractShape entity.type
  * @contractRole canonical
  */
@@ -31,4 +19,3 @@ export declare const EntityTypeSchema: z.ZodEnum<{
     Service: "Service";
 }>;
 export type EntityType = z.infer<typeof EntityTypeSchema>;
-//# sourceMappingURL=type.d.ts.map

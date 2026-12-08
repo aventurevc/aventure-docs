@@ -5,9 +5,6 @@ import { NewsAnalysisSectionSchema } from "./analysis-section.js";
  * The current shared, publicly readable article analysis.
  *
  * @openapiSchema NewsAnalysis
- * @endpoint GET /v1/news/lookup
- * @endpoint GET /v1/news/{newsId}
- * @usedBySchema NewsDetailSchema
  * @contractShape news.analysis
  * @contractRole canonical
  */
@@ -18,4 +15,3 @@ export const NewsAnalysisSchema = z.object({
     section: z.array(NewsAnalysisSectionSchema),
     version: z.int(),
 });
-//# sourceMappingURL=analysis.js.map

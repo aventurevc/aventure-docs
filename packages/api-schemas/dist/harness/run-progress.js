@@ -5,8 +5,6 @@ import { HarnessRunRequestOutcomeSchema } from "./run-request-outcome.js";
  * Current public progress of a harness run
  *
  * @openapiSchema HarnessRunProgress
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema HarnessRunDetailSchema
  * @contractShape harness.run-progress
  * @contractRole canonical
  */
@@ -30,4 +28,3 @@ export const HarnessRunProgressSchema = z.object({
     /** Writes completed during the current loop iteration */
     writeThisIteration: z.array(z.string()),
 });
-//# sourceMappingURL=run-progress.js.map

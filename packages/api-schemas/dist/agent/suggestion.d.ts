@@ -10,12 +10,9 @@ export interface AgentSuggestionSchemaInput extends z.input<typeof AgentSuggesti
  * One suggested Agent-tab question: the button label plus the question sent when tapped.
  *
  * @openapiSchema AgentSuggestion
- * @endpoint GET /v1/agent/suggestions
- * @usedBySchema AgentSuggestionListSchema
  * @contractShape agent.suggestion
  * @contractRole canonical
  */
 export declare const AgentSuggestionSchema: z.ZodType<AgentSuggestionDefinition, AgentSuggestionSchemaInput>;
 export type AgentSuggestion = z.infer<typeof AgentSuggestionSchema>;
 export {};
-//# sourceMappingURL=suggestion.d.ts.map

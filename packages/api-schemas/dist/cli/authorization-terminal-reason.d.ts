@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * CLI authorization terminal explanation
  *
  * @openapiSchema CliAuthorizationTerminalReason
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/acknowledge
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/poll
- * @usedBySchema CliAuthorizationPollSchema
- * @usedBySchema CliAuthorizationSchema
  * @contractShape cli.authorization-terminal-reason
  * @contractRole canonical
  */
@@ -25,4 +21,3 @@ export declare const CliAuthorizationTerminalReasonSchema: z.ZodEnum<{
     "Revoked by user": "Revoked by user";
 }>;
 export type CliAuthorizationTerminalReason = z.infer<typeof CliAuthorizationTerminalReasonSchema>;
-//# sourceMappingURL=authorization-terminal-reason.d.ts.map

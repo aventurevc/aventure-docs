@@ -54,17 +54,9 @@ export interface NaturalSearchSchemaInput extends z.input<typeof NaturalSearchSc
  * Natural-language search request. The server turns the query into a filter and sort for the target record type, then runs that type's standard list search.
  *
  * @openapiSchema NaturalSearch
- * @endpoint POST /v1/content/search
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @usedBySchema EntityNaturalSearchSchema
- * @usedBySchema PersonNaturalSearchSchema
- * @usedBySchema ResearchRunSearchContextSchema
  * @contractShape natural.search
  * @contractRole canonical
  */
 export declare const NaturalSearchSchema: z.ZodType<NaturalSearchDefinition, NaturalSearchSchemaInput>;
 export type NaturalSearch = z.infer<typeof NaturalSearchSchema>;
 export {};
-//# sourceMappingURL=search.d.ts.map

@@ -26,16 +26,7 @@ const PersonSearchInterpretationSchemaDefinition = z.object({
  * Structured interpretation of a natural-language people search: canonical filter, sort, confidence, and any unsupported constraint the planner could not translate exactly.
  *
  * @openapiSchema PersonSearchInterpretation
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonNaturalSearchResultSchema
  * @contractShape person.search-interpretation
  * @contractRole canonical
  */
 export const PersonSearchInterpretationSchema = PersonSearchInterpretationSchemaDefinition;
-//# sourceMappingURL=search-interpretation.js.map

@@ -28,4 +28,3 @@ export declare const EntityLookupExactParamSchema: z.ZodObject<{
     urlType: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type EntityLookupExactParam = z.infer<typeof EntityLookupExactParamSchema>;
-//# sourceMappingURL=lookup-exact-param.d.ts.map

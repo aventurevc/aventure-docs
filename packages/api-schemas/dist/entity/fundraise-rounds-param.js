@@ -34,4 +34,3 @@ export const EntityFundraiseRoundsParamSchema = PageParamSchema.extend({
     /** Funding rounds only, not outgoing investments: match the canonical participation write selector's exact stored round label, ignoring case and surrounding spaces. Cannot combine with round, dateFrom, dateTo, minAmount or maxAmount. Returns one bounded page of at most two raw ambiguity witnesses, without display deduplication: totalElements=2 means at least two matches, not an exhaustive count. Requires page=0, size>=2 and no cursor; no stable subset or export traversal is promised across requests. Omit dateAnnounced for no date constraint. */
     roundExact: z.string().optional(),
 });
-//# sourceMappingURL=fundraise-rounds-param.js.map

@@ -29,12 +29,9 @@ export interface AgentTaskPresetSchemaInput extends z.input<typeof AgentTaskPres
  * A research preset: one named topic a research run can focus on.
  *
  * @openapiSchema AgentTaskPreset
- * @endpoint GET /v1/research/runs/presets
- * @usedBySchema AgentTaskPresetCatalogSchema
  * @contractShape agent.task-preset
  * @contractRole canonical
  */
 export declare const AgentTaskPresetSchema: z.ZodType<AgentTaskPresetDefinition, AgentTaskPresetSchemaInput>;
 export type AgentTaskPreset = z.infer<typeof AgentTaskPresetSchema>;
 export {};
-//# sourceMappingURL=task-preset.d.ts.map

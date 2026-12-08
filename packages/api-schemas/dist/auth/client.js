@@ -2,8 +2,6 @@
 import { z } from "zod/v4";
 /**
  * @openapiSchema AuthClient
- * @endpoint GET /v1/auth/providers
- * @usedBySchema AuthProviderCatalogSchema
  * @contractShape auth.client
  * @contractRole canonical
  */
@@ -21,4 +19,3 @@ export const AuthClientSchema = z.object({
     /** OAuth scope requested by the CLI */
     scope: z.array(z.string()),
 });
-//# sourceMappingURL=client.js.map

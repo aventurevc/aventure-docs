@@ -17,11 +17,9 @@ export interface PortfolioUpdateReviewSchemaInput extends z.input<typeof Portfol
 }
 /**
  * @openapiSchema PortfolioUpdateReviewInput
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
  * @contractShape portfolio.update-review
  * @contractRole canonical
  */
 export declare const PortfolioUpdateReviewSchema: z.ZodType<PortfolioUpdateReviewDefinition, PortfolioUpdateReviewSchemaInput>;
 export type PortfolioUpdateReview = z.infer<typeof PortfolioUpdateReviewSchema>;
 export {};
-//# sourceMappingURL=update-review.d.ts.map

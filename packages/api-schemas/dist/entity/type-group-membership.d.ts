@@ -23,13 +23,9 @@ export interface EntityTypeGroupMembershipSchemaInput extends z.input<typeof Ent
  * Entity types included in one entity type group.
  *
  * @openapiSchema EntityTypeGroupMembership
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @usedBySchema EntityFilterOptionSetMetaSchema
  * @contractShape entity.type-group-membership
  * @contractRole canonical
  */
 export declare const EntityTypeGroupMembershipSchema: z.ZodType<EntityTypeGroupMembershipDefinition, EntityTypeGroupMembershipSchemaInput>;
 export type EntityTypeGroupMembership = z.infer<typeof EntityTypeGroupMembershipSchema>;
 export {};
-//# sourceMappingURL=type-group-membership.d.ts.map

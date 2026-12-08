@@ -46,11 +46,9 @@ export interface UrlDuplicateConflictSchemaInput extends z.input<typeof UrlDupli
  *
  * @openapiSchema UrlDuplicateConflict
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape url.duplicate-conflict
  * @contractRole canonical
  */
 export declare const UrlDuplicateConflictSchema: z.ZodType<UrlDuplicateConflictDefinition, UrlDuplicateConflictSchemaInput>;
 export type UrlDuplicateConflict = z.infer<typeof UrlDuplicateConflictSchema>;
 export {};
-//# sourceMappingURL=duplicate-conflict.d.ts.map

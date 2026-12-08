@@ -18,10 +18,7 @@ const HarnessTaskPlanStepSchemaDefinition = z.object({
  * One task step with the CLI command and MCP tool that run its operation.
  *
  * @openapiSchema HarnessTaskPlanStep
- * @endpoint POST /v1/help
- * @usedBySchema HarnessTaskPlanSchema
  * @contractShape harness.task-plan-step
  * @contractRole canonical
  */
 export const HarnessTaskPlanStepSchema = HarnessTaskPlanStepSchemaDefinition;
-//# sourceMappingURL=task-plan-step.js.map

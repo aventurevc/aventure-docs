@@ -33,12 +33,9 @@ export interface BillingPlanChangeMutationSchemaInput extends z.input<typeof Bil
  * Caller-selected plan for changing a continuing AI Plus or AI Pro subscription.
  *
  * @openapiSchema BillingPlanChangeMutation
- * @endpoint POST /v1/billing/plan-change-previews
- * @endpoint POST /v1/billing/plan-changes
  * @contractShape billing.plan-change-mutation
  * @contractRole canonical
  */
 export declare const BillingPlanChangeMutationSchema: z.ZodType<BillingPlanChangeMutationDefinition, BillingPlanChangeMutationSchemaInput>;
 export type BillingPlanChangeMutation = z.infer<typeof BillingPlanChangeMutationSchema>;
 export {};
-//# sourceMappingURL=plan-change-mutation.d.ts.map

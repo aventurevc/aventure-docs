@@ -336,24 +336,9 @@ export interface EntityResearchSchemaInput extends z.input<typeof EntityResearch
  * Research findings for an entity: structured research details, written research snippets, and accelerator participation.
  *
  * @openapiSchema EntityResearch
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/research
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityDetailSchema
  * @contractShape entity.research
  * @contractRole canonical
  */
 export declare const EntityResearchSchema: z.ZodType<EntityResearchDefinition, EntityResearchSchemaInput>;
 export type EntityResearch = z.infer<typeof EntityResearchSchema>;
 export {};
-//# sourceMappingURL=research.d.ts.map

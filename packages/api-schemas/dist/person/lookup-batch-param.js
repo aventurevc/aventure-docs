@@ -16,4 +16,3 @@ export const PersonLookupBatchParamSchema = z.object({
     /** The size of the page to be returned; omit page and size for the full batch. */
     size: z.int().optional(),
 });
-//# sourceMappingURL=lookup-batch-param.js.map

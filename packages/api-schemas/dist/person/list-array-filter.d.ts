@@ -3,20 +3,6 @@ import { z } from "zod/v4";
  * Array and range filters for person list endpoints
  *
  * @openapiSchema PersonListArrayFilter
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/directory/shared/slug/{slug}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/directory/exports
- * @endpoint POST /v1/directory/shared
- * @endpoint POST /v1/people/search
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonFilterSchema
  * @contractShape person.list-array-filter
  * @contractRole canonical
  */
@@ -61,4 +47,3 @@ export declare const PersonListArrayFilterSchema: z.ZodObject<{
 export interface PersonListArrayFilterSchemaInput extends z.input<typeof PersonListArrayFilterSchema> {
 }
 export type PersonListArrayFilter = z.infer<typeof PersonListArrayFilterSchema>;
-//# sourceMappingURL=list-array-filter.d.ts.map

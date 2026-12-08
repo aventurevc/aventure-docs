@@ -19,4 +19,3 @@ export declare const PersonSearchParamSchema: z.ZodObject<{
     permitMonogram: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
 export type PersonSearchParam = z.infer<typeof PersonSearchParamSchema>;
-//# sourceMappingURL=search-param.d.ts.map

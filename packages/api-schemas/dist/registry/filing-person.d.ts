@@ -11,14 +11,9 @@ export interface RegistryFilingPersonSchemaInput extends z.input<typeof Registry
  * One person a registry filing names.
  *
  * @openapiSchema RegistryFilingPerson
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema RegistryFilingSchema
  * @contractShape registry.filing-person
  * @contractRole canonical
  */
 export declare const RegistryFilingPersonSchema: z.ZodType<RegistryFilingPersonDefinition, RegistryFilingPersonSchemaInput>;
 export type RegistryFilingPerson = z.infer<typeof RegistryFilingPersonSchema>;
 export {};
-//# sourceMappingURL=filing-person.d.ts.map

@@ -11,11 +11,7 @@ const WriterAnalysisSectionSchemaDefinition = z.object({
  * One ordered framework judgment.
  *
  * @openapiSchema WriterAnalysisSection
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema WriterMetaAnalysisSchema
  * @contractShape writer.analysis-section
  * @contractRole canonical
  */
 export const WriterAnalysisSectionSchema = WriterAnalysisSectionSchemaDefinition;
-//# sourceMappingURL=analysis-section.js.map

@@ -14,10 +14,7 @@ const EntityRelatedCompetitorSchemaDefinition = z.object({
  * Deduplicated second-order competitor across a company's offerings, carrying its resolved provider, comparison signals, shared bridge count, and bridge products.
  *
  * @openapiSchema EntityRelatedCompetitor
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @usedBySchema EntityCompetitorLandscapeSchema
  * @contractShape entity.related-competitor
  * @contractRole canonical
  */
 export const EntityRelatedCompetitorSchema = EntityRelatedCompetitorSchemaDefinition;
-//# sourceMappingURL=related-competitor.js.map

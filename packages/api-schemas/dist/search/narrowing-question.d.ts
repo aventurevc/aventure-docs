@@ -334,17 +334,9 @@ export interface SearchNarrowingQuestionSchemaInput extends z.input<typeof Searc
  * One narrowing question and its optional answers.
  *
  * @openapiSchema SearchNarrowingQuestion
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema SearchNarrowingSchema
  * @contractShape search.narrowing-question
  * @contractRole canonical
  */
 export declare const SearchNarrowingQuestionSchema: z.ZodType<SearchNarrowingQuestionDefinition, SearchNarrowingQuestionSchemaInput>;
 export type SearchNarrowingQuestion = z.infer<typeof SearchNarrowingQuestionSchema>;
 export {};
-//# sourceMappingURL=narrowing-question.d.ts.map

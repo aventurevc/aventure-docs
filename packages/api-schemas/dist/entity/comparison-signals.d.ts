@@ -3,25 +3,6 @@ import { z } from "zod/v4";
  * Competitive comparison signals for a provider entity — sells-to customers, pricing model, ownership, funding stage, total raised, and website. Taken from the entity's additional data for side-by-side comparison; the founding year is in the entity's core fields.
  *
  * @openapiSchema EntityComparisonSignals
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/product-services
- * @endpoint GET /v1/entities/{entityId}/relationships
- * @endpoint GET /v1/entities/relationships/{relationshipId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityCompetitorGroupSchema
- * @usedBySchema EntityRelatedCompetitorSchema
- * @usedBySchema EntityRelationshipSchema
  * @contractShape entity.comparison-signals
  * @contractRole canonical
  */
@@ -271,4 +252,3 @@ export declare const EntityComparisonSignalsSchema: z.ZodObject<{
 export interface EntityComparisonSignalsSchemaInput extends z.input<typeof EntityComparisonSignalsSchema> {
 }
 export type EntityComparisonSignals = z.infer<typeof EntityComparisonSignalsSchema>;
-//# sourceMappingURL=comparison-signals.d.ts.map

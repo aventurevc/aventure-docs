@@ -15,9 +15,7 @@ const AgentHelpQuestionSchemaDefinition = z.object({
  * A natural-language question about how to use aVenture, answered with references to the operations that do it.
  *
  * @openapiSchema AgentHelpQuestion
- * @endpoint POST /v1/help
  * @contractShape agent.help-question
  * @contractRole canonical
  */
 export const AgentHelpQuestionSchema = AgentHelpQuestionSchemaDefinition;
-//# sourceMappingURL=help-question.js.map

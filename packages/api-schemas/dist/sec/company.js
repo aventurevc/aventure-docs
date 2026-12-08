@@ -55,9 +55,7 @@ const SecCompanySchemaDefinition = z.object({
  * Public-company identity facts from SEC EDGAR (legal name, former names, ticker, exchange, industry, incorporation, headquarters). SEC supplies no brand name, website, or summary text — those stay enrichment-owned and are not part of this shape.
  *
  * @openapiSchema SecCompany
- * @endpoint GET /v1/entities/sec
  * @contractShape sec.company
  * @contractRole canonical
  */
 export const SecCompanySchema = SecCompanySchemaDefinition;
-//# sourceMappingURL=company.js.map

@@ -10,12 +10,7 @@ const EntityFilterRequestValueShapeSchemaKnownMembers = z.enum([
  * Kind of value this filter property takes in the request body.
  *
  * @openapiSchema EntityFilterRequestValueShape
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterRequestBindingSchema
  * @contractShape entity.filter-request-value-shape
  * @contractRole canonical
  */
 export const EntityFilterRequestValueShapeSchema = Object.assign(z.union([EntityFilterRequestValueShapeSchemaKnownMembers, z.string()]), { enum: EntityFilterRequestValueShapeSchemaKnownMembers.enum });
-//# sourceMappingURL=filter-request-value-shape.js.map

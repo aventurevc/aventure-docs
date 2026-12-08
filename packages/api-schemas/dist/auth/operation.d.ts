@@ -18,13 +18,9 @@ export interface AuthOperationSchemaInput extends z.input<typeof AuthOperationSc
  * Generated API operation candidate identified by operation id, method, and path.
  *
  * @openapiSchema AuthOperation
- * @endpoint POST /v1/auth/me/permissions
- * @usedBySchema AuthOperationAuthorizationSchema
- * @usedBySchema AuthOperationFilterSchema
  * @contractShape auth.operation
  * @contractRole canonical
  */
 export declare const AuthOperationSchema: z.ZodType<AuthOperationDefinition, AuthOperationSchemaInput>;
 export type AuthOperation = z.infer<typeof AuthOperationSchema>;
 export {};
-//# sourceMappingURL=operation.d.ts.map

@@ -16,14 +16,9 @@ export interface EntityAnalysisFigureEntrySchemaInput extends z.input<typeof Ent
  * One labeled entry of excerpt cells.
  *
  * @openapiSchema EntityAnalysisFigureEntry
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisFigureSchema
  * @contractShape entity.analysis-figure-entry
  * @contractRole canonical
  */
 export declare const EntityAnalysisFigureEntrySchema: z.ZodType<EntityAnalysisFigureEntryDefinition, EntityAnalysisFigureEntrySchemaInput>;
 export type EntityAnalysisFigureEntry = z.infer<typeof EntityAnalysisFigureEntrySchema>;
 export {};
-//# sourceMappingURL=analysis-figure-entry.d.ts.map

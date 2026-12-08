@@ -31,11 +31,9 @@ export interface TextTypeOptionSchemaInput extends z.input<typeof TextTypeOption
  * A text type the text endpoints accept; entity rows include minWords, maxWords, rewriteHint, paragraphShape, and terminalParagraphShape when that type has length and paragraph rules.
  *
  * @openapiSchema TextTypeOption
- * @endpoint GET /v1/entities/texts/types
  * @contractShape text.type-option
  * @contractRole canonical
  */
 export declare const TextTypeOptionSchema: z.ZodType<TextTypeOptionDefinition, TextTypeOptionSchemaInput>;
 export type TextTypeOption = z.infer<typeof TextTypeOptionSchema>;
 export {};
-//# sourceMappingURL=type-option.d.ts.map

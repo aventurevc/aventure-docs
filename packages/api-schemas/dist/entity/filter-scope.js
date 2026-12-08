@@ -4,11 +4,6 @@ import { z } from "zod/v4";
  * Numeric min/max bounds for range filter values
  *
  * @openapiSchema EntityFilterScope
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterChoiceSchema
- * @usedBySchema EntityFilterEntrySchema
  * @contractShape entity.filter-scope
  * @contractRole canonical
  */
@@ -18,4 +13,3 @@ export const EntityFilterScopeSchema = z.strictObject({
     /** Minimum scope value */
     min: z.number().int().nullish(),
 });
-//# sourceMappingURL=filter-scope.js.map

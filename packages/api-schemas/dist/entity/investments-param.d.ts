@@ -25,4 +25,3 @@ export declare const EntityInvestmentsParamSchema: z.ZodObject<{
     roundExact: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type EntityInvestmentsParam = z.infer<typeof EntityInvestmentsParamSchema>;
-//# sourceMappingURL=investments-param.d.ts.map

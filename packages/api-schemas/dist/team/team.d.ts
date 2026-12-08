@@ -34,12 +34,9 @@ export interface TeamSchemaInput extends z.input<typeof TeamSchemaDefinition> {
 }
 /**
  * @openapiSchema Team
- * @endpoint GET /v1/teams
- * @endpoint GET /v1/teams/{teamId}
  * @contractShape team.team
  * @contractRole canonical
  */
 export declare const TeamSchema: z.ZodType<TeamDefinition, TeamSchemaInput>;
 export type Team = z.infer<typeof TeamSchema>;
 export {};
-//# sourceMappingURL=team.d.ts.map

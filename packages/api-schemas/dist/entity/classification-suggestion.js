@@ -16,9 +16,7 @@ const EntityClassificationSuggestionSchemaDefinition = z.object({
  * Ranked classification suggestion derived from the entity profile and classification embeddings.
  *
  * @openapiSchema EntityClassificationSuggestion
- * @endpoint GET /v1/entities/{entityId}/classifications/suggestions
  * @contractShape entity.classification-suggestion
  * @contractRole canonical
  */
 export const EntityClassificationSuggestionSchema = EntityClassificationSuggestionSchemaDefinition;
-//# sourceMappingURL=classification-suggestion.js.map

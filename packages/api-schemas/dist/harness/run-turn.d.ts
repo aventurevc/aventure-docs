@@ -18,11 +18,9 @@ export interface HarnessRunTurnSchemaInput extends z.input<typeof HarnessRunTurn
  * One conversation turn; set exactly one of text or invocation
  *
  * @openapiSchema HarnessRunTurn
- * @endpoint POST /v1/research/runs/{runId}/turns
  * @contractShape harness.run-turn
  * @contractRole canonical
  */
 export declare const HarnessRunTurnSchema: z.ZodType<HarnessRunTurnDefinition, HarnessRunTurnSchemaInput>;
 export type HarnessRunTurn = z.infer<typeof HarnessRunTurnSchema>;
 export {};
-//# sourceMappingURL=run-turn.d.ts.map

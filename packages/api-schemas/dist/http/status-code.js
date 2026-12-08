@@ -44,4 +44,3 @@ export const isSuccessStatus = (status) => status >= HTTP_SUCCESS_MIN && status 
 export const isRedirectStatus = (status) => status >= HTTP_REDIRECT_MIN && status < HTTP_REDIRECT_MAX;
 export const isClientErrorStatus = (status) => status >= HTTP_CLIENT_ERROR_MIN && status < HTTP_CLIENT_ERROR_MAX;
 export const isServerErrorStatus = (status) => status >= HTTP_SERVER_ERROR_MIN && status < HTTP_SERVER_ERROR_MAX;
-//# sourceMappingURL=status-code.js.map

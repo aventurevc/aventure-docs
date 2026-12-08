@@ -17,9 +17,7 @@ const CliAuthorizationPollSchemaDefinition = z.object({
  * Current broker state and encrypted delivery when the key is ready
  *
  * @openapiSchema CliAuthorizationPoll
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/poll
  * @contractShape cli.authorization-poll
  * @contractRole canonical
  */
 export const CliAuthorizationPollSchema = CliAuthorizationPollSchemaDefinition;
-//# sourceMappingURL=authorization-poll.js.map

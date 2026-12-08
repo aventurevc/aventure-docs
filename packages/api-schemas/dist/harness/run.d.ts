@@ -3,15 +3,6 @@ import { z } from "zod/v4";
  * One research run on a company, Product, Service, or person
  *
  * @openapiSchema HarnessRun
- * @endpoint GET /v1/research/runs
- * @endpoint GET /v1/research/runs/{runId}
- * @endpoint POST /v1/enrichments
- * @endpoint POST /v1/entities/{entityId}/enrichments
- * @endpoint POST /v1/people/{personId}/enrichments
- * @endpoint POST /v1/research/runs
- * @usedBySchema EnrichmentSchema
- * @usedBySchema HarnessRunDetailSchema
- * @usedBySchema PageHarnessRunSchema
  * @contractShape harness.run
  * @contractRole canonical
  */
@@ -167,4 +158,3 @@ export declare const HarnessRunSchema: z.ZodObject<{
 export interface HarnessRunSchemaInput extends z.input<typeof HarnessRunSchema> {
 }
 export type HarnessRun = z.infer<typeof HarnessRunSchema>;
-//# sourceMappingURL=run.d.ts.map

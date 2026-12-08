@@ -15,9 +15,7 @@ const ClassificationCatalogSchemaDefinition = z.object({
  * Full active entity classification taxonomy in one payload. Inactive tags are omitted.
  *
  * @openapiSchema ClassificationCatalog
- * @endpoint GET /v1/entities/classifications/catalog
  * @contractShape classification.catalog
  * @contractRole canonical
  */
 export const ClassificationCatalogSchema = ClassificationCatalogSchemaDefinition;
-//# sourceMappingURL=catalog.js.map

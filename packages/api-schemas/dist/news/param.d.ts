@@ -23,4 +23,3 @@ export declare const NewsParamSchema: z.ZodObject<{
     search: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type NewsParam = z.infer<typeof NewsParamSchema>;
-//# sourceMappingURL=param.d.ts.map

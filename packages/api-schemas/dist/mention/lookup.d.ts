@@ -868,6 +868,34 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             research: {
                 acceleratorParticipation: {
@@ -2045,6 +2073,34 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             research: {
                 acceleratorParticipation: {
@@ -2474,11 +2530,9 @@ export interface MentionLookupSchemaInput extends z.input<typeof MentionLookupSc
  * Every company, organization, investor, and person a page or screenshot names, each identified against stored records.
  *
  * @openapiSchema MentionLookup
- * @endpoint POST /v1/lookup/mentions
  * @contractShape mention.lookup
  * @contractRole canonical
  */
 export declare const MentionLookupSchema: z.ZodType<MentionLookupDefinition, MentionLookupSchemaInput>;
 export type MentionLookup = z.infer<typeof MentionLookupSchema>;
 export {};
-//# sourceMappingURL=lookup.d.ts.map

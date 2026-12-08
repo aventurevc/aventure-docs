@@ -5,11 +5,6 @@ import { UniqueIdListingStandingSchema } from "./id-listing-standing.js";
  * Create or merge-patch an external identifier mapping. Omitted fields preserve existing values; listing qualifiers apply only to entity tickers. A new or changed EIN requires independently verified tax-owner evidence; an unheld number or source label does not establish ownership. Unchanged bindings and label-only patches preserve the existing tax identity.
  *
  * @openapiSchema UniqueIdMutation
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema IdentificationSubjectSchema
- * @usedBySchema RegistryFilingSchema
  * @contractShape unique.id-mutation
  * @contractRole canonical
  */
@@ -42,4 +37,3 @@ export const UniqueIdMutationSchema = z.object({
     /** Source-stated ticker venue, retaining exact spelling; unknown is absent. */
     venue: z.string().nullish(),
 });
-//# sourceMappingURL=id-mutation.js.map

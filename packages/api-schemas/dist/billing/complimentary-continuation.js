@@ -5,9 +5,6 @@ import { BillingPlanTypeSchema } from "./plan-type.js";
  * The account chose to keep its complimentary plan on paid billing: plan bills from continuesAt, when the complimentary term ends.
  *
  * @openapiSchema BillingComplimentaryContinuation
- * @endpoint GET /v1/billing/subscription/next-charge
- * @endpoint PUT /v1/billing/subscription/complimentary-continuation
- * @usedBySchema BillingNextChargeSchema
  * @contractShape billing.complimentary-continuation
  * @contractRole canonical
  */
@@ -21,4 +18,3 @@ export const BillingComplimentaryContinuationSchema = z.object({
     /** Whether DELETE /v1/billing/subscription/complimentary-continuation can still undo the choice: false while the subscription is being moved to the paid plan and after it moved, when the plan ends like any paid plan */
     undoable: z.boolean(),
 });
-//# sourceMappingURL=complimentary-continuation.js.map

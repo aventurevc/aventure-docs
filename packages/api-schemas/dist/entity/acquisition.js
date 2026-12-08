@@ -55,11 +55,7 @@ const EntityAcquisitionSchemaDefinition = z.object({
  * Canonical acquisition event: scoped entity is acquired, acquirerEntity is buyer.
  *
  * @openapiSchema EntityAcquisition
- * @endpoint GET /v1/entities/{entityId}/acquisitions
- * @endpoint GET /v1/entities/{entityId}/acquisitions/{relationshipId}
- * @usedBySchema PageEntityAcquisitionSchema
  * @contractShape entity.acquisition
  * @contractRole canonical
  */
 export const EntityAcquisitionSchema = EntityAcquisitionSchemaDefinition;
-//# sourceMappingURL=acquisition.js.map

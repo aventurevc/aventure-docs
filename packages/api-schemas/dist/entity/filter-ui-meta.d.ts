@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * UI-only metadata used for rendering entity filter panels
  *
  * @openapiSchema EntityFilterUiMeta
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterMetaSchema
  * @contractShape entity.filter-ui-meta
  * @contractRole canonical
  */
@@ -30,4 +26,3 @@ export declare const EntityFilterUiMetaSchema: z.ZodObject<{
 export interface EntityFilterUiMetaSchemaInput extends z.input<typeof EntityFilterUiMetaSchema> {
 }
 export type EntityFilterUiMeta = z.infer<typeof EntityFilterUiMetaSchema>;
-//# sourceMappingURL=filter-ui-meta.d.ts.map

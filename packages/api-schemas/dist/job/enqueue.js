@@ -4,20 +4,6 @@ import { z } from "zod/v4";
  * Accepted asynchronous app job enqueue response.
  *
  * @openapiSchema JobEnqueue
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/search/jobs/{jobId}
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @endpoint POST /v1/web/search
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema IdentificationSchema
- * @usedBySchema LookupSourceReadSchema
- * @usedBySchema MentionLookupSchema
  * @contractShape job.enqueue
  * @contractRole canonical
  */
@@ -35,4 +21,3 @@ export const JobEnqueueSchema = z.object({
     /** Endpoint to poll for asynchronous job state and result. */
     statusUrl: z.string(),
 });
-//# sourceMappingURL=enqueue.js.map

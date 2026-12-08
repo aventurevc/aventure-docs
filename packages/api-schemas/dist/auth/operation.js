@@ -15,11 +15,7 @@ const AuthOperationSchemaDefinition = z.object({
  * Generated API operation candidate identified by operation id, method, and path.
  *
  * @openapiSchema AuthOperation
- * @endpoint POST /v1/auth/me/permissions
- * @usedBySchema AuthOperationAuthorizationSchema
- * @usedBySchema AuthOperationFilterSchema
  * @contractShape auth.operation
  * @contractRole canonical
  */
 export const AuthOperationSchema = AuthOperationSchemaDefinition;
-//# sourceMappingURL=operation.js.map

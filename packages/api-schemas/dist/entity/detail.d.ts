@@ -3,22 +3,6 @@ import { z } from "zod/v4";
  * Full entity detail: core fields, additional data, research, relationships, external identifiers, fundraising, news, people, and which profile pages exist. Identity and name fields are under core.
  *
  * @openapiSchema EntityDetail
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityInvestorParticipationSchema
- * @usedBySchema EntityResolutionSchema
- * @usedBySchema FederatedSearchSchema
- * @usedBySchema PageEntityDetailSchema
  * @contractShape entity.detail
  * @contractRole canonical
  */
@@ -4106,6 +4090,60 @@ export declare const EntityDetailSchema: z.ZodObject<{
             fundManagerFirm: "fundManagerFirm";
             productService: "productService";
         }>;
+        researchDetail: z.ZodOptional<z.ZodArray<z.ZodType<{
+            asOfDate?: string | null | undefined;
+            currentEligible?: boolean | null | undefined;
+            decimalValue?: string | null | undefined;
+            derivedRange?: {
+                asOfDate: string;
+                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                monthsFromNow: number;
+                targetDate: string;
+            } | null | undefined;
+            discreteValue?: number | null | undefined;
+            entityId: string;
+            id: number;
+            measurementBasis?: string | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            reportingScope?: string | null | undefined;
+            textValue?: string | null | undefined;
+            typeResearchDetail: string;
+            updatedAt?: string | null | undefined;
+            valueResearchDetail?: string | null | undefined;
+            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+        }, import("./research-detail.ts").EntityResearchDetailSchemaInput, z.core.$ZodTypeInternals<{
+            asOfDate?: string | null | undefined;
+            currentEligible?: boolean | null | undefined;
+            decimalValue?: string | null | undefined;
+            derivedRange?: {
+                asOfDate: string;
+                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                monthsFromNow: number;
+                targetDate: string;
+            } | null | undefined;
+            discreteValue?: number | null | undefined;
+            entityId: string;
+            id: number;
+            measurementBasis?: string | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            reportingScope?: string | null | undefined;
+            textValue?: string | null | undefined;
+            typeResearchDetail: string;
+            updatedAt?: string | null | undefined;
+            valueResearchDetail?: string | null | undefined;
+            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+        }, import("./research-detail.ts").EntityResearchDetailSchemaInput>>>>;
+        shortDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>>;
     publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     relationship: z.ZodArray<z.ZodType<{
@@ -5383,4 +5421,3 @@ export declare const EntityDetailSchema: z.ZodObject<{
 export interface EntityDetailSchemaInput extends z.input<typeof EntityDetailSchema> {
 }
 export type EntityDetail = z.infer<typeof EntityDetailSchema>;
-//# sourceMappingURL=detail.d.ts.map

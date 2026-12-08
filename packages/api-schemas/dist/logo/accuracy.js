@@ -7,10 +7,6 @@ import { LogoAccuracyReferenceSchema } from "./accuracy-reference.js";
  * Read-only assessment of whether a stored logo/photo depicts the target's own brand, decided from visible features of the stored mark versus the target's own reference marks
  *
  * @openapiSchema LogoAccuracy
- * @endpoint GET /v1/entities/{entityId}/logo
- * @endpoint GET /v1/news/{newsId}/thumbnail
- * @endpoint GET /v1/people/{personId}/photo
- * @usedBySchema MediaUploadSchema
  * @contractShape logo.accuracy
  * @contractRole canonical
  */
@@ -30,4 +26,3 @@ export const LogoAccuracySchema = z.object({
     /** The specific visible feature shared by candidate and reference that supports a match (shared name text, symbol, or distinctive palette); null when not a match */
     sharedFeature: z.string().nullish(),
 });
-//# sourceMappingURL=accuracy.js.map

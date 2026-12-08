@@ -13,9 +13,7 @@ const PortfolioCompanyMutationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioCompanyMutation
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}
  * @contractShape portfolio.company-mutation
  * @contractRole canonical
  */
 export const PortfolioCompanyMutationSchema = PortfolioCompanyMutationSchemaDefinition;
-//# sourceMappingURL=company-mutation.js.map

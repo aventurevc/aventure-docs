@@ -8,11 +8,9 @@ export interface IncomingUpdateCollaboratorSchemaInput extends z.input<typeof In
 }
 /**
  * @openapiSchema IncomingUpdateCollaboratorInput
- * @endpoint POST /v1/incoming-updates/{recipientId}/collaborators
  * @contractShape incoming.update-collaborator
  * @contractRole canonical
  */
 export declare const IncomingUpdateCollaboratorSchema: z.ZodType<IncomingUpdateCollaboratorDefinition, IncomingUpdateCollaboratorSchemaInput>;
 export type IncomingUpdateCollaborator = z.infer<typeof IncomingUpdateCollaboratorSchema>;
 export {};
-//# sourceMappingURL=update-collaborator.d.ts.map

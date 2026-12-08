@@ -41,14 +41,9 @@ export interface VaultTableColumnInputSchemaInput extends z.input<typeof VaultTa
 }
 /**
  * @openapiSchema VaultTableColumnInput
- * @endpoint POST /v1/teams/{teamId}/tables
- * @endpoint PATCH /v1/tables/{tableId}
- * @usedBySchema VaultTableCreateSchema
- * @usedBySchema VaultTableMutationSchema
  * @contractShape vault.table-column-input
  * @contractRole canonical
  */
 export declare const VaultTableColumnInputSchema: z.ZodType<VaultTableColumnInputDefinition, VaultTableColumnInputSchemaInput>;
 export type VaultTableColumnInput = z.infer<typeof VaultTableColumnInputSchema>;
 export {};
-//# sourceMappingURL=table-column-input.d.ts.map

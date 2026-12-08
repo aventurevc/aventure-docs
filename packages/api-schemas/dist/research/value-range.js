@@ -2,8 +2,6 @@
 import { z } from "zod/v4";
 /**
  * @openapiSchema ResearchValueRange
- * @endpoint GET /v1/entities/research-details/types
- * @usedBySchema ResearchDetailTypeSchema
  * @contractShape research.value-range
  * @contractRole canonical
  */
@@ -11,4 +9,3 @@ export const ResearchValueRangeSchema = z.object({
     max: z.number(),
     min: z.number(),
 });
-//# sourceMappingURL=value-range.js.map

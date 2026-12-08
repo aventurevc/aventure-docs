@@ -31,9 +31,7 @@ const BillingNextChargeSchemaDefinition = z.object({
  * Next invoice of the caller's renewing Stripe subscription as Stripe previews it, after discounts and credits, and when the account next pays.
  *
  * @openapiSchema BillingNextCharge
- * @endpoint GET /v1/billing/subscription/next-charge
  * @contractShape billing.next-charge
  * @contractRole canonical
  */
 export const BillingNextChargeSchema = BillingNextChargeSchemaDefinition;
-//# sourceMappingURL=next-charge.js.map

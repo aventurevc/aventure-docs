@@ -35,17 +35,9 @@ export interface ResearchFindingSchemaInput extends z.input<typeof ResearchFindi
  * One fact you researched, with the page and exact text that support it. The run checks the quote against the page before it writes the fact.
  *
  * @openapiSchema ResearchFinding
- * @endpoint POST /v1/entities/{entityId}/enrichments
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EnrichmentPromptSchema
- * @usedBySchema EntityWriterBriefSchema
- * @usedBySchema HarnessRunCreateSchema
- * @usedBySchema WriterBriefSchema
  * @contractShape research.finding
  * @contractRole canonical
  */
 export declare const ResearchFindingSchema: z.ZodType<ResearchFindingDefinition, ResearchFindingSchemaInput>;
 export type ResearchFinding = z.infer<typeof ResearchFindingSchema>;
 export {};
-//# sourceMappingURL=finding.d.ts.map

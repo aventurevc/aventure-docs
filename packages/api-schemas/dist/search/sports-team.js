@@ -10,11 +10,7 @@ const SearchSportsTeamSchemaDefinition = z.object({
  * One team in a spotlighted game
  *
  * @openapiSchema SearchSportsTeam
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema SearchSportsResultSchema
  * @contractShape search.sports-team
  * @contractRole canonical
  */
 export const SearchSportsTeamSchema = SearchSportsTeamSchemaDefinition;
-//# sourceMappingURL=sports-team.js.map

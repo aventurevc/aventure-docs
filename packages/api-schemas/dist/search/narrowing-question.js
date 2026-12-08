@@ -16,15 +16,7 @@ const SearchNarrowingQuestionSchemaDefinition = z.object({
  * One narrowing question and its optional answers.
  *
  * @openapiSchema SearchNarrowingQuestion
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema SearchNarrowingSchema
  * @contractShape search.narrowing-question
  * @contractRole canonical
  */
 export const SearchNarrowingQuestionSchema = SearchNarrowingQuestionSchemaDefinition;
-//# sourceMappingURL=narrowing-question.js.map

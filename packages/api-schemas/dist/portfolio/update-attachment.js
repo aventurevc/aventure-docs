@@ -16,15 +16,7 @@ const PortfolioUpdateAttachmentSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateAttachment
- * @endpoint GET /v1/incoming-updates/{recipientId}
- * @endpoint GET /v1/portfolio-update-recipients/{recipientId}
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
- * @usedBySchema IncomingUpdateDetailSchema
- * @usedBySchema PortfolioUpdateRecipientDetailSchema
  * @contractShape portfolio.update-attachment
  * @contractRole canonical
  */
 export const PortfolioUpdateAttachmentSchema = PortfolioUpdateAttachmentSchemaDefinition;
-//# sourceMappingURL=update-attachment.js.map

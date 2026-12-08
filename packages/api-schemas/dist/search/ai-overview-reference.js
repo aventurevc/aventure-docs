@@ -13,11 +13,7 @@ const SearchAiOverviewReferenceSchemaDefinition = z.object({
  * One page Google's AI Overview cites
  *
  * @openapiSchema SearchAiOverviewReference
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema SearchAiOverviewSchema
  * @contractShape search.ai-overview-reference
  * @contractRole canonical
  */
 export const SearchAiOverviewReferenceSchema = SearchAiOverviewReferenceSchemaDefinition;
-//# sourceMappingURL=ai-overview-reference.js.map

@@ -1528,11 +1528,9 @@ export interface EntityProductServiceCatalogSchemaInput extends z.input<typeof E
  * Paginated Product/Service catalog for a provider company with batched offering enrichment, bounded competing alternatives, customers, screenshots, and portfolio rails.
  *
  * @openapiSchema EntityProductServiceCatalog
- * @endpoint GET /v1/entities/{entityId}/product-services
  * @contractShape entity.product-service-catalog
  * @contractRole canonical
  */
 export declare const EntityProductServiceCatalogSchema: z.ZodType<EntityProductServiceCatalogDefinition, EntityProductServiceCatalogSchemaInput>;
 export type EntityProductServiceCatalog = z.infer<typeof EntityProductServiceCatalogSchema>;
 export {};
-//# sourceMappingURL=product-service-catalog.d.ts.map

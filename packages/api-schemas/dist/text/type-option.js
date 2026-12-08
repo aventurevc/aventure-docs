@@ -21,9 +21,7 @@ const TextTypeOptionSchemaDefinition = z.object({
  * A text type the text endpoints accept; entity rows include minWords, maxWords, rewriteHint, paragraphShape, and terminalParagraphShape when that type has length and paragraph rules.
  *
  * @openapiSchema TextTypeOption
- * @endpoint GET /v1/entities/texts/types
  * @contractShape text.type-option
  * @contractRole canonical
  */
 export const TextTypeOptionSchema = TextTypeOptionSchemaDefinition;
-//# sourceMappingURL=type-option.js.map

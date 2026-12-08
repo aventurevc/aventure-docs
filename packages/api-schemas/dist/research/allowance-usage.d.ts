@@ -136,12 +136,9 @@ export interface ResearchAllowanceUsageSchemaInput extends z.input<typeof Resear
 }
 /**
  * @openapiSchema ResearchAllowanceUsage
- * @endpoint GET /v1/billing/subscription
- * @usedBySchema BillingSubscriptionSchema
  * @contractShape research.allowance-usage
  * @contractRole canonical
  */
 export declare const ResearchAllowanceUsageSchema: z.ZodType<ResearchAllowanceUsageDefinition, ResearchAllowanceUsageSchemaInput>;
 export type ResearchAllowanceUsage = z.infer<typeof ResearchAllowanceUsageSchema>;
 export {};
-//# sourceMappingURL=allowance-usage.d.ts.map

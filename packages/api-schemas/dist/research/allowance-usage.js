@@ -24,10 +24,7 @@ const ResearchAllowanceUsageSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema ResearchAllowanceUsage
- * @endpoint GET /v1/billing/subscription
- * @usedBySchema BillingSubscriptionSchema
  * @contractShape research.allowance-usage
  * @contractRole canonical
  */
 export const ResearchAllowanceUsageSchema = ResearchAllowanceUsageSchemaDefinition;
-//# sourceMappingURL=allowance-usage.js.map

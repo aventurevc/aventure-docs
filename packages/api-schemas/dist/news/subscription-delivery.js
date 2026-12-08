@@ -12,10 +12,7 @@ const NewsSubscriptionDeliverySchemaDefinition = z.object({
  * Webhook delivery target and secret.
  *
  * @openapiSchema NewsSubscriptionDelivery
- * @endpoint PUT /v1/news/subscriptions
- * @usedBySchema NewsSubscriptionSchema
  * @contractShape news.subscription-delivery
  * @contractRole canonical
  */
 export const NewsSubscriptionDeliverySchema = NewsSubscriptionDeliverySchemaDefinition;
-//# sourceMappingURL=subscription-delivery.js.map

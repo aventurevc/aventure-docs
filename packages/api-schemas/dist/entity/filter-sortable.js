@@ -26,17 +26,7 @@ const EntityFilterSortableSchemaKnownMembers = z.enum([
  * Entity filter sortable
  *
  * @openapiSchema EntityFilterSortable
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema SortOrderEntityFilterSortableSchema
  * @contractShape entity.filter-sortable
  * @contractRole canonical
  */
 export const EntityFilterSortableSchema = Object.assign(z.union([EntityFilterSortableSchemaKnownMembers, z.string()]), { enum: EntityFilterSortableSchemaKnownMembers.enum });
-//# sourceMappingURL=filter-sortable.js.map

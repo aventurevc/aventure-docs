@@ -10,10 +10,7 @@ const BillingCatalogAllowanceSchemaDefinition = z.object({
  * A tier's monthly cap for one allowance.
  *
  * @openapiSchema BillingCatalogAllowance
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogTierSchema
  * @contractShape billing.catalog-allowance
  * @contractRole canonical
  */
 export const BillingCatalogAllowanceSchema = BillingCatalogAllowanceSchemaDefinition;
-//# sourceMappingURL=catalog-allowance.js.map

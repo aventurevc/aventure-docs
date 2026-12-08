@@ -12,4 +12,3 @@ export type JsonFields = {
  * @ownerModule http/json-value.ts
  */
 export declare const JsonValueSchema: z.ZodType<JsonValue, JsonValue>;
-//# sourceMappingURL=json-value.d.ts.map

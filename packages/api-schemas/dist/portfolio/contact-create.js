@@ -8,11 +8,7 @@ const PortfolioContactCreateSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioContactCreate
- * @endpoint POST /v1/portfolio-companies/{portfolioCompanyId}/contacts
- * @endpoint POST /v1/teams/{teamId}/portfolio
- * @usedBySchema PortfolioCompanyCreateSchema
  * @contractShape portfolio.contact-create
  * @contractRole canonical
  */
 export const PortfolioContactCreateSchema = PortfolioContactCreateSchemaDefinition;
-//# sourceMappingURL=contact-create.js.map

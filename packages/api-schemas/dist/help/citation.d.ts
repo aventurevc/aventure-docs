@@ -34,13 +34,9 @@ export interface HelpCitationSchemaInput extends z.input<typeof HelpCitationSche
  * A single corpus document the help answer is grounded in.
  *
  * @openapiSchema HelpCitation
- * @endpoint POST /v1/help
- * @usedBySchema AgentHelpSchema
- * @usedBySchema HelpResolutionSchema
  * @contractShape help.citation
  * @contractRole canonical
  */
 export declare const HelpCitationSchema: z.ZodType<HelpCitationDefinition, HelpCitationSchemaInput>;
 export type HelpCitation = z.infer<typeof HelpCitationSchema>;
 export {};
-//# sourceMappingURL=citation.d.ts.map

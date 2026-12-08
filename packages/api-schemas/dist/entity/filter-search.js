@@ -15,9 +15,7 @@ const EntityFilterSearchSchemaDefinition = z.strictObject({
  * Record representing a filter search request
  *
  * @openapiSchema EntityFilterSearch
- * @endpoint POST /v1/entities/filters/search
  * @contractShape entity.filter-search
  * @contractRole canonical
  */
 export const EntityFilterSearchSchema = EntityFilterSearchSchemaDefinition;
-//# sourceMappingURL=filter-search.js.map

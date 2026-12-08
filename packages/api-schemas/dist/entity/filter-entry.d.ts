@@ -93,15 +93,9 @@ export interface EntityFilterEntrySchemaInput extends z.input<typeof EntityFilte
  * Filter entry payload served by list filter endpoints
  *
  * @openapiSchema EntityFilterEntry
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterOptionSetSchema
- * @usedBySchema EntityFilterRefinedFiltersSchema
  * @contractShape entity.filter-entry
  * @contractRole canonical
  */
 export declare const EntityFilterEntrySchema: z.ZodType<EntityFilterEntryDefinition, EntityFilterEntrySchemaInput>;
 export type EntityFilterEntry = z.infer<typeof EntityFilterEntrySchema>;
 export {};
-//# sourceMappingURL=filter-entry.d.ts.map

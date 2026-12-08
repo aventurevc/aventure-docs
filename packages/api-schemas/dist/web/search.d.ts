@@ -167,12 +167,9 @@ export interface WebSearchSchemaInput extends z.input<typeof WebSearchSchemaDefi
  * Live web search result with its backing source-document row and normalized items
  *
  * @openapiSchema WebSearch
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
  * @contractShape web.search
  * @contractRole canonical
  */
 export declare const WebSearchSchema: z.ZodType<WebSearchDefinition, WebSearchSchemaInput>;
 export type WebSearch = z.infer<typeof WebSearchSchema>;
 export {};
-//# sourceMappingURL=search.d.ts.map

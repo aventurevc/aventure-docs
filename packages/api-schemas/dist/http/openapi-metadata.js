@@ -64,4 +64,3 @@ export const OpenApiReadPostconditionSchema = z.strictObject({
     equals: z.boolean(),
     omittedIn: z.literal("public"),
 });
-//# sourceMappingURL=openapi-metadata.js.map

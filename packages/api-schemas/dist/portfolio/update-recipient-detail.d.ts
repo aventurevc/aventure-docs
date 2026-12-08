@@ -151,12 +151,9 @@ export interface PortfolioUpdateRecipientDetailSchemaInput extends z.input<typeo
 }
 /**
  * @openapiSchema PortfolioUpdateRecipientDetail
- * @endpoint GET /v1/portfolio-update-recipients/{recipientId}
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
  * @contractShape portfolio.update-recipient-detail
  * @contractRole canonical
  */
 export declare const PortfolioUpdateRecipientDetailSchema: z.ZodType<PortfolioUpdateRecipientDetailDefinition, PortfolioUpdateRecipientDetailSchemaInput>;
 export type PortfolioUpdateRecipientDetail = z.infer<typeof PortfolioUpdateRecipientDetailSchema>;
 export {};
-//# sourceMappingURL=update-recipient-detail.d.ts.map

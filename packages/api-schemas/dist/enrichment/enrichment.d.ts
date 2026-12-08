@@ -176,11 +176,9 @@ export interface EnrichmentSchemaInput extends z.input<typeof EnrichmentSchemaDe
  * One requested record's batch enrichment outcome: the filed run or the refusal
  *
  * @openapiSchema Enrichment
- * @endpoint POST /v1/enrichments
  * @contractShape enrichment.enrichment
  * @contractRole canonical
  */
 export declare const EnrichmentSchema: z.ZodType<EnrichmentDefinition, EnrichmentSchemaInput>;
 export type Enrichment = z.infer<typeof EnrichmentSchema>;
 export {};
-//# sourceMappingURL=enrichment.d.ts.map

@@ -13,9 +13,7 @@ const IncomingUpdateDraftMutationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema IncomingUpdateDraftMutation
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
  * @contractShape incoming.update-draft-mutation
  * @contractRole canonical
  */
 export const IncomingUpdateDraftMutationSchema = IncomingUpdateDraftMutationSchemaDefinition;
-//# sourceMappingURL=update-draft-mutation.js.map

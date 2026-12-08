@@ -1564,6 +1564,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         } | null | undefined;
                         relationshipType: "fundManagerFirm" | "productService";
+                        researchDetail?: {
+                            asOfDate?: string | null | undefined;
+                            currentEligible?: boolean | null | undefined;
+                            decimalValue?: string | null | undefined;
+                            derivedRange?: {
+                                asOfDate: string;
+                                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                                monthsFromNow: number;
+                                targetDate: string;
+                            } | null | undefined;
+                            discreteValue?: number | null | undefined;
+                            entityId: string;
+                            id: number;
+                            measurementBasis?: string | null | undefined;
+                            publicSource?: {
+                                lastFetchedAt?: string | null | undefined;
+                                publishedAt?: string | null | undefined;
+                                recordedAt: string;
+                                sourceDetail: string;
+                            } | null | undefined;
+                            reportingScope?: string | null | undefined;
+                            textValue?: string | null | undefined;
+                            typeResearchDetail: string;
+                            updatedAt?: string | null | undefined;
+                            valueResearchDetail?: string | null | undefined;
+                            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                        }[] | undefined;
+                        shortDescription?: string | null | undefined;
                     } | null | undefined;
                     research: {
                         acceleratorParticipation: {
@@ -2364,6 +2392,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         } | null | undefined;
                         relationshipType: "fundManagerFirm" | "productService";
+                        researchDetail?: {
+                            asOfDate?: string | null | undefined;
+                            currentEligible?: boolean | null | undefined;
+                            decimalValue?: string | null | undefined;
+                            derivedRange?: {
+                                asOfDate: string;
+                                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                                monthsFromNow: number;
+                                targetDate: string;
+                            } | null | undefined;
+                            discreteValue?: number | null | undefined;
+                            entityId: string;
+                            id: number;
+                            measurementBasis?: string | null | undefined;
+                            publicSource?: {
+                                lastFetchedAt?: string | null | undefined;
+                                publishedAt?: string | null | undefined;
+                                recordedAt: string;
+                                sourceDetail: string;
+                            } | null | undefined;
+                            reportingScope?: string | null | undefined;
+                            textValue?: string | null | undefined;
+                            typeResearchDetail: string;
+                            updatedAt?: string | null | undefined;
+                            valueResearchDetail?: string | null | undefined;
+                            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                        }[] | undefined;
+                        shortDescription?: string | null | undefined;
                     } | null | undefined;
                     research: {
                         acceleratorParticipation: {
@@ -3154,6 +3210,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     } | null | undefined;
                     relationshipType: "fundManagerFirm" | "productService";
+                    researchDetail?: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        derivedRange?: {
+                            asOfDate: string;
+                            bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                            monthsFromNow: number;
+                            targetDate: string;
+                        } | null | undefined;
+                        discreteValue?: number | null | undefined;
+                        entityId: string;
+                        id: number;
+                        measurementBasis?: string | null | undefined;
+                        publicSource?: {
+                            lastFetchedAt?: string | null | undefined;
+                            publishedAt?: string | null | undefined;
+                            recordedAt: string;
+                            sourceDetail: string;
+                        } | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        typeResearchDetail: string;
+                        updatedAt?: string | null | undefined;
+                        valueResearchDetail?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    }[] | undefined;
+                    shortDescription?: string | null | undefined;
                 } | null | undefined;
                 research: {
                     acceleratorParticipation: {
@@ -5333,6 +5417,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             publicUrl?: string | null | undefined;
             relationship: {
@@ -9813,6 +9925,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         } | null | undefined;
                         relationshipType: "fundManagerFirm" | "productService";
+                        researchDetail?: {
+                            asOfDate?: string | null | undefined;
+                            currentEligible?: boolean | null | undefined;
+                            decimalValue?: string | null | undefined;
+                            derivedRange?: {
+                                asOfDate: string;
+                                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                                monthsFromNow: number;
+                                targetDate: string;
+                            } | null | undefined;
+                            discreteValue?: number | null | undefined;
+                            entityId: string;
+                            id: number;
+                            measurementBasis?: string | null | undefined;
+                            publicSource?: {
+                                lastFetchedAt?: string | null | undefined;
+                                publishedAt?: string | null | undefined;
+                                recordedAt: string;
+                                sourceDetail: string;
+                            } | null | undefined;
+                            reportingScope?: string | null | undefined;
+                            textValue?: string | null | undefined;
+                            typeResearchDetail: string;
+                            updatedAt?: string | null | undefined;
+                            valueResearchDetail?: string | null | undefined;
+                            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                        }[] | undefined;
+                        shortDescription?: string | null | undefined;
                     } | null | undefined;
                     research: {
                         acceleratorParticipation: {
@@ -10613,6 +10753,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         } | null | undefined;
                         relationshipType: "fundManagerFirm" | "productService";
+                        researchDetail?: {
+                            asOfDate?: string | null | undefined;
+                            currentEligible?: boolean | null | undefined;
+                            decimalValue?: string | null | undefined;
+                            derivedRange?: {
+                                asOfDate: string;
+                                bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                                monthsFromNow: number;
+                                targetDate: string;
+                            } | null | undefined;
+                            discreteValue?: number | null | undefined;
+                            entityId: string;
+                            id: number;
+                            measurementBasis?: string | null | undefined;
+                            publicSource?: {
+                                lastFetchedAt?: string | null | undefined;
+                                publishedAt?: string | null | undefined;
+                                recordedAt: string;
+                                sourceDetail: string;
+                            } | null | undefined;
+                            reportingScope?: string | null | undefined;
+                            textValue?: string | null | undefined;
+                            typeResearchDetail: string;
+                            updatedAt?: string | null | undefined;
+                            valueResearchDetail?: string | null | undefined;
+                            valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                        }[] | undefined;
+                        shortDescription?: string | null | undefined;
                     } | null | undefined;
                     research: {
                         acceleratorParticipation: {
@@ -11403,6 +11571,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     } | null | undefined;
                     relationshipType: "fundManagerFirm" | "productService";
+                    researchDetail?: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        derivedRange?: {
+                            asOfDate: string;
+                            bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                            monthsFromNow: number;
+                            targetDate: string;
+                        } | null | undefined;
+                        discreteValue?: number | null | undefined;
+                        entityId: string;
+                        id: number;
+                        measurementBasis?: string | null | undefined;
+                        publicSource?: {
+                            lastFetchedAt?: string | null | undefined;
+                            publishedAt?: string | null | undefined;
+                            recordedAt: string;
+                            sourceDetail: string;
+                        } | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        typeResearchDetail: string;
+                        updatedAt?: string | null | undefined;
+                        valueResearchDetail?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    }[] | undefined;
+                    shortDescription?: string | null | undefined;
                 } | null | undefined;
                 research: {
                     acceleratorParticipation: {
@@ -13582,6 +13778,34 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             publicUrl?: string | null | undefined;
             relationship: {
@@ -16509,12 +16733,9 @@ export interface LinkSearchSchemaInput extends z.input<typeof LinkSearchSchemaDe
  * Search results related to a shared article or page URL: the fetched URL, the search query synthesized from the page content, and the federated entity, person, and news results for that query.
  *
  * @openapiSchema LinkSearch
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
  * @contractShape link.search
  * @contractRole canonical
  */
 export declare const LinkSearchSchema: z.ZodType<LinkSearchDefinition, LinkSearchSchemaInput>;
 export type LinkSearch = z.infer<typeof LinkSearchSchema>;
 export {};
-//# sourceMappingURL=search.d.ts.map

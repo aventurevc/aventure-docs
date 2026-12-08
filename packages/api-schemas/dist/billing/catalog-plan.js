@@ -36,10 +36,7 @@ const BillingCatalogPlanSchemaDefinition = z.object({
  * One Checkout plan and its recurring price.
  *
  * @openapiSchema BillingCatalogPlan
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.catalog-plan
  * @contractRole canonical
  */
 export const BillingCatalogPlanSchema = BillingCatalogPlanSchemaDefinition;
-//# sourceMappingURL=catalog-plan.js.map

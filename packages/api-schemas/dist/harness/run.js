@@ -16,15 +16,6 @@ import { ResearchAllowanceTypeSchema } from "../research/allowance-type.js";
  * One research run on a company, Product, Service, or person
  *
  * @openapiSchema HarnessRun
- * @endpoint GET /v1/research/runs
- * @endpoint GET /v1/research/runs/{runId}
- * @endpoint POST /v1/enrichments
- * @endpoint POST /v1/entities/{entityId}/enrichments
- * @endpoint POST /v1/people/{personId}/enrichments
- * @endpoint POST /v1/research/runs
- * @usedBySchema EnrichmentSchema
- * @usedBySchema HarnessRunDetailSchema
- * @usedBySchema PageHarnessRunSchema
  * @contractShape harness.run
  * @contractRole canonical
  */
@@ -106,4 +97,3 @@ export const HarnessRunSchema = z.object({
     /** Instructions filed with the run. POST /v1/research/runs filing responses acknowledge only the submitted note; subsequent requester list and detail reads omit the combined instructions. */
     userPrompt: z.string().nullish(),
 });
-//# sourceMappingURL=run.js.map

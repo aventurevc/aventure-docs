@@ -10,11 +10,7 @@ const EntityAcquisitionEvidenceSchemaDefinition = z.object({
  * Booleans confirming each managed row written by the acquisition endpoint.
  *
  * @openapiSchema EntityAcquisitionEvidence
- * @endpoint GET /v1/entities/{entityId}/acquisitions
- * @endpoint GET /v1/entities/{entityId}/acquisitions/{relationshipId}
- * @usedBySchema EntityAcquisitionSchema
  * @contractShape entity.acquisition-evidence
  * @contractRole canonical
  */
 export const EntityAcquisitionEvidenceSchema = EntityAcquisitionEvidenceSchemaDefinition;
-//# sourceMappingURL=acquisition-evidence.js.map

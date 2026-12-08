@@ -13,10 +13,7 @@ const LinkSearchSchemaDefinition = z.object({
  * Search results related to a shared article or page URL: the fetched URL, the search query synthesized from the page content, and the federated entity, person, and news results for that query.
  *
  * @openapiSchema LinkSearch
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
  * @contractShape link.search
  * @contractRole canonical
  */
 export const LinkSearchSchema = LinkSearchSchemaDefinition;
-//# sourceMappingURL=search.js.map

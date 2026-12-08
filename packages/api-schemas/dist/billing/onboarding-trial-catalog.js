@@ -6,8 +6,6 @@ import { BillingTierTypeSchema } from "./tier-type.js";
  * Onboarding trial length and target plan offered after initial account setup.
  *
  * @openapiSchema BillingOnboardingTrialCatalog
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.onboarding-trial-catalog
  * @contractRole canonical
  */
@@ -18,4 +16,3 @@ export const BillingOnboardingTrialCatalogSchema = z.object({
     plan: BillingPlanTypeSchema,
     trialDays: z.int(),
 });
-//# sourceMappingURL=onboarding-trial-catalog.js.map

@@ -396,4 +396,3 @@ export declare const ProblemDetailSchema: z.ZodObject<{
 export interface ProblemDetailSchemaInput extends z.input<typeof ProblemDetailSchema> {
 }
 export type ProblemDetail = z.infer<typeof ProblemDetailSchema>;
-//# sourceMappingURL=problem-detail.d.ts.map

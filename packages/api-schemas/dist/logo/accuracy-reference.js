@@ -10,12 +10,7 @@ const LogoAccuracyReferenceSchemaDefinition = z.object({
  * A reference mark from the target's own surface and its distance to the candidate
  *
  * @openapiSchema LogoAccuracyReference
- * @endpoint GET /v1/entities/{entityId}/logo
- * @endpoint GET /v1/news/{newsId}/thumbnail
- * @endpoint GET /v1/people/{personId}/photo
- * @usedBySchema LogoAccuracySchema
  * @contractShape logo.accuracy-reference
  * @contractRole canonical
  */
 export const LogoAccuracyReferenceSchema = LogoAccuracyReferenceSchemaDefinition;
-//# sourceMappingURL=accuracy-reference.js.map

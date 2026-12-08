@@ -24,12 +24,7 @@ const VaultTableColumnInputSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema VaultTableColumnInput
- * @endpoint POST /v1/teams/{teamId}/tables
- * @endpoint PATCH /v1/tables/{tableId}
- * @usedBySchema VaultTableCreateSchema
- * @usedBySchema VaultTableMutationSchema
  * @contractShape vault.table-column-input
  * @contractRole canonical
  */
 export const VaultTableColumnInputSchema = VaultTableColumnInputSchemaDefinition;
-//# sourceMappingURL=table-column-input.js.map

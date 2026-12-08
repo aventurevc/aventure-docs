@@ -25,11 +25,9 @@ export interface PortfolioUpdateSendPreviewSchemaInput extends z.input<typeof Po
 }
 /**
  * @openapiSchema PortfolioUpdateSendPreview
- * @endpoint GET /v1/portfolio-updates/{updateId}/preview
  * @contractShape portfolio.update-send-preview
  * @contractRole canonical
  */
 export declare const PortfolioUpdateSendPreviewSchema: z.ZodType<PortfolioUpdateSendPreviewDefinition, PortfolioUpdateSendPreviewSchemaInput>;
 export type PortfolioUpdateSendPreview = z.infer<typeof PortfolioUpdateSendPreviewSchema>;
 export {};
-//# sourceMappingURL=update-send-preview.d.ts.map

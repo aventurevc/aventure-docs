@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * The company, Product, Service, or person to identify. Send the name, a URL it owns, or both, plus every location and source you have; a website or profile URL usually settles the answer without any model call.
  *
  * @openapiSchema IdentificationSubject
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema LookupJobMutationSchema
  * @contractShape identification.subject
  * @contractRole canonical
  */
@@ -111,4 +107,3 @@ export declare const IdentificationSubjectSchema: z.ZodObject<{
 export interface IdentificationSubjectSchemaInput extends z.input<typeof IdentificationSubjectSchema> {
 }
 export type IdentificationSubject = z.infer<typeof IdentificationSubjectSchema>;
-//# sourceMappingURL=subject.d.ts.map

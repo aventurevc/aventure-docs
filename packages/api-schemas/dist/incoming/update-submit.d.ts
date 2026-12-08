@@ -28,11 +28,9 @@ export interface IncomingUpdateSubmitSchemaInput extends z.input<typeof Incoming
 }
 /**
  * @openapiSchema IncomingUpdateSubmit
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
  * @contractShape incoming.update-submit
  * @contractRole canonical
  */
 export declare const IncomingUpdateSubmitSchema: z.ZodType<IncomingUpdateSubmitDefinition, IncomingUpdateSubmitSchemaInput>;
 export type IncomingUpdateSubmit = z.infer<typeof IncomingUpdateSubmitSchema>;
 export {};
-//# sourceMappingURL=update-submit.d.ts.map

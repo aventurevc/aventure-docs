@@ -9,9 +9,6 @@ import { WriterScopeSchema } from "./scope.js";
  * Research judgment the writer must preserve.
  *
  * @openapiSchema WriterMetaAnalysis
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema WriterBriefSchema
  * @contractShape writer.meta-analysis
  * @contractRole canonical
  */
@@ -31,4 +28,3 @@ export const WriterMetaAnalysisSchema = z.object({
     /** Ordered framework judgments for a research snippet whose skill defines sections. */
     section: z.array(WriterAnalysisSectionSchema),
 });
-//# sourceMappingURL=meta-analysis.js.map

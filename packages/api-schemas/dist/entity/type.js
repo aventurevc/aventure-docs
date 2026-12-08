@@ -5,18 +5,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema EntityType
  * @standardProblemResponse
- * @usedBySchema EntityFilterMetaSchema
- * @usedBySchema EntityFilterSchema
- * @usedBySchema EntityListFilterSchema
- * @usedBySchema EntityPersonAssociationSchema
- * @usedBySchema EntitySchema
- * @usedBySchema EntityTypeGroupMembershipSchema
- * @usedBySchema IdentificationSubjectSchema
- * @usedBySchema NewsResolvedEntityLinkSchema
- * @usedBySchema PersonListArrayFilterSchema
- * @usedBySchema ResearchDetailTypeSchema
- * @usedBySchema ResearchSnippetTypeSchema
- * @usedBySchema SearchDuplicateCandidateScoreSchema
  * @contractShape entity.type
  * @contractRole canonical
  */
@@ -31,4 +19,3 @@ export const EntityTypeSchema = z.enum([
     "Product",
     "Service",
 ]);
-//# sourceMappingURL=type.js.map

@@ -16,10 +16,7 @@ const BillingDiscountSchemaDefinition = z.object({
  * A coupon applied to the next invoice.
  *
  * @openapiSchema BillingDiscount
- * @endpoint GET /v1/billing/subscription/next-charge
- * @usedBySchema BillingNextChargeSchema
  * @contractShape billing.discount
  * @contractRole canonical
  */
 export const BillingDiscountSchema = BillingDiscountSchemaDefinition;
-//# sourceMappingURL=discount.js.map

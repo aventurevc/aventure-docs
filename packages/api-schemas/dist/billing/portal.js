@@ -7,9 +7,7 @@ const BillingPortalSchemaDefinition = z.object({
  * Hosted Billing Portal destination without provider identifiers.
  *
  * @openapiSchema BillingPortal
- * @endpoint POST /v1/billing/portal-sessions
  * @contractShape billing.portal
  * @contractRole canonical
  */
 export const BillingPortalSchema = BillingPortalSchemaDefinition;
-//# sourceMappingURL=portal.js.map

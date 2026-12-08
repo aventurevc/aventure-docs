@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Per-entry resolution outcome during bulk portfolio import.
  *
  * @openapiSchema PortfolioCompanyBatchDisposition
- * @endpoint POST /v1/teams/{teamId}/portfolio/batch
- * @usedBySchema PortfolioCompanyBatchEntryOutcomeSchema
  * @contractShape portfolio.company-batch-disposition
  * @contractRole canonical
  */
@@ -28,4 +26,3 @@ export declare const PortfolioCompanyBatchDispositionSchema: z.ZodUnion<readonly
     };
 };
 export type PortfolioCompanyBatchDisposition = z.infer<typeof PortfolioCompanyBatchDispositionSchema>;
-//# sourceMappingURL=company-batch-disposition.d.ts.map

@@ -12,9 +12,7 @@ const NewsFeedbackAcknowledgementSchemaDefinition = z.object({
  * Feedback acknowledgment for news articles - non-mutating response
  *
  * @openapiSchema NewsFeedbackAcknowledgement
- * @endpoint POST /v1/news/feedback
  * @contractShape news.feedback-acknowledgement
  * @contractRole canonical
  */
 export const NewsFeedbackAcknowledgementSchema = NewsFeedbackAcknowledgementSchemaDefinition;
-//# sourceMappingURL=feedback-acknowledgement.js.map

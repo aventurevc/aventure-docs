@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * One analysis tool invocation
  *
  * @openapiSchema EntityAnalysisInvocation
- * @endpoint POST /v1/research/runs/{runId}/turns
- * @usedBySchema HarnessRunTurnSchema
  * @contractShape entity.analysis-invocation
  * @contractRole canonical
  */
@@ -19,4 +17,3 @@ export declare const EntityAnalysisInvocationSchema: z.ZodObject<{
 export interface EntityAnalysisInvocationSchemaInput extends z.input<typeof EntityAnalysisInvocationSchema> {
 }
 export type EntityAnalysisInvocation = z.infer<typeof EntityAnalysisInvocationSchema>;
-//# sourceMappingURL=analysis-invocation.d.ts.map

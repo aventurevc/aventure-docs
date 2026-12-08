@@ -22,10 +22,7 @@ const NewsDetailSchemaDefinition = z.object({
  * A news article with all of its detail fields.
  *
  * @openapiSchema NewsDetail
- * @endpoint GET /v1/news/lookup
- * @endpoint GET /v1/news/{newsId}
  * @contractShape news.detail
  * @contractRole canonical
  */
 export const NewsDetailSchema = NewsDetailSchemaDefinition;
-//# sourceMappingURL=detail.js.map

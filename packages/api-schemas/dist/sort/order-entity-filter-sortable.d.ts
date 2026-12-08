@@ -55,19 +55,9 @@ export interface SortOrderEntityFilterSortableSchemaInput extends z.input<typeof
  * Single sort term: which enumerated sort field to use and whether direction is descending.
  *
  * @openapiSchema SortOrderEntityFilterSortable
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema SearchOrderingEntityFilterSortableSchema
  * @contractShape sort.order-entity-filter-sortable
  * @contractRole canonical
  */
 export declare const SortOrderEntityFilterSortableSchema: z.ZodType<SortOrderEntityFilterSortableDefinition, SortOrderEntityFilterSortableSchemaInput>;
 export type SortOrderEntityFilterSortable = z.infer<typeof SortOrderEntityFilterSortableSchema>;
 export {};
-//# sourceMappingURL=order-entity-filter-sortable.d.ts.map

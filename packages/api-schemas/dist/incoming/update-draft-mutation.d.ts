@@ -26,11 +26,9 @@ export interface IncomingUpdateDraftMutationSchemaInput extends z.input<typeof I
 }
 /**
  * @openapiSchema IncomingUpdateDraftMutation
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
  * @contractShape incoming.update-draft-mutation
  * @contractRole canonical
  */
 export declare const IncomingUpdateDraftMutationSchema: z.ZodType<IncomingUpdateDraftMutationDefinition, IncomingUpdateDraftMutationSchemaInput>;
 export type IncomingUpdateDraftMutation = z.infer<typeof IncomingUpdateDraftMutationSchema>;
 export {};
-//# sourceMappingURL=update-draft-mutation.d.ts.map

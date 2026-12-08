@@ -18,13 +18,7 @@ const SharedDirectoryListSchemaDefinition = z.object({
  * Public directory publication metadata.
  *
  * @openapiSchema SharedDirectoryList
- * @endpoint GET /v1/directory/shared
- * @endpoint GET /v1/directory/shared/slug/{slug}
- * @endpoint POST /v1/directory/shared
- * @usedBySchema CursorSliceSharedDirectoryListSchema
- * @usedBySchema SharedDirectorySchema
  * @contractShape shared.directory-list
  * @contractRole canonical
  */
 export const SharedDirectoryListSchema = SharedDirectoryListSchemaDefinition;
-//# sourceMappingURL=directory-list.js.map

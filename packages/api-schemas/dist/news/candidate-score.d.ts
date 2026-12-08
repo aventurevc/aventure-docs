@@ -4,7 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema NewsCandidateScore
  * @standardProblemResponse
- * @usedBySchema DuplicateCreateReviewSchema
  * @contractShape news.candidate-score
  * @contractRole canonical
  */
@@ -19,4 +18,3 @@ export declare const NewsCandidateScoreSchema: z.ZodObject<{
 export interface NewsCandidateScoreSchemaInput extends z.input<typeof NewsCandidateScoreSchema> {
 }
 export type NewsCandidateScore = z.infer<typeof NewsCandidateScoreSchema>;
-//# sourceMappingURL=candidate-score.d.ts.map

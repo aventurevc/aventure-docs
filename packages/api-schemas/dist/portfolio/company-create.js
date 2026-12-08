@@ -15,9 +15,7 @@ const PortfolioCompanyCreateSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioCompanyCreate
- * @endpoint POST /v1/teams/{teamId}/portfolio
  * @contractShape portfolio.company-create
  * @contractRole canonical
  */
 export const PortfolioCompanyCreateSchema = PortfolioCompanyCreateSchemaDefinition;
-//# sourceMappingURL=company-create.js.map

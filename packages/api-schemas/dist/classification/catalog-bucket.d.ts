@@ -37,12 +37,9 @@ export interface ClassificationCatalogBucketSchemaInput extends z.input<typeof C
  * Classification bucket with active registry tags and accepted-spelling aliases.
  *
  * @openapiSchema ClassificationCatalogBucket
- * @endpoint GET /v1/entities/classifications/catalog
- * @usedBySchema ClassificationCatalogSchema
  * @contractShape classification.catalog-bucket
  * @contractRole canonical
  */
 export declare const ClassificationCatalogBucketSchema: z.ZodType<ClassificationCatalogBucketDefinition, ClassificationCatalogBucketSchemaInput>;
 export type ClassificationCatalogBucket = z.infer<typeof ClassificationCatalogBucketSchema>;
 export {};
-//# sourceMappingURL=catalog-bucket.d.ts.map

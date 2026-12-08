@@ -17,9 +17,7 @@ const PortfolioUpdateMutationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateMutation
- * @endpoint PATCH /v1/portfolio-updates/{updateId}
  * @contractShape portfolio.update-mutation
  * @contractRole canonical
  */
 export const PortfolioUpdateMutationSchema = PortfolioUpdateMutationSchemaDefinition;
-//# sourceMappingURL=update-mutation.js.map

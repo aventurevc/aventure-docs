@@ -16,12 +16,9 @@ export interface BillingCatalogCreditPackSchemaInput extends z.input<typeof Bill
  * One prepaid credit pack.
  *
  * @openapiSchema BillingCatalogCreditPack
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.catalog-credit-pack
  * @contractRole canonical
  */
 export declare const BillingCatalogCreditPackSchema: z.ZodType<BillingCatalogCreditPackDefinition, BillingCatalogCreditPackSchemaInput>;
 export type BillingCatalogCreditPack = z.infer<typeof BillingCatalogCreditPackSchema>;
 export {};
-//# sourceMappingURL=catalog-credit-pack.d.ts.map

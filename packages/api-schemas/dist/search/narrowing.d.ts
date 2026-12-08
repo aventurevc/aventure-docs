@@ -3,13 +3,6 @@ import { z } from "zod/v4";
  * Questions that narrow a broad company-category search, in display order. Each option is a structured EntityFilter fragment: merge its one field into FederatedNaturalSearch.entityFilter (replacing that field) and run the same query again; the answered dimension is then not asked and the next may be. Counts come from a bounded sample of the candidate set, not the whole directory.
  *
  * @openapiSchema SearchNarrowing
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema FederatedSearchSchema
  * @contractShape search.narrowing
  * @contractRole canonical
  */
@@ -343,4 +336,3 @@ export declare const SearchNarrowingSchema: z.ZodObject<{
 export interface SearchNarrowingSchemaInput extends z.input<typeof SearchNarrowingSchema> {
 }
 export type SearchNarrowing = z.infer<typeof SearchNarrowingSchema>;
-//# sourceMappingURL=narrowing.d.ts.map

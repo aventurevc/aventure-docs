@@ -6,24 +6,6 @@ import { FundraiseRoundLabelSchema } from "../fundraise/round-label.js";
  * Fundraise transaction metadata linked to a person investment
  *
  * @openapiSchema EntityFundraise
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investments
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonInvestmentSchema
  * @contractShape entity.fundraise
  * @contractRole canonical
  */
@@ -43,4 +25,3 @@ export const EntityFundraiseSchema = z.object({
     status: z.string().nullish(),
     valuationPostMoney: z.number().nullish(),
 });
-//# sourceMappingURL=fundraise.js.map

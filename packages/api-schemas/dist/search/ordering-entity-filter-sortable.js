@@ -12,17 +12,7 @@ const SearchOrderingEntityFilterSortableSchemaDefinition = z.object({
  * Ordering applied to a search result page: an optional relevance rank that precedes the sortable-column terms.
  *
  * @openapiSchema SearchOrderingEntityFilterSortable
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema SearchInterpretationSchema
  * @contractShape search.ordering-entity-filter-sortable
  * @contractRole canonical
  */
 export const SearchOrderingEntityFilterSortableSchema = SearchOrderingEntityFilterSortableSchemaDefinition;
-//# sourceMappingURL=ordering-entity-filter-sortable.js.map

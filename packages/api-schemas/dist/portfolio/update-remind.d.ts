@@ -8,11 +8,9 @@ export interface PortfolioUpdateRemindSchemaInput extends z.input<typeof Portfol
 }
 /**
  * @openapiSchema PortfolioUpdateRemindInput
- * @endpoint POST /v1/portfolio-updates/{updateId}/remind
  * @contractShape portfolio.update-remind
  * @contractRole canonical
  */
 export declare const PortfolioUpdateRemindSchema: z.ZodType<PortfolioUpdateRemindDefinition, PortfolioUpdateRemindSchemaInput>;
 export type PortfolioUpdateRemind = z.infer<typeof PortfolioUpdateRemindSchema>;
 export {};
-//# sourceMappingURL=update-remind.d.ts.map

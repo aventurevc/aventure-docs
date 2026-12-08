@@ -27,25 +27,7 @@ const VaultTableColumnSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema VaultTableColumn
- * @endpoint GET /v1/incoming-updates/{recipientId}
- * @endpoint GET /v1/portfolio-update-recipients/{recipientId}
- * @endpoint GET /v1/portfolio-updates/{updateId}
- * @endpoint GET /v1/tables/{tableId}
- * @endpoint GET /v1/teams/{teamId}/portfolio-updates
- * @endpoint GET /v1/teams/{teamId}/tables
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
- * @endpoint POST /v1/teams/{teamId}/tables
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
- * @endpoint PATCH /v1/portfolio-updates/{updateId}
- * @endpoint PATCH /v1/tables/{tableId}
- * @usedBySchema IncomingUpdateDetailSchema
- * @usedBySchema PortfolioUpdateRecipientDetailSchema
- * @usedBySchema PortfolioUpdateSchema
- * @usedBySchema VaultTableSchema
  * @contractShape vault.table-column
  * @contractRole canonical
  */
 export const VaultTableColumnSchema = VaultTableColumnSchemaDefinition;
-//# sourceMappingURL=table-column.js.map

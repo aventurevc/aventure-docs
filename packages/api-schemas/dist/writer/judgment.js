@@ -10,13 +10,7 @@ const WriterJudgmentSchemaDefinition = z.object({
  * One sourced research judgment.
  *
  * @openapiSchema WriterJudgment
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterMetaAnalysisSchema
- * @usedBySchema WriterAnalysisSectionSchema
- * @usedBySchema WriterMetaAnalysisSchema
  * @contractShape writer.judgment
  * @contractRole canonical
  */
 export const WriterJudgmentSchema = WriterJudgmentSchemaDefinition;
-//# sourceMappingURL=judgment.js.map

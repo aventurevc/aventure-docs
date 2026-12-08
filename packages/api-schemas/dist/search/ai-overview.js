@@ -5,9 +5,6 @@ import { SearchAiOverviewReferenceSchema } from "./ai-overview-reference.js";
  * Google's AI Overview for a web search: its generated answer and the pages it cites
  *
  * @openapiSchema SearchAiOverview
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.ai-overview
  * @contractRole canonical
  */
@@ -17,4 +14,3 @@ export const SearchAiOverviewSchema = z.object({
     /** Generated answer as Markdown in Google's block order; `[n]` cites the reference whose `index` is n */
     text: z.string(),
 });
-//# sourceMappingURL=ai-overview.js.map

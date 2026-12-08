@@ -7,9 +7,7 @@ const CursorSliceSharedSearchListSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema CursorSliceSharedSearchList
- * @endpoint GET /v1/search/shared
  * @contractShape cursor.slice-shared-search-list
  * @contractRole canonical
  */
 export const CursorSliceSharedSearchListSchema = CursorSliceSharedSearchListSchemaDefinition;
-//# sourceMappingURL=slice-shared-search-list.js.map

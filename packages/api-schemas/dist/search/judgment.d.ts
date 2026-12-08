@@ -88,18 +88,9 @@ export interface SearchJudgmentSchemaInput extends z.input<typeof SearchJudgment
  * An entity that answers a competitor, market, or provider question, with the judged probability that it does.
  *
  * @openapiSchema SearchJudgment
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema NaturalSearchResultSchema
  * @contractShape search.judgment
  * @contractRole canonical
  */
 export declare const SearchJudgmentSchema: z.ZodType<SearchJudgmentDefinition, SearchJudgmentSchemaInput>;
 export type SearchJudgment = z.infer<typeof SearchJudgmentSchema>;
 export {};
-//# sourceMappingURL=judgment.d.ts.map

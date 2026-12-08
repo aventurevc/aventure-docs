@@ -4,9 +4,6 @@ import { z } from "zod/v4";
  * Google's direct answer shown above the results
  *
  * @openapiSchema SearchAnswerBox
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.answer-box
  * @contractRole canonical
  */
@@ -22,4 +19,3 @@ export const SearchAnswerBoxSchema = z.object({
     /** URL of the page the answer comes from */
     url: z.string().nullish(),
 });
-//# sourceMappingURL=answer-box.js.map

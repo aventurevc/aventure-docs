@@ -27,11 +27,7 @@ const ProseProblemSchemaKnownMembers = z.enum([
  *
  * @openapiSchema ProseProblem
  * @standardProblemResponse
- * @usedBySchema EntityAnalysisSectionVerificationSchema
- * @usedBySchema EntityAnalysisVerificationFailureSchema
- * @usedBySchema ProseViolationSchema
  * @contractShape prose.problem
  * @contractRole canonical
  */
 export const ProseProblemSchema = Object.assign(z.union([ProseProblemSchemaKnownMembers, z.string()]), { enum: ProseProblemSchemaKnownMembers.enum });
-//# sourceMappingURL=problem.js.map

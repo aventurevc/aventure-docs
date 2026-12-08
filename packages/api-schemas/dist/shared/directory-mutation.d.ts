@@ -831,11 +831,9 @@ export interface SharedDirectoryMutationSchemaInput extends z.input<typeof Share
  * Publish a directory view under a stable client UUID; retries and identical views return the same publication.
  *
  * @openapiSchema SharedDirectoryMutation
- * @endpoint POST /v1/directory/shared
  * @contractShape shared.directory-mutation
  * @contractRole canonical
  */
 export declare const SharedDirectoryMutationSchema: z.ZodType<SharedDirectoryMutationDefinition, SharedDirectoryMutationSchemaInput>;
 export type SharedDirectoryMutation = z.infer<typeof SharedDirectoryMutationSchema>;
 export {};
-//# sourceMappingURL=directory-mutation.d.ts.map

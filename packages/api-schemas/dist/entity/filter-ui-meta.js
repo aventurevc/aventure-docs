@@ -5,14 +5,9 @@ import { EntityFilterHeadquartersOptionSetSchema } from "./filter-headquarters-o
  * UI-only metadata used for rendering entity filter panels
  *
  * @openapiSchema EntityFilterUiMeta
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterMetaSchema
  * @contractShape entity.filter-ui-meta
  * @contractRole canonical
  */
 export const EntityFilterUiMetaSchema = z.object({
     headquartersOption: EntityFilterHeadquartersOptionSetSchema.nullish(),
 });
-//# sourceMappingURL=filter-ui-meta.js.map

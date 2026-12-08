@@ -5,13 +5,6 @@ import { SearchQualifierOptionSchema } from "./qualifier-option.js";
  * A prompt offered beside a broad query's results, with rewritten queries that narrow or widen it.
  *
  * @openapiSchema SearchQualifier
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema FederatedSearchSchema
  * @contractShape search.qualifier
  * @contractRole canonical
  */
@@ -23,4 +16,3 @@ export const SearchQualifierSchema = z.object({
     /** Text shown above the options. */
     prompt: z.string(),
 });
-//# sourceMappingURL=qualifier.js.map

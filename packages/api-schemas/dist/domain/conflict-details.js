@@ -10,7 +10,6 @@ import { UrlDuplicateConflictSchema } from "../url/duplicate-conflict.js";
  *
  * @openapiSchema DomainConflictDetails
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape domain.conflict-details
  * @contractRole canonical
  */
@@ -21,4 +20,3 @@ export const DomainConflictDetailsSchema = z.union([
     ClassificationInactiveTagDetailsSchema,
     NewsSourceUrlConflictSchema,
 ]);
-//# sourceMappingURL=conflict-details.js.map

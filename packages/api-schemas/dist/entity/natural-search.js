@@ -14,9 +14,7 @@ const EntityNaturalSearchSchemaDefinition = z.object({
  * Natural-language entity search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema EntityNaturalSearch
- * @endpoint POST /v1/search/natural/entities
  * @contractShape entity.natural-search
  * @contractRole canonical
  */
 export const EntityNaturalSearchSchema = EntityNaturalSearchSchemaDefinition;
-//# sourceMappingURL=natural-search.js.map

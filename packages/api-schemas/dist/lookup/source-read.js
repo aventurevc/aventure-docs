@@ -7,10 +7,6 @@ import { LookupSourceReadPhaseSchema } from "./source-read-phase.js";
  * The shared article, post, or profile, or the caller's own captured document, being read, and what the server is doing with it now.
  *
  * @openapiSchema LookupSourceRead
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema LookupJobSchema
- * @usedBySchema MentionLookupSchema
  * @contractShape lookup.source-read
  * @contractRole canonical
  */
@@ -28,4 +24,3 @@ export const LookupSourceReadSchema = z.object({
     phase: LookupSourceReadPhaseSchema,
     publication: z.string(),
 });
-//# sourceMappingURL=source-read.js.map

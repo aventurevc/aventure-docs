@@ -14,9 +14,7 @@ const NewsSubscriptionGrantSchemaDefinition = z.object({
  * Granted news subscription.
  *
  * @openapiSchema NewsSubscriptionGrant
- * @endpoint PUT /v1/news/subscriptions
  * @contractShape news.subscription-grant
  * @contractRole canonical
  */
 export const NewsSubscriptionGrantSchema = NewsSubscriptionGrantSchemaDefinition;
-//# sourceMappingURL=subscription-grant.js.map

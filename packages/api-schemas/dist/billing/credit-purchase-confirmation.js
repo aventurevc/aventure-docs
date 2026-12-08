@@ -19,12 +19,7 @@ const BillingCreditPurchaseConfirmationSchemaDefinition = z.object({
  * One account-owned purchase's payment state, confirmed credit-grant time, and any closure. Only grantedAt confirms that credit was fulfilled.
  *
  * @openapiSchema BillingCreditPurchaseConfirmation
- * @endpoint GET /v1/billing/credit-purchases/by-key
- * @endpoint GET /v1/billing/credit-purchases/{purchaseId}
- * @endpoint POST /v1/billing/credit-purchases
- * @endpoint POST /v1/billing/credit-purchases/{purchaseId}/settle
  * @contractShape billing.credit-purchase-confirmation
  * @contractRole canonical
  */
 export const BillingCreditPurchaseConfirmationSchema = BillingCreditPurchaseConfirmationSchemaDefinition;
-//# sourceMappingURL=credit-purchase-confirmation.js.map

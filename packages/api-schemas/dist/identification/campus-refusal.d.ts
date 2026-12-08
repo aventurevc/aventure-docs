@@ -4,7 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema IdentificationCampusRefusal
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape identification.campus-refusal
  * @contractRole canonical
  */
@@ -22,4 +21,3 @@ export declare const IdentificationCampusRefusalSchema: z.ZodUnion<readonly [z.Z
     };
 };
 export type IdentificationCampusRefusal = z.infer<typeof IdentificationCampusRefusalSchema>;
-//# sourceMappingURL=campus-refusal.d.ts.map

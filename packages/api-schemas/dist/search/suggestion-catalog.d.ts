@@ -9,11 +9,9 @@ export interface SearchSuggestionCatalogSchemaInput extends z.input<typeof Searc
  * The served list of suggested search queries.
  *
  * @openapiSchema SearchSuggestionCatalog
- * @endpoint GET /v1/search/suggestions
  * @contractShape search.suggestion-catalog
  * @contractRole canonical
  */
 export declare const SearchSuggestionCatalogSchema: z.ZodType<SearchSuggestionCatalogDefinition, SearchSuggestionCatalogSchemaInput>;
 export type SearchSuggestionCatalog = z.infer<typeof SearchSuggestionCatalogSchema>;
 export {};
-//# sourceMappingURL=suggestion-catalog.d.ts.map

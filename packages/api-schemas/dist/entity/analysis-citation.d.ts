@@ -19,15 +19,9 @@ export interface EntityAnalysisCitationSchemaInput extends z.input<typeof Entity
  * Verbatim evidence from an archived source document.
  *
  * @openapiSchema EntityAnalysisCitation
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisSectionMutationSchema
- * @usedBySchema EntityAnalysisSectionSchema
  * @contractShape entity.analysis-citation
  * @contractRole canonical
  */
 export declare const EntityAnalysisCitationSchema: z.ZodType<EntityAnalysisCitationDefinition, EntityAnalysisCitationSchemaInput>;
 export type EntityAnalysisCitation = z.infer<typeof EntityAnalysisCitationSchema>;
 export {};
-//# sourceMappingURL=analysis-citation.d.ts.map

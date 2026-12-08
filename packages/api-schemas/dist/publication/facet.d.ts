@@ -20,11 +20,9 @@ export interface PublicationFacetSchemaInput extends z.input<typeof PublicationF
  * Number of content cards sharing one topic and content type in an owner's index.
  *
  * @openapiSchema PublicationFacet
- * @endpoint GET /v1/content/facets
  * @contractShape publication.facet
  * @contractRole canonical
  */
 export declare const PublicationFacetSchema: z.ZodType<PublicationFacetDefinition, PublicationFacetSchemaInput>;
 export type PublicationFacet = z.infer<typeof PublicationFacetSchema>;
 export {};
-//# sourceMappingURL=facet.d.ts.map

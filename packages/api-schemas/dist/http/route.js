@@ -49,4 +49,3 @@ function isUnresolvedTemplateSegment(pathSegment) {
         !innerSegment.includes("{") &&
         !innerSegment.includes("}"));
 }
-//# sourceMappingURL=route.js.map

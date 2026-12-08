@@ -10,11 +10,9 @@ export interface PortfolioContactMutationSchemaInput extends z.input<typeof Port
 }
 /**
  * @openapiSchema PortfolioContactMutation
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}/contacts/{contactId}
  * @contractShape portfolio.contact-mutation
  * @contractRole canonical
  */
 export declare const PortfolioContactMutationSchema: z.ZodType<PortfolioContactMutationDefinition, PortfolioContactMutationSchemaInput>;
 export type PortfolioContactMutation = z.infer<typeof PortfolioContactMutationSchema>;
 export {};
-//# sourceMappingURL=contact-mutation.d.ts.map

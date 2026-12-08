@@ -40,4 +40,3 @@ export const PersonLookupExactParamSchema = z.object({
     /** Optional URL type qualifier for URL lookup (e.g., 'linkedin', 'twitter'). Narrows Group B (url) and Group C (urlDomain) matching. Not an identifier on its own. */
     urlType: z.string().optional(),
 });
-//# sourceMappingURL=lookup-exact-param.js.map

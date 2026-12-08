@@ -10,9 +10,7 @@ const BillingPortalMutationSchemaDefinition = z.object({
  * Where the hosted Billing Portal session opens.
  *
  * @openapiSchema BillingPortalMutation
- * @endpoint POST /v1/billing/portal-sessions
  * @contractShape billing.portal-mutation
  * @contractRole canonical
  */
 export const BillingPortalMutationSchema = BillingPortalMutationSchemaDefinition;
-//# sourceMappingURL=portal-mutation.js.map

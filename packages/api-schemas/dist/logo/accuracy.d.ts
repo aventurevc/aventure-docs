@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Read-only assessment of whether a stored logo/photo depicts the target's own brand, decided from visible features of the stored mark versus the target's own reference marks
  *
  * @openapiSchema LogoAccuracy
- * @endpoint GET /v1/entities/{entityId}/logo
- * @endpoint GET /v1/news/{newsId}/thumbnail
- * @endpoint GET /v1/people/{personId}/photo
- * @usedBySchema MediaUploadSchema
  * @contractShape logo.accuracy
  * @contractRole canonical
  */
@@ -50,4 +46,3 @@ export declare const LogoAccuracySchema: z.ZodObject<{
 export interface LogoAccuracySchemaInput extends z.input<typeof LogoAccuracySchema> {
 }
 export type LogoAccuracy = z.infer<typeof LogoAccuracySchema>;
-//# sourceMappingURL=accuracy.d.ts.map

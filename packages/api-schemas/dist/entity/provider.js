@@ -2,29 +2,11 @@
 import { z } from "zod/v4";
 import { AddressSchema } from "../address/address.js";
 import { EntitySchema } from "./entity.js";
+import { EntityResearchDetailSchema } from "./research-detail.js";
 /**
  * The current entity a fund or product/service is offered by: a fund's manager organization, a product/service's provider, through its current primary relationship to a live, publicly listed provider. Null on every other entity type.
  *
  * @openapiSchema EntityProvider
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/similar
- * @endpoint GET /v1/entities/search/jobs/{jobId}
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/lookup/mentions
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityDetailSchema
- * @usedBySchema EntityListSchema
  * @contractShape entity.provider
  * @contractRole canonical
  */
@@ -35,5 +17,8 @@ export const EntityProviderSchema = z.object({
     headquarters: AddressSchema.nullish(),
     /** Relationship linking the subject to this provider. */
     relationshipType: z.enum(["fundManagerFirm", "productService"]),
+    /** Current summary research figures on the managing firm (such as firm AUM and employee count) for fund adviser subsections. */
+    researchDetail: z.array(EntityResearchDetailSchema).optional(),
+    /** The provider's current short overview description, when published. */
+    shortDescription: z.string().nullish(),
 });
-//# sourceMappingURL=provider.js.map

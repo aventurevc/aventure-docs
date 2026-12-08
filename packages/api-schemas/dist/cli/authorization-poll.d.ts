@@ -43,11 +43,9 @@ export interface CliAuthorizationPollSchemaInput extends z.input<typeof CliAutho
  * Current broker state and encrypted delivery when the key is ready
  *
  * @openapiSchema CliAuthorizationPoll
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/poll
  * @contractShape cli.authorization-poll
  * @contractRole canonical
  */
 export declare const CliAuthorizationPollSchema: z.ZodType<CliAuthorizationPollDefinition, CliAuthorizationPollSchemaInput>;
 export type CliAuthorizationPoll = z.infer<typeof CliAuthorizationPollSchema>;
 export {};
-//# sourceMappingURL=authorization-poll.d.ts.map

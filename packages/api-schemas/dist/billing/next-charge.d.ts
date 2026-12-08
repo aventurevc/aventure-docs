@@ -57,11 +57,9 @@ export interface BillingNextChargeSchemaInput extends z.input<typeof BillingNext
  * Next invoice of the caller's renewing Stripe subscription as Stripe previews it, after discounts and credits, and when the account next pays.
  *
  * @openapiSchema BillingNextCharge
- * @endpoint GET /v1/billing/subscription/next-charge
  * @contractShape billing.next-charge
  * @contractRole canonical
  */
 export declare const BillingNextChargeSchema: z.ZodType<BillingNextChargeDefinition, BillingNextChargeSchemaInput>;
 export type BillingNextCharge = z.infer<typeof BillingNextChargeSchema>;
 export {};
-//# sourceMappingURL=next-charge.d.ts.map

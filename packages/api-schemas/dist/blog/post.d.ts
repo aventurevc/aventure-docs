@@ -37,32 +37,9 @@ export interface BlogPostSchemaInput extends z.input<typeof BlogPostSchemaDefini
  * A blog post published by exactly one entity or person and collected during research. It is not an aVenture blog article.
  *
  * @openapiSchema BlogPost
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/blog-posts
- * @endpoint GET /v1/entities/{entityId}/blog-posts/{blogPostId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/blog-posts
- * @endpoint GET /v1/people/{personId}/blog-posts/{blogPostId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PageBlogPostSchema
- * @usedBySchema PersonDetailSchema
  * @contractShape blog.post
  * @contractRole canonical
  */
 export declare const BlogPostSchema: z.ZodType<BlogPostDefinition, BlogPostSchemaInput>;
 export type BlogPost = z.infer<typeof BlogPostSchema>;
 export {};
-//# sourceMappingURL=post.d.ts.map

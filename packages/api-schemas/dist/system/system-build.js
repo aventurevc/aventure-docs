@@ -9,9 +9,7 @@ const SystemBuildSchemaDefinition = z.object({
  * Build metadata exposed by the public info alias
  *
  * @openapiSchema SystemBuild
- * @endpoint GET /info
  * @contractShape system.system-build
  * @contractRole canonical
  */
 export const SystemBuildSchema = SystemBuildSchemaDefinition;
-//# sourceMappingURL=system-build.js.map

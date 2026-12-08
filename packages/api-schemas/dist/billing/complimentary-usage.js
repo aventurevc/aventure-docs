@@ -4,8 +4,6 @@ import { z } from "zod/v4";
  * What the account used since its complimentary plan started.
  *
  * @openapiSchema BillingComplimentaryUsage
- * @endpoint GET /v1/billing/subscription/next-charge
- * @usedBySchema BillingNextChargeSchema
  * @contractShape billing.complimentary-usage
  * @contractRole canonical
  */
@@ -15,4 +13,3 @@ export const BillingComplimentaryUsageSchema = z.object({
     /** Research runs filed and not released for lack of a research write */
     researchRunCount: z.int(),
 });
-//# sourceMappingURL=complimentary-usage.js.map

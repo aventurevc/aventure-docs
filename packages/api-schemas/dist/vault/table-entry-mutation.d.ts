@@ -32,11 +32,9 @@ export interface VaultTableEntryMutationSchemaInput extends z.input<typeof Vault
 }
 /**
  * @openapiSchema VaultTableEntryMutation
- * @endpoint PUT /v1/tables/{tableId}/entries
  * @contractShape vault.table-entry-mutation
  * @contractRole canonical
  */
 export declare const VaultTableEntryMutationSchema: z.ZodType<VaultTableEntryMutationDefinition, VaultTableEntryMutationSchemaInput>;
 export type VaultTableEntryMutation = z.infer<typeof VaultTableEntryMutationSchema>;
 export {};
-//# sourceMappingURL=table-entry-mutation.d.ts.map

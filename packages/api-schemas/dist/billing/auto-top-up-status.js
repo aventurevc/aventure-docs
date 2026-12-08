@@ -4,9 +4,6 @@ import { z } from "zod/v4";
  * Current state of automatic prepaid credit purchases.
  *
  * @openapiSchema BillingAutoTopUpStatus
- * @endpoint GET /v1/billing/subscription
- * @endpoint PATCH /v1/billing/additional-usage
- * @usedBySchema BillingAdditionalUsageSchema
  * @contractShape billing.auto-top-up-status
  * @contractRole canonical
  */
@@ -20,4 +17,3 @@ export const BillingAutoTopUpStatusSchema = z.enum([
     "AUTHENTICATION_REQUIRED",
     "UNAVAILABLE",
 ]);
-//# sourceMappingURL=auto-top-up-status.js.map

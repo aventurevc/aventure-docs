@@ -16,13 +16,9 @@ export interface LookupMentionSchemaInput extends z.input<typeof LookupMentionSc
  * One company, Product or Service, or person a caller read from a page or screenshot it did not send.
  *
  * @openapiSchema LookupMention
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema LookupJobMutationSchema
  * @contractShape lookup.mention
  * @contractRole canonical
  */
 export declare const LookupMentionSchema: z.ZodType<LookupMentionDefinition, LookupMentionSchemaInput>;
 export type LookupMention = z.infer<typeof LookupMentionSchema>;
 export {};
-//# sourceMappingURL=mention.d.ts.map

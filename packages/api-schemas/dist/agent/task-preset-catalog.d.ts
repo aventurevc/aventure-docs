@@ -21,11 +21,9 @@ export interface AgentTaskPresetCatalogSchemaInput extends z.input<typeof AgentT
  * Research presets available to the caller.
  *
  * @openapiSchema AgentTaskPresetCatalog
- * @endpoint GET /v1/research/runs/presets
  * @contractShape agent.task-preset-catalog
  * @contractRole canonical
  */
 export declare const AgentTaskPresetCatalogSchema: z.ZodType<AgentTaskPresetCatalogDefinition, AgentTaskPresetCatalogSchemaInput>;
 export type AgentTaskPresetCatalog = z.infer<typeof AgentTaskPresetCatalogSchema>;
 export {};
-//# sourceMappingURL=task-preset-catalog.d.ts.map

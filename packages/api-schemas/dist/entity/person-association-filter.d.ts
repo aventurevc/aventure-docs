@@ -3,20 +3,6 @@ import { z } from "zod/v4";
  * Constraints on one independent entity-person association.
  *
  * @openapiSchema EntityPersonAssociationFilter
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/directory/shared/slug/{slug}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/directory/exports
- * @endpoint POST /v1/directory/shared
- * @endpoint POST /v1/people/search
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonFilterSchema
  * @contractShape entity.person-association-filter
  * @contractRole canonical
  */
@@ -264,4 +250,3 @@ export declare const EntityPersonAssociationFilterSchema: z.ZodObject<{
 export interface EntityPersonAssociationFilterSchemaInput extends z.input<typeof EntityPersonAssociationFilterSchema> {
 }
 export type EntityPersonAssociationFilter = z.infer<typeof EntityPersonAssociationFilterSchema>;
-//# sourceMappingURL=person-association-filter.d.ts.map

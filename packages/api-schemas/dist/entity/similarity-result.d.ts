@@ -688,6 +688,34 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             } | null | undefined;
             relationshipType: "fundManagerFirm" | "productService";
+            researchDetail?: {
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }[] | undefined;
+            shortDescription?: string | null | undefined;
         } | null | undefined;
         research: {
             acceleratorParticipation: {
@@ -1471,6 +1499,34 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             } | null | undefined;
             relationshipType: "fundManagerFirm" | "productService";
+            researchDetail?: {
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }[] | undefined;
+            shortDescription?: string | null | undefined;
         } | null | undefined;
         research: {
             acceleratorParticipation: {
@@ -1598,20 +1654,9 @@ export interface EntitySimilarityResultSchemaInput extends z.input<typeof Entity
  * Similar entity list row with the provenance that explains why it appears. Rows carry the EntityList projection; load full detail through the entity detail endpoints.
  *
  * @openapiSchema EntitySimilarityResult
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}/similar
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema NaturalSearchResultSchema
- * @usedBySchema PageEntitySimilarityResultSchema
  * @contractShape entity.similarity-result
  * @contractRole canonical
  */
 export declare const EntitySimilarityResultSchema: z.ZodType<EntitySimilarityResultDefinition, EntitySimilarityResultSchemaInput>;
 export type EntitySimilarityResult = z.infer<typeof EntitySimilarityResultSchema>;
 export {};
-//# sourceMappingURL=similarity-result.d.ts.map

@@ -27,9 +27,7 @@ const EnrichmentBatchSchemaDefinition = z.object({
  * Existing records to enrich in one call, with shared run options and optional additional instructions for individual selected records
  *
  * @openapiSchema EnrichmentBatch
- * @endpoint POST /v1/enrichments
  * @contractShape enrichment.batch
  * @contractRole canonical
  */
 export const EnrichmentBatchSchema = EnrichmentBatchSchemaDefinition;
-//# sourceMappingURL=batch.js.map

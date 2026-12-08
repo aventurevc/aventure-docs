@@ -12,10 +12,7 @@ const PortfolioUpdateEmailTypeSchemaKnownMembers = z.enum([
  * Category of email sent for a portfolio update campaign.
  *
  * @openapiSchema PortfolioUpdateEmailType
- * @endpoint GET /v1/portfolio-updates/{updateId}/emails
- * @usedBySchema PortfolioUpdateEmailDeliverySchema
  * @contractShape portfolio.update-email-type
  * @contractRole canonical
  */
 export const PortfolioUpdateEmailTypeSchema = Object.assign(z.union([PortfolioUpdateEmailTypeSchemaKnownMembers, z.string()]), { enum: PortfolioUpdateEmailTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=update-email-type.js.map

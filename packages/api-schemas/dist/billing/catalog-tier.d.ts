@@ -37,12 +37,9 @@ export interface BillingCatalogTierSchemaInput extends z.input<typeof BillingCat
  * One subscription tier, its monthly caps, and its free daily allowances.
  *
  * @openapiSchema BillingCatalogTier
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.catalog-tier
  * @contractRole canonical
  */
 export declare const BillingCatalogTierSchema: z.ZodType<BillingCatalogTierDefinition, BillingCatalogTierSchemaInput>;
 export type BillingCatalogTier = z.infer<typeof BillingCatalogTierSchema>;
 export {};
-//# sourceMappingURL=catalog-tier.d.ts.map

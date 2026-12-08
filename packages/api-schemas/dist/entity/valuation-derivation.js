@@ -4,8 +4,6 @@ import { z } from "zod/v4";
  * How the point's valuationPostMoney and valuationPreMoney were obtained.
  *
  * @openapiSchema EntityValuationDerivation
- * @endpoint GET /v1/entities/{entityId}/valuations
- * @usedBySchema EntityValuationTimeSeriesPointSchema
  * @contractShape entity.valuation-derivation
  * @contractRole canonical
  */
@@ -15,4 +13,3 @@ export const EntityValuationDerivationSchema = z.enum([
     "derivedFromPostMinusRaised",
     "reportedAssumedPost",
 ]);
-//# sourceMappingURL=valuation-derivation.js.map

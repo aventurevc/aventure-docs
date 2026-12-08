@@ -15,9 +15,7 @@ const BillingCheckoutMutationSchemaDefinition = z.object({
  * Caller-selected plan and Checkout presentation for server-owned Checkout creation.
  *
  * @openapiSchema BillingCheckoutMutation
- * @endpoint POST /v1/billing/checkout-sessions
  * @contractShape billing.checkout-mutation
  * @contractRole canonical
  */
 export const BillingCheckoutMutationSchema = BillingCheckoutMutationSchemaDefinition;
-//# sourceMappingURL=checkout-mutation.js.map

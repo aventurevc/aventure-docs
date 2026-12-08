@@ -42,12 +42,9 @@ export interface ClassificationCatalogCategorySchemaInput extends z.input<typeof
  * Standardized classification category with accepted spellings and registry rows.
  *
  * @openapiSchema ClassificationCatalogCategory
- * @endpoint GET /v1/entities/classifications/catalog
- * @usedBySchema ClassificationCatalogSchema
  * @contractShape classification.catalog-category
  * @contractRole canonical
  */
 export declare const ClassificationCatalogCategorySchema: z.ZodType<ClassificationCatalogCategoryDefinition, ClassificationCatalogCategorySchemaInput>;
 export type ClassificationCatalogCategory = z.infer<typeof ClassificationCatalogCategorySchema>;
 export {};
-//# sourceMappingURL=catalog-category.d.ts.map

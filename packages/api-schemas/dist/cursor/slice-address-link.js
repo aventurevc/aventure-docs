@@ -7,9 +7,7 @@ const CursorSliceAddressLinkSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema CursorSliceAddressLink
- * @endpoint GET /v1/addresses/{addressId}/links
  * @contractShape cursor.slice-address-link
  * @contractRole canonical
  */
 export const CursorSliceAddressLinkSchema = CursorSliceAddressLinkSchemaDefinition;
-//# sourceMappingURL=slice-address-link.js.map

@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * Research judgment the writer must preserve.
  *
  * @openapiSchema WriterMetaAnalysis
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema WriterBriefSchema
  * @contractShape writer.meta-analysis
  * @contractRole canonical
  */
@@ -61,4 +58,3 @@ export declare const WriterMetaAnalysisSchema: z.ZodObject<{
 export interface WriterMetaAnalysisSchemaInput extends z.input<typeof WriterMetaAnalysisSchema> {
 }
 export type WriterMetaAnalysis = z.infer<typeof WriterMetaAnalysisSchema>;
-//# sourceMappingURL=meta-analysis.d.ts.map

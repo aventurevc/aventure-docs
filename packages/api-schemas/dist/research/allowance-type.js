@@ -13,11 +13,7 @@ const ResearchAllowanceTypeSchemaKnownMembers = z.enum([
  *
  * @openapiSchema ResearchAllowanceType
  * @standardProblemResponse
- * @usedBySchema BillingCatalogAllowanceSchema
- * @usedBySchema HarnessRunSchema
- * @usedBySchema ProblemDetailSchema
  * @contractShape research.allowance-type
  * @contractRole canonical
  */
 export const ResearchAllowanceTypeSchema = Object.assign(z.union([ResearchAllowanceTypeSchemaKnownMembers, z.string()]), { enum: ResearchAllowanceTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=allowance-type.js.map

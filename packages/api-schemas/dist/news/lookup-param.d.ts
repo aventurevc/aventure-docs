@@ -19,4 +19,3 @@ export declare const NewsLookupParamSchema: z.ZodObject<{
     urlMatchMode: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type NewsLookupParam = z.infer<typeof NewsLookupParamSchema>;
-//# sourceMappingURL=lookup-param.d.ts.map

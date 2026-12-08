@@ -270,14 +270,9 @@ export interface EntitySimilaritySummarySchemaInput extends z.input<typeof Entit
  * Short similar-entity card: core identity, current URL links, funding totals, and why it counts as similar. Use EntitySimilarityResult for full EntityList rows.
  *
  * @openapiSchema EntitySimilaritySummary
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @endpoint GET /v1/entities/{entityId}/similar/summary
- * @usedBySchema EntityCompetitorLandscapeSchema
- * @usedBySchema PageEntitySimilaritySummarySchema
  * @contractShape entity.similarity-summary
  * @contractRole canonical
  */
 export declare const EntitySimilaritySummarySchema: z.ZodType<EntitySimilaritySummaryDefinition, EntitySimilaritySummarySchemaInput>;
 export type EntitySimilaritySummary = z.infer<typeof EntitySimilaritySummarySchema>;
 export {};
-//# sourceMappingURL=similarity-summary.d.ts.map

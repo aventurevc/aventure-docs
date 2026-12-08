@@ -14,9 +14,7 @@ const VaultTableMutationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema VaultTableMutation
- * @endpoint PATCH /v1/tables/{tableId}
  * @contractShape vault.table-mutation
  * @contractRole canonical
  */
 export const VaultTableMutationSchema = VaultTableMutationSchemaDefinition;
-//# sourceMappingURL=table-mutation.js.map

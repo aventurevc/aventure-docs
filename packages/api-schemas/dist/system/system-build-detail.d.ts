@@ -14,12 +14,9 @@ export interface SystemBuildDetailSchemaInput extends z.input<typeof SystemBuild
  * Application build metadata
  *
  * @openapiSchema SystemBuildDetail
- * @endpoint GET /info
- * @usedBySchema SystemBuildSchema
  * @contractShape system.system-build-detail
  * @contractRole canonical
  */
 export declare const SystemBuildDetailSchema: z.ZodType<SystemBuildDetailDefinition, SystemBuildDetailSchemaInput>;
 export type SystemBuildDetail = z.infer<typeof SystemBuildDetailSchema>;
 export {};
-//# sourceMappingURL=system-build-detail.d.ts.map

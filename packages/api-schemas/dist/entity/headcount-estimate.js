@@ -49,9 +49,7 @@ const EntityHeadcountEstimateSchemaDefinition = z.object({
  * An entity's current headcount estimate: point estimate and percentiles, growth, and the evidence class, confidence, and per-family signals behind it.
  *
  * @openapiSchema EntityHeadcountEstimate
- * @endpoint GET /v1/entities/{entityId}/headcount-estimate
  * @contractShape entity.headcount-estimate
  * @contractRole canonical
  */
 export const EntityHeadcountEstimateSchema = EntityHeadcountEstimateSchemaDefinition;
-//# sourceMappingURL=headcount-estimate.js.map

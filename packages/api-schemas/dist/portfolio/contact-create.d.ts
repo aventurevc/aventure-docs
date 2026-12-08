@@ -10,13 +10,9 @@ export interface PortfolioContactCreateSchemaInput extends z.input<typeof Portfo
 }
 /**
  * @openapiSchema PortfolioContactCreate
- * @endpoint POST /v1/portfolio-companies/{portfolioCompanyId}/contacts
- * @endpoint POST /v1/teams/{teamId}/portfolio
- * @usedBySchema PortfolioCompanyCreateSchema
  * @contractShape portfolio.contact-create
  * @contractRole canonical
  */
 export declare const PortfolioContactCreateSchema: z.ZodType<PortfolioContactCreateDefinition, PortfolioContactCreateSchemaInput>;
 export type PortfolioContactCreate = z.infer<typeof PortfolioContactCreateSchema>;
 export {};
-//# sourceMappingURL=contact-create.d.ts.map

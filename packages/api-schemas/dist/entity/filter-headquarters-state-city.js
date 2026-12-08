@@ -10,12 +10,7 @@ const EntityFilterHeadquartersStateCitySchemaDefinition = z.object({
  * City within a state
  *
  * @openapiSchema EntityFilterHeadquartersStateCity
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterHeadquartersCountrySchema
  * @contractShape entity.filter-headquarters-state-city
  * @contractRole canonical
  */
 export const EntityFilterHeadquartersStateCitySchema = EntityFilterHeadquartersStateCitySchemaDefinition;
-//# sourceMappingURL=filter-headquarters-state-city.js.map

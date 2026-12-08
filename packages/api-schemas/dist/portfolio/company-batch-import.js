@@ -8,9 +8,7 @@ const PortfolioCompanyBatchImportSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioCompanyBatchImport
- * @endpoint POST /v1/teams/{teamId}/portfolio/batch
  * @contractShape portfolio.company-batch-import
  * @contractRole canonical
  */
 export const PortfolioCompanyBatchImportSchema = PortfolioCompanyBatchImportSchemaDefinition;
-//# sourceMappingURL=company-batch-import.js.map

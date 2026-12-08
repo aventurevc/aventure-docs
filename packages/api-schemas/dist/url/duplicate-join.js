@@ -12,9 +12,7 @@ const UrlDuplicateJoinSchemaDefinition = z.object({
  *
  * @openapiSchema UrlDuplicateJoin
  * @standardProblemResponse
- * @usedBySchema UrlDuplicateConflictSchema
  * @contractShape url.duplicate-join
  * @contractRole canonical
  */
 export const UrlDuplicateJoinSchema = UrlDuplicateJoinSchemaDefinition;
-//# sourceMappingURL=duplicate-join.js.map

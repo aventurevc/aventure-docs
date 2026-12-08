@@ -7,9 +7,6 @@ import { EntityTypeGroupSchema } from "./type-group.js";
  * Information about how this filter's option list was generated
  *
  * @openapiSchema EntityFilterOptionSetMeta
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @usedBySchema EntityFilterOptionSetSchema
  * @contractShape entity.filter-option-set-meta
  * @contractRole canonical
  */
@@ -35,4 +32,3 @@ export const EntityFilterOptionSetMetaSchema = z.object({
     /** Type group membership filter values */
     typeGroupMembership: z.array(EntityTypeGroupMembershipSchema).optional(),
 });
-//# sourceMappingURL=filter-option-set-meta.js.map

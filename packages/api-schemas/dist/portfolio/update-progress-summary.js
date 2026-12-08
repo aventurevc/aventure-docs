@@ -11,13 +11,7 @@ const PortfolioUpdateProgressSummarySchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateProgressSummary
- * @endpoint GET /v1/portfolio-updates/{updateId}
- * @endpoint GET /v1/teams/{teamId}/portfolio-updates
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
- * @endpoint PATCH /v1/portfolio-updates/{updateId}
- * @usedBySchema PortfolioUpdateSchema
  * @contractShape portfolio.update-progress-summary
  * @contractRole canonical
  */
 export const PortfolioUpdateProgressSummarySchema = PortfolioUpdateProgressSummarySchemaDefinition;
-//# sourceMappingURL=update-progress-summary.js.map

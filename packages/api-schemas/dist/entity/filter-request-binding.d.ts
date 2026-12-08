@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Property path and value shape in the canonical EntityFilter JSON body.
  *
  * @openapiSchema EntityFilterRequestBinding
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterMetaSchema
  * @contractShape entity.filter-request-binding
  * @contractRole canonical
  */
@@ -30,4 +26,3 @@ export declare const EntityFilterRequestBindingSchema: z.ZodObject<{
 export interface EntityFilterRequestBindingSchemaInput extends z.input<typeof EntityFilterRequestBindingSchema> {
 }
 export type EntityFilterRequestBinding = z.infer<typeof EntityFilterRequestBindingSchema>;
-//# sourceMappingURL=filter-request-binding.d.ts.map

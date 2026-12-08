@@ -13,17 +13,7 @@ const SortOrderEntityFilterSortableSchemaDefinition = z.object({
  * Single sort term: which enumerated sort field to use and whether direction is descending.
  *
  * @openapiSchema SortOrderEntityFilterSortable
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema SearchOrderingEntityFilterSortableSchema
  * @contractShape sort.order-entity-filter-sortable
  * @contractRole canonical
  */
 export const SortOrderEntityFilterSortableSchema = SortOrderEntityFilterSortableSchemaDefinition;
-//# sourceMappingURL=order-entity-filter-sortable.js.map

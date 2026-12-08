@@ -593,12 +593,9 @@ export interface EntityRelatedCompetitorSchemaInput extends z.input<typeof Entit
  * Deduplicated second-order competitor across a company's offerings, carrying its resolved provider, comparison signals, shared bridge count, and bridge products.
  *
  * @openapiSchema EntityRelatedCompetitor
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @usedBySchema EntityCompetitorLandscapeSchema
  * @contractShape entity.related-competitor
  * @contractRole canonical
  */
 export declare const EntityRelatedCompetitorSchema: z.ZodType<EntityRelatedCompetitorDefinition, EntityRelatedCompetitorSchemaInput>;
 export type EntityRelatedCompetitor = z.infer<typeof EntityRelatedCompetitorSchema>;
 export {};
-//# sourceMappingURL=related-competitor.d.ts.map

@@ -361,11 +361,9 @@ export interface HarnessRunDetailSchemaInput extends z.input<typeof HarnessRunDe
  * Research run with the profile it resolved to
  *
  * @openapiSchema HarnessRunDetail
- * @endpoint GET /v1/research/runs/{runId}
  * @contractShape harness.run-detail
  * @contractRole canonical
  */
 export declare const HarnessRunDetailSchema: z.ZodType<HarnessRunDetailDefinition, HarnessRunDetailSchemaInput>;
 export type HarnessRunDetail = z.infer<typeof HarnessRunDetailSchema>;
 export {};
-//# sourceMappingURL=run-detail.d.ts.map

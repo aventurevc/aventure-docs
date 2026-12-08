@@ -4,9 +4,7 @@ import { z } from "zod/v4";
  * direct lists the subject's curated competitors; secondOrder lists records that compete with at least one of those direct competitors, which need not compete with the subject, ranked by how many direct competitors they share.
  *
  * @openapiSchema CompetitorDegree
- * @endpoint GET /v1/entities/{entityId}/relationships
  * @contractShape competitor.degree
  * @contractRole canonical
  */
 export const CompetitorDegreeSchema = z.enum(["direct", "secondOrder"]);
-//# sourceMappingURL=degree.js.map

@@ -11,11 +11,9 @@ export interface NewsSubscriptionTestEventSchemaInput extends z.input<typeof New
  * The receiver's answer to one signed sample entity.news.published event.
  *
  * @openapiSchema NewsSubscriptionTestEvent
- * @endpoint POST /v1/news/subscriptions/{subscriptionId}/test-events
  * @contractShape news.subscription-test-event
  * @contractRole canonical
  */
 export declare const NewsSubscriptionTestEventSchema: z.ZodType<NewsSubscriptionTestEventDefinition, NewsSubscriptionTestEventSchemaInput>;
 export type NewsSubscriptionTestEvent = z.infer<typeof NewsSubscriptionTestEventSchema>;
 export {};
-//# sourceMappingURL=subscription-test-event.d.ts.map

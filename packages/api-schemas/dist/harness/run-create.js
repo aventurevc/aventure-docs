@@ -29,9 +29,7 @@ const HarnessRunCreateSchemaDefinition = z.object({
  * Request one research run
  *
  * @openapiSchema HarnessRunCreate
- * @endpoint POST /v1/research/runs
  * @contractShape harness.run-create
  * @contractRole canonical
  */
 export const HarnessRunCreateSchema = HarnessRunCreateSchemaDefinition;
-//# sourceMappingURL=run-create.js.map

@@ -2,10 +2,6 @@
 import { z } from "zod/v4";
 /**
  * @openapiSchema BillingRecurringPrice
- * @endpoint GET /v1/billing/subscription
- * @endpoint POST /v1/billing/plan-change-previews
- * @usedBySchema BillingPlanChangePreviewSchema
- * @usedBySchema BillingSubscriptionSchema
  * @contractShape billing.recurring-price
  * @contractRole canonical
  */
@@ -17,4 +13,3 @@ export const BillingRecurringPriceSchema = z.object({
     /** Recurring charge in the currency's minor unit, before discounts */
     unitAmount: z.number().int(),
 });
-//# sourceMappingURL=recurring-price.js.map

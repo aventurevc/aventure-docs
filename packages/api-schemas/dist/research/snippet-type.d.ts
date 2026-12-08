@@ -48,11 +48,9 @@ export interface ResearchSnippetTypeSchemaInput extends z.input<typeof ResearchS
  * A research snippet type and the rules text written to it must meet.
  *
  * @openapiSchema ResearchSnippetType
- * @endpoint GET /v1/entities/research-snippets/types
  * @contractShape research.snippet-type
  * @contractRole canonical
  */
 export declare const ResearchSnippetTypeSchema: z.ZodType<ResearchSnippetTypeDefinition, ResearchSnippetTypeSchemaInput>;
 export type ResearchSnippetType = z.infer<typeof ResearchSnippetTypeSchema>;
 export {};
-//# sourceMappingURL=snippet-type.d.ts.map

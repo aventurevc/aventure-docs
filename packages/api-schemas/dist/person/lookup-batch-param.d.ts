@@ -14,4 +14,3 @@ export declare const PersonLookupBatchParamSchema: z.ZodObject<{
     size: z.ZodOptional<z.ZodInt>;
 }, z.core.$strip>;
 export type PersonLookupBatchParam = z.infer<typeof PersonLookupBatchParamSchema>;
-//# sourceMappingURL=lookup-batch-param.d.ts.map

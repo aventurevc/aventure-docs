@@ -11,10 +11,7 @@ const HarnessRunRequestOutcomeStatusSchemaKnownMembers = z.enum([
  * written, alreadyPresent, refuted (a cited page contradicts it), removed (the run deleted its target record), or notWritten (fails the request gate)
  *
  * @openapiSchema HarnessRunRequestOutcomeStatus
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema HarnessRunRequestOutcomeSchema
  * @contractShape harness.run-request-outcome-status
  * @contractRole canonical
  */
 export const HarnessRunRequestOutcomeStatusSchema = Object.assign(z.union([HarnessRunRequestOutcomeStatusSchemaKnownMembers, z.string()]), { enum: HarnessRunRequestOutcomeStatusSchemaKnownMembers.enum });
-//# sourceMappingURL=run-request-outcome-status.js.map

@@ -485,20 +485,9 @@ export interface SearchInvestmentSchemaInput extends z.input<typeof SearchInvest
  * An investor's participation in a round, with evidence for the portfolio product or service it matched.
  *
  * @openapiSchema SearchInvestment
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema NaturalSearchResultSchema
- * @usedBySchema PersonNaturalSearchResultSchema
  * @contractShape search.investment
  * @contractRole canonical
  */
 export declare const SearchInvestmentSchema: z.ZodType<SearchInvestmentDefinition, SearchInvestmentSchemaInput>;
 export type SearchInvestment = z.infer<typeof SearchInvestmentSchema>;
 export {};
-//# sourceMappingURL=investment.d.ts.map

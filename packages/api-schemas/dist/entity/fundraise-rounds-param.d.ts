@@ -24,4 +24,3 @@ export declare const EntityFundraiseRoundsParamSchema: z.ZodObject<{
     roundExact: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type EntityFundraiseRoundsParam = z.infer<typeof EntityFundraiseRoundsParamSchema>;
-//# sourceMappingURL=fundraise-rounds-param.d.ts.map

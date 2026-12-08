@@ -17,9 +17,7 @@ const BillingPaymentProfileSchemaDefinition = z.object({
  * The caller's card on file, paid introductory discount eligibility, and eligibility for a free trial on a new Stripe Checkout, read live from Stripe.
  *
  * @openapiSchema BillingPaymentProfile
- * @endpoint GET /v1/billing/subscription/payment-profile
  * @contractShape billing.payment-profile
  * @contractRole canonical
  */
 export const BillingPaymentProfileSchema = BillingPaymentProfileSchemaDefinition;
-//# sourceMappingURL=payment-profile.js.map

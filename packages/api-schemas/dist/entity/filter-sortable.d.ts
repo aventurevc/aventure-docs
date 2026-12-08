@@ -3,15 +3,6 @@ import { z } from "zod/v4";
  * Entity filter sortable
  *
  * @openapiSchema EntityFilterSortable
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema SortOrderEntityFilterSortableSchema
  * @contractShape entity.filter-sortable
  * @contractRole canonical
  */
@@ -61,4 +52,3 @@ export declare const EntityFilterSortableSchema: z.ZodUnion<readonly [z.ZodEnum<
     };
 };
 export type EntityFilterSortable = z.infer<typeof EntityFilterSortableSchema>;
-//# sourceMappingURL=filter-sortable.d.ts.map

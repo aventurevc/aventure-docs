@@ -5,22 +5,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema EntityPersonOwner
  * @standardProblemResponse
- * @usedBySchema AddressLinkSchema
- * @usedBySchema BlogPostSchema
- * @usedBySchema ContactDetailSchema
- * @usedBySchema EnrichmentInstructionSchema
- * @usedBySchema EnrichmentSchema
- * @usedBySchema EntityFundraiseInvestorJoinSchema
- * @usedBySchema EntityTextSchema
- * @usedBySchema EntityUrlLinkSchema
- * @usedBySchema IdentificationCandidateSchema
- * @usedBySchema IdentificationSchema
- * @usedBySchema LookupJobMentionSchema
- * @usedBySchema SearchInvestmentSchema
- * @usedBySchema SearchSchema
- * @usedBySchema UniqueIdSchema
- * @usedBySchema UrlDuplicateConflictSchema
- * @usedBySchema UrlDuplicateJoinSchema
  * @contractShape entity.person-owner
  * @contractRole canonical
  */
@@ -30,4 +14,3 @@ export const EntityPersonOwnerSchema = z.object({
     /** Owning person id; set only when entityId is absent. */
     personId: z.uuid().nullish(),
 });
-//# sourceMappingURL=person-owner.js.map

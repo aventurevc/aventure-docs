@@ -31,29 +31,9 @@ export interface InvestorPortfolioSectorSchemaInput extends z.input<typeof Inves
  * One exclusive primary editorial industry group.
  *
  * @openapiSchema InvestorPortfolioSector
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investor-activity
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investor-activity
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PageInvestorPortfolioSectorSchema
  * @contractShape investor.portfolio-sector
  * @contractRole canonical
  */
 export declare const InvestorPortfolioSectorSchema: z.ZodType<InvestorPortfolioSectorDefinition, InvestorPortfolioSectorSchemaInput>;
 export type InvestorPortfolioSector = z.infer<typeof InvestorPortfolioSectorSchema>;
 export {};
-//# sourceMappingURL=portfolio-sector.d.ts.map

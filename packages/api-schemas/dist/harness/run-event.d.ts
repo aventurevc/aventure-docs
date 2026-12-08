@@ -14,15 +14,9 @@ export interface HarnessRunEventSchemaInput extends z.input<typeof HarnessRunEve
  * One ordered run stream-log entry
  *
  * @openapiSchema HarnessRunEvent
- * @endpoint GET /v1/entities/{entityId}/analysis-replay
- * @endpoint GET /v1/research/runs/{runId}/events
- * @endpoint POST /v1/research/runs/{runId}/turns
- * @usedBySchema CursorSliceHarnessRunEventSchema
- * @usedBySchema EntityAnalysisReplaySchema
  * @contractShape harness.run-event
  * @contractRole canonical
  */
 export declare const HarnessRunEventSchema: z.ZodType<HarnessRunEventDefinition, HarnessRunEventSchemaInput>;
 export type HarnessRunEvent = z.infer<typeof HarnessRunEventSchema>;
 export {};
-//# sourceMappingURL=run-event.d.ts.map

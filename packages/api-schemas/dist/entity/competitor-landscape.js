@@ -20,9 +20,7 @@ const EntityCompetitorLandscapeSchemaDefinition = z.object({
  * Company-level competitor landscape combining subject offerings, provider-rolled-up direct competitors, cross-offering deduplicated second-order competitors, and lightweight similar-entity summaries when curated competitors are empty.
  *
  * @openapiSchema EntityCompetitorLandscape
- * @endpoint GET /v1/entities/{entityId}/competitors
  * @contractShape entity.competitor-landscape
  * @contractRole canonical
  */
 export const EntityCompetitorLandscapeSchema = EntityCompetitorLandscapeSchemaDefinition;
-//# sourceMappingURL=competitor-landscape.js.map

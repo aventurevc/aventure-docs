@@ -17,10 +17,7 @@ const HarnessRunRequestOutcomeSchemaDefinition = z.object({
  * One distinct change the requester asked for and what the run did about it
  *
  * @openapiSchema HarnessRunRequestOutcome
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema HarnessRunProgressSchema
  * @contractShape harness.run-request-outcome
  * @contractRole canonical
  */
 export const HarnessRunRequestOutcomeSchema = HarnessRunRequestOutcomeSchemaDefinition;
-//# sourceMappingURL=run-request-outcome.js.map

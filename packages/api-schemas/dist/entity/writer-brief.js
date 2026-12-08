@@ -8,8 +8,6 @@ import { WriterPositioningSchema } from "../writer/positioning.js";
  * Finished entity-text research analysis and section-free paragraph plan.
  *
  * @openapiSchema EntityWriterBrief
- * @endpoint POST /v1/research/runs
- * @usedBySchema HarnessTaskInputBindingSchema
  * @contractShape entity.writer-brief
  * @contractRole canonical
  */
@@ -25,4 +23,3 @@ export const EntityWriterBriefSchema = z.object({
     /** Positioning decisions selected by research. Put each decision and all its cited claims in one paragraph. A listed decision stays in that paragraph; an unlisted decision goes to the paragraph of its first cited claim. */
     positioning: z.array(WriterPositioningSchema),
 });
-//# sourceMappingURL=writer-brief.js.map

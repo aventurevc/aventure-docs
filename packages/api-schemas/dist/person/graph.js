@@ -6,24 +6,6 @@ import { PersonGraphCoInvestorSchema } from "./graph-co-investor.js";
  * Precomputed professional-graph document for one person: career context per associated entity (entity facts, recent news, colleagues, similar entities with key people), plus co-investors. Lists are capped and pre-ranked server-side; the response is the display order. The graph is computed ahead of time; member names, images, and slugs are filled in from current person records when you read it. computedAt is null only when the graph has not been computed yet.
  *
  * @openapiSchema PersonGraph
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/graph
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonDetailSchema
  * @contractShape person.graph
  * @contractRole canonical
  */
@@ -35,4 +17,3 @@ export const PersonGraphSchema = z.object({
     /** Instant the document was materialized; null only when no document exists yet and an asynchronous recompute has been requested */
     computedAt: z.iso.datetime({ offset: true }).nullish(),
 });
-//# sourceMappingURL=graph.js.map

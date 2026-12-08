@@ -294,11 +294,9 @@ export interface FederatedNaturalSearchSchemaInput extends z.input<typeof Federa
  * Natural-language search across companies, people, and news, plus optional per-scope entity constraints and page sizes.
  *
  * @openapiSchema FederatedNaturalSearch
- * @endpoint POST /v1/search
  * @contractShape federated.natural-search
  * @contractRole canonical
  */
 export declare const FederatedNaturalSearchSchema: z.ZodType<FederatedNaturalSearchDefinition, FederatedNaturalSearchSchemaInput>;
 export type FederatedNaturalSearch = z.infer<typeof FederatedNaturalSearchSchema>;
 export {};
-//# sourceMappingURL=natural-search.d.ts.map

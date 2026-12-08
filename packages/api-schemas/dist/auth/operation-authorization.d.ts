@@ -31,11 +31,9 @@ export interface AuthOperationAuthorizationSchemaInput extends z.input<typeof Au
  * Your current permissions, access level, and which of the API operations you listed you may call under the current authorization policy.
  *
  * @openapiSchema AuthOperationAuthorization
- * @endpoint POST /v1/auth/me/permissions
  * @contractShape auth.operation-authorization
  * @contractRole canonical
  */
 export declare const AuthOperationAuthorizationSchema: z.ZodType<AuthOperationAuthorizationDefinition, AuthOperationAuthorizationSchemaInput>;
 export type AuthOperationAuthorization = z.infer<typeof AuthOperationAuthorizationSchema>;
 export {};
-//# sourceMappingURL=operation-authorization.d.ts.map

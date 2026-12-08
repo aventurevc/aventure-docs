@@ -536,11 +536,9 @@ export interface EntityBrandSchemaInput extends z.input<typeof EntityBrandSchema
  * Company brand summary: names and logos under core, current website and social URLs, and current classification tags.
  *
  * @openapiSchema EntityBrand
- * @endpoint GET /v1/entities/brand
  * @contractShape entity.brand
  * @contractRole canonical
  */
 export declare const EntityBrandSchema: z.ZodType<EntityBrandDefinition, EntityBrandSchemaInput>;
 export type EntityBrand = z.infer<typeof EntityBrandSchema>;
 export {};
-//# sourceMappingURL=brand.d.ts.map

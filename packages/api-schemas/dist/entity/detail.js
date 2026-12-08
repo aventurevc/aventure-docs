@@ -18,22 +18,6 @@ import { UniqueIdSchema } from "../unique/id.js";
  * Full entity detail: core fields, additional data, research, relationships, external identifiers, fundraising, news, people, and which profile pages exist. Identity and name fields are under core.
  *
  * @openapiSchema EntityDetail
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityInvestorParticipationSchema
- * @usedBySchema EntityResolutionSchema
- * @usedBySchema FederatedSearchSchema
- * @usedBySchema PageEntityDetailSchema
  * @contractShape entity.detail
  * @contractRole canonical
  */
@@ -73,4 +57,3 @@ export const EntityDetailSchema = z.object({
     /** External registry identifiers associated with this entity. */
     uniqueId: z.array(UniqueIdSchema),
 });
-//# sourceMappingURL=detail.js.map

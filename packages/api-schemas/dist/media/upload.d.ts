@@ -56,13 +56,9 @@ export interface MediaUploadSchemaInput extends z.input<typeof MediaUploadSchema
  * Managed media asset reference with resolved CDN URL and target metadata
  *
  * @openapiSchema MediaUpload
- * @endpoint GET /v1/entities/{entityId}/logo
- * @endpoint GET /v1/news/{newsId}/thumbnail
- * @endpoint GET /v1/people/{personId}/photo
  * @contractShape media.upload
  * @contractRole canonical
  */
 export declare const MediaUploadSchema: z.ZodType<MediaUploadDefinition, MediaUploadSchemaInput>;
 export type MediaUpload = z.infer<typeof MediaUploadSchema>;
 export {};
-//# sourceMappingURL=upload.d.ts.map

@@ -55,14 +55,9 @@ export interface PortfolioCompanySchemaInput extends z.input<typeof PortfolioCom
 }
 /**
  * @openapiSchema PortfolioCompany
- * @endpoint GET /v1/portfolio-companies/{portfolioCompanyId}
- * @endpoint GET /v1/teams/{teamId}/portfolio
- * @endpoint POST /v1/teams/{teamId}/portfolio
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}
  * @contractShape portfolio.company
  * @contractRole canonical
  */
 export declare const PortfolioCompanySchema: z.ZodType<PortfolioCompanyDefinition, PortfolioCompanySchemaInput>;
 export type PortfolioCompany = z.infer<typeof PortfolioCompanySchema>;
 export {};
-//# sourceMappingURL=company.d.ts.map

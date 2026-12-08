@@ -20,13 +20,9 @@ export interface NewsAnalysisSectionSchemaInput extends z.input<typeof NewsAnaly
  * One accepted analysis step and its cited interpretation.
  *
  * @openapiSchema NewsAnalysisSection
- * @endpoint GET /v1/news/lookup
- * @endpoint GET /v1/news/{newsId}
- * @usedBySchema NewsAnalysisSchema
  * @contractShape news.analysis-section
  * @contractRole canonical
  */
 export declare const NewsAnalysisSectionSchema: z.ZodType<NewsAnalysisSectionDefinition, NewsAnalysisSectionSchemaInput>;
 export type NewsAnalysisSection = z.infer<typeof NewsAnalysisSectionSchema>;
 export {};
-//# sourceMappingURL=analysis-section.d.ts.map

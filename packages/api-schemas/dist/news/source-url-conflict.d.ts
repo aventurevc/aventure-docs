@@ -27,11 +27,9 @@ export interface NewsSourceUrlConflictSchemaInput extends z.input<typeof NewsSou
  *
  * @openapiSchema NewsSourceUrlConflict
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape news.source-url-conflict
  * @contractRole canonical
  */
 export declare const NewsSourceUrlConflictSchema: z.ZodType<NewsSourceUrlConflictDefinition, NewsSourceUrlConflictSchemaInput>;
 export type NewsSourceUrlConflict = z.infer<typeof NewsSourceUrlConflictSchema>;
 export {};
-//# sourceMappingURL=source-url-conflict.d.ts.map

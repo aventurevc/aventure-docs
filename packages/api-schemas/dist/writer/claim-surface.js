@@ -5,12 +5,7 @@ const WriterClaimSurfaceSchemaKnownMembers = z.enum(["ENTITY_TEXT", "RESEARCH_SN
  * Where a sourced claim appears in the written output.
  *
  * @openapiSchema WriterClaimSurface
- * @endpoint POST /v1/entities/{entityId}/enrichments
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema ResearchFindingSchema
  * @contractShape writer.claim-surface
  * @contractRole canonical
  */
 export const WriterClaimSurfaceSchema = Object.assign(z.union([WriterClaimSurfaceSchemaKnownMembers, z.string()]), { enum: WriterClaimSurfaceSchemaKnownMembers.enum });
-//# sourceMappingURL=claim-surface.js.map

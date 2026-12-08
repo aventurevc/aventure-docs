@@ -11,10 +11,7 @@ const BillingRouteOfferVariantSchemaDefinition = z.object({
  * Named pricing experiment variant bound to a marketing route.
  *
  * @openapiSchema BillingRouteOfferVariant
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingRouteOfferSchema
  * @contractShape billing.route-offer-variant
  * @contractRole canonical
  */
 export const BillingRouteOfferVariantSchema = BillingRouteOfferVariantSchemaDefinition;
-//# sourceMappingURL=route-offer-variant.js.map

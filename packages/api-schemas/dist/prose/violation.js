@@ -26,9 +26,7 @@ const ProseViolationSchemaDefinition = z.object({
  *
  * @openapiSchema ProseViolation
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape prose.violation
  * @contractRole canonical
  */
 export const ProseViolationSchema = ProseViolationSchemaDefinition;
-//# sourceMappingURL=violation.js.map

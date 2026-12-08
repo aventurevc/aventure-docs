@@ -840,12 +840,9 @@ export interface SharedDirectorySchemaInput extends z.input<typeof SharedDirecto
  * A saved public directory view and its page copy.
  *
  * @openapiSchema SharedDirectory
- * @endpoint GET /v1/directory/shared/slug/{slug}
- * @endpoint POST /v1/directory/shared
  * @contractShape shared.directory
  * @contractRole canonical
  */
 export declare const SharedDirectorySchema: z.ZodType<SharedDirectoryDefinition, SharedDirectorySchemaInput>;
 export type SharedDirectory = z.infer<typeof SharedDirectorySchema>;
 export {};
-//# sourceMappingURL=directory.d.ts.map

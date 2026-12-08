@@ -28,12 +28,9 @@ export interface AddressLinkSchemaInput extends z.input<typeof AddressLinkSchema
  * One current or historical owner association to an address
  *
  * @openapiSchema AddressLink
- * @endpoint GET /v1/addresses/{addressId}/links
- * @usedBySchema CursorSliceAddressLinkSchema
  * @contractShape address.link
  * @contractRole canonical
  */
 export declare const AddressLinkSchema: z.ZodType<AddressLinkDefinition, AddressLinkSchemaInput>;
 export type AddressLink = z.infer<typeof AddressLinkSchema>;
 export {};
-//# sourceMappingURL=link.d.ts.map

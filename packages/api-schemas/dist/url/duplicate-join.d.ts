@@ -14,11 +14,9 @@ export interface UrlDuplicateJoinSchemaInput extends z.input<typeof UrlDuplicate
  *
  * @openapiSchema UrlDuplicateJoin
  * @standardProblemResponse
- * @usedBySchema UrlDuplicateConflictSchema
  * @contractShape url.duplicate-join
  * @contractRole canonical
  */
 export declare const UrlDuplicateJoinSchema: z.ZodType<UrlDuplicateJoinDefinition, UrlDuplicateJoinSchemaInput>;
 export type UrlDuplicateJoin = z.infer<typeof UrlDuplicateJoinSchema>;
 export {};
-//# sourceMappingURL=duplicate-join.d.ts.map

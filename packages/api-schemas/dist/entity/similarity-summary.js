@@ -16,12 +16,7 @@ const EntitySimilaritySummarySchemaDefinition = z.object({
  * Short similar-entity card: core identity, current URL links, funding totals, and why it counts as similar. Use EntitySimilarityResult for full EntityList rows.
  *
  * @openapiSchema EntitySimilaritySummary
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @endpoint GET /v1/entities/{entityId}/similar/summary
- * @usedBySchema EntityCompetitorLandscapeSchema
- * @usedBySchema PageEntitySimilaritySummarySchema
  * @contractShape entity.similarity-summary
  * @contractRole canonical
  */
 export const EntitySimilaritySummarySchema = EntitySimilaritySummarySchemaDefinition;
-//# sourceMappingURL=similarity-summary.js.map

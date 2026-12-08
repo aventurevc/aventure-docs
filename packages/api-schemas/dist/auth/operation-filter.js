@@ -9,9 +9,7 @@ const AuthOperationFilterSchemaDefinition = z.object({
  * Bounded generated API operations to authorize for the current session.
  *
  * @openapiSchema AuthOperationFilter
- * @endpoint POST /v1/auth/me/permissions
  * @contractShape auth.operation-filter
  * @contractRole canonical
  */
 export const AuthOperationFilterSchema = AuthOperationFilterSchemaDefinition;
-//# sourceMappingURL=operation-filter.js.map

@@ -13,13 +13,9 @@ export interface SearchAiOverviewReferenceSchemaInput extends z.input<typeof Sea
  * One page Google's AI Overview cites
  *
  * @openapiSchema SearchAiOverviewReference
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema SearchAiOverviewSchema
  * @contractShape search.ai-overview-reference
  * @contractRole canonical
  */
 export declare const SearchAiOverviewReferenceSchema: z.ZodType<SearchAiOverviewReferenceDefinition, SearchAiOverviewReferenceSchemaInput>;
 export type SearchAiOverviewReference = z.infer<typeof SearchAiOverviewReferenceSchema>;
 export {};
-//# sourceMappingURL=ai-overview-reference.d.ts.map

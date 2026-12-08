@@ -40,11 +40,9 @@ export interface NewsSubscriptionDetailSchemaInput extends z.input<typeof NewsSu
  * One of the caller's news subscriptions and its delivery state.
  *
  * @openapiSchema NewsSubscriptionDetail
- * @endpoint GET /v1/news/subscriptions
  * @contractShape news.subscription-detail
  * @contractRole canonical
  */
 export declare const NewsSubscriptionDetailSchema: z.ZodType<NewsSubscriptionDetailDefinition, NewsSubscriptionDetailSchemaInput>;
 export type NewsSubscriptionDetail = z.infer<typeof NewsSubscriptionDetailSchema>;
 export {};
-//# sourceMappingURL=subscription-detail.d.ts.map

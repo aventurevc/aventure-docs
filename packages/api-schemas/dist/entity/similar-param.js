@@ -26,4 +26,3 @@ export const EntitySimilarParamSchema = z.object({
     /** Optional entity typeRecord filter. Repeat to allow multiple entity types. */
     typeRecord: z.array(z.string()).optional(),
 });
-//# sourceMappingURL=similar-param.js.map

@@ -1124,6 +1124,34 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             research: {
                 acceleratorParticipation: {
@@ -2301,6 +2329,34 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             research: {
                 acceleratorParticipation: {
@@ -2881,11 +2937,9 @@ export interface LookupJobSchemaInput extends z.input<typeof LookupJobSchemaDefi
  * An async lookup job's state and, once COMPLETED, identified companies and people from its article or supplied names, or the identification of its subject.
  *
  * @openapiSchema LookupJob
- * @endpoint GET /v1/lookup/jobs/{jobId}
  * @contractShape lookup.job
  * @contractRole canonical
  */
 export declare const LookupJobSchema: z.ZodType<LookupJobDefinition, LookupJobSchemaInput>;
 export type LookupJob = z.infer<typeof LookupJobSchema>;
 export {};
-//# sourceMappingURL=job.d.ts.map

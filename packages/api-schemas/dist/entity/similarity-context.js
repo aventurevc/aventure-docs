@@ -29,20 +29,7 @@ const EntitySimilarityContextSchemaDefinition = z.object({
  * Per-row provenance for a similar-entity result
  *
  * @openapiSchema EntitySimilarityContext
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @endpoint GET /v1/entities/{entityId}/similar
- * @endpoint GET /v1/entities/{entityId}/similar/summary
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntitySimilarityResultSchema
- * @usedBySchema EntitySimilaritySummarySchema
  * @contractShape entity.similarity-context
  * @contractRole canonical
  */
 export const EntitySimilarityContextSchema = EntitySimilarityContextSchemaDefinition;
-//# sourceMappingURL=similarity-context.js.map

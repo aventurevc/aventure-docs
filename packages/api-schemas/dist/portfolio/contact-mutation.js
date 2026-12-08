@@ -8,9 +8,7 @@ const PortfolioContactMutationSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioContactMutation
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}/contacts/{contactId}
  * @contractShape portfolio.contact-mutation
  * @contractRole canonical
  */
 export const PortfolioContactMutationSchema = PortfolioContactMutationSchemaDefinition;
-//# sourceMappingURL=contact-mutation.js.map

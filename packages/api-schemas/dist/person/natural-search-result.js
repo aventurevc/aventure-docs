@@ -22,16 +22,7 @@ const PersonNaturalSearchResultSchemaDefinition = z.object({
  * Result of a natural-language people search: how the query was interpreted, and the resulting page of people.
  *
  * @openapiSchema PersonNaturalSearchResult
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema FederatedSearchSchema
  * @contractShape person.natural-search-result
  * @contractRole canonical
  */
 export const PersonNaturalSearchResultSchema = PersonNaturalSearchResultSchemaDefinition;
-//# sourceMappingURL=natural-search-result.js.map

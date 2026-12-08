@@ -29,13 +29,7 @@ const EntityFilterEntrySchemaDefinition = z.object({
  * Filter entry payload served by list filter endpoints
  *
  * @openapiSchema EntityFilterEntry
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterOptionSetSchema
- * @usedBySchema EntityFilterRefinedFiltersSchema
  * @contractShape entity.filter-entry
  * @contractRole canonical
  */
 export const EntityFilterEntrySchema = EntityFilterEntrySchemaDefinition;
-//# sourceMappingURL=filter-entry.js.map

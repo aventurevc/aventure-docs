@@ -19,9 +19,7 @@ const SharedDirectoryMutationSchemaDefinition = z.object({
  * Publish a directory view under a stable client UUID; retries and identical views return the same publication.
  *
  * @openapiSchema SharedDirectoryMutation
- * @endpoint POST /v1/directory/shared
  * @contractShape shared.directory-mutation
  * @contractRole canonical
  */
 export const SharedDirectoryMutationSchema = SharedDirectoryMutationSchemaDefinition;
-//# sourceMappingURL=directory-mutation.js.map

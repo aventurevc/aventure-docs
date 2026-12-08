@@ -3,7 +3,6 @@ import { z } from "zod/v4";
  * Resolution of one queried identifier (id, slug, or current joined URL) to its current entity. Echoes the raw input; matched rows carry the full detail, ambiguous rows carry the conflicting candidate ids, missing rows carry neither.
  *
  * @openapiSchema EntityResolution
- * @endpoint POST /v1/entities/lookup-matches
  * @contractShape entity.resolution
  * @contractRole canonical
  */
@@ -4093,6 +4092,60 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                 fundManagerFirm: "fundManagerFirm";
                 productService: "productService";
             }>;
+            researchDetail: z.ZodOptional<z.ZodArray<z.ZodType<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-detail.ts").EntityResearchDetailSchemaInput, z.core.$ZodTypeInternals<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-detail.ts").EntityResearchDetailSchemaInput>>>>;
+            shortDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>>;
         publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         relationship: z.ZodArray<z.ZodType<{
@@ -5382,4 +5435,3 @@ export declare const EntityResolutionSchema: z.ZodObject<{
 export interface EntityResolutionSchemaInput extends z.input<typeof EntityResolutionSchema> {
 }
 export type EntityResolution = z.infer<typeof EntityResolutionSchema>;
-//# sourceMappingURL=resolution.d.ts.map

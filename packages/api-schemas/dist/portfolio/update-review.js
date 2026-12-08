@@ -8,9 +8,7 @@ const PortfolioUpdateReviewSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateReviewInput
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
  * @contractShape portfolio.update-review
  * @contractRole canonical
  */
 export const PortfolioUpdateReviewSchema = PortfolioUpdateReviewSchemaDefinition;
-//# sourceMappingURL=update-review.js.map

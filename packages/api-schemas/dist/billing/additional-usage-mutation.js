@@ -28,9 +28,7 @@ const BillingAdditionalUsageMutationSchemaDefinition = z.object({
  * Merge patch of Pay as You Go Usage settings: omission preserves a setting and null clears it. Enabling requires funding; USAGE_INVOICE also requires invoiceIncrementCents. A permission-only initial save stays disabled with PREPAID_CREDIT and provisions nothing.
  *
  * @openapiSchema BillingAdditionalUsageMutation
- * @endpoint PATCH /v1/billing/additional-usage
  * @contractShape billing.additional-usage-mutation
  * @contractRole canonical
  */
 export const BillingAdditionalUsageMutationSchema = BillingAdditionalUsageMutationSchemaDefinition;
-//# sourceMappingURL=additional-usage-mutation.js.map

@@ -44,11 +44,9 @@ export interface VaultTableCreateSchemaInput extends z.input<typeof VaultTableCr
 }
 /**
  * @openapiSchema VaultTableCreate
- * @endpoint POST /v1/teams/{teamId}/tables
  * @contractShape vault.table-create
  * @contractRole canonical
  */
 export declare const VaultTableCreateSchema: z.ZodType<VaultTableCreateDefinition, VaultTableCreateSchemaInput>;
 export type VaultTableCreate = z.infer<typeof VaultTableCreateSchema>;
 export {};
-//# sourceMappingURL=table-create.d.ts.map

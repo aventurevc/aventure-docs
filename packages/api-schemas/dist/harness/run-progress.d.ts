@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Current public progress of a harness run
  *
  * @openapiSchema HarnessRunProgress
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema HarnessRunDetailSchema
  * @contractShape harness.run-progress
  * @contractRole canonical
  */
@@ -32,4 +30,3 @@ export declare const HarnessRunProgressSchema: z.ZodObject<{
 export interface HarnessRunProgressSchemaInput extends z.input<typeof HarnessRunProgressSchema> {
 }
 export type HarnessRunProgress = z.infer<typeof HarnessRunProgressSchema>;
-//# sourceMappingURL=run-progress.d.ts.map

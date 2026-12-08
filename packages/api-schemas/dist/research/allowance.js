@@ -17,13 +17,7 @@ const ResearchAllowanceSchemaDefinition = z.object({
  * Usage allowance for one meter in its accounting period
  *
  * @openapiSchema ResearchAllowance
- * @endpoint GET /v1/billing/ai-credits
- * @endpoint GET /v1/billing/subscription
- * @endpoint POST /v1/directory/exports
- * @usedBySchema DirectoryExportSchema
- * @usedBySchema ResearchAllowanceUsageSchema
  * @contractShape research.allowance
  * @contractRole canonical
  */
 export const ResearchAllowanceSchema = ResearchAllowanceSchemaDefinition;
-//# sourceMappingURL=allowance.js.map

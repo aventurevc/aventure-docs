@@ -159,13 +159,9 @@ export interface IncomingUpdateDetailSchemaInput extends z.input<typeof Incoming
 }
 /**
  * @openapiSchema IncomingUpdateDetail
- * @endpoint GET /v1/incoming-updates/{recipientId}
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
  * @contractShape incoming.update-detail
  * @contractRole canonical
  */
 export declare const IncomingUpdateDetailSchema: z.ZodType<IncomingUpdateDetailDefinition, IncomingUpdateDetailSchemaInput>;
 export type IncomingUpdateDetail = z.infer<typeof IncomingUpdateDetailSchema>;
 export {};
-//# sourceMappingURL=update-detail.d.ts.map

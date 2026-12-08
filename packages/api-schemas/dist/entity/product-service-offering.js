@@ -22,10 +22,7 @@ const EntityProductServiceOfferingSchemaDefinition = z.object({
  * Single Product/Service offering with short summary, website, offering-owned tags, latest screenshot URL, bounded competing alternatives, and batched customers.
  *
  * @openapiSchema EntityProductServiceOffering
- * @endpoint GET /v1/entities/{entityId}/product-services
- * @usedBySchema EntityProductServiceCatalogSchema
  * @contractShape entity.product-service-offering
  * @contractRole canonical
  */
 export const EntityProductServiceOfferingSchema = EntityProductServiceOfferingSchemaDefinition;
-//# sourceMappingURL=product-service-offering.js.map

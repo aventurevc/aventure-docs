@@ -12,11 +12,9 @@ export interface NewsSubscriptionGrantSchemaInput extends z.input<typeof NewsSub
  * Granted news subscription.
  *
  * @openapiSchema NewsSubscriptionGrant
- * @endpoint PUT /v1/news/subscriptions
  * @contractShape news.subscription-grant
  * @contractRole canonical
  */
 export declare const NewsSubscriptionGrantSchema: z.ZodType<NewsSubscriptionGrantDefinition, NewsSubscriptionGrantSchemaInput>;
 export type NewsSubscriptionGrant = z.infer<typeof NewsSubscriptionGrantSchema>;
 export {};
-//# sourceMappingURL=subscription-grant.d.ts.map

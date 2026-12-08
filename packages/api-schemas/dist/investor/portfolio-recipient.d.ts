@@ -204,29 +204,9 @@ export interface InvestorPortfolioRecipientSchemaInput extends z.input<typeof In
  * A portfolio recipient and the funding aVenture has recorded for it.
  *
  * @openapiSchema InvestorPortfolioRecipient
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investor-activity
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investor-activity
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PageInvestorPortfolioRecipientSchema
  * @contractShape investor.portfolio-recipient
  * @contractRole canonical
  */
 export declare const InvestorPortfolioRecipientSchema: z.ZodType<InvestorPortfolioRecipientDefinition, InvestorPortfolioRecipientSchemaInput>;
 export type InvestorPortfolioRecipient = z.infer<typeof InvestorPortfolioRecipientSchema>;
 export {};
-//# sourceMappingURL=portfolio-recipient.d.ts.map

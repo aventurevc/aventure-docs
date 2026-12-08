@@ -40,11 +40,7 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
  * Opt-in metered usage past the monthly allowance: settings, spend this UTC month, prepaid credit, and unbilled usage.
  *
  * @openapiSchema BillingAdditionalUsage
- * @endpoint GET /v1/billing/subscription
- * @endpoint PATCH /v1/billing/additional-usage
- * @usedBySchema BillingSubscriptionSchema
  * @contractShape billing.additional-usage
  * @contractRole canonical
  */
 export const BillingAdditionalUsageSchema = BillingAdditionalUsageSchemaDefinition;
-//# sourceMappingURL=additional-usage.js.map

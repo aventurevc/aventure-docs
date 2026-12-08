@@ -29,16 +29,7 @@ const SearchPersonProfileSchemaDefinition = z.object({
  * A person resolved or filed from a web-discovered LinkedIn profile. Every row links to its aVenture person page; the web header does not assert current employment.
  *
  * @openapiSchema SearchPersonProfile
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonNaturalSearchResultSchema
  * @contractShape search.person-profile
  * @contractRole canonical
  */
 export const SearchPersonProfileSchema = SearchPersonProfileSchemaDefinition;
-//# sourceMappingURL=person-profile.js.map

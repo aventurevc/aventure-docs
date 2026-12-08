@@ -18,10 +18,7 @@ const SystemBuildDetailSchemaDefinition = z.object({
  * Application build metadata
  *
  * @openapiSchema SystemBuildDetail
- * @endpoint GET /info
- * @usedBySchema SystemBuildSchema
  * @contractShape system.system-build-detail
  * @contractRole canonical
  */
 export const SystemBuildDetailSchema = SystemBuildDetailSchemaDefinition;
-//# sourceMappingURL=system-build-detail.js.map

@@ -11,9 +11,7 @@ const EnrichmentPromptSchemaDefinition = z.object({
  * Optional steering prompt or cited findings for one company, product, or service enrichment run
  *
  * @openapiSchema EnrichmentPrompt
- * @endpoint POST /v1/entities/{entityId}/enrichments
  * @contractShape enrichment.prompt
  * @contractRole canonical
  */
 export const EnrichmentPromptSchema = EnrichmentPromptSchemaDefinition;
-//# sourceMappingURL=prompt.js.map

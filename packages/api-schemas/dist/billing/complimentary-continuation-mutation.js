@@ -11,9 +11,7 @@ const BillingComplimentaryContinuationMutationSchemaDefinition = z.object({
  * Keep an administrator's complimentary plan on paid billing when its term ends.
  *
  * @openapiSchema BillingComplimentaryContinuationMutation
- * @endpoint PUT /v1/billing/subscription/complimentary-continuation
  * @contractShape billing.complimentary-continuation-mutation
  * @contractRole canonical
  */
 export const BillingComplimentaryContinuationMutationSchema = BillingComplimentaryContinuationMutationSchemaDefinition;
-//# sourceMappingURL=complimentary-continuation-mutation.js.map

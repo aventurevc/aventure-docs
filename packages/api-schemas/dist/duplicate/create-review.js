@@ -20,9 +20,7 @@ const DuplicateCreateReviewSchemaDefinition = z.object({
  *
  * @openapiSchema DuplicateCreateReview
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape duplicate.create-review
  * @contractRole canonical
  */
 export const DuplicateCreateReviewSchema = DuplicateCreateReviewSchemaDefinition;
-//# sourceMappingURL=create-review.js.map

@@ -5,14 +5,7 @@ const SignalEvidenceClassSchemaKnownMembers = z.enum(["direct", "indirect", "inf
  * Three-tier evidence hierarchy: direct statutory/verified filings, indirect operational signals, or inferred statistical priors.
  *
  * @openapiSchema SignalEvidenceClass
- * @endpoint GET /v1/entities/{entityId}/headcount-estimate
- * @endpoint GET /v1/entities/{entityId}/revenue-estimate
- * @usedBySchema EntityHeadcountEstimateSchema
- * @usedBySchema EntityRevenueEstimateSchema
- * @usedBySchema RevenueDriverContributionSchema
- * @usedBySchema SignalFamilyScoreSchema
  * @contractShape signal.evidence-class
  * @contractRole canonical
  */
 export const SignalEvidenceClassSchema = Object.assign(z.union([SignalEvidenceClassSchemaKnownMembers, z.string()]), { enum: SignalEvidenceClassSchemaKnownMembers.enum });
-//# sourceMappingURL=evidence-class.js.map

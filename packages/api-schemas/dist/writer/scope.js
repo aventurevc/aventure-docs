@@ -12,12 +12,7 @@ const WriterScopeSchemaDefinition = z.object({
  * Research boundary used by a writer brief.
  *
  * @openapiSchema WriterScope
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterMetaAnalysisSchema
- * @usedBySchema WriterMetaAnalysisSchema
  * @contractShape writer.scope
  * @contractRole canonical
  */
 export const WriterScopeSchema = WriterScopeSchemaDefinition;
-//# sourceMappingURL=scope.js.map

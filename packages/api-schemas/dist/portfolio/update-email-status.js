@@ -11,10 +11,7 @@ const PortfolioUpdateEmailStatusSchemaKnownMembers = z.enum([
  * Tracked delivery outcome for a campaign email.
  *
  * @openapiSchema PortfolioUpdateEmailStatus
- * @endpoint GET /v1/portfolio-updates/{updateId}/emails
- * @usedBySchema PortfolioUpdateEmailDeliverySchema
  * @contractShape portfolio.update-email-status
  * @contractRole canonical
  */
 export const PortfolioUpdateEmailStatusSchema = Object.assign(z.union([PortfolioUpdateEmailStatusSchemaKnownMembers, z.string()]), { enum: PortfolioUpdateEmailStatusSchemaKnownMembers.enum });
-//# sourceMappingURL=update-email-status.js.map

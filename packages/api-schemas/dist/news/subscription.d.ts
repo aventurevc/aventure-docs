@@ -27,11 +27,9 @@ export interface NewsSubscriptionSchemaInput extends z.input<typeof NewsSubscrip
  * Subscribe or refresh one webhook subscription to news newly linked to an entity. The same caller, delivery url, event name, and arguments always address the same subscription, so repeating the call refreshes it.
  *
  * @openapiSchema NewsSubscription
- * @endpoint PUT /v1/news/subscriptions
  * @contractShape news.subscription
  * @contractRole canonical
  */
 export declare const NewsSubscriptionSchema: z.ZodType<NewsSubscriptionDefinition, NewsSubscriptionSchemaInput>;
 export type NewsSubscription = z.infer<typeof NewsSubscriptionSchema>;
 export {};
-//# sourceMappingURL=subscription.d.ts.map

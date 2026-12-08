@@ -101,14 +101,9 @@ export interface PortfolioUpdateSchemaInput extends z.input<typeof PortfolioUpda
 }
 /**
  * @openapiSchema PortfolioUpdate
- * @endpoint GET /v1/portfolio-updates/{updateId}
- * @endpoint GET /v1/teams/{teamId}/portfolio-updates
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
- * @endpoint PATCH /v1/portfolio-updates/{updateId}
  * @contractShape portfolio.update
  * @contractRole canonical
  */
 export declare const PortfolioUpdateSchema: z.ZodType<PortfolioUpdateDefinition, PortfolioUpdateSchemaInput>;
 export type PortfolioUpdate = z.infer<typeof PortfolioUpdateSchema>;
 export {};
-//# sourceMappingURL=update.d.ts.map

@@ -16,4 +16,3 @@ export interface OpenApiComponentBinding {
     readonly schemaName: string;
 }
 export declare const OPENAPI_COMPONENT_MANIFEST: Readonly<Record<string, OpenApiComponentBinding>>;
-//# sourceMappingURL=openapi-component-manifest.d.ts.map

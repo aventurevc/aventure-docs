@@ -3,11 +3,6 @@ import { z } from "zod/v4";
  * One metered allowance an eligible account may fund past its included cap.
  *
  * @openapiSchema BillingAdditionalUsageType
- * @endpoint GET /v1/billing/plans
- * @endpoint GET /v1/billing/subscription
- * @endpoint PATCH /v1/billing/additional-usage
- * @usedBySchema BillingAdditionalUsageMeterSchema
- * @usedBySchema BillingCatalogAdditionalUsageSchema
  * @contractShape billing.additional-usage-type
  * @contractRole canonical
  */
@@ -31,4 +26,3 @@ export declare const BillingAdditionalUsageTypeSchema: z.ZodUnion<readonly [z.Zo
     };
 };
 export type BillingAdditionalUsageType = z.infer<typeof BillingAdditionalUsageTypeSchema>;
-//# sourceMappingURL=additional-usage-type.d.ts.map

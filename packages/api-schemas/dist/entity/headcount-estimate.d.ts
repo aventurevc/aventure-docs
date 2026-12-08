@@ -52,11 +52,9 @@ export interface EntityHeadcountEstimateSchemaInput extends z.input<typeof Entit
  * An entity's current headcount estimate: point estimate and percentiles, growth, and the evidence class, confidence, and per-family signals behind it.
  *
  * @openapiSchema EntityHeadcountEstimate
- * @endpoint GET /v1/entities/{entityId}/headcount-estimate
  * @contractShape entity.headcount-estimate
  * @contractRole canonical
  */
 export declare const EntityHeadcountEstimateSchema: z.ZodType<EntityHeadcountEstimateDefinition, EntityHeadcountEstimateSchemaInput>;
 export type EntityHeadcountEstimate = z.infer<typeof EntityHeadcountEstimateSchema>;
 export {};
-//# sourceMappingURL=headcount-estimate.d.ts.map

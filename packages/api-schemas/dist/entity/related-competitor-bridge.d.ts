@@ -162,12 +162,9 @@ export interface EntityRelatedCompetitorBridgeSchemaInput extends z.input<typeof
  * Direct competitor product and its resolved provider bridging to a related rival.
  *
  * @openapiSchema EntityRelatedCompetitorBridge
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @usedBySchema EntityRelatedCompetitorSchema
  * @contractShape entity.related-competitor-bridge
  * @contractRole canonical
  */
 export declare const EntityRelatedCompetitorBridgeSchema: z.ZodType<EntityRelatedCompetitorBridgeDefinition, EntityRelatedCompetitorBridgeSchemaInput>;
 export type EntityRelatedCompetitorBridge = z.infer<typeof EntityRelatedCompetitorBridgeSchema>;
 export {};
-//# sourceMappingURL=related-competitor-bridge.d.ts.map

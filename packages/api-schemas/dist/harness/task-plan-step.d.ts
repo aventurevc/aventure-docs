@@ -42,12 +42,9 @@ export interface HarnessTaskPlanStepSchemaInput extends z.input<typeof HarnessTa
  * One task step with the CLI command and MCP tool that run its operation.
  *
  * @openapiSchema HarnessTaskPlanStep
- * @endpoint POST /v1/help
- * @usedBySchema HarnessTaskPlanSchema
  * @contractShape harness.task-plan-step
  * @contractRole canonical
  */
 export declare const HarnessTaskPlanStepSchema: z.ZodType<HarnessTaskPlanStepDefinition, HarnessTaskPlanStepSchemaInput>;
 export type HarnessTaskPlanStep = z.infer<typeof HarnessTaskPlanStepSchema>;
 export {};
-//# sourceMappingURL=task-plan-step.d.ts.map

@@ -32,11 +32,9 @@ export interface DirectoryExportSchemaInput extends z.input<typeof DirectoryExpo
  * A metered directory page with ordered headers and text cells; absent values are empty strings.
  *
  * @openapiSchema DirectoryExport
- * @endpoint POST /v1/directory/exports
  * @contractShape directory.export
  * @contractRole canonical
  */
 export declare const DirectoryExportSchema: z.ZodType<DirectoryExportDefinition, DirectoryExportSchemaInput>;
 export type DirectoryExport = z.infer<typeof DirectoryExportSchema>;
 export {};
-//# sourceMappingURL=export.d.ts.map

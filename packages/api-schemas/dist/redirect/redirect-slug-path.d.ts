@@ -4,7 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema RedirectSlugPath
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape redirect.redirect-slug-path
  * @contractRole canonical
  */
@@ -24,4 +23,3 @@ export declare const RedirectSlugPathSchema: z.ZodObject<{
 export interface RedirectSlugPathSchemaInput extends z.input<typeof RedirectSlugPathSchema> {
 }
 export type RedirectSlugPath = z.infer<typeof RedirectSlugPathSchema>;
-//# sourceMappingURL=redirect-slug-path.d.ts.map

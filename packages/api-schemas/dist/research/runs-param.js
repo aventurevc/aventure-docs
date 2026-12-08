@@ -25,4 +25,3 @@ export const ResearchRunsParamSchema = z.object({
     /** FULL (default) pages full run rows; SUMMARY returns compact rows for polling */
     view: ResearchRunViewSchema.optional(),
 });
-//# sourceMappingURL=runs-param.js.map

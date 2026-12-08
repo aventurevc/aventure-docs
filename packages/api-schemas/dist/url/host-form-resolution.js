@@ -24,12 +24,7 @@ const UrlHostFormResolutionSchemaDefinition = z.object({
  * Verified preferred host form of a submitted URL and any fresh HTTP evidence.
  *
  * @openapiSchema UrlHostFormResolution
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema IdentificationSchema
  * @contractShape url.host-form-resolution
  * @contractRole canonical
  */
 export const UrlHostFormResolutionSchema = UrlHostFormResolutionSchemaDefinition;
-//# sourceMappingURL=host-form-resolution.js.map

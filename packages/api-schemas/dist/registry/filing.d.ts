@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Facts a government registry filing (SEC Form D, IRS, HRSA, NPPES) states about the organization. A lookup weighs each stored record's former names, addresses, team, registry ids, and founded year against them and matches without any model call only at about 220:1 odds. Invalid for a person lookup.
  *
  * @openapiSchema RegistryFiling
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema IdentificationSubjectSchema
  * @contractShape registry.filing
  * @contractRole canonical
  */
@@ -59,4 +55,3 @@ export declare const RegistryFilingSchema: z.ZodObject<{
 export interface RegistryFilingSchemaInput extends z.input<typeof RegistryFilingSchema> {
 }
 export type RegistryFiling = z.infer<typeof RegistryFilingSchema>;
-//# sourceMappingURL=filing.d.ts.map

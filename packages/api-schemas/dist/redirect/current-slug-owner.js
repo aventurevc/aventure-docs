@@ -6,7 +6,6 @@ import { SlugResourceSchema } from "./slug-resource.js";
  *
  * @openapiSchema CurrentSlugOwner
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape redirect.current-slug-owner
  * @contractRole canonical
  */
@@ -19,4 +18,3 @@ export const CurrentSlugOwnerSchema = z.object({
     showOnSitemap: z.boolean(),
     slug: z.string(),
 });
-//# sourceMappingURL=current-slug-owner.js.map

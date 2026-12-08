@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * The account chose to keep its complimentary plan on paid billing: plan bills from continuesAt, when the complimentary term ends.
  *
  * @openapiSchema BillingComplimentaryContinuation
- * @endpoint GET /v1/billing/subscription/next-charge
- * @endpoint PUT /v1/billing/subscription/complimentary-continuation
- * @usedBySchema BillingNextChargeSchema
  * @contractShape billing.complimentary-continuation
  * @contractRole canonical
  */
@@ -36,4 +33,3 @@ export declare const BillingComplimentaryContinuationSchema: z.ZodObject<{
 export interface BillingComplimentaryContinuationSchemaInput extends z.input<typeof BillingComplimentaryContinuationSchema> {
 }
 export type BillingComplimentaryContinuation = z.infer<typeof BillingComplimentaryContinuationSchema>;
-//# sourceMappingURL=complimentary-continuation.d.ts.map

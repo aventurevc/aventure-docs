@@ -3,20 +3,6 @@ import { z } from "zod/v4";
  * Precomputed public market valuation and comparable-peer multiple benchmarks for an entity.
  *
  * @openapiSchema EntityMarketMultiple
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/research
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityResearchSchema
  * @contractShape entity.market-multiple
  * @contractRole canonical
  */
@@ -150,4 +136,3 @@ export declare const EntityMarketMultipleSchema: z.ZodObject<{
 export interface EntityMarketMultipleSchemaInput extends z.input<typeof EntityMarketMultipleSchema> {
 }
 export type EntityMarketMultiple = z.infer<typeof EntityMarketMultipleSchema>;
-//# sourceMappingURL=market-multiple.d.ts.map

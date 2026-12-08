@@ -23,4 +23,3 @@ export declare const EntityPeopleParamSchema: z.ZodObject<{
     search: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type EntityPeopleParam = z.infer<typeof EntityPeopleParamSchema>;
-//# sourceMappingURL=people-param.d.ts.map

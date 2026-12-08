@@ -24,15 +24,7 @@ const NaturalSearchSchemaDefinition = z.object({
  * Natural-language search request. The server turns the query into a filter and sort for the target record type, then runs that type's standard list search.
  *
  * @openapiSchema NaturalSearch
- * @endpoint POST /v1/content/search
- * @endpoint POST /v1/research/runs
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @usedBySchema EntityNaturalSearchSchema
- * @usedBySchema PersonNaturalSearchSchema
- * @usedBySchema ResearchRunSearchContextSchema
  * @contractShape natural.search
  * @contractRole canonical
  */
 export const NaturalSearchSchema = NaturalSearchSchemaDefinition;
-//# sourceMappingURL=search.js.map

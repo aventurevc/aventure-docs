@@ -14,18 +14,9 @@ export interface PortfolioUpdateRecipientContactSchemaInput extends z.input<type
 }
 /**
  * @openapiSchema PortfolioUpdateRecipientContact
- * @endpoint GET /v1/incoming-updates/{recipientId}
- * @endpoint GET /v1/portfolio-update-recipients/{recipientId}
- * @endpoint POST /v1/incoming-updates/{recipientId}/collaborators
- * @endpoint POST /v1/incoming-updates/{recipientId}/submit
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
- * @endpoint PATCH /v1/incoming-updates/{recipientId}/draft
- * @usedBySchema IncomingUpdateDetailSchema
- * @usedBySchema PortfolioUpdateRecipientDetailSchema
  * @contractShape portfolio.update-recipient-contact
  * @contractRole canonical
  */
 export declare const PortfolioUpdateRecipientContactSchema: z.ZodType<PortfolioUpdateRecipientContactDefinition, PortfolioUpdateRecipientContactSchemaInput>;
 export type PortfolioUpdateRecipientContact = z.infer<typeof PortfolioUpdateRecipientContactSchema>;
 export {};
-//# sourceMappingURL=update-recipient-contact.d.ts.map

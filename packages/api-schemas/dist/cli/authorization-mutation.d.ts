@@ -19,11 +19,9 @@ export interface CliAuthorizationMutationSchemaInput extends z.input<typeof CliA
  * Creates a short-lived CLI authorization request bound to an ephemeral key
  *
  * @openapiSchema CliAuthorizationMutation
- * @endpoint POST /v1/auth/cli-authorizations
  * @contractShape cli.authorization-mutation
  * @contractRole canonical
  */
 export declare const CliAuthorizationMutationSchema: z.ZodType<CliAuthorizationMutationDefinition, CliAuthorizationMutationSchemaInput>;
 export type CliAuthorizationMutation = z.infer<typeof CliAuthorizationMutationSchema>;
 export {};
-//# sourceMappingURL=authorization-mutation.d.ts.map

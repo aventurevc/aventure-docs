@@ -18,9 +18,7 @@ const CliAuthorizationStartSchemaDefinition = z.object({
  * New CLI authorization handle and one-time poll credential
  *
  * @openapiSchema CliAuthorizationStart
- * @endpoint POST /v1/auth/cli-authorizations
  * @contractShape cli.authorization-start
  * @contractRole canonical
  */
 export const CliAuthorizationStartSchema = CliAuthorizationStartSchemaDefinition;
-//# sourceMappingURL=authorization-start.js.map

@@ -12,9 +12,7 @@ const PortfolioCompanyBatchOutcomeSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioCompanyBatchOutcome
- * @endpoint POST /v1/teams/{teamId}/portfolio/batch
  * @contractShape portfolio.company-batch-outcome
  * @contractRole canonical
  */
 export const PortfolioCompanyBatchOutcomeSchema = PortfolioCompanyBatchOutcomeSchemaDefinition;
-//# sourceMappingURL=company-batch-outcome.js.map

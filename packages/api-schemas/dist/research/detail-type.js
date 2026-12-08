@@ -28,9 +28,7 @@ const ResearchDetailTypeSchemaDefinition = z.object({
  * Research detail type published for API, CLI, and MCP help
  *
  * @openapiSchema ResearchDetailType
- * @endpoint GET /v1/entities/research-details/types
  * @contractShape research.detail-type
  * @contractRole canonical
  */
 export const ResearchDetailTypeSchema = ResearchDetailTypeSchemaDefinition;
-//# sourceMappingURL=detail-type.js.map

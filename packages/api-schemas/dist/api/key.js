@@ -28,10 +28,7 @@ const ApiKeySchemaDefinition = z.object({
  * API key metadata; never contains the key secret
  *
  * @openapiSchema ApiKey
- * @endpoint GET /v1/auth/api-key
- * @endpoint DELETE /v1/auth/api-key
  * @contractShape api.key
  * @contractRole canonical
  */
 export const ApiKeySchema = ApiKeySchemaDefinition;
-//# sourceMappingURL=key.js.map

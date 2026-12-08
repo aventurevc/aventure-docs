@@ -16,11 +16,9 @@ export interface UniqueIdTypeAliasSchemaInput extends z.input<typeof UniqueIdTyp
  * An identifier type with its label, accepted spellings, whether it applies to entities or people, and its format pattern.
  *
  * @openapiSchema UniqueIdTypeAlias
- * @endpoint GET /v1/unique-ids/types
  * @contractShape unique.id-type-alias
  * @contractRole canonical
  */
 export declare const UniqueIdTypeAliasSchema: z.ZodType<UniqueIdTypeAliasDefinition, UniqueIdTypeAliasSchemaInput>;
 export type UniqueIdTypeAlias = z.infer<typeof UniqueIdTypeAliasSchema>;
 export {};
-//# sourceMappingURL=id-type-alias.d.ts.map

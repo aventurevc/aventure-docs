@@ -603,11 +603,9 @@ export interface PersonNaturalSearchSchemaInput extends z.input<typeof PersonNat
  * Natural-language people search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema PersonNaturalSearch
- * @endpoint POST /v1/search/natural/people
  * @contractShape person.natural-search
  * @contractRole canonical
  */
 export declare const PersonNaturalSearchSchema: z.ZodType<PersonNaturalSearchDefinition, PersonNaturalSearchSchemaInput>;
 export type PersonNaturalSearch = z.infer<typeof PersonNaturalSearchSchema>;
 export {};
-//# sourceMappingURL=natural-search.d.ts.map

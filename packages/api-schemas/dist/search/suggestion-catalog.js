@@ -8,9 +8,7 @@ const SearchSuggestionCatalogSchemaDefinition = z.object({
  * The served list of suggested search queries.
  *
  * @openapiSchema SearchSuggestionCatalog
- * @endpoint GET /v1/search/suggestions
  * @contractShape search.suggestion-catalog
  * @contractRole canonical
  */
 export const SearchSuggestionCatalogSchema = SearchSuggestionCatalogSchemaDefinition;
-//# sourceMappingURL=suggestion-catalog.js.map

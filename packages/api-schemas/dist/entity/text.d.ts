@@ -29,13 +29,9 @@ export interface EntityTextSchemaInput extends z.input<typeof EntityTextSchemaDe
  * A text record, such as a description, of an entity or person.
  *
  * @openapiSchema EntityText
- * @endpoint GET /v1/entities/{entityId}/texts
- * @endpoint GET /v1/entities/{entityId}/texts/{textId}
- * @usedBySchema PageEntityTextSchema
  * @contractShape entity.text
  * @contractRole canonical
  */
 export declare const EntityTextSchema: z.ZodType<EntityTextDefinition, EntityTextSchemaInput>;
 export type EntityText = z.infer<typeof EntityTextSchema>;
 export {};
-//# sourceMappingURL=text.d.ts.map

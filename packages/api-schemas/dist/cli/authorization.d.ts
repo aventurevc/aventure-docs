@@ -50,11 +50,9 @@ export interface CliAuthorizationSchemaInput extends z.input<typeof CliAuthoriza
  * Browser-approved CLI authorization metadata. Secret poll and encrypted-delivery material are exposed only by their dedicated one-time response contracts.
  *
  * @openapiSchema CliAuthorization
- * @endpoint POST /v1/auth/cli-authorizations/{cliAuthorizationId}/acknowledge
  * @contractShape cli.authorization
  * @contractRole canonical
  */
 export declare const CliAuthorizationSchema: z.ZodType<CliAuthorizationDefinition, CliAuthorizationSchemaInput>;
 export type CliAuthorization = z.infer<typeof CliAuthorizationSchema>;
 export {};
-//# sourceMappingURL=authorization.d.ts.map

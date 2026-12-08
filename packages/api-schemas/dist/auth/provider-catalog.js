@@ -9,9 +9,7 @@ const AuthProviderCatalogSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema AuthProviderCatalog
- * @endpoint GET /v1/auth/providers
  * @contractShape auth.provider-catalog
  * @contractRole canonical
  */
 export const AuthProviderCatalogSchema = AuthProviderCatalogSchemaDefinition;
-//# sourceMappingURL=provider-catalog.js.map

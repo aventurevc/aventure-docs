@@ -15,11 +15,7 @@ const SharedSearchSchemaDefinition = z.object({
  * A saved public search query and answer.
  *
  * @openapiSchema SharedSearch
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search/shared
  * @contractShape shared.search
  * @contractRole canonical
  */
 export const SharedSearchSchema = SharedSearchSchemaDefinition;
-//# sourceMappingURL=search.js.map

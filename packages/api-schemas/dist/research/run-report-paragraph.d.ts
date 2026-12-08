@@ -18,12 +18,9 @@ export interface ResearchRunReportParagraphSchemaInput extends z.input<typeof Re
  * One paragraph and its supporting sources
  *
  * @openapiSchema ResearchRunReportParagraph
- * @endpoint GET /v1/research/runs/{runId}
- * @usedBySchema ResearchRunReportSchema
  * @contractShape research.run-report-paragraph
  * @contractRole canonical
  */
 export declare const ResearchRunReportParagraphSchema: z.ZodType<ResearchRunReportParagraphDefinition, ResearchRunReportParagraphSchemaInput>;
 export type ResearchRunReportParagraph = z.infer<typeof ResearchRunReportParagraphSchema>;
 export {};
-//# sourceMappingURL=run-report-paragraph.d.ts.map

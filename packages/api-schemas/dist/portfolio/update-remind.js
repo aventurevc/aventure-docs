@@ -6,9 +6,7 @@ const PortfolioUpdateRemindSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateRemindInput
- * @endpoint POST /v1/portfolio-updates/{updateId}/remind
  * @contractShape portfolio.update-remind
  * @contractRole canonical
  */
 export const PortfolioUpdateRemindSchema = PortfolioUpdateRemindSchemaDefinition;
-//# sourceMappingURL=update-remind.js.map

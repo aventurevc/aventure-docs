@@ -13,12 +13,7 @@ const EntityFilterChoiceSchemaDefinition = z.object({
  * Filter choice payload served by filter endpoints
  *
  * @openapiSchema EntityFilterChoice
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterEntrySchema
  * @contractShape entity.filter-choice
  * @contractRole canonical
  */
 export const EntityFilterChoiceSchema = EntityFilterChoiceSchemaDefinition;
-//# sourceMappingURL=filter-choice.js.map

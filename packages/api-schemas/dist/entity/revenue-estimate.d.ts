@@ -79,11 +79,9 @@ export interface EntityRevenueEstimateSchemaInput extends z.input<typeof EntityR
  * An entity's current annual revenue estimate: revenue model, pre-revenue probability, percentiles, drivers, and the evidence class, confidence, and per-family signals behind it.
  *
  * @openapiSchema EntityRevenueEstimate
- * @endpoint GET /v1/entities/{entityId}/revenue-estimate
  * @contractShape entity.revenue-estimate
  * @contractRole canonical
  */
 export declare const EntityRevenueEstimateSchema: z.ZodType<EntityRevenueEstimateDefinition, EntityRevenueEstimateSchemaInput>;
 export type EntityRevenueEstimate = z.infer<typeof EntityRevenueEstimateSchema>;
 export {};
-//# sourceMappingURL=revenue-estimate.d.ts.map

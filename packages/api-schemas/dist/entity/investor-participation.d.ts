@@ -4084,6 +4084,60 @@ declare const EntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 fundManagerFirm: "fundManagerFirm";
                 productService: "productService";
             }>;
+            researchDetail: z.ZodOptional<z.ZodArray<z.ZodType<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-detail.ts").EntityResearchDetailSchemaInput, z.core.$ZodTypeInternals<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("./research-detail.ts").EntityResearchDetailSchemaInput>>>>;
+            shortDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>>;
         publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         relationship: z.ZodArray<z.ZodType<{
@@ -5674,12 +5728,9 @@ export interface EntityInvestorParticipationSchemaInput extends z.input<typeof E
  * Entity investor with round participation and enrichment data (addresses, URLs)
  *
  * @openapiSchema EntityInvestorParticipation
- * @endpoint GET /v1/entities/{entityId}/investors
- * @usedBySchema PageEntityInvestorParticipationSchema
  * @contractShape entity.investor-participation
  * @contractRole canonical
  */
 export declare const EntityInvestorParticipationSchema: z.ZodType<EntityInvestorParticipationDefinition, EntityInvestorParticipationSchemaInput>;
 export type EntityInvestorParticipation = z.infer<typeof EntityInvestorParticipationSchema>;
 export {};
-//# sourceMappingURL=investor-participation.d.ts.map

@@ -22,9 +22,7 @@ const StrictUrlLookupConflictSchemaDefinition = z.object({
  *
  * @openapiSchema StrictUrlLookupConflict
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape strict.url-lookup-conflict
  * @contractRole canonical
  */
 export const StrictUrlLookupConflictSchema = StrictUrlLookupConflictSchemaDefinition;
-//# sourceMappingURL=url-lookup-conflict.js.map

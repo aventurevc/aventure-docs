@@ -3,33 +3,6 @@ import { z } from "zod/v4";
  * One entity↔person association, naming both sides
  *
  * @openapiSchema EntityPersonAssociation
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/entities/{entityId}/people
- * @endpoint GET /v1/entities/{entityId}/people/{associationId}
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/entities
- * @endpoint GET /v1/people/{personId}/entities/{associationId}
- * @endpoint GET /v1/people/{personId}/similar
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/lookup/mentions
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema LookupJobMentionSchema
- * @usedBySchema PageEntityPersonAssociationSchema
- * @usedBySchema PersonDetailSchema
- * @usedBySchema PersonSimilarityResultSchema
  * @contractShape entity.person-association
  * @contractRole canonical
  */
@@ -304,4 +277,3 @@ export declare const EntityPersonAssociationSchema: z.ZodObject<{
 export interface EntityPersonAssociationSchemaInput extends z.input<typeof EntityPersonAssociationSchema> {
 }
 export type EntityPersonAssociation = z.infer<typeof EntityPersonAssociationSchema>;
-//# sourceMappingURL=person-association.d.ts.map

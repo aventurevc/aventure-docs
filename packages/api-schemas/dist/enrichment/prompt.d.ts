@@ -30,11 +30,9 @@ export interface EnrichmentPromptSchemaInput extends z.input<typeof EnrichmentPr
  * Optional steering prompt or cited findings for one company, product, or service enrichment run
  *
  * @openapiSchema EnrichmentPrompt
- * @endpoint POST /v1/entities/{entityId}/enrichments
  * @contractShape enrichment.prompt
  * @contractRole canonical
  */
 export declare const EnrichmentPromptSchema: z.ZodType<EnrichmentPromptDefinition, EnrichmentPromptSchemaInput>;
 export type EnrichmentPrompt = z.infer<typeof EnrichmentPromptSchema>;
 export {};
-//# sourceMappingURL=prompt.d.ts.map

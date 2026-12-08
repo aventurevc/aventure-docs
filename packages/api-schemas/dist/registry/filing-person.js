@@ -12,12 +12,7 @@ const RegistryFilingPersonSchemaDefinition = z.object({
  * One person a registry filing names.
  *
  * @openapiSchema RegistryFilingPerson
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema RegistryFilingSchema
  * @contractShape registry.filing-person
  * @contractRole canonical
  */
 export const RegistryFilingPersonSchema = RegistryFilingPersonSchemaDefinition;
-//# sourceMappingURL=filing-person.js.map

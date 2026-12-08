@@ -43,4 +43,3 @@ export declare const isSuccessStatus: (status: number) => boolean;
 export declare const isRedirectStatus: (status: number) => boolean;
 export declare const isClientErrorStatus: (status: number) => boolean;
 export declare const isServerErrorStatus: (status: number) => boolean;
-//# sourceMappingURL=status-code.d.ts.map

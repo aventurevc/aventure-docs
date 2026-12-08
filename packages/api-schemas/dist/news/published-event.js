@@ -16,10 +16,7 @@ const NewsPublishedEventSchemaDefinition = z.object({
  * Webhook POST body for one news article newly linked to the subscribed entity.
  *
  * @openapiSchema NewsPublishedEvent
- * @usedByEndpoint none:external-root
- * @shared composition:used as building block for other schemas news.published-event; not direct because nested fragment composes parent endpoint contracts
  * @contractShape news.published-event
  * @contractRole canonical
  */
 export const NewsPublishedEventSchema = NewsPublishedEventSchemaDefinition;
-//# sourceMappingURL=published-event.js.map

@@ -21,13 +21,9 @@ export interface NewsSubscriptionKeySchemaInput extends z.input<typeof NewsSubsc
  * Identifies one subscription to remove by its event name, arguments, and url.
  *
  * @openapiSchema NewsSubscriptionKey
- * @endpoint GET /v1/news/subscriptions
- * @endpoint DELETE /v1/news/subscriptions
- * @usedBySchema NewsSubscriptionDetailSchema
  * @contractShape news.subscription-key
  * @contractRole canonical
  */
 export declare const NewsSubscriptionKeySchema: z.ZodType<NewsSubscriptionKeyDefinition, NewsSubscriptionKeySchemaInput>;
 export type NewsSubscriptionKey = z.infer<typeof NewsSubscriptionKeySchema>;
 export {};
-//# sourceMappingURL=subscription-key.d.ts.map

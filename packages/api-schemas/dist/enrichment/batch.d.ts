@@ -44,11 +44,9 @@ export interface EnrichmentBatchSchemaInput extends z.input<typeof EnrichmentBat
  * Existing records to enrich in one call, with shared run options and optional additional instructions for individual selected records
  *
  * @openapiSchema EnrichmentBatch
- * @endpoint POST /v1/enrichments
  * @contractShape enrichment.batch
  * @contractRole canonical
  */
 export declare const EnrichmentBatchSchema: z.ZodType<EnrichmentBatchDefinition, EnrichmentBatchSchemaInput>;
 export type EnrichmentBatch = z.infer<typeof EnrichmentBatchSchema>;
 export {};
-//# sourceMappingURL=batch.d.ts.map

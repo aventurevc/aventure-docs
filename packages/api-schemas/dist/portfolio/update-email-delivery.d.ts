@@ -48,11 +48,9 @@ export interface PortfolioUpdateEmailDeliverySchemaInput extends z.input<typeof 
 }
 /**
  * @openapiSchema PortfolioUpdateEmailDelivery
- * @endpoint GET /v1/portfolio-updates/{updateId}/emails
  * @contractShape portfolio.update-email-delivery
  * @contractRole canonical
  */
 export declare const PortfolioUpdateEmailDeliverySchema: z.ZodType<PortfolioUpdateEmailDeliveryDefinition, PortfolioUpdateEmailDeliverySchemaInput>;
 export type PortfolioUpdateEmailDelivery = z.infer<typeof PortfolioUpdateEmailDeliverySchema>;
 export {};
-//# sourceMappingURL=update-email-delivery.d.ts.map

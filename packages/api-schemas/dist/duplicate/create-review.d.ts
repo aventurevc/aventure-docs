@@ -55,11 +55,9 @@ export interface DuplicateCreateReviewSchemaInput extends z.input<typeof Duplica
  *
  * @openapiSchema DuplicateCreateReview
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape duplicate.create-review
  * @contractRole canonical
  */
 export declare const DuplicateCreateReviewSchema: z.ZodType<DuplicateCreateReviewDefinition, DuplicateCreateReviewSchemaInput>;
 export type DuplicateCreateReview = z.infer<typeof DuplicateCreateReviewSchema>;
 export {};
-//# sourceMappingURL=create-review.d.ts.map

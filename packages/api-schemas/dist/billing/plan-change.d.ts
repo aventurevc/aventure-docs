@@ -31,11 +31,9 @@ export interface BillingPlanChangeSchemaInput extends z.input<typeof BillingPlan
  * Plan change outcome: an immediate change applies now with a prorated invoice, a period-end change waits for the current period end.
  *
  * @openapiSchema BillingPlanChange
- * @endpoint POST /v1/billing/plan-changes
  * @contractShape billing.plan-change
  * @contractRole canonical
  */
 export declare const BillingPlanChangeSchema: z.ZodType<BillingPlanChangeDefinition, BillingPlanChangeSchemaInput>;
 export type BillingPlanChange = z.infer<typeof BillingPlanChangeSchema>;
 export {};
-//# sourceMappingURL=plan-change.d.ts.map

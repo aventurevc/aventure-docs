@@ -5,13 +5,7 @@ const EntityAnalysisSectionOriginSchemaKnownMembers = z.enum(["AGENT", "USER"]);
  * Author of a draft section: the run's agent or its signed-in owner.
  *
  * @openapiSchema EntityAnalysisSectionOrigin
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityAnalysisSectionMutationSchema
- * @usedBySchema EntityAnalysisSectionSchema
  * @contractShape entity.analysis-section-origin
  * @contractRole canonical
  */
 export const EntityAnalysisSectionOriginSchema = Object.assign(z.union([EntityAnalysisSectionOriginSchemaKnownMembers, z.string()]), { enum: EntityAnalysisSectionOriginSchemaKnownMembers.enum });
-//# sourceMappingURL=analysis-section-origin.js.map

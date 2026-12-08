@@ -17,9 +17,7 @@ const EntityBrandSchemaDefinition = z.object({
  * Company brand summary: names and logos under core, current website and social URLs, and current classification tags.
  *
  * @openapiSchema EntityBrand
- * @endpoint GET /v1/entities/brand
  * @contractShape entity.brand
  * @contractRole canonical
  */
 export const EntityBrandSchema = EntityBrandSchemaDefinition;
-//# sourceMappingURL=brand.js.map

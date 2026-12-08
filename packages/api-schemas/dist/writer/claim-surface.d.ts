@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Where a sourced claim appears in the written output.
  *
  * @openapiSchema WriterClaimSurface
- * @endpoint POST /v1/entities/{entityId}/enrichments
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema ResearchFindingSchema
  * @contractShape writer.claim-surface
  * @contractRole canonical
  */
@@ -22,4 +18,3 @@ export declare const WriterClaimSurfaceSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type WriterClaimSurface = z.infer<typeof WriterClaimSurfaceSchema>;
-//# sourceMappingURL=claim-surface.d.ts.map

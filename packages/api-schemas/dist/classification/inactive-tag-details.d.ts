@@ -30,11 +30,9 @@ export interface ClassificationInactiveTagDetailsSchemaInput extends z.input<typ
  *
  * @openapiSchema ClassificationInactiveTagDetails
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape classification.inactive-tag-details
  * @contractRole canonical
  */
 export declare const ClassificationInactiveTagDetailsSchema: z.ZodType<ClassificationInactiveTagDetailsDefinition, ClassificationInactiveTagDetailsSchemaInput>;
 export type ClassificationInactiveTagDetails = z.infer<typeof ClassificationInactiveTagDetailsSchema>;
 export {};
-//# sourceMappingURL=inactive-tag-details.d.ts.map

@@ -20,11 +20,9 @@ export interface SlugLocationSchemaInput extends z.input<typeof SlugLocationSche
  * Current slug location for a resource
  *
  * @openapiSchema SlugLocation
- * @endpoint GET /v1/entities/{entityId}/slug
  * @contractShape slug.location
  * @contractRole canonical
  */
 export declare const SlugLocationSchema: z.ZodType<SlugLocationDefinition, SlugLocationSchemaInput>;
 export type SlugLocation = z.infer<typeof SlugLocationSchema>;
 export {};
-//# sourceMappingURL=location.d.ts.map

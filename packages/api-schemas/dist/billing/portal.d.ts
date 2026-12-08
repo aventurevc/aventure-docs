@@ -9,11 +9,9 @@ export interface BillingPortalSchemaInput extends z.input<typeof BillingPortalSc
  * Hosted Billing Portal destination without provider identifiers.
  *
  * @openapiSchema BillingPortal
- * @endpoint POST /v1/billing/portal-sessions
  * @contractShape billing.portal
  * @contractRole canonical
  */
 export declare const BillingPortalSchema: z.ZodType<BillingPortalDefinition, BillingPortalSchemaInput>;
 export type BillingPortal = z.infer<typeof BillingPortalSchema>;
 export {};
-//# sourceMappingURL=portal.d.ts.map

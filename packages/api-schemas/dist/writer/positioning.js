@@ -13,12 +13,7 @@ const WriterPositioningSchemaDefinition = z.object({
  * One positioning decision and supporting claims.
  *
  * @openapiSchema WriterPositioning
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterBriefSchema
- * @usedBySchema WriterBriefSchema
  * @contractShape writer.positioning
  * @contractRole canonical
  */
 export const WriterPositioningSchema = WriterPositioningSchemaDefinition;
-//# sourceMappingURL=positioning.js.map

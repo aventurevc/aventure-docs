@@ -32,11 +32,9 @@ export interface BillingCheckoutSchemaInput extends z.input<typeof BillingChecko
  * Checkout Session destination or client secret and expiry without provider identifiers.
  *
  * @openapiSchema BillingCheckout
- * @endpoint POST /v1/billing/checkout-sessions
  * @contractShape billing.checkout
  * @contractRole canonical
  */
 export declare const BillingCheckoutSchema: z.ZodType<BillingCheckoutDefinition, BillingCheckoutSchemaInput>;
 export type BillingCheckout = z.infer<typeof BillingCheckoutSchema>;
 export {};
-//# sourceMappingURL=checkout.d.ts.map

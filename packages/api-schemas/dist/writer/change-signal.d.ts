@@ -10,14 +10,9 @@ export interface WriterChangeSignalSchemaInput extends z.input<typeof WriterChan
  * Evidence that would change the supplied judgment.
  *
  * @openapiSchema WriterChangeSignal
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterMetaAnalysisSchema
- * @usedBySchema WriterMetaAnalysisSchema
  * @contractShape writer.change-signal
  * @contractRole canonical
  */
 export declare const WriterChangeSignalSchema: z.ZodType<WriterChangeSignalDefinition, WriterChangeSignalSchemaInput>;
 export type WriterChangeSignal = z.infer<typeof WriterChangeSignalSchema>;
 export {};
-//# sourceMappingURL=change-signal.d.ts.map

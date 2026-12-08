@@ -15,9 +15,7 @@ const HarnessRunActivitySchemaDefinition = z.object({
  * One ordered reader-facing run activity
  *
  * @openapiSchema HarnessRunActivity
- * @endpoint GET /v1/research/runs/{runId}/events
  * @contractShape harness.run-activity
  * @contractRole canonical
  */
 export const HarnessRunActivitySchema = HarnessRunActivitySchemaDefinition;
-//# sourceMappingURL=run-activity.js.map

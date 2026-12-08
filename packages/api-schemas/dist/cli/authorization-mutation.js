@@ -21,9 +21,7 @@ const CliAuthorizationMutationSchemaDefinition = z.object({
  * Creates a short-lived CLI authorization request bound to an ephemeral key
  *
  * @openapiSchema CliAuthorizationMutation
- * @endpoint POST /v1/auth/cli-authorizations
  * @contractShape cli.authorization-mutation
  * @contractRole canonical
  */
 export const CliAuthorizationMutationSchema = CliAuthorizationMutationSchemaDefinition;
-//# sourceMappingURL=authorization-mutation.js.map

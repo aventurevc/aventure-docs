@@ -99,27 +99,9 @@ export interface PersonEnrichmentSchemaInput extends z.input<typeof PersonEnrich
  * Supplemental person data — addresses and URL links
  *
  * @openapiSchema PersonEnrichment
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonDetailSchema
  * @contractShape person.enrichment
  * @contractRole canonical
  */
 export declare const PersonEnrichmentSchema: z.ZodType<PersonEnrichmentDefinition, PersonEnrichmentSchemaInput>;
 export type PersonEnrichment = z.infer<typeof PersonEnrichmentSchema>;
 export {};
-//# sourceMappingURL=enrichment.d.ts.map

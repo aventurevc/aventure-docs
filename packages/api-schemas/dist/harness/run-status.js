@@ -4,14 +4,6 @@ import { z } from "zod/v4";
  * Research run lifecycle state
  *
  * @openapiSchema HarnessRunStatus
- * @endpoint GET /v1/research/runs
- * @endpoint GET /v1/research/runs/{runId}
- * @endpoint POST /v1/enrichments
- * @endpoint POST /v1/entities/{entityId}/enrichments
- * @endpoint POST /v1/people/{personId}/enrichments
- * @endpoint POST /v1/research/runs
- * @usedBySchema HarnessRunSchema
- * @usedBySchema HarnessRunTerminalDecisionSchema
  * @contractShape harness.run-status
  * @contractRole canonical
  */
@@ -22,4 +14,3 @@ export const HarnessRunStatusSchema = z.enum([
     "failed",
     "stopped",
 ]);
-//# sourceMappingURL=run-status.js.map

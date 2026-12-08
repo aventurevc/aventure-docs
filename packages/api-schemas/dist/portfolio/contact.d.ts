@@ -16,17 +16,9 @@ export interface PortfolioContactSchemaInput extends z.input<typeof PortfolioCon
 }
 /**
  * @openapiSchema PortfolioContact
- * @endpoint GET /v1/portfolio-companies/{portfolioCompanyId}
- * @endpoint GET /v1/teams/{teamId}/portfolio
- * @endpoint POST /v1/portfolio-companies/{portfolioCompanyId}/contacts
- * @endpoint POST /v1/teams/{teamId}/portfolio
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}/contacts/{contactId}
- * @usedBySchema PortfolioCompanySchema
  * @contractShape portfolio.contact
  * @contractRole canonical
  */
 export declare const PortfolioContactSchema: z.ZodType<PortfolioContactDefinition, PortfolioContactSchemaInput>;
 export type PortfolioContact = z.infer<typeof PortfolioContactSchema>;
 export {};
-//# sourceMappingURL=contact.d.ts.map

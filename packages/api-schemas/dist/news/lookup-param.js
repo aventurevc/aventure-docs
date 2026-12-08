@@ -30,4 +30,3 @@ export const NewsLookupParamSchema = z.object({
     /** URL match mode qualifier: 'hostPath' (strict host + path match, default) or 'domain' (host-only match). Narrows url and urlDomain matching. Not an identifier on its own. */
     urlMatchMode: z.string().optional(),
 });
-//# sourceMappingURL=lookup-param.js.map

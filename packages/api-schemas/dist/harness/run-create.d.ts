@@ -1374,11 +1374,9 @@ export interface HarnessRunCreateSchemaInput extends z.input<typeof HarnessRunCr
  * Request one research run
  *
  * @openapiSchema HarnessRunCreate
- * @endpoint POST /v1/research/runs
  * @contractShape harness.run-create
  * @contractRole canonical
  */
 export declare const HarnessRunCreateSchema: z.ZodType<HarnessRunCreateDefinition, HarnessRunCreateSchemaInput>;
 export type HarnessRunCreate = z.infer<typeof HarnessRunCreateSchema>;
 export {};
-//# sourceMappingURL=run-create.d.ts.map

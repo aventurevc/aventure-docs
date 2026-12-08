@@ -21,9 +21,7 @@ const PortfolioUpdateCreateSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateCreate
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
  * @contractShape portfolio.update-create
  * @contractRole canonical
  */
 export const PortfolioUpdateCreateSchema = PortfolioUpdateCreateSchemaDefinition;
-//# sourceMappingURL=update-create.js.map

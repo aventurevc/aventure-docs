@@ -263,11 +263,9 @@ export interface EntityNaturalSearchSchemaInput extends z.input<typeof EntityNat
  * Natural-language entity search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema EntityNaturalSearch
- * @endpoint POST /v1/search/natural/entities
  * @contractShape entity.natural-search
  * @contractRole canonical
  */
 export declare const EntityNaturalSearchSchema: z.ZodType<EntityNaturalSearchDefinition, EntityNaturalSearchSchemaInput>;
 export type EntityNaturalSearch = z.infer<typeof EntityNaturalSearchSchema>;
 export {};
-//# sourceMappingURL=natural-search.d.ts.map

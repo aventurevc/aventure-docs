@@ -6,7 +6,6 @@ import { SlugResourceSchema } from "./slug-resource.js";
  *
  * @openapiSchema RedirectSlugPath
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape redirect.redirect-slug-path
  * @contractRole canonical
  */
@@ -17,4 +16,3 @@ export const RedirectSlugPathSchema = z.object({
     targetId: z.string().nullish(),
     targetResourceType: SlugResourceSchema.nullish(),
 });
-//# sourceMappingURL=redirect-slug-path.js.map

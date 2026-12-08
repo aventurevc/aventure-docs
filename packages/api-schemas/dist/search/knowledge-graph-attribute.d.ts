@@ -20,13 +20,9 @@ export interface SearchKnowledgeGraphAttributeSchemaInput extends z.input<typeof
  * One fact Google's knowledge panel states
  *
  * @openapiSchema SearchKnowledgeGraphAttribute
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema SearchKnowledgeGraphSchema
  * @contractShape search.knowledge-graph-attribute
  * @contractRole canonical
  */
 export declare const SearchKnowledgeGraphAttributeSchema: z.ZodType<SearchKnowledgeGraphAttributeDefinition, SearchKnowledgeGraphAttributeSchemaInput>;
 export type SearchKnowledgeGraphAttribute = z.infer<typeof SearchKnowledgeGraphAttributeSchema>;
 export {};
-//# sourceMappingURL=knowledge-graph-attribute.d.ts.map

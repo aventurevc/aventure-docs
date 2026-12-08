@@ -42,12 +42,9 @@ export interface EntityWriterMetaAnalysisSchemaInput extends z.input<typeof Enti
  * Entity-text research judgment without framework sections.
  *
  * @openapiSchema EntityWriterMetaAnalysis
- * @endpoint POST /v1/research/runs
- * @usedBySchema EntityWriterBriefSchema
  * @contractShape entity.writer-meta-analysis
  * @contractRole canonical
  */
 export declare const EntityWriterMetaAnalysisSchema: z.ZodType<EntityWriterMetaAnalysisDefinition, EntityWriterMetaAnalysisSchemaInput>;
 export type EntityWriterMetaAnalysis = z.infer<typeof EntityWriterMetaAnalysisSchema>;
 export {};
-//# sourceMappingURL=writer-meta-analysis.d.ts.map

@@ -5,8 +5,6 @@ import { EntityAnalysisToolSchema } from "./analysis-tool.js";
  * One analysis tool invocation
  *
  * @openapiSchema EntityAnalysisInvocation
- * @endpoint POST /v1/research/runs/{runId}/turns
- * @usedBySchema HarnessRunTurnSchema
  * @contractShape entity.analysis-invocation
  * @contractRole canonical
  */
@@ -18,4 +16,3 @@ export const EntityAnalysisInvocationSchema = z.object({
     /** Analysis tool to invoke */
     tool: EntityAnalysisToolSchema,
 });
-//# sourceMappingURL=analysis-invocation.js.map

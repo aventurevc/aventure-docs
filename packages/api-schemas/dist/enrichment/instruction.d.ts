@@ -13,12 +13,9 @@ export interface EnrichmentInstructionSchemaInput extends z.input<typeof Enrichm
  * Instructions appended to the shared userPrompt for exactly one selected record
  *
  * @openapiSchema EnrichmentInstruction
- * @endpoint POST /v1/enrichments
- * @usedBySchema EnrichmentBatchSchema
  * @contractShape enrichment.instruction
  * @contractRole canonical
  */
 export declare const EnrichmentInstructionSchema: z.ZodType<EnrichmentInstructionDefinition, EnrichmentInstructionSchemaInput>;
 export type EnrichmentInstruction = z.infer<typeof EnrichmentInstructionSchema>;
 export {};
-//# sourceMappingURL=instruction.d.ts.map

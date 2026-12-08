@@ -14,11 +14,9 @@ export interface CliAuthorizationStartSchemaInput extends z.input<typeof CliAuth
  * New CLI authorization handle and one-time poll credential
  *
  * @openapiSchema CliAuthorizationStart
- * @endpoint POST /v1/auth/cli-authorizations
  * @contractShape cli.authorization-start
  * @contractRole canonical
  */
 export declare const CliAuthorizationStartSchema: z.ZodType<CliAuthorizationStartDefinition, CliAuthorizationStartSchemaInput>;
 export type CliAuthorizationStart = z.infer<typeof CliAuthorizationStartSchema>;
 export {};
-//# sourceMappingURL=authorization-start.d.ts.map

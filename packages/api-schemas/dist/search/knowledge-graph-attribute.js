@@ -11,11 +11,7 @@ const SearchKnowledgeGraphAttributeSchemaDefinition = z.object({
  * One fact Google's knowledge panel states
  *
  * @openapiSchema SearchKnowledgeGraphAttribute
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema SearchKnowledgeGraphSchema
  * @contractShape search.knowledge-graph-attribute
  * @contractRole canonical
  */
 export const SearchKnowledgeGraphAttributeSchema = SearchKnowledgeGraphAttributeSchemaDefinition;
-//# sourceMappingURL=knowledge-graph-attribute.js.map

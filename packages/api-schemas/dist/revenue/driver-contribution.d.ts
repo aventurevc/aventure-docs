@@ -26,12 +26,9 @@ export interface RevenueDriverContributionSchemaInput extends z.input<typeof Rev
  * One plain-language feature or signal driver's multiplicative shift on estimated revenue.
  *
  * @openapiSchema RevenueDriverContribution
- * @endpoint GET /v1/entities/{entityId}/revenue-estimate
- * @usedBySchema EntityRevenueEstimateSchema
  * @contractShape revenue.driver-contribution
  * @contractRole canonical
  */
 export declare const RevenueDriverContributionSchema: z.ZodType<RevenueDriverContributionDefinition, RevenueDriverContributionSchemaInput>;
 export type RevenueDriverContribution = z.infer<typeof RevenueDriverContributionSchema>;
 export {};
-//# sourceMappingURL=driver-contribution.d.ts.map

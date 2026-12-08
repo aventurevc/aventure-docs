@@ -18,9 +18,7 @@ const SystemGlobalMetricsSchemaDefinition = z.object({
  * Global platform metrics snapshot
  *
  * @openapiSchema SystemGlobalMetrics
- * @endpoint GET /v1/metrics
  * @contractShape system.global-metrics
  * @contractRole canonical
  */
 export const SystemGlobalMetricsSchema = SystemGlobalMetricsSchemaDefinition;
-//# sourceMappingURL=global-metrics.js.map

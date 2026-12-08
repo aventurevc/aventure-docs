@@ -4,7 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema CurrentSlugOwner
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape redirect.current-slug-owner
  * @contractRole canonical
  */
@@ -26,4 +25,3 @@ export declare const CurrentSlugOwnerSchema: z.ZodObject<{
 export interface CurrentSlugOwnerSchemaInput extends z.input<typeof CurrentSlugOwnerSchema> {
 }
 export type CurrentSlugOwner = z.infer<typeof CurrentSlugOwnerSchema>;
-//# sourceMappingURL=current-slug-owner.d.ts.map

@@ -922,12 +922,9 @@ export interface EntityProductServiceOfferingSchemaInput extends z.input<typeof 
  * Single Product/Service offering with short summary, website, offering-owned tags, latest screenshot URL, bounded competing alternatives, and batched customers.
  *
  * @openapiSchema EntityProductServiceOffering
- * @endpoint GET /v1/entities/{entityId}/product-services
- * @usedBySchema EntityProductServiceCatalogSchema
  * @contractShape entity.product-service-offering
  * @contractRole canonical
  */
 export declare const EntityProductServiceOfferingSchema: z.ZodType<EntityProductServiceOfferingDefinition, EntityProductServiceOfferingSchemaInput>;
 export type EntityProductServiceOffering = z.infer<typeof EntityProductServiceOfferingSchema>;
 export {};
-//# sourceMappingURL=product-service-offering.d.ts.map

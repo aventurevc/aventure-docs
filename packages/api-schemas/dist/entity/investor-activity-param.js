@@ -19,4 +19,3 @@ export const EntityInvestorActivityParamSchema = z.object({
     /** The size of the page to be returned */
     size: z.int().min(1).optional(),
 });
-//# sourceMappingURL=investor-activity-param.js.map

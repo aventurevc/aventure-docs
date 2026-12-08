@@ -25,14 +25,9 @@ export interface WriterPositioningSchemaInput extends z.input<typeof WriterPosit
  * One positioning decision and supporting claims.
  *
  * @openapiSchema WriterPositioning
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterBriefSchema
- * @usedBySchema WriterBriefSchema
  * @contractShape writer.positioning
  * @contractRole canonical
  */
 export declare const WriterPositioningSchema: z.ZodType<WriterPositioningDefinition, WriterPositioningSchemaInput>;
 export type WriterPositioning = z.infer<typeof WriterPositioningSchema>;
 export {};
-//# sourceMappingURL=positioning.d.ts.map

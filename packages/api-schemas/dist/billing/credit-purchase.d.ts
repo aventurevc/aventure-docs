@@ -36,11 +36,9 @@ export interface BillingCreditPurchaseSchemaInput extends z.input<typeof Billing
  * One credit pack's hosted payment destination. Payment is not proof of a fulfilled credit grant.
  *
  * @openapiSchema BillingCreditPurchase
- * @endpoint POST /v1/billing/credit-purchases
  * @contractShape billing.credit-purchase
  * @contractRole canonical
  */
 export declare const BillingCreditPurchaseSchema: z.ZodType<BillingCreditPurchaseDefinition, BillingCreditPurchaseSchemaInput>;
 export type BillingCreditPurchase = z.infer<typeof BillingCreditPurchaseSchema>;
 export {};
-//# sourceMappingURL=credit-purchase.d.ts.map

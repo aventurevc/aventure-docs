@@ -39,4 +39,3 @@ export const PageParamSchema = z.object({
     size: z.int().positive().optional(),
     sort: SortParamSchema.optional(),
 });
-//# sourceMappingURL=page-param.js.map

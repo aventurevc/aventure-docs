@@ -8,25 +8,6 @@ import { FundingStageSchema } from "../funding/stage.js";
  * Competitive comparison signals for a provider entity — sells-to customers, pricing model, ownership, funding stage, total raised, and website. Taken from the entity's additional data for side-by-side comparison; the founding year is in the entity's core fields.
  *
  * @openapiSchema EntityComparisonSignals
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/product-services
- * @endpoint GET /v1/entities/{entityId}/relationships
- * @endpoint GET /v1/entities/relationships/{relationshipId}
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityCompetitorGroupSchema
- * @usedBySchema EntityRelatedCompetitorSchema
- * @usedBySchema EntityRelationshipSchema
  * @contractShape entity.comparison-signals
  * @contractRole canonical
  */
@@ -54,4 +35,3 @@ export const EntityComparisonSignalsSchema = z.object({
     /** Provider website URL when known */
     website: z.string().nullish(),
 });
-//# sourceMappingURL=comparison-signals.js.map

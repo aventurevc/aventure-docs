@@ -14,11 +14,7 @@ const WriterParagraphSchemaDefinition = z.object({
  * One planned paragraph.
  *
  * @openapiSchema WriterParagraph
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema WriterBriefSchema
  * @contractShape writer.paragraph
  * @contractRole canonical
  */
 export const WriterParagraphSchema = WriterParagraphSchemaDefinition;
-//# sourceMappingURL=paragraph.js.map

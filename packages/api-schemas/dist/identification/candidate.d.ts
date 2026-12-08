@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * One existing record considered as the subject.
  *
  * @openapiSchema IdentificationCandidate
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema IdentificationSchema
  * @contractShape identification.candidate
  * @contractRole canonical
  */
@@ -58,4 +54,3 @@ export declare const IdentificationCandidateSchema: z.ZodObject<{
 export interface IdentificationCandidateSchemaInput extends z.input<typeof IdentificationCandidateSchema> {
 }
 export type IdentificationCandidate = z.infer<typeof IdentificationCandidateSchema>;
-//# sourceMappingURL=candidate.d.ts.map

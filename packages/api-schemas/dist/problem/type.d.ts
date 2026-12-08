@@ -4,7 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema ProblemType
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape problem.type
  * @contractRole canonical
  */
@@ -134,4 +133,3 @@ export declare const ProblemTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type ProblemType = z.infer<typeof ProblemTypeSchema>;
-//# sourceMappingURL=type.d.ts.map

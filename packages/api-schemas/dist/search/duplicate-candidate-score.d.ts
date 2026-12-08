@@ -28,12 +28,9 @@ export interface SearchDuplicateCandidateScoreSchemaInput extends z.input<typeof
  *
  * @openapiSchema SearchDuplicateCandidateScore
  * @standardProblemResponse
- * @usedBySchema DuplicateCreateReviewSchema
- * @usedBySchema IdentificationCandidateSchema
  * @contractShape search.duplicate-candidate-score
  * @contractRole canonical
  */
 export declare const SearchDuplicateCandidateScoreSchema: z.ZodType<SearchDuplicateCandidateScoreDefinition, SearchDuplicateCandidateScoreSchemaInput>;
 export type SearchDuplicateCandidateScore = z.infer<typeof SearchDuplicateCandidateScoreSchema>;
 export {};
-//# sourceMappingURL=duplicate-candidate-score.d.ts.map

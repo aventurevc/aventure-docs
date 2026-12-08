@@ -18,9 +18,7 @@ const PortfolioUpdateEmailDeliverySchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateEmailDelivery
- * @endpoint GET /v1/portfolio-updates/{updateId}/emails
  * @contractShape portfolio.update-email-delivery
  * @contractRole canonical
  */
 export const PortfolioUpdateEmailDeliverySchema = PortfolioUpdateEmailDeliverySchemaDefinition;
-//# sourceMappingURL=update-email-delivery.js.map

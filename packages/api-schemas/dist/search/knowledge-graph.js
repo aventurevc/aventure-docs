@@ -5,9 +5,6 @@ import { SearchKnowledgeGraphAttributeSchema } from "./knowledge-graph-attribute
  * Google's knowledge panel for the entity the query names
  *
  * @openapiSchema SearchKnowledgeGraph
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.knowledge-graph
  * @contractRole canonical
  */
@@ -23,4 +20,3 @@ export const SearchKnowledgeGraphSchema = z.object({
     /** Official website the panel links */
     website: z.string().nullish(),
 });
-//# sourceMappingURL=knowledge-graph.js.map

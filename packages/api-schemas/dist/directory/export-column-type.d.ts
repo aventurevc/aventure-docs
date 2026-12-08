@@ -3,8 +3,6 @@ import { z } from "zod/v4";
  * Core export column; readers accept future columns.
  *
  * @openapiSchema DirectoryExportColumnType
- * @endpoint POST /v1/directory/exports
- * @usedBySchema DirectoryExportMutationSchema
  * @contractShape directory.export-column-type
  * @contractRole canonical
  */
@@ -64,4 +62,3 @@ export declare const DirectoryExportColumnTypeSchema: z.ZodUnion<readonly [z.Zod
     };
 };
 export type DirectoryExportColumnType = z.infer<typeof DirectoryExportColumnTypeSchema>;
-//# sourceMappingURL=export-column-type.d.ts.map

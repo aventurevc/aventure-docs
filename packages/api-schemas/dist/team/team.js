@@ -35,10 +35,7 @@ const TeamSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema Team
- * @endpoint GET /v1/teams
- * @endpoint GET /v1/teams/{teamId}
  * @contractShape team.team
  * @contractRole canonical
  */
 export const TeamSchema = TeamSchemaDefinition;
-//# sourceMappingURL=team.js.map

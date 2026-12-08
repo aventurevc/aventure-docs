@@ -67,9 +67,7 @@ const ProblemTypeSchemaKnownMembers = z.enum({
  *
  * @openapiSchema ProblemType
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape problem.type
  * @contractRole canonical
  */
 export const ProblemTypeSchema = Object.assign(z.union([ProblemTypeSchemaKnownMembers, z.string()]), { enum: ProblemTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=type.js.map

@@ -10,12 +10,7 @@ const WriterChangeSignalSchemaDefinition = z.object({
  * Evidence that would change the supplied judgment.
  *
  * @openapiSchema WriterChangeSignal
- * @endpoint POST /v1/research/runs
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
- * @usedBySchema EntityWriterMetaAnalysisSchema
- * @usedBySchema WriterMetaAnalysisSchema
  * @contractShape writer.change-signal
  * @contractRole canonical
  */
 export const WriterChangeSignalSchema = WriterChangeSignalSchemaDefinition;
-//# sourceMappingURL=change-signal.js.map

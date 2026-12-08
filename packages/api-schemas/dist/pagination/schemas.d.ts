@@ -74,8 +74,6 @@ export interface PageBlogPostSchemaInput extends z.input<typeof PageBlogPostSche
 }
 /**
  * @openapiSchema PageBlogPost
- * @endpoint GET /v1/entities/{entityId}/blog-posts
- * @endpoint GET /v1/people/{personId}/blog-posts
  * @contractShape pagination.page-blog-post
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -164,7 +162,6 @@ export interface PageClassificationSchemaInput extends z.input<typeof PageClassi
 }
 /**
  * @openapiSchema PageClassification
- * @endpoint GET /v1/entities/classifications/tags
  * @contractShape pagination.page-classification
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -236,7 +233,6 @@ export interface PageEmployeeCountSchemaInput extends z.input<typeof PageEmploye
 }
 /**
  * @openapiSchema PageEmployeeCount
- * @endpoint GET /v1/entities/{entityId}/employee-counts
  * @contractShape pagination.page-employee-count
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -352,7 +348,6 @@ export interface PageEntitySchemaInput extends z.input<typeof PageEntitySchemaDe
 }
 /**
  * @openapiSchema PageEntity
- * @endpoint GET /v1/news/{newsId}/related-entities
  * @contractShape pagination.page-entity
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -764,7 +759,6 @@ export interface PageEntityAcquisitionSchemaInput extends z.input<typeof PageEnt
 }
 /**
  * @openapiSchema PageEntityAcquisition
- * @endpoint GET /v1/entities/{entityId}/acquisitions
  * @contractShape pagination.page-entity-acquisition
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -4856,6 +4850,60 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 fundManagerFirm: "fundManagerFirm";
                 productService: "productService";
             }>;
+            researchDetail: z.ZodOptional<z.ZodArray<z.ZodType<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("../entity/research-detail.ts").EntityResearchDetailSchemaInput, z.core.$ZodTypeInternals<{
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }, import("../entity/research-detail.ts").EntityResearchDetailSchemaInput>>>>;
+            shortDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>>;
         publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         relationship: z.ZodArray<z.ZodType<{
@@ -6161,8 +6209,6 @@ export interface PageEntityDetailSchemaInput extends z.input<typeof PageEntityDe
 }
 /**
  * @openapiSchema PageEntityDetail
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/search
  * @contractShape pagination.page-entity-detail
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -6242,7 +6288,6 @@ export interface PageEntityFundraiseInvestorJoinSchemaInput extends z.input<type
 }
 /**
  * @openapiSchema PageEntityFundraiseInvestorJoin
- * @endpoint GET /v1/entities/{entityId}/fundraise-investor-joins
  * @contractShape pagination.page-entity-fundraise-investor-join
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -6670,8 +6715,6 @@ export interface PageEntityFundraiseTransactionSchemaInput extends z.input<typeo
 }
 /**
  * @openapiSchema PageEntityFundraiseTransaction
- * @endpoint GET /v1/entities/{entityId}/fundraise-rounds
- * @endpoint GET /v1/entities/{entityId}/investments
  * @contractShape pagination.page-entity-fundraise-transaction
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -8762,6 +8805,34 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             publicUrl?: string | null | undefined;
             relationship: {
@@ -11506,6 +11577,34 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             publicUrl?: string | null | undefined;
             relationship: {
@@ -12199,7 +12298,6 @@ export interface PageEntityInvestorParticipationSchemaInput extends z.input<type
 }
 /**
  * @openapiSchema PageEntityInvestorParticipation
- * @endpoint GET /v1/entities/{entityId}/investors
  * @contractShape pagination.page-entity-investor-participation
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -12895,6 +12993,34 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             } | null | undefined;
             relationshipType: "fundManagerFirm" | "productService";
+            researchDetail?: {
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }[] | undefined;
+            shortDescription?: string | null | undefined;
         } | null | undefined;
         research: {
             acceleratorParticipation: {
@@ -13678,6 +13804,34 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             } | null | undefined;
             relationshipType: "fundManagerFirm" | "productService";
+            researchDetail?: {
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }[] | undefined;
+            shortDescription?: string | null | undefined;
         } | null | undefined;
         research: {
             acceleratorParticipation: {
@@ -13805,8 +13959,6 @@ export interface PageEntityListSchemaInput extends z.input<typeof PageEntityList
 }
 /**
  * @openapiSchema PageEntityList
- * @endpoint GET /v1/entities/search/jobs/{jobId}
- * @endpoint POST /v1/entities/search
  * @contractShape pagination.page-entity-list
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -14113,8 +14265,6 @@ export interface PageEntityPersonAssociationSchemaInput extends z.input<typeof P
 }
 /**
  * @openapiSchema PageEntityPersonAssociation
- * @endpoint GET /v1/entities/{entityId}/people
- * @endpoint GET /v1/people/{personId}/entities
  * @contractShape pagination.page-entity-person-association
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -14898,7 +15048,6 @@ export interface PageEntityRelationshipSchemaInput extends z.input<typeof PageEn
 }
 /**
  * @openapiSchema PageEntityRelationship
- * @endpoint GET /v1/entities/{entityId}/relationships
  * @contractShape pagination.page-entity-relationship
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -14990,7 +15139,6 @@ export interface PageEntityResearchDetailSchemaInput extends z.input<typeof Page
 }
 /**
  * @openapiSchema PageEntityResearchDetail
- * @endpoint GET /v1/entities/{entityId}/research-details
  * @contractShape pagination.page-entity-research-detail
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -15051,7 +15199,6 @@ export interface PageEntityResearchSnippetSchemaInput extends z.input<typeof Pag
 }
 /**
  * @openapiSchema PageEntityResearchSnippet
- * @endpoint GET /v1/entities/{entityId}/research-snippets
  * @contractShape pagination.page-entity-research-snippet
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -15748,6 +15895,34 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             research: {
                 acceleratorParticipation: {
@@ -16545,6 +16720,34 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 } | null | undefined;
                 relationshipType: "fundManagerFirm" | "productService";
+                researchDetail?: {
+                    asOfDate?: string | null | undefined;
+                    currentEligible?: boolean | null | undefined;
+                    decimalValue?: string | null | undefined;
+                    derivedRange?: {
+                        asOfDate: string;
+                        bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                        monthsFromNow: number;
+                        targetDate: string;
+                    } | null | undefined;
+                    discreteValue?: number | null | undefined;
+                    entityId: string;
+                    id: number;
+                    measurementBasis?: string | null | undefined;
+                    publicSource?: {
+                        lastFetchedAt?: string | null | undefined;
+                        publishedAt?: string | null | undefined;
+                        recordedAt: string;
+                        sourceDetail: string;
+                    } | null | undefined;
+                    reportingScope?: string | null | undefined;
+                    textValue?: string | null | undefined;
+                    typeResearchDetail: string;
+                    updatedAt?: string | null | undefined;
+                    valueResearchDetail?: string | null | undefined;
+                    valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                }[] | undefined;
+                shortDescription?: string | null | undefined;
             } | null | undefined;
             research: {
                 acceleratorParticipation: {
@@ -16685,7 +16888,6 @@ export interface PageEntitySimilarityResultSchemaInput extends z.input<typeof Pa
 }
 /**
  * @openapiSchema PageEntitySimilarityResult
- * @endpoint GET /v1/entities/{entityId}/similar
  * @contractShape pagination.page-entity-similarity-result
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -16935,7 +17137,6 @@ export interface PageEntitySimilaritySummarySchemaInput extends z.input<typeof P
 }
 /**
  * @openapiSchema PageEntitySimilaritySummary
- * @endpoint GET /v1/entities/{entityId}/similar/summary
  * @contractShape pagination.page-entity-similarity-summary
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17063,7 +17264,6 @@ export interface PageEntityTextSchemaInput extends z.input<typeof PageEntityText
 }
 /**
  * @openapiSchema PageEntityText
- * @endpoint GET /v1/entities/{entityId}/texts
  * @contractShape pagination.page-entity-text
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17145,8 +17345,6 @@ export interface PageEntityUrlLinkSchemaInput extends z.input<typeof PageEntityU
 }
 /**
  * @openapiSchema PageEntityUrlLink
- * @endpoint GET /v1/entities/{entityId}/urls
- * @endpoint GET /v1/people/{personId}/urls
  * @contractShape pagination.page-entity-url-link
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17218,7 +17416,6 @@ export interface PageEntityValuationTimeSeriesPointSchemaInput extends z.input<t
 }
 /**
  * @openapiSchema PageEntityValuationTimeSeriesPoint
- * @endpoint GET /v1/entities/{entityId}/valuations
  * @contractShape pagination.page-entity-valuation-time-series-point
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17296,8 +17493,6 @@ export interface PageGithubRepoSchemaInput extends z.input<typeof PageGithubRepo
 }
 /**
  * @openapiSchema PageGithubRepo
- * @endpoint GET /v1/entities/{entityId}/repositories
- * @endpoint GET /v1/people/{personId}/repositories
  * @contractShape pagination.page-github-repo
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17485,7 +17680,6 @@ export interface PageHarnessRunSchemaInput extends z.input<typeof PageHarnessRun
 }
 /**
  * @openapiSchema PageHarnessRun
- * @endpoint GET /v1/research/runs
  * @contractShape pagination.page-harness-run
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17675,25 +17869,6 @@ export interface PageInvestorPortfolioRecipientSchemaInput extends z.input<typeo
 }
 /**
  * @openapiSchema PageInvestorPortfolioRecipient
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investor-activity
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investor-activity
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema InvestorPortfolioSchema
  * @contractShape pagination.page-investor-portfolio-recipient
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17771,25 +17946,6 @@ export interface PageInvestorPortfolioSectorSchemaInput extends z.input<typeof P
 }
 /**
  * @openapiSchema PageInvestorPortfolioSector
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investor-activity
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/investor-activity
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema InvestorPortfolioSchema
  * @contractShape pagination.page-investor-portfolio-sector
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -17890,8 +18046,6 @@ export interface PageNewsSchemaInput extends z.input<typeof PageNewsSchemaDefini
 }
 /**
  * @openapiSchema PageNews
- * @endpoint GET /v1/news
- * @endpoint GET /v1/entities/{entityId}/trending-news
  * @contractShape pagination.page-news
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -18057,7 +18211,6 @@ export interface PagePersonSchemaInput extends z.input<typeof PagePersonSchemaDe
 }
 /**
  * @openapiSchema PagePerson
- * @endpoint POST /v1/people/search
  * @contractShape pagination.page-person
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -20705,7 +20858,6 @@ export interface PagePersonDetailSchemaInput extends z.input<typeof PagePersonDe
 }
 /**
  * @openapiSchema PagePersonDetail
- * @endpoint POST /v1/people/lookup-batch
  * @contractShape pagination.page-person-detail
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -20947,7 +21099,6 @@ export interface PagePersonInvestmentSchemaInput extends z.input<typeof PagePers
 }
 /**
  * @openapiSchema PagePersonInvestment
- * @endpoint GET /v1/people/{personId}/investments
  * @contractShape pagination.page-person-investment
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -23633,7 +23784,6 @@ export interface PagePersonInvestorParticipationSchemaInput extends z.input<type
 }
 /**
  * @openapiSchema PagePersonInvestorParticipation
- * @endpoint GET /v1/entities/{entityId}/investors/people
  * @contractShape pagination.page-person-investor-participation
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -24157,7 +24307,6 @@ export interface PagePersonSimilarityResultSchemaInput extends z.input<typeof Pa
 }
 /**
  * @openapiSchema PagePersonSimilarityResult
- * @endpoint GET /v1/people/{personId}/similar
  * @contractShape pagination.page-person-similarity-result
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -24241,8 +24390,6 @@ export interface PagePublicationSchemaInput extends z.input<typeof PagePublicati
 }
 /**
  * @openapiSchema PagePublication
- * @endpoint GET /v1/content
- * @endpoint POST /v1/content/search
  * @contractShape pagination.page-publication
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -24938,6 +25085,34 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             } | null | undefined;
             relationshipType: "fundManagerFirm" | "productService";
+            researchDetail?: {
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }[] | undefined;
+            shortDescription?: string | null | undefined;
         } | null | undefined;
         research: {
             acceleratorParticipation: {
@@ -25721,6 +25896,34 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             } | null | undefined;
             relationshipType: "fundManagerFirm" | "productService";
+            researchDetail?: {
+                asOfDate?: string | null | undefined;
+                currentEligible?: boolean | null | undefined;
+                decimalValue?: string | null | undefined;
+                derivedRange?: {
+                    asOfDate: string;
+                    bucket: "beyondTwoYears" | "pastDue" | "sixToTwelveMonths" | "threeToSixMonths" | "twelveToTwentyFourMonths" | "withinThreeMonths";
+                    monthsFromNow: number;
+                    targetDate: string;
+                } | null | undefined;
+                discreteValue?: number | null | undefined;
+                entityId: string;
+                id: number;
+                measurementBasis?: string | null | undefined;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                reportingScope?: string | null | undefined;
+                textValue?: string | null | undefined;
+                typeResearchDetail: string;
+                updatedAt?: string | null | undefined;
+                valueResearchDetail?: string | null | undefined;
+                valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+            }[] | undefined;
+            shortDescription?: string | null | undefined;
         } | null | undefined;
         research: {
             acceleratorParticipation: {
@@ -25827,14 +26030,6 @@ export interface PageResultEntityListSchemaInput extends z.input<typeof PageResu
 }
 /**
  * @openapiSchema PageResultEntityList
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema NaturalSearchResultSchema
  * @contractShape pagination.page-result-entity-list
  * @contractRole canonical
  */
@@ -25913,13 +26108,6 @@ export interface PageResultNewsSchemaInput extends z.input<typeof PageResultNews
 }
 /**
  * @openapiSchema PageResultNews
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/shared
- * @usedBySchema FederatedSearchSchema
  * @contractShape pagination.page-result-news
  * @contractRole canonical
  */
@@ -26063,14 +26251,6 @@ export interface PageResultPersonSchemaInput extends z.input<typeof PageResultPe
 }
 /**
  * @openapiSchema PageResultPerson
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema PersonNaturalSearchResultSchema
  * @contractShape pagination.page-result-person
  * @contractRole canonical
  */
@@ -26143,8 +26323,6 @@ export interface PageUniqueIdSchemaInput extends z.input<typeof PageUniqueIdSche
 }
 /**
  * @openapiSchema PageUniqueId
- * @endpoint GET /v1/entities/{entityId}/unique-ids
- * @endpoint GET /v1/people/{personId}/unique-ids
  * @contractShape pagination.page-unique-id
  * @contractRole canonical
  * @ownerModule pagination/schemas.ts
@@ -26152,4 +26330,3 @@ export interface PageUniqueIdSchemaInput extends z.input<typeof PageUniqueIdSche
 export declare const PageUniqueIdSchema: z.ZodType<PageUniqueIdDefinition, PageUniqueIdSchemaInput>;
 export type PageUniqueId = z.infer<typeof PageUniqueIdSchema>;
 export {};
-//# sourceMappingURL=schemas.d.ts.map

@@ -18,11 +18,9 @@ export interface SystemGlobalMetricsSchemaInput extends z.input<typeof SystemGlo
  * Global platform metrics snapshot
  *
  * @openapiSchema SystemGlobalMetrics
- * @endpoint GET /v1/metrics
  * @contractShape system.global-metrics
  * @contractRole canonical
  */
 export declare const SystemGlobalMetricsSchema: z.ZodType<SystemGlobalMetricsDefinition, SystemGlobalMetricsSchemaInput>;
 export type SystemGlobalMetrics = z.infer<typeof SystemGlobalMetricsSchema>;
 export {};
-//# sourceMappingURL=global-metrics.d.ts.map

@@ -26,10 +26,7 @@ const HarnessTaskStepSchemaDefinition = z.object({
  * One task step: its key, instruction, operation, delegated plans, and optional structure.
  *
  * @openapiSchema HarnessTaskStep
- * @endpoint POST /v1/help
- * @usedBySchema HarnessTaskPlanStepSchema
  * @contractShape harness.task-step
  * @contractRole canonical
  */
 export const HarnessTaskStepSchema = HarnessTaskStepSchemaDefinition;
-//# sourceMappingURL=task-step.js.map

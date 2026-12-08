@@ -12,9 +12,7 @@ const PersonNaturalSearchSchemaDefinition = z.object({
  * Natural-language people search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema PersonNaturalSearch
- * @endpoint POST /v1/search/natural/people
  * @contractShape person.natural-search
  * @contractRole canonical
  */
 export const PersonNaturalSearchSchema = PersonNaturalSearchSchemaDefinition;
-//# sourceMappingURL=natural-search.js.map

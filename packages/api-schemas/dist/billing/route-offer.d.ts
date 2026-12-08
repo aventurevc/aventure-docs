@@ -58,12 +58,9 @@ export interface BillingRouteOfferSchemaInput extends z.input<typeof BillingRout
  * Maps a page route to its marketed plan codes and optional experiment variants.
  *
  * @openapiSchema BillingRouteOffer
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.route-offer
  * @contractRole canonical
  */
 export declare const BillingRouteOfferSchema: z.ZodType<BillingRouteOfferDefinition, BillingRouteOfferSchemaInput>;
 export type BillingRouteOffer = z.infer<typeof BillingRouteOfferSchema>;
 export {};
-//# sourceMappingURL=route-offer.d.ts.map

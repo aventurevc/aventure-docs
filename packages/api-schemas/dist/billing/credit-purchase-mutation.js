@@ -25,9 +25,7 @@ const BillingCreditPurchaseMutationSchemaDefinition = z.object({
  * Buy USD prepaid credit with exactly one amount selector; no default amount is charged.
  *
  * @openapiSchema BillingCreditPurchaseMutation
- * @endpoint POST /v1/billing/credit-purchases
  * @contractShape billing.credit-purchase-mutation
  * @contractRole canonical
  */
 export const BillingCreditPurchaseMutationSchema = BillingCreditPurchaseMutationSchemaDefinition;
-//# sourceMappingURL=credit-purchase-mutation.js.map

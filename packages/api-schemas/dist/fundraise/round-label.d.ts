@@ -3,38 +3,6 @@ import { z } from "zod/v4";
  * Funding-round label, always one of these English values. Send the value exactly as listed. Translate a source's own wording to the closest value: a listed company's numbered share series or directed share issue is Private Placement (or Rights Issue when existing shareholders hold subscription rights), never a Series letter; Series letters name venture rounds only. Use Undisclosed when the source names no round type.
  *
  * @openapiSchema FundraiseRoundLabel
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/fundraise-rounds
- * @endpoint GET /v1/entities/{entityId}/fundraise-rounds/{fundraiseRoundId}
- * @endpoint GET /v1/entities/{entityId}/investments
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/entities/{entityId}/investors/people
- * @endpoint GET /v1/entities/{entityId}/similar
- * @endpoint GET /v1/entities/search/jobs/{jobId}
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint GET /v1/people/{personId}
- * @endpoint GET /v1/people/{personId}/graph
- * @endpoint GET /v1/people/{personId}/investments
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/lookup/mentions
- * @endpoint POST /v1/people/lookup-batch
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/natural/people
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityFundraiseSchema
- * @usedBySchema EntityFundraiseTransactionSchema
- * @usedBySchema PersonGraphCoInvestorSchema
- * @usedBySchema PersonInvestmentSchema
- * @usedBySchema RoundLabelSchema
  * @contractShape fundraise.round-label
  * @contractRole canonical
  */
@@ -184,4 +152,3 @@ export declare const FundraiseRoundLabelSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type FundraiseRoundLabel = z.infer<typeof FundraiseRoundLabelSchema>;
-//# sourceMappingURL=round-label.d.ts.map

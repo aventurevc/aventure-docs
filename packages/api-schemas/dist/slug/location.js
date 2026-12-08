@@ -13,9 +13,7 @@ const SlugLocationSchemaDefinition = z.object({
  * Current slug location for a resource
  *
  * @openapiSchema SlugLocation
- * @endpoint GET /v1/entities/{entityId}/slug
  * @contractShape slug.location
  * @contractRole canonical
  */
 export const SlugLocationSchema = SlugLocationSchemaDefinition;
-//# sourceMappingURL=location.js.map

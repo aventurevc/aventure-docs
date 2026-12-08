@@ -61,11 +61,9 @@ export interface EntityClassificationSuggestionSchemaInput extends z.input<typeo
  * Ranked classification suggestion derived from the entity profile and classification embeddings.
  *
  * @openapiSchema EntityClassificationSuggestion
- * @endpoint GET /v1/entities/{entityId}/classifications/suggestions
  * @contractShape entity.classification-suggestion
  * @contractRole canonical
  */
 export declare const EntityClassificationSuggestionSchema: z.ZodType<EntityClassificationSuggestionDefinition, EntityClassificationSuggestionSchemaInput>;
 export type EntityClassificationSuggestion = z.infer<typeof EntityClassificationSuggestionSchema>;
 export {};
-//# sourceMappingURL=classification-suggestion.d.ts.map

@@ -19,12 +19,9 @@ export interface PortfolioUpdateSlotInputSchemaInput extends z.input<typeof Port
 }
 /**
  * @openapiSchema PortfolioUpdateSlotInput
- * @endpoint POST /v1/teams/{teamId}/portfolio-updates
- * @usedBySchema PortfolioUpdateCreateSchema
  * @contractShape portfolio.update-slot-input
  * @contractRole canonical
  */
 export declare const PortfolioUpdateSlotInputSchema: z.ZodType<PortfolioUpdateSlotInputDefinition, PortfolioUpdateSlotInputSchemaInput>;
 export type PortfolioUpdateSlotInput = z.infer<typeof PortfolioUpdateSlotInputSchema>;
 export {};
-//# sourceMappingURL=update-slot-input.d.ts.map

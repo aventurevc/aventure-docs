@@ -4,8 +4,6 @@ import { z } from "zod/v4";
  * Profile panel to embed in a person detail read: graph, investorActivity, similar, blogPost, or investment.
  *
  * @openapiSchema PersonDetailInclude
- * @endpoint GET /v1/people/lookup-exact
- * @endpoint GET /v1/people/{personId}
  * @contractShape person.detail-include
  * @contractRole canonical
  */
@@ -16,4 +14,3 @@ export const PersonDetailIncludeSchema = z.enum([
     "blogPost",
     "investment",
 ]);
-//# sourceMappingURL=detail-include.js.map

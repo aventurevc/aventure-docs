@@ -29,4 +29,3 @@ export const NewsParamSchema = PageParamSchema.extend({
     /** Full-text news search term. */
     search: z.string().optional(),
 });
-//# sourceMappingURL=param.js.map

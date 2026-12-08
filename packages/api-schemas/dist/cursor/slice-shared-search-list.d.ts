@@ -18,11 +18,9 @@ export interface CursorSliceSharedSearchListSchemaInput extends z.input<typeof C
 }
 /**
  * @openapiSchema CursorSliceSharedSearchList
- * @endpoint GET /v1/search/shared
  * @contractShape cursor.slice-shared-search-list
  * @contractRole canonical
  */
 export declare const CursorSliceSharedSearchListSchema: z.ZodType<CursorSliceSharedSearchListDefinition, CursorSliceSharedSearchListSchemaInput>;
 export type CursorSliceSharedSearchList = z.infer<typeof CursorSliceSharedSearchListSchema>;
 export {};
-//# sourceMappingURL=slice-shared-search-list.d.ts.map

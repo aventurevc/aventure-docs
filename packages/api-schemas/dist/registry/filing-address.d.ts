@@ -12,14 +12,9 @@ export interface RegistryFilingAddressSchemaInput extends z.input<typeof Registr
  * One address a registry filing states.
  *
  * @openapiSchema RegistryFilingAddress
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema RegistryFilingSchema
  * @contractShape registry.filing-address
  * @contractRole canonical
  */
 export declare const RegistryFilingAddressSchema: z.ZodType<RegistryFilingAddressDefinition, RegistryFilingAddressSchemaInput>;
 export type RegistryFilingAddress = z.infer<typeof RegistryFilingAddressSchema>;
 export {};
-//# sourceMappingURL=filing-address.d.ts.map

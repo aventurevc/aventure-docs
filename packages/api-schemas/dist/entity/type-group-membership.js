@@ -10,11 +10,7 @@ const EntityTypeGroupMembershipSchemaDefinition = z.object({
  * Entity types included in one entity type group.
  *
  * @openapiSchema EntityTypeGroupMembership
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @usedBySchema EntityFilterOptionSetMetaSchema
  * @contractShape entity.type-group-membership
  * @contractRole canonical
  */
 export const EntityTypeGroupMembershipSchema = EntityTypeGroupMembershipSchemaDefinition;
-//# sourceMappingURL=type-group-membership.js.map

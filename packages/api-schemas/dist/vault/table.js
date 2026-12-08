@@ -15,12 +15,7 @@ const VaultTableSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema VaultTable
- * @endpoint GET /v1/tables/{tableId}
- * @endpoint GET /v1/teams/{teamId}/tables
- * @endpoint POST /v1/teams/{teamId}/tables
- * @endpoint PATCH /v1/tables/{tableId}
  * @contractShape vault.table
  * @contractRole canonical
  */
 export const VaultTableSchema = VaultTableSchemaDefinition;
-//# sourceMappingURL=table.js.map

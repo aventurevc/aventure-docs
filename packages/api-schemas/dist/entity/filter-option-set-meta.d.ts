@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * Information about how this filter's option list was generated
  *
  * @openapiSchema EntityFilterOptionSetMeta
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @usedBySchema EntityFilterOptionSetSchema
  * @contractShape entity.filter-option-set-meta
  * @contractRole canonical
  */
@@ -36,4 +33,3 @@ export declare const EntityFilterOptionSetMetaSchema: z.ZodObject<{
 export interface EntityFilterOptionSetMetaSchemaInput extends z.input<typeof EntityFilterOptionSetMetaSchema> {
 }
 export type EntityFilterOptionSetMeta = z.infer<typeof EntityFilterOptionSetMetaSchema>;
-//# sourceMappingURL=filter-option-set-meta.d.ts.map

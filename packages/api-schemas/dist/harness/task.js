@@ -17,10 +17,7 @@ const HarnessTaskSchemaDefinition = z.object({
  * One typed task input, required unless explicitly marked optional.
  *
  * @openapiSchema HarnessTaskInput
- * @endpoint POST /v1/help
- * @usedBySchema HarnessTaskPlanSchema
  * @contractShape harness.task
  * @contractRole canonical
  */
 export const HarnessTaskSchema = HarnessTaskSchemaDefinition;
-//# sourceMappingURL=task.js.map

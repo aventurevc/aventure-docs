@@ -18,9 +18,7 @@ const EntityTypeAliasSchemaDefinition = z.object({
  * An entity type, its accepted alternative spellings, and how its public pages are addressed.
  *
  * @openapiSchema EntityTypeAlias
- * @endpoint GET /v1/entities/types
  * @contractShape entity.type-alias
  * @contractRole canonical
  */
 export const EntityTypeAliasSchema = EntityTypeAliasSchemaDefinition;
-//# sourceMappingURL=type-alias.js.map

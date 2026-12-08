@@ -12,9 +12,7 @@ const UrlTypeAliasSchemaDefinition = z.object({
  * A URL type, its accepted spellings, and the website hosts that identify it.
  *
  * @openapiSchema UrlTypeAlias
- * @endpoint GET /v1/url-types
  * @contractShape url.type-alias
  * @contractRole canonical
  */
 export const UrlTypeAliasSchema = UrlTypeAliasSchemaDefinition;
-//# sourceMappingURL=type-alias.js.map

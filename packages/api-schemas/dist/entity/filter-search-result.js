@@ -10,10 +10,7 @@ const EntityFilterSearchResultSchemaDefinition = z.object({
  * Typeahead search result pairing a filter key with matching option values
  *
  * @openapiSchema EntityFilterSearchResult
- * @endpoint GET /v1/people/filters/search
- * @endpoint POST /v1/entities/filters/search
  * @contractShape entity.filter-search-result
  * @contractRole canonical
  */
 export const EntityFilterSearchResultSchema = EntityFilterSearchResultSchemaDefinition;
-//# sourceMappingURL=filter-search-result.js.map

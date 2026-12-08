@@ -40,4 +40,3 @@ export declare const PageParamSchema: z.ZodObject<{
     sort: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>>;
 }, z.core.$strip>;
 export type PageParam = z.infer<typeof PageParamSchema>;
-//# sourceMappingURL=page-param.d.ts.map

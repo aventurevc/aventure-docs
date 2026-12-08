@@ -29,9 +29,7 @@ const DirectoryExportMutationSchemaDefinition = z.object({
  * Export a directory page or an ordered selection of at most 100 records.
  *
  * @openapiSchema DirectoryExportMutation
- * @endpoint POST /v1/directory/exports
  * @contractShape directory.export-mutation
  * @contractRole canonical
  */
 export const DirectoryExportMutationSchema = DirectoryExportMutationSchemaDefinition;
-//# sourceMappingURL=export-mutation.js.map

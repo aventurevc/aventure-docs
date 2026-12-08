@@ -349,4 +349,3 @@ export const ProblemDetailSchema = z.object({
     /** Length of a rolling throttle window; absent for period meters. */
     windowSeconds: z.number().int().nullish(),
 });
-//# sourceMappingURL=problem-detail.js.map

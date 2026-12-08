@@ -7,21 +7,6 @@ import { SearchAnswerParagraphSchema } from "./answer-paragraph.js";
  * Answer to a natural-language question, grounded only in the response's entity records and passages. A written answer always has a paragraph; when the evidence does not answer the question, LOW confidence paragraphs state what the cited evidence does show. No paragraph means the answer abstained: the answer check refused every drafted paragraph, a requested recorded-figure composition held no figure, or `provenance.answerUnavailable` is true. LOW confidence with paragraphs means the evidence answers only part of the question or at least one kept paragraph passed the answer check only below its acceptance bar.
  *
  * @openapiSchema SearchAnswer
- * @endpoint GET /v1/entities/lookup-exact
- * @endpoint GET /v1/search/link
- * @endpoint GET /v1/entities/{entityId}
- * @endpoint GET /v1/entities/{entityId}/investors
- * @endpoint GET /v1/search/link/jobs/{jobId}
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/entities/lookup-batch
- * @endpoint POST /v1/entities/lookup-matches
- * @endpoint POST /v1/entities/search
- * @endpoint POST /v1/search
- * @endpoint POST /v1/search/natural/entities
- * @endpoint POST /v1/search/shared
- * @usedBySchema EntityDetailSchema
- * @usedBySchema NaturalSearchResultSchema
  * @contractShape search.answer
  * @contractRole canonical
  */
@@ -45,4 +30,3 @@ export const SearchAnswerSchema = z.object({
     /** Page title of at most 60 characters naming the answer's subject, then the angle and scope its paragraphs cover. Narrative titles come from the writer; source financial titles use a whole selected recorded proposition or a generic funding title. Pages show it as the subheading under `heading`. Absent when the answer abstains. */
     title: z.string().nullish(),
 });
-//# sourceMappingURL=answer.js.map

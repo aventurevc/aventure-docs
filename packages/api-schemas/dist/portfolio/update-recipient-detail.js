@@ -19,10 +19,7 @@ const PortfolioUpdateRecipientDetailSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateRecipientDetail
- * @endpoint GET /v1/portfolio-update-recipients/{recipientId}
- * @endpoint POST /v1/portfolio-update-recipients/{recipientId}/review
  * @contractShape portfolio.update-recipient-detail
  * @contractRole canonical
  */
 export const PortfolioUpdateRecipientDetailSchema = PortfolioUpdateRecipientDetailSchemaDefinition;
-//# sourceMappingURL=update-recipient-detail.js.map

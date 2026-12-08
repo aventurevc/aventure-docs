@@ -483,14 +483,9 @@ export interface EntityCompetitorGroupSchemaInput extends z.input<typeof EntityC
  * Provider-rolled-up direct competitor holding provider core, comparison signals, matching rival products, and matched subject offerings.
  *
  * @openapiSchema EntityCompetitorGroup
- * @endpoint GET /v1/entities/{entityId}/competitors
- * @endpoint GET /v1/entities/{entityId}/product-services
- * @usedBySchema EntityCompetitorLandscapeSchema
- * @usedBySchema EntityProductServiceCatalogSchema
  * @contractShape entity.competitor-group
  * @contractRole canonical
  */
 export declare const EntityCompetitorGroupSchema: z.ZodType<EntityCompetitorGroupDefinition, EntityCompetitorGroupSchemaInput>;
 export type EntityCompetitorGroup = z.infer<typeof EntityCompetitorGroupSchema>;
 export {};
-//# sourceMappingURL=competitor-group.d.ts.map

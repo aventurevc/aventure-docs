@@ -12,10 +12,7 @@ const BillingCatalogCreditPackSchemaDefinition = z.object({
  * One prepaid credit pack.
  *
  * @openapiSchema BillingCatalogCreditPack
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.catalog-credit-pack
  * @contractRole canonical
  */
 export const BillingCatalogCreditPackSchema = BillingCatalogCreditPackSchemaDefinition;
-//# sourceMappingURL=catalog-credit-pack.js.map

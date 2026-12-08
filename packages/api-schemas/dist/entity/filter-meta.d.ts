@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Entity filter metadata
  *
  * @openapiSchema EntityFilterMeta
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterEntrySchema
  * @contractShape entity.filter-meta
  * @contractRole canonical
  */
@@ -60,4 +56,3 @@ export declare const EntityFilterMetaSchema: z.ZodObject<{
 export interface EntityFilterMetaSchemaInput extends z.input<typeof EntityFilterMetaSchema> {
 }
 export type EntityFilterMeta = z.infer<typeof EntityFilterMetaSchema>;
-//# sourceMappingURL=filter-meta.d.ts.map

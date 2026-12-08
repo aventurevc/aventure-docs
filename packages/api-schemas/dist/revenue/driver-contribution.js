@@ -18,10 +18,7 @@ const RevenueDriverContributionSchemaDefinition = z.object({
  * One plain-language feature or signal driver's multiplicative shift on estimated revenue.
  *
  * @openapiSchema RevenueDriverContribution
- * @endpoint GET /v1/entities/{entityId}/revenue-estimate
- * @usedBySchema EntityRevenueEstimateSchema
  * @contractShape revenue.driver-contribution
  * @contractRole canonical
  */
 export const RevenueDriverContributionSchema = RevenueDriverContributionSchemaDefinition;
-//# sourceMappingURL=driver-contribution.js.map

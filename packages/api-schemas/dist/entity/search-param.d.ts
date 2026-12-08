@@ -20,4 +20,3 @@ export declare const EntitySearchParamSchema: z.ZodObject<{
     permitMonogram: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
 export type EntitySearchParam = z.infer<typeof EntitySearchParamSchema>;
-//# sourceMappingURL=search-param.d.ts.map

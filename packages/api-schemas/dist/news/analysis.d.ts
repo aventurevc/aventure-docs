@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * The current shared, publicly readable article analysis.
  *
  * @openapiSchema NewsAnalysis
- * @endpoint GET /v1/news/lookup
- * @endpoint GET /v1/news/{newsId}
- * @usedBySchema NewsDetailSchema
  * @contractShape news.analysis
  * @contractRole canonical
  */
@@ -36,4 +33,3 @@ export declare const NewsAnalysisSchema: z.ZodObject<{
 export interface NewsAnalysisSchemaInput extends z.input<typeof NewsAnalysisSchema> {
 }
 export type NewsAnalysis = z.infer<typeof NewsAnalysisSchema>;
-//# sourceMappingURL=analysis.d.ts.map

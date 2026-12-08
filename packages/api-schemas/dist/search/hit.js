@@ -18,11 +18,7 @@ const SearchHitSchemaDefinition = z.object({
  * One normalized web-search hit with its title, URL, snippet, and relevance score
  *
  * @openapiSchema SearchHit
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.hit
  * @contractRole canonical
  */
 export const SearchHitSchema = SearchHitSchemaDefinition;
-//# sourceMappingURL=hit.js.map

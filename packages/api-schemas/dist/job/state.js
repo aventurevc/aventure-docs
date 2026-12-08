@@ -12,12 +12,9 @@ const JobStateSchemaKnownMembers = z.enum([
  * Shared lifecycle states for async jobs (duplicate-check, logo-audit, etc.)
  *
  * @openapiSchema JobState
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @usedBySchema LookupJobSchema
  * @contractShape job.state
  * @contractRole canonical
  */
 export const JobStateSchema = Object.assign(z.union([JobStateSchemaKnownMembers, z.string()]), {
     enum: JobStateSchemaKnownMembers.enum,
 });
-//# sourceMappingURL=state.js.map

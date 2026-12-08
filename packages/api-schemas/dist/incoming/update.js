@@ -17,9 +17,7 @@ const IncomingUpdateSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema IncomingUpdate
- * @endpoint GET /v1/incoming-updates
  * @contractShape incoming.update
  * @contractRole canonical
  */
 export const IncomingUpdateSchema = IncomingUpdateSchemaDefinition;
-//# sourceMappingURL=update.js.map

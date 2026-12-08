@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * Google's AI Overview for a web search: its generated answer and the pages it cites
  *
  * @openapiSchema SearchAiOverview
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.ai-overview
  * @contractRole canonical
  */
@@ -28,4 +25,3 @@ export declare const SearchAiOverviewSchema: z.ZodObject<{
 export interface SearchAiOverviewSchemaInput extends z.input<typeof SearchAiOverviewSchema> {
 }
 export type SearchAiOverview = z.infer<typeof SearchAiOverviewSchema>;
-//# sourceMappingURL=ai-overview.d.ts.map

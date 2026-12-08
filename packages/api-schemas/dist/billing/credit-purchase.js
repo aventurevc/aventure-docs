@@ -18,9 +18,7 @@ const BillingCreditPurchaseSchemaDefinition = z.object({
  * One credit pack's hosted payment destination. Payment is not proof of a fulfilled credit grant.
  *
  * @openapiSchema BillingCreditPurchase
- * @endpoint POST /v1/billing/credit-purchases
  * @contractShape billing.credit-purchase
  * @contractRole canonical
  */
 export const BillingCreditPurchaseSchema = BillingCreditPurchaseSchemaDefinition;
-//# sourceMappingURL=credit-purchase.js.map

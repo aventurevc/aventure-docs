@@ -5,7 +5,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema NewsCandidateScore
  * @standardProblemResponse
- * @usedBySchema DuplicateCreateReviewSchema
  * @contractShape news.candidate-score
  * @contractRole canonical
  */
@@ -27,4 +26,3 @@ export const NewsCandidateScoreSchema = z.object({
         .max(255)
         .nullish(),
 });
-//# sourceMappingURL=candidate-score.js.map

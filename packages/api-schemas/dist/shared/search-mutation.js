@@ -14,9 +14,7 @@ const SharedSearchMutationSchemaDefinition = z.object({
  * Publish a query under a stable client UUID; retries return the same saved answer.
  *
  * @openapiSchema SharedSearchMutation
- * @endpoint POST /v1/search/shared
  * @contractShape shared.search-mutation
  * @contractRole canonical
  */
 export const SharedSearchMutationSchema = SharedSearchMutationSchemaDefinition;
-//# sourceMappingURL=search-mutation.js.map

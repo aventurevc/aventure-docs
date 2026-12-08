@@ -7,10 +7,6 @@ import { UniqueIdMutationSchema } from "../unique/id-mutation.js";
  * The company, Product, Service, or person to identify. Send the name, a URL it owns, or both, plus every location and source you have; a website or profile URL usually settles the answer without any model call.
  *
  * @openapiSchema IdentificationSubject
- * @endpoint GET /v1/lookup/jobs/{jobId}
- * @endpoint POST /v1/lookup
- * @endpoint POST /v1/lookup/mentions
- * @usedBySchema LookupJobMutationSchema
  * @contractShape identification.subject
  * @contractRole canonical
  */
@@ -47,4 +43,3 @@ export const IdentificationSubjectSchema = z.object({
     /** URLs the subject owns: its website, its LinkedIn company or person profile, an aVenture page, or a registry page. At most 10. Required when name is omitted. Put articles in sourceUrl. */
     url: z.array(z.string()).max(10).optional(),
 });
-//# sourceMappingURL=subject.js.map

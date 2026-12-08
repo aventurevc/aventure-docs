@@ -12,9 +12,7 @@ const BillingSubscriptionMutationSchemaDefinition = z.object({
  * Merge patch of a continuing AI Plus or AI Pro subscription: cancel it at the period end, cancel it immediately with proration, or resume it, including one Stripe paused.
  *
  * @openapiSchema BillingSubscriptionMutation
- * @endpoint PATCH /v1/billing/subscription
  * @contractShape billing.subscription-mutation
  * @contractRole canonical
  */
 export const BillingSubscriptionMutationSchema = BillingSubscriptionMutationSchemaDefinition;
-//# sourceMappingURL=subscription-mutation.js.map

@@ -28,11 +28,9 @@ export interface BillingComplimentaryContinuationMutationSchemaInput extends z.i
  * Keep an administrator's complimentary plan on paid billing when its term ends.
  *
  * @openapiSchema BillingComplimentaryContinuationMutation
- * @endpoint PUT /v1/billing/subscription/complimentary-continuation
  * @contractShape billing.complimentary-continuation-mutation
  * @contractRole canonical
  */
 export declare const BillingComplimentaryContinuationMutationSchema: z.ZodType<BillingComplimentaryContinuationMutationDefinition, BillingComplimentaryContinuationMutationSchemaInput>;
 export type BillingComplimentaryContinuationMutation = z.infer<typeof BillingComplimentaryContinuationMutationSchema>;
 export {};
-//# sourceMappingURL=complimentary-continuation-mutation.d.ts.map

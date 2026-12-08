@@ -13,12 +13,9 @@ export interface BillingDiscountSchemaInput extends z.input<typeof BillingDiscou
  * A coupon applied to the next invoice.
  *
  * @openapiSchema BillingDiscount
- * @endpoint GET /v1/billing/subscription/next-charge
- * @usedBySchema BillingNextChargeSchema
  * @contractShape billing.discount
  * @contractRole canonical
  */
 export declare const BillingDiscountSchema: z.ZodType<BillingDiscountDefinition, BillingDiscountSchemaInput>;
 export type BillingDiscount = z.infer<typeof BillingDiscountSchema>;
 export {};
-//# sourceMappingURL=discount.d.ts.map

@@ -4,7 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema DomainConflictDetails
  * @standardProblemResponse
- * @usedBySchema ProblemDetailSchema
  * @contractShape domain.conflict-details
  * @contractRole canonical
  */
@@ -128,4 +127,3 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
     conflictType: string;
 }, import("../news/source-url-conflict.ts").NewsSourceUrlConflictSchemaInput>>]>;
 export type DomainConflictDetails = z.infer<typeof DomainConflictDetailsSchema>;
-//# sourceMappingURL=conflict-details.d.ts.map

@@ -4,10 +4,7 @@ import { z } from "zod/v4";
  * How entities relationships create interprets sourceEntityId and targetEntityId.
  *
  * @openapiSchema RelationshipDirection
- * @endpoint GET /v1/entities/relationships/types
- * @usedBySchema EntityRelationshipTypeOptionSchema
  * @contractShape relationship.direction
  * @contractRole canonical
  */
 export const RelationshipDirectionSchema = z.enum(["symmetric", "typeOriented", "directional"]);
-//# sourceMappingURL=direction.js.map

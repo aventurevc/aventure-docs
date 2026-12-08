@@ -10,10 +10,7 @@ const AgentSuggestionSchemaDefinition = z.object({
  * One suggested Agent-tab question: the button label plus the question sent when tapped.
  *
  * @openapiSchema AgentSuggestion
- * @endpoint GET /v1/agent/suggestions
- * @usedBySchema AgentSuggestionListSchema
  * @contractShape agent.suggestion
  * @contractRole canonical
  */
 export const AgentSuggestionSchema = AgentSuggestionSchemaDefinition;
-//# sourceMappingURL=suggestion.js.map

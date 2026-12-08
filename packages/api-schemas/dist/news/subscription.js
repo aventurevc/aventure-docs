@@ -16,9 +16,7 @@ const NewsSubscriptionSchemaDefinition = z.object({
  * Subscribe or refresh one webhook subscription to news newly linked to an entity. The same caller, delivery url, event name, and arguments always address the same subscription, so repeating the call refreshes it.
  *
  * @openapiSchema NewsSubscription
- * @endpoint PUT /v1/news/subscriptions
  * @contractShape news.subscription
  * @contractRole canonical
  */
 export const NewsSubscriptionSchema = NewsSubscriptionSchemaDefinition;
-//# sourceMappingURL=subscription.js.map

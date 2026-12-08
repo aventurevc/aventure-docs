@@ -8,10 +8,7 @@ const PortfolioUpdateSendOutcomeSchemaDefinition = z.object({
 });
 /**
  * @openapiSchema PortfolioUpdateSendOutcome
- * @endpoint POST /v1/portfolio-updates/{updateId}/remind
- * @endpoint POST /v1/portfolio-updates/{updateId}/send
  * @contractShape portfolio.update-send-outcome
  * @contractRole canonical
  */
 export const PortfolioUpdateSendOutcomeSchema = PortfolioUpdateSendOutcomeSchemaDefinition;
-//# sourceMappingURL=update-send-outcome.js.map

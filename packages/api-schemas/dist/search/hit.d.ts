@@ -16,13 +16,9 @@ export interface SearchHitSchemaInput extends z.input<typeof SearchHitSchemaDefi
  * One normalized web-search hit with its title, URL, snippet, and relevance score
  *
  * @openapiSchema SearchHit
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.hit
  * @contractRole canonical
  */
 export declare const SearchHitSchema: z.ZodType<SearchHitDefinition, SearchHitSchemaInput>;
 export type SearchHit = z.infer<typeof SearchHitSchema>;
 export {};
-//# sourceMappingURL=hit.d.ts.map

@@ -3,9 +3,6 @@ import { z } from "zod/v4";
  * Google's knowledge panel for the entity the query names
  *
  * @openapiSchema SearchKnowledgeGraph
- * @endpoint GET /v1/web/searches/jobs/{jobId}
- * @endpoint POST /v1/web/search
- * @usedBySchema WebSearchSchema
  * @contractShape search.knowledge-graph
  * @contractRole canonical
  */
@@ -25,4 +22,3 @@ export declare const SearchKnowledgeGraphSchema: z.ZodObject<{
 export interface SearchKnowledgeGraphSchemaInput extends z.input<typeof SearchKnowledgeGraphSchema> {
 }
 export type SearchKnowledgeGraph = z.infer<typeof SearchKnowledgeGraphSchema>;
-//# sourceMappingURL=knowledge-graph.d.ts.map

@@ -4,9 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema ProseProblem
  * @standardProblemResponse
- * @usedBySchema EntityAnalysisSectionVerificationSchema
- * @usedBySchema EntityAnalysisVerificationFailureSchema
- * @usedBySchema ProseViolationSchema
  * @contractShape prose.problem
  * @contractRole canonical
  */
@@ -56,4 +53,3 @@ export declare const ProseProblemSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type ProseProblem = z.infer<typeof ProseProblemSchema>;
-//# sourceMappingURL=problem.d.ts.map

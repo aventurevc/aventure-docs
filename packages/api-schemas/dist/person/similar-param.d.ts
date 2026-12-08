@@ -16,4 +16,3 @@ export declare const PersonSimilarParamSchema: z.ZodObject<{
     size: z.ZodOptional<z.ZodDefault<z.ZodInt>>;
 }, z.core.$strip>;
 export type PersonSimilarParam = z.infer<typeof PersonSimilarParamSchema>;
-//# sourceMappingURL=similar-param.d.ts.map

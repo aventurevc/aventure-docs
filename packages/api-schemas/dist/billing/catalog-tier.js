@@ -23,10 +23,7 @@ const BillingCatalogTierSchemaDefinition = z.object({
  * One subscription tier, its monthly caps, and its free daily allowances.
  *
  * @openapiSchema BillingCatalogTier
- * @endpoint GET /v1/billing/plans
- * @usedBySchema BillingCatalogSchema
  * @contractShape billing.catalog-tier
  * @contractRole canonical
  */
 export const BillingCatalogTierSchema = BillingCatalogTierSchemaDefinition;
-//# sourceMappingURL=catalog-tier.js.map

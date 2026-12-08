@@ -31,10 +31,7 @@ const DirectoryExportColumnTypeSchemaKnownMembers = z.enum([
  * Core export column; readers accept future columns.
  *
  * @openapiSchema DirectoryExportColumnType
- * @endpoint POST /v1/directory/exports
- * @usedBySchema DirectoryExportMutationSchema
  * @contractShape directory.export-column-type
  * @contractRole canonical
  */
 export const DirectoryExportColumnTypeSchema = Object.assign(z.union([DirectoryExportColumnTypeSchemaKnownMembers, z.string()]), { enum: DirectoryExportColumnTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=export-column-type.js.map

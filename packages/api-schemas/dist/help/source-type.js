@@ -13,10 +13,7 @@ const HelpSourceTypeSchemaKnownMembers = z.enum([
  * Which part of the help material a citation comes from.
  *
  * @openapiSchema HelpSourceType
- * @endpoint POST /v1/help
- * @usedBySchema HelpCitationSchema
  * @contractShape help.source-type
  * @contractRole canonical
  */
 export const HelpSourceTypeSchema = Object.assign(z.union([HelpSourceTypeSchemaKnownMembers, z.string()]), { enum: HelpSourceTypeSchemaKnownMembers.enum });
-//# sourceMappingURL=source-type.js.map

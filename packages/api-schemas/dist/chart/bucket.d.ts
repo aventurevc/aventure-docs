@@ -11,14 +11,9 @@ export interface ChartBucketSchemaInput extends z.input<typeof ChartBucketSchema
  * Typed bucket for range histogram charts
  *
  * @openapiSchema ChartBucket
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterEntrySchema
  * @contractShape chart.bucket
  * @contractRole canonical
  */
 export declare const ChartBucketSchema: z.ZodType<ChartBucketDefinition, ChartBucketSchemaInput>;
 export type ChartBucket = z.infer<typeof ChartBucketSchema>;
 export {};
-//# sourceMappingURL=bucket.d.ts.map

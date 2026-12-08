@@ -98,13 +98,9 @@ export interface EntityAnalysisDraftSchemaInput extends z.input<typeof EntityAna
  * Private analysis for one research run, with section acceptance outcomes.
  *
  * @openapiSchema EntityAnalysisDraft
- * @endpoint GET /v1/research/runs/{runId}/draft
- * @endpoint GET /v1/research/runs/{runId}/draft/sections/{sectionKey}/writes/{writeId}
- * @endpoint PUT /v1/research/runs/{runId}/draft/sections/{sectionKey}
  * @contractShape entity.analysis-draft
  * @contractRole canonical
  */
 export declare const EntityAnalysisDraftSchema: z.ZodType<EntityAnalysisDraftDefinition, EntityAnalysisDraftSchemaInput>;
 export type EntityAnalysisDraft = z.infer<typeof EntityAnalysisDraftSchema>;
 export {};
-//# sourceMappingURL=analysis-draft.d.ts.map

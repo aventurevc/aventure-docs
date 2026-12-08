@@ -13,10 +13,7 @@ const PortfolioCompanyBatchDispositionSchemaKnownMembers = z.enum([
  * Per-entry resolution outcome during bulk portfolio import.
  *
  * @openapiSchema PortfolioCompanyBatchDisposition
- * @endpoint POST /v1/teams/{teamId}/portfolio/batch
- * @usedBySchema PortfolioCompanyBatchEntryOutcomeSchema
  * @contractShape portfolio.company-batch-disposition
  * @contractRole canonical
  */
 export const PortfolioCompanyBatchDispositionSchema = Object.assign(z.union([PortfolioCompanyBatchDispositionSchemaKnownMembers, z.string()]), { enum: PortfolioCompanyBatchDispositionSchemaKnownMembers.enum });
-//# sourceMappingURL=company-batch-disposition.js.map

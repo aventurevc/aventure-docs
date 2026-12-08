@@ -4,8 +4,6 @@ import { z } from "zod/v4";
  *
  * @openapiSchema ProblemResolution
  * @standardProblemResponse
- * @usedBySchema IdentificationSchema
- * @usedBySchema ProblemDetailSchema
  * @contractShape problem.resolution
  * @contractRole canonical
  */
@@ -27,4 +25,3 @@ export declare const ProblemResolutionSchema: z.ZodObject<{
 export interface ProblemResolutionSchemaInput extends z.input<typeof ProblemResolutionSchema> {
 }
 export type ProblemResolution = z.infer<typeof ProblemResolutionSchema>;
-//# sourceMappingURL=resolution.d.ts.map

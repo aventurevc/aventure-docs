@@ -29,13 +29,9 @@ export interface BillingAdditionalUsageMeterSchemaInput extends z.input<typeof B
  * One meter's Pay as You Go Usage this UTC month.
  *
  * @openapiSchema BillingAdditionalUsageMeter
- * @endpoint GET /v1/billing/subscription
- * @endpoint PATCH /v1/billing/additional-usage
- * @usedBySchema BillingAdditionalUsageSchema
  * @contractShape billing.additional-usage-meter
  * @contractRole canonical
  */
 export declare const BillingAdditionalUsageMeterSchema: z.ZodType<BillingAdditionalUsageMeterDefinition, BillingAdditionalUsageMeterSchemaInput>;
 export type BillingAdditionalUsageMeter = z.infer<typeof BillingAdditionalUsageMeterSchema>;
 export {};
-//# sourceMappingURL=additional-usage-meter.d.ts.map

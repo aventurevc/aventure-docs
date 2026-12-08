@@ -24,11 +24,9 @@ export interface PortfolioCompanyMutationSchemaInput extends z.input<typeof Port
 }
 /**
  * @openapiSchema PortfolioCompanyMutation
- * @endpoint PATCH /v1/portfolio-companies/{portfolioCompanyId}
  * @contractShape portfolio.company-mutation
  * @contractRole canonical
  */
 export declare const PortfolioCompanyMutationSchema: z.ZodType<PortfolioCompanyMutationDefinition, PortfolioCompanyMutationSchemaInput>;
 export type PortfolioCompanyMutation = z.infer<typeof PortfolioCompanyMutationSchema>;
 export {};
-//# sourceMappingURL=company-mutation.d.ts.map

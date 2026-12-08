@@ -30,11 +30,9 @@ export interface StrictUrlLookupConflictSchemaInput extends z.input<typeof Stric
  *
  * @openapiSchema StrictUrlLookupConflict
  * @standardProblemResponse
- * @usedBySchema DomainConflictDetailsSchema
  * @contractShape strict.url-lookup-conflict
  * @contractRole canonical
  */
 export declare const StrictUrlLookupConflictSchema: z.ZodType<StrictUrlLookupConflictDefinition, StrictUrlLookupConflictSchemaInput>;
 export type StrictUrlLookupConflict = z.infer<typeof StrictUrlLookupConflictSchema>;
 export {};
-//# sourceMappingURL=url-lookup-conflict.d.ts.map

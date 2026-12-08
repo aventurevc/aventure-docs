@@ -49,11 +49,9 @@ export interface EntityAnalysisReplaySchemaInput extends z.input<typeof EntityAn
  * One accepted current published result shown read-only beside the Research tab's paywall. The same global example is selected independently of the requested profile.
  *
  * @openapiSchema EntityAnalysisReplay
- * @endpoint GET /v1/entities/{entityId}/analysis-replay
  * @contractShape entity.analysis-replay
  * @contractRole canonical
  */
 export declare const EntityAnalysisReplaySchema: z.ZodType<EntityAnalysisReplayDefinition, EntityAnalysisReplaySchemaInput>;
 export type EntityAnalysisReplay = z.infer<typeof EntityAnalysisReplaySchema>;
 export {};
-//# sourceMappingURL=analysis-replay.d.ts.map

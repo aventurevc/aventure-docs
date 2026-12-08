@@ -15,14 +15,7 @@ const SharedSearchListSchemaDefinition = z.object({
  * Public search publication metadata.
  *
  * @openapiSchema SharedSearchList
- * @endpoint GET /v1/search/shared
- * @endpoint GET /v1/search/shared/{id}
- * @endpoint GET /v1/search/shared/slug/{slug}
- * @endpoint POST /v1/search/shared
- * @usedBySchema CursorSliceSharedSearchListSchema
- * @usedBySchema SharedSearchSchema
  * @contractShape shared.search-list
  * @contractRole canonical
  */
 export const SharedSearchListSchema = SharedSearchListSchemaDefinition;
-//# sourceMappingURL=search-list.js.map

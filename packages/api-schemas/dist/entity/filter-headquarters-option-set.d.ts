@@ -3,10 +3,6 @@ import { z } from "zod/v4";
  * Headquarters option hierarchy
  *
  * @openapiSchema EntityFilterHeadquartersOptionSet
- * @endpoint GET /v1/entities/filters
- * @endpoint GET /v1/people/filters
- * @endpoint POST /v1/entities/filters/refine
- * @usedBySchema EntityFilterUiMetaSchema
  * @contractShape entity.filter-headquarters-option-set
  * @contractRole canonical
  */
@@ -28,4 +24,3 @@ export declare const EntityFilterHeadquartersOptionSetSchema: z.ZodObject<{
 export interface EntityFilterHeadquartersOptionSetSchemaInput extends z.input<typeof EntityFilterHeadquartersOptionSetSchema> {
 }
 export type EntityFilterHeadquartersOptionSet = z.infer<typeof EntityFilterHeadquartersOptionSetSchema>;
-//# sourceMappingURL=filter-headquarters-option-set.d.ts.map
