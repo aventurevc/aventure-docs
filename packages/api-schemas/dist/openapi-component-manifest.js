@@ -933,6 +933,23 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "IdentificationSubjectSchema",
     },
     ImageVariant: { modulePath: "image/variant", schemaName: "ImageVariantSchema" },
+    IncomingUpdate: { modulePath: "incoming/update", schemaName: "IncomingUpdateSchema" },
+    IncomingUpdateCollaboratorInput: {
+        modulePath: "incoming/update-collaborator",
+        schemaName: "IncomingUpdateCollaboratorSchema",
+    },
+    IncomingUpdateDetail: {
+        modulePath: "incoming/update-detail",
+        schemaName: "IncomingUpdateDetailSchema",
+    },
+    IncomingUpdateDraftMutation: {
+        modulePath: "incoming/update-draft-mutation",
+        schemaName: "IncomingUpdateDraftMutationSchema",
+    },
+    IncomingUpdateSubmit: {
+        modulePath: "incoming/update-submit",
+        schemaName: "IncomingUpdateSubmitSchema",
+    },
     IntRange: { modulePath: "int/range", schemaName: "IntRangeSchema" },
     InvestorActivityFilter: {
         modulePath: "investor/activity-filter",
@@ -1229,6 +1246,137 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "person/similarity-result",
         schemaName: "PersonSimilarityResultSchema",
     },
+    PortfolioCompany: { modulePath: "portfolio/company", schemaName: "PortfolioCompanySchema" },
+    PortfolioCompanyBatchDisposition: {
+        modulePath: "portfolio/company-batch-disposition",
+        schemaName: "PortfolioCompanyBatchDispositionSchema",
+    },
+    PortfolioCompanyBatchEntry: {
+        modulePath: "portfolio/company-batch-entry",
+        schemaName: "PortfolioCompanyBatchEntrySchema",
+    },
+    PortfolioCompanyBatchEntryOutcome: {
+        modulePath: "portfolio/company-batch-entry-outcome",
+        schemaName: "PortfolioCompanyBatchEntryOutcomeSchema",
+    },
+    PortfolioCompanyBatchImport: {
+        modulePath: "portfolio/company-batch-import",
+        schemaName: "PortfolioCompanyBatchImportSchema",
+    },
+    PortfolioCompanyBatchOutcome: {
+        modulePath: "portfolio/company-batch-outcome",
+        schemaName: "PortfolioCompanyBatchOutcomeSchema",
+    },
+    PortfolioCompanyCreate: {
+        modulePath: "portfolio/company-create",
+        schemaName: "PortfolioCompanyCreateSchema",
+    },
+    PortfolioCompanyMutation: {
+        modulePath: "portfolio/company-mutation",
+        schemaName: "PortfolioCompanyMutationSchema",
+    },
+    PortfolioCompanyStatus: {
+        modulePath: "portfolio/company-status",
+        schemaName: "PortfolioCompanyStatusSchema",
+    },
+    PortfolioContact: { modulePath: "portfolio/contact", schemaName: "PortfolioContactSchema" },
+    PortfolioContactCreate: {
+        modulePath: "portfolio/contact-create",
+        schemaName: "PortfolioContactCreateSchema",
+    },
+    PortfolioContactMutation: {
+        modulePath: "portfolio/contact-mutation",
+        schemaName: "PortfolioContactMutationSchema",
+    },
+    PortfolioUpdate: { modulePath: "portfolio/update", schemaName: "PortfolioUpdateSchema" },
+    PortfolioUpdateAttachment: {
+        modulePath: "portfolio/update-attachment",
+        schemaName: "PortfolioUpdateAttachmentSchema",
+    },
+    PortfolioUpdateCreate: {
+        modulePath: "portfolio/update-create",
+        schemaName: "PortfolioUpdateCreateSchema",
+    },
+    PortfolioUpdateEmailDelivery: {
+        modulePath: "portfolio/update-email-delivery",
+        schemaName: "PortfolioUpdateEmailDeliverySchema",
+    },
+    PortfolioUpdateEmailStatus: {
+        modulePath: "portfolio/update-email-status",
+        schemaName: "PortfolioUpdateEmailStatusSchema",
+    },
+    PortfolioUpdateEmailType: {
+        modulePath: "portfolio/update-email-type",
+        schemaName: "PortfolioUpdateEmailTypeSchema",
+    },
+    PortfolioUpdateLinkAttachmentInput: {
+        modulePath: "portfolio/update-link-attachment",
+        schemaName: "PortfolioUpdateLinkAttachmentSchema",
+    },
+    PortfolioUpdateMutation: {
+        modulePath: "portfolio/update-mutation",
+        schemaName: "PortfolioUpdateMutationSchema",
+    },
+    PortfolioUpdateProgressSummary: {
+        modulePath: "portfolio/update-progress-summary",
+        schemaName: "PortfolioUpdateProgressSummarySchema",
+    },
+    PortfolioUpdateRecipient: {
+        modulePath: "portfolio/update-recipient",
+        schemaName: "PortfolioUpdateRecipientSchema",
+    },
+    PortfolioUpdateRecipientAddition: {
+        modulePath: "portfolio/update-recipient-addition",
+        schemaName: "PortfolioUpdateRecipientAdditionSchema",
+    },
+    PortfolioUpdateRecipientContact: {
+        modulePath: "portfolio/update-recipient-contact",
+        schemaName: "PortfolioUpdateRecipientContactSchema",
+    },
+    PortfolioUpdateRecipientDetail: {
+        modulePath: "portfolio/update-recipient-detail",
+        schemaName: "PortfolioUpdateRecipientDetailSchema",
+    },
+    PortfolioUpdateRecipientStatus: {
+        modulePath: "portfolio/update-recipient-status",
+        schemaName: "PortfolioUpdateRecipientStatusSchema",
+    },
+    PortfolioUpdateRemindInput: {
+        modulePath: "portfolio/update-remind",
+        schemaName: "PortfolioUpdateRemindSchema",
+    },
+    PortfolioUpdateReviewDecision: {
+        modulePath: "portfolio/update-review-decision",
+        schemaName: "PortfolioUpdateReviewDecisionSchema",
+    },
+    PortfolioUpdateReviewInput: {
+        modulePath: "portfolio/update-review",
+        schemaName: "PortfolioUpdateReviewSchema",
+    },
+    PortfolioUpdateSendOutcome: {
+        modulePath: "portfolio/update-send-outcome",
+        schemaName: "PortfolioUpdateSendOutcomeSchema",
+    },
+    PortfolioUpdateSendPreview: {
+        modulePath: "portfolio/update-send-preview",
+        schemaName: "PortfolioUpdateSendPreviewSchema",
+    },
+    PortfolioUpdateSendPreviewTarget: {
+        modulePath: "portfolio/update-send-preview-target",
+        schemaName: "PortfolioUpdateSendPreviewTargetSchema",
+    },
+    PortfolioUpdateSlot: {
+        modulePath: "portfolio/update-slot",
+        schemaName: "PortfolioUpdateSlotSchema",
+    },
+    PortfolioUpdateSlotInput: {
+        modulePath: "portfolio/update-slot-input",
+        schemaName: "PortfolioUpdateSlotInputSchema",
+    },
+    PortfolioUpdateSlotType: {
+        modulePath: "portfolio/update-slot-type",
+        schemaName: "PortfolioUpdateSlotTypeSchema",
+    },
     ProblemDetail: { modulePath: "http/problem-detail", schemaName: "ProblemDetailSchema" },
     ProblemResolution: { modulePath: "problem/resolution", schemaName: "ProblemResolutionSchema" },
     ProblemType: { modulePath: "problem/type", schemaName: "ProblemTypeSchema" },
@@ -1509,6 +1657,8 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "system/global-metrics",
         schemaName: "SystemGlobalMetricsSchema",
     },
+    Team: { modulePath: "team/team", schemaName: "TeamSchema" },
+    TeamMemberRole: { modulePath: "team/member-role", schemaName: "TeamMemberRoleSchema" },
     TextTypeOption: { modulePath: "text/type-option", schemaName: "TextTypeOptionSchema" },
     UniqueId: { modulePath: "unique/id", schemaName: "UniqueIdSchema" },
     UniqueIdListingStanding: {
@@ -1537,6 +1687,38 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     UrlMatchMode: { modulePath: "url/match-mode", schemaName: "UrlMatchModeSchema" },
     UrlTypeAlias: { modulePath: "url/type-alias", schemaName: "UrlTypeAliasSchema" },
     ValuationType: { modulePath: "valuation/type", schemaName: "ValuationTypeSchema" },
+    VaultTable: { modulePath: "vault/table", schemaName: "VaultTableSchema" },
+    VaultTableCellValue: {
+        modulePath: "vault/table-cell-value",
+        schemaName: "VaultTableCellValueSchema",
+    },
+    VaultTableColumn: { modulePath: "vault/table-column", schemaName: "VaultTableColumnSchema" },
+    VaultTableColumnInput: {
+        modulePath: "vault/table-column-input",
+        schemaName: "VaultTableColumnInputSchema",
+    },
+    VaultTableColumnType: {
+        modulePath: "vault/table-column-type",
+        schemaName: "VaultTableColumnTypeSchema",
+    },
+    VaultTableCreate: { modulePath: "vault/table-create", schemaName: "VaultTableCreateSchema" },
+    VaultTableEntry: { modulePath: "vault/table-entry", schemaName: "VaultTableEntrySchema" },
+    VaultTableEntryMutation: {
+        modulePath: "vault/table-entry-mutation",
+        schemaName: "VaultTableEntryMutationSchema",
+    },
+    VaultTableEntrySource: {
+        modulePath: "vault/table-entry-source",
+        schemaName: "VaultTableEntrySourceSchema",
+    },
+    VaultTableMutation: {
+        modulePath: "vault/table-mutation",
+        schemaName: "VaultTableMutationSchema",
+    },
+    VaultTableSpecialOption: {
+        modulePath: "vault/table-special-option",
+        schemaName: "VaultTableSpecialOptionSchema",
+    },
     WebSearch: { modulePath: "web/search", schemaName: "WebSearchSchema" },
     WebSearchCacheSource: {
         modulePath: "web/search-cache-source",

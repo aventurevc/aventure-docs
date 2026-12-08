@@ -1,0 +1,44 @@
+// LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
+import { z } from "zod/v4";
+import { TeamMemberRoleSchema } from "./member-role.js";
+const TeamSchemaDefinition = z.object({
+    /** Monotonic revision bumped on membership or access changes */
+    accessRevision: z.number().int(),
+    /** Lowercase website host of the team's company, without scheme, path, or www, or null when unset */
+    companyDomain: z.string().nullish(),
+    /** aVenture entity id of the team's company, or null when its website resolves to no stored record */
+    companyEntityId: z.uuid().nullish(),
+    /** Legal name the team shows for its company, or null when unset */
+    companyLegalName: z.string().max(255).nullish(),
+    /** True when the team chose its monogram over its company's logo; applies only while no logo is uploaded */
+    companyLogoHidden: z.boolean().optional(),
+    /** Brand name the team shows for its company, or null when unset */
+    companyName: z.string().max(100).nullish(),
+    createdAt: z.iso.datetime({ offset: true }),
+    id: z.uuid(),
+    /** Whether the authenticated caller is the team owner */
+    isOwner: z.boolean(),
+    /** Managed Cloudflare R2 image path of the logo the team shows (for example /logos/abc/xyz.png): its uploaded logo, else its company's square logo unless companyLogoHidden, else null */
+    logoPath: z.string().nullish(),
+    /** Maximum active members plus pending invitations permitted */
+    maxSeats: z.int(),
+    /** Effective role of the authenticated caller on this team */
+    memberRole: TeamMemberRoleSchema,
+    name: z.string(),
+    /** Optional unique lowercase DNS label for branded share and file-request portals */
+    shareSubdomain: z.string().max(63).nullish(),
+    surveyDealSize: z.string().nullish(),
+    surveyDealType: z.string().nullish(),
+    surveySubmittedAt: z.iso.datetime({ offset: true }).nullish(),
+    /** IANA time zone used by team surfaces */
+    timezone: z.string().optional(),
+});
+/**
+ * @openapiSchema Team
+ * @endpoint GET /v1/teams
+ * @endpoint GET /v1/teams/{teamId}
+ * @contractShape team.team
+ * @contractRole canonical
+ */
+export const TeamSchema = TeamSchemaDefinition;
+//# sourceMappingURL=team.js.map
