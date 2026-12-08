@@ -4,7 +4,8 @@
 # Without a URL, validate documented Bash syntax without making requests.
 # 1. The custom root <site>/llms.txt is byte-identical to fern/llms.txt.
 # 2. Every operation in openapi/openapi.json has exactly one reference page in
-#    <site>/api-reference/llms.txt, and each page's Markdown declares the
+#    <site>/api-reference/llms.txt (either directly or across its section
+#    `.../llms.txt` indexes), and each page's Markdown declares the
 #    expected METHOD and path (a missing page returns a 200 "similar pages"
 #    stub, so status codes prove nothing).
 # 3. The immutable OpenAPI artifact linked from the API overview page and
@@ -103,12 +104,53 @@ fi
 
 # --- 2. generated API llms.txt operation pages -----------------------------
 "${CURL[@]}" "$BASE/api-reference/llms.txt" > "$TMP/llms.txt"
-# Operation lines carry a breadcrumb and a Markdown link in either order:
-# "- <API> > <Section> [Title](https://host/.../slug.md)" or
-# "- [Title](https://host/.../slug.md): <API> > <Section>".
-grep -E '^- .* > ' "$TMP/llms.txt" \
-  | grep -oE '\]\([^)]+\.md\)' \
-  | sed -E 's/^\]\((.*)\)$/\1/' > "$TMP/pages" || true
+: > "$TMP/pages"
+extract_llms_pages() {
+  local line
+  local flat_prefix_re='^- .* > '
+  local flat_link_re='\]\(([^)]+\.md)\)'
+  local section_link_re='^- \[[^]]+\]\((https?://[^)]+/api-reference/[^)]+\.md)\)'
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    # Support flat breadcrumb lines ("- <API> > <Section> [Title](.../slug.md)")
+    # and section-scoped Markdown links ("- [Title](.../api-reference/<section>/<slug>.md)").
+    if [[ "$line" =~ $flat_prefix_re ]] && [[ "$line" =~ $flat_link_re ]]; then
+      printf '%s\n' "${BASH_REMATCH[1]}"
+    elif [[ "$line" =~ $section_link_re ]]; then
+      printf '%s\n' "${BASH_REMATCH[1]}"
+    fi
+  done
+}
+export -f extract_llms_pages
+extract_llms_pages < "$TMP/llms.txt" >> "$TMP/pages"
+
+# Fern's static renderer groups API reference pages under per-section llms.txt
+# indexes listed in /api-reference/llms.txt. Fetch every referenced section index.
+grep -oE '^- \[[^]]+\]\(https?://[^)]+/api-reference/[^)]+/llms\.txt\)' "$TMP/llms.txt" \
+  | sed -E 's|^.*\((https?://[^)]+)\)$|\1|' > "$TMP/sections" || true
+if [ -s "$TMP/sections" ]; then
+  mkdir -p "$TMP/sectionfetch"
+  export TMP CURL_MAX_TIME=30
+  fetch_section() {
+    local idx="$1" url="$2" body out
+    out="$TMP/sectionfetch/$idx"
+    if ! body="$(curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --max-time "$CURL_MAX_TIME" "$url")"; then
+      printf '%s\n' "$url" > "$out.err"
+      return 0
+    fi
+    extract_llms_pages <<<"$body" > "$out.pages"
+  }
+  export -f fetch_section
+  nl -ba "$TMP/sections" | xargs -P 8 -n 2 bash -c 'fetch_section "$1" "$2"' _
+  cat "$TMP/sectionfetch"/*.err > "$TMP/section_errors" 2>/dev/null || : > "$TMP/section_errors"
+  if [ -s "$TMP/section_errors" ]; then
+    printf 'section_index_fetch_failed=%s\n' "$(wc -l < "$TMP/section_errors" | tr -d ' ')"
+    sed 's/^/  /' "$TMP/section_errors"
+    echo RESULT=FAIL
+    exit 1
+  fi
+  cat "$TMP/sectionfetch"/*.pages >> "$TMP/pages" 2>/dev/null || :
+fi
 [ -s "$TMP/pages" ] || { echo "llms_operation_pages=0 (empty llms.txt or changed line format)"; echo RESULT=FAIL; exit 1; }
 : > "$TMP/found"
 : > "$TMP/unparsed"
