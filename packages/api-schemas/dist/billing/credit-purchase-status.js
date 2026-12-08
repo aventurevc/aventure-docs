@@ -11,6 +11,7 @@ const BillingCreditPurchaseStatusSchemaKnownMembers = z.enum([
  * Current purchase payment state; grant confirmation remains grantedAt.
  *
  * @openapiSchema BillingCreditPurchaseStatus
+ * @endpoint GET /v1/billing/credit-purchases/by-key
  * @endpoint GET /v1/billing/credit-purchases/{purchaseId}
  * @endpoint POST /v1/billing/credit-purchases
  * @endpoint POST /v1/billing/credit-purchases/{purchaseId}/settle
