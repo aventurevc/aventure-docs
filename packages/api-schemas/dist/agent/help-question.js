@@ -12,7 +12,7 @@ const AgentHelpQuestionSchemaDefinition = z.object({
     scope: HelpScopeSchema.nullish(),
 });
 /**
- * A plain-English question about how to use aVenture, answered with references to the operations that do it.
+ * A natural-language question about how to use aVenture, answered with references to the operations that do it.
  *
  * @openapiSchema AgentHelpQuestion
  * @endpoint POST /v1/help

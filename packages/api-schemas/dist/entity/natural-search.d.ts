@@ -260,7 +260,7 @@ type EntityNaturalSearchDefinition = z.infer<typeof EntityNaturalSearchSchemaDef
 export interface EntityNaturalSearchSchemaInput extends z.input<typeof EntityNaturalSearchSchemaDefinition> {
 }
 /**
- * Plain-English entity search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
+ * Natural-language entity search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema EntityNaturalSearch
  * @endpoint POST /v1/search/natural/entities

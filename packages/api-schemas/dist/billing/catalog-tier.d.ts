@@ -8,9 +8,11 @@ declare const BillingCatalogTierSchemaDefinition: z.ZodObject<{
         limit?: number | null | undefined;
         type: string;
     }, import("./catalog-allowance.ts").BillingCatalogAllowanceSchemaInput>>>;
+    ctaLabel: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     description: z.ZodString;
     displayName: z.ZodString;
     lookupDailyLimit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    marketingFeature: z.ZodOptional<z.ZodArray<z.ZodString>>;
     searchDailyLimit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     tier: z.ZodUnion<readonly [z.ZodEnum<{
         ESSENTIAL: "ESSENTIAL";

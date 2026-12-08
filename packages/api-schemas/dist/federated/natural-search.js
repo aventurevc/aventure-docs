@@ -22,7 +22,7 @@ const FederatedNaturalSearchSchemaDefinition = z.object({
     newsSize: z.int().nullish(),
     /** Person scope page size; defaults to 10, matching the aventure.vc search page, under the same page-size cap. Explicit null uses the size query parameter. */
     personSize: z.int().nullish(),
-    /** Plain-English search request. */
+    /** Natural-language search request. */
     query: z.string().min(1),
     /** Optional reasoning effort for every model call this search makes: the query planner and the synthesis answer. Each call sends the nearest level its model supports, the lower one on a tie. Accounts without private-data access are capped at `medium`; higher values are lowered. */
     reasoningEffort: ReasoningEffortSchema.nullish(),
@@ -30,7 +30,7 @@ const FederatedNaturalSearchSchemaDefinition = z.object({
     sourceNewsId: z.int().min(1).nullish(),
 });
 /**
- * Plain-English search across companies, people, and news, plus optional per-scope entity constraints and page sizes.
+ * Natural-language search across companies, people, and news, plus optional per-scope entity constraints and page sizes.
  *
  * @openapiSchema FederatedNaturalSearch
  * @endpoint POST /v1/search

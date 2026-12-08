@@ -173,6 +173,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     BillingDiscount: { modulePath: "billing/discount", schemaName: "BillingDiscountSchema" },
     BillingNextCharge: { modulePath: "billing/next-charge", schemaName: "BillingNextChargeSchema" },
+    BillingOnboardingTrialCatalog: {
+        modulePath: "billing/onboarding-trial-catalog",
+        schemaName: "BillingOnboardingTrialCatalogSchema",
+    },
     BillingPaymentMethod: {
         modulePath: "billing/payment-method",
         schemaName: "BillingPaymentMethodSchema",
@@ -200,6 +204,11 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "billing/recurring-price",
         schemaName: "BillingRecurringPriceSchema",
     },
+    BillingRouteOffer: { modulePath: "billing/route-offer", schemaName: "BillingRouteOfferSchema" },
+    BillingRouteOfferVariant: {
+        modulePath: "billing/route-offer-variant",
+        schemaName: "BillingRouteOfferVariantSchema",
+    },
     BillingSubscription: {
         modulePath: "billing/subscription",
         schemaName: "BillingSubscriptionSchema",
@@ -207,6 +216,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     BillingSubscriptionMutation: {
         modulePath: "billing/subscription-mutation",
         schemaName: "BillingSubscriptionMutationSchema",
+    },
+    BillingSurfaceType: {
+        modulePath: "billing/surface-type",
+        schemaName: "BillingSurfaceTypeSchema",
     },
     BillingTierType: { modulePath: "billing/tier-type", schemaName: "BillingTierTypeSchema" },
     BlockedEmailDomainList: {

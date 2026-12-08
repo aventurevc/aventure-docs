@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 /**
- * Canonical paid billing plan offered by aVenture.
+ * Canonical paid billing plan code offered by aVenture.
  *
  * @openapiSchema BillingPlanType
  * @endpoint GET /v1/billing/plans
@@ -15,8 +15,11 @@ import { z } from "zod/v4";
  * @usedBySchema BillingCheckoutSchema
  * @usedBySchema BillingComplimentaryContinuationMutationSchema
  * @usedBySchema BillingComplimentaryContinuationSchema
+ * @usedBySchema BillingOnboardingTrialCatalogSchema
  * @usedBySchema BillingPlanChangeMutationSchema
  * @usedBySchema BillingPlanChangeSchema
+ * @usedBySchema BillingRouteOfferSchema
+ * @usedBySchema BillingRouteOfferVariantSchema
  * @usedBySchema BillingSubscriptionSchema
  * @contractShape billing.plan-type
  * @contractRole canonical

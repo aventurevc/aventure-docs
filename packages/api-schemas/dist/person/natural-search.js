@@ -5,11 +5,11 @@ import { PersonFilterSchema } from "./filter.js";
 const PersonNaturalSearchSchemaDefinition = z.object({
     /** Explicit people constraints. Caller-supplied fields override planner values; the planner fills only fields left at their canonical defaults. */
     filter: PersonFilterSchema.optional(),
-    /** The plain-English search request and the search method to use. */
+    /** The natural-language search request and the search method to use. */
     search: NaturalSearchSchema,
 });
 /**
- * Plain-English people search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
+ * Natural-language people search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema PersonNaturalSearch
  * @endpoint POST /v1/search/natural/people

@@ -10,7 +10,7 @@ const BillingPlanTypeSchemaKnownMembers = z.enum([
     "UNLIMITED_MONTHLY",
 ]);
 /**
- * Canonical paid billing plan offered by aVenture.
+ * Canonical paid billing plan code offered by aVenture.
  *
  * @openapiSchema BillingPlanType
  * @endpoint GET /v1/billing/plans
@@ -25,8 +25,11 @@ const BillingPlanTypeSchemaKnownMembers = z.enum([
  * @usedBySchema BillingCheckoutSchema
  * @usedBySchema BillingComplimentaryContinuationMutationSchema
  * @usedBySchema BillingComplimentaryContinuationSchema
+ * @usedBySchema BillingOnboardingTrialCatalogSchema
  * @usedBySchema BillingPlanChangeMutationSchema
  * @usedBySchema BillingPlanChangeSchema
+ * @usedBySchema BillingRouteOfferSchema
+ * @usedBySchema BillingRouteOfferVariantSchema
  * @usedBySchema BillingSubscriptionSchema
  * @contractShape billing.plan-type
  * @contractRole canonical

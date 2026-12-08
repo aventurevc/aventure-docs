@@ -5,13 +5,13 @@ import { NaturalSearchSchema } from "../natural/search.js";
 const EntityNaturalSearchSchemaDefinition = z.object({
     /** Explicit entity constraints. Caller-supplied fields override planner values; the planner fills only fields left at their canonical defaults. */
     filter: EntityFilterSchema.optional(),
-    /** The plain-English search request and the search method to use. */
+    /** The natural-language search request and the search method to use. */
     search: NaturalSearchSchema,
     /** The stored aVenture news article this search started from. Its approved public Company and Business Line mentions are ordered subjects, rather than candidates judged from the headline. An unknown or non-public article, or one without such mentions, keeps the ordinary search. */
     sourceNewsId: z.int().min(1).nullish(),
 });
 /**
- * Plain-English entity search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
+ * Natural-language entity search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema EntityNaturalSearch
  * @endpoint POST /v1/search/natural/entities

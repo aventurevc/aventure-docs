@@ -291,7 +291,7 @@ type FederatedNaturalSearchDefinition = z.infer<typeof FederatedNaturalSearchSch
 export interface FederatedNaturalSearchSchemaInput extends z.input<typeof FederatedNaturalSearchSchemaDefinition> {
 }
 /**
- * Plain-English search across companies, people, and news, plus optional per-scope entity constraints and page sizes.
+ * Natural-language search across companies, people, and news, plus optional per-scope entity constraints and page sizes.
  *
  * @openapiSchema FederatedNaturalSearch
  * @endpoint POST /v1/search

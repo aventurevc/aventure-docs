@@ -1413,7 +1413,7 @@ type PersonNaturalSearchResultDefinition = z.infer<typeof PersonNaturalSearchRes
 export interface PersonNaturalSearchResultSchemaInput extends z.input<typeof PersonNaturalSearchResultSchemaDefinition> {
 }
 /**
- * Result of a plain-English people search: how the query was interpreted, and the resulting page of people.
+ * Result of a natural-language people search: how the query was interpreted, and the resulting page of people.
  *
  * @openapiSchema PersonNaturalSearchResult
  * @endpoint GET /v1/search/link

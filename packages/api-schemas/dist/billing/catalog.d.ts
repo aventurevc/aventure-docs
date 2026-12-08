@@ -8,6 +8,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         unitAmount: number;
     }, import("./catalog-additional-usage.ts").BillingCatalogAdditionalUsageSchemaInput>>>;
     additionalUsagePriceRevision: z.ZodOptional<z.ZodString>;
+    catalogRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     creditPack: z.ZodArray<z.ZodType<{
         amountCents: number;
         appStoreProductId?: string | null | undefined;
@@ -18,36 +19,110 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         pack: "USD_100" | "USD_25" | "USD_250" | "USD_50";
     }, import("./catalog-credit-pack.ts").BillingCatalogCreditPackSchemaInput>>>;
     invoiceIncrementCents: z.ZodArray<z.ZodNumber>;
+    onboardingTrial: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        eligibleTier: z.ZodUnion<readonly [z.ZodEnum<{
+            ESSENTIAL: "ESSENTIAL";
+            PLUS: "PLUS";
+            PRO: "PRO";
+            STARTUPS: "STARTUPS";
+            UNLIMITED: "UNLIMITED";
+        }>, z.ZodString]> & {
+            enum: {
+                ESSENTIAL: "ESSENTIAL";
+                PLUS: "PLUS";
+                PRO: "PRO";
+                STARTUPS: "STARTUPS";
+                UNLIMITED: "UNLIMITED";
+            };
+        };
+        headline: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        plan: z.ZodUnion<readonly [z.ZodEnum<{
+            PLUS_MONTHLY: "PLUS_MONTHLY";
+            PLUS_YEARLY: "PLUS_YEARLY";
+            PRO_MONTHLY: "PRO_MONTHLY";
+            PRO_YEARLY: "PRO_YEARLY";
+            PRO_YEARLY_PROMOTION: "PRO_YEARLY_PROMOTION";
+            STARTUPS_MONTHLY: "STARTUPS_MONTHLY";
+            UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
+        }>, z.ZodString]> & {
+            enum: {
+                PLUS_MONTHLY: "PLUS_MONTHLY";
+                PLUS_YEARLY: "PLUS_YEARLY";
+                PRO_MONTHLY: "PRO_MONTHLY";
+                PRO_YEARLY: "PRO_YEARLY";
+                PRO_YEARLY_PROMOTION: "PRO_YEARLY_PROMOTION";
+                STARTUPS_MONTHLY: "STARTUPS_MONTHLY";
+                UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
+            };
+        };
+        trialDays: z.ZodInt;
+    }, z.core.$strip>>>;
     plan: z.ZodArray<z.ZodType<{
         appStoreProductId?: string | null | undefined;
         cadence: string;
         currency: string;
+        description?: string | null | undefined;
         displayName: string;
         freeTrialDays?: number | null | undefined;
+        grandfatherRenewable?: boolean | undefined;
         introductoryAmount?: number | null | undefined;
+        isDefault?: boolean | undefined;
+        marketingFeature?: string[] | null | undefined;
         plan: string;
+        sortOrder?: number | undefined;
+        surface?: string[] | undefined;
         tier: string;
         unitAmount: number;
     }, import("./catalog-plan.ts").BillingCatalogPlanSchemaInput, z.core.$ZodTypeInternals<{
         appStoreProductId?: string | null | undefined;
         cadence: string;
         currency: string;
+        description?: string | null | undefined;
         displayName: string;
         freeTrialDays?: number | null | undefined;
+        grandfatherRenewable?: boolean | undefined;
         introductoryAmount?: number | null | undefined;
+        isDefault?: boolean | undefined;
+        marketingFeature?: string[] | null | undefined;
         plan: string;
+        sortOrder?: number | undefined;
+        surface?: string[] | undefined;
         tier: string;
         unitAmount: number;
     }, import("./catalog-plan.ts").BillingCatalogPlanSchemaInput>>>;
+    routeOffer: z.ZodOptional<z.ZodArray<z.ZodType<{
+        defaultPlan?: string | null | undefined;
+        plan: string[];
+        route: string;
+        variant: {
+            defaultPlan?: string | null | undefined;
+            key: string;
+            plan: string[];
+            trialDays?: number | null | undefined;
+        }[];
+    }, import("./route-offer.ts").BillingRouteOfferSchemaInput, z.core.$ZodTypeInternals<{
+        defaultPlan?: string | null | undefined;
+        plan: string[];
+        route: string;
+        variant: {
+            defaultPlan?: string | null | undefined;
+            key: string;
+            plan: string[];
+            trialDays?: number | null | undefined;
+        }[];
+    }, import("./route-offer.ts").BillingRouteOfferSchemaInput>>>>;
     tier: z.ZodArray<z.ZodType<{
         aiCreditLimit?: number | null | undefined;
         allowance: {
             limit?: number | null | undefined;
             type: string;
         }[];
+        ctaLabel?: string | null | undefined;
         description: string;
         displayName: string;
         lookupDailyLimit?: number | null | undefined;
+        marketingFeature?: string[] | undefined;
         searchDailyLimit?: number | null | undefined;
         tier: string;
     }, import("./catalog-tier.ts").BillingCatalogTierSchemaInput, z.core.$ZodTypeInternals<{
@@ -56,9 +131,11 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
             limit?: number | null | undefined;
             type: string;
         }[];
+        ctaLabel?: string | null | undefined;
         description: string;
         displayName: string;
         lookupDailyLimit?: number | null | undefined;
+        marketingFeature?: string[] | undefined;
         searchDailyLimit?: number | null | undefined;
         tier: string;
     }, import("./catalog-tier.ts").BillingCatalogTierSchemaInput>>>;
@@ -67,7 +144,7 @@ type BillingCatalogDefinition = z.infer<typeof BillingCatalogSchemaDefinition>;
 export interface BillingCatalogSchemaInput extends z.input<typeof BillingCatalogSchemaDefinition> {
 }
 /**
- * Every self-serve subscription tier with its monthly allowance caps and free daily allowances, every plan Checkout sells, and the prices of eligible usage past those caps. The operator-granted Startups and Unlimited tiers are not sold through Checkout and are omitted.
+ * Every self-serve subscription tier with its monthly allowance caps and free daily allowances, every plan Checkout sells, onboarding trial metadata, route-to-plan bindings, and the prices of eligible usage past those caps. The operator-granted Startups and Unlimited tiers are not sold through Checkout and are omitted.
  *
  * @openapiSchema BillingCatalog
  * @endpoint GET /v1/billing/plans

@@ -7,6 +7,7 @@ import { z } from "zod/v4";
  * @endpoint GET /v1/billing/subscription
  * @usedBySchema BillingCatalogPlanSchema
  * @usedBySchema BillingCatalogTierSchema
+ * @usedBySchema BillingOnboardingTrialCatalogSchema
  * @usedBySchema BillingSubscriptionSchema
  * @contractShape billing.tier-type
  * @contractRole canonical

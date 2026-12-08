@@ -40,7 +40,7 @@ const NaturalSearchResultSchemaDefinition = z.object({
     subject: z.array(EntityListSchema),
 });
 /**
- * Result of a plain-English entity search: how the query was interpreted, and the resulting page of entities.
+ * Result of a natural-language entity search: how the query was interpreted, and the resulting page of entities.
  *
  * @openapiSchema NaturalSearchResult
  * @endpoint GET /v1/search/link

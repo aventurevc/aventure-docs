@@ -15,6 +15,7 @@ const BillingTierTypeSchemaKnownMembers = z.enum([
  * @endpoint GET /v1/billing/subscription
  * @usedBySchema BillingCatalogPlanSchema
  * @usedBySchema BillingCatalogTierSchema
+ * @usedBySchema BillingOnboardingTrialCatalogSchema
  * @usedBySchema BillingSubscriptionSchema
  * @contractShape billing.tier-type
  * @contractRole canonical
