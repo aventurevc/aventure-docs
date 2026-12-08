@@ -140,6 +140,17 @@ navigation:
               - personMetadata
               - personAddresses
               - personPhoto
+          - section: Teams and Portfolio
+            skip-slug: true
+            contents:
+              - teams
+              - portfolio
+              - dataTables
+              - section: Portfolio Updates
+                skip-slug: true
+                contents:
+                  - portfolioUpdates
+                  - incomingUpdates
           - section: News and Content
             skip-slug: true
             contents:
