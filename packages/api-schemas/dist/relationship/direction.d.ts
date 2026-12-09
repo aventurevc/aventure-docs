@@ -6,9 +6,15 @@ import { z } from "zod/v4";
  * @contractShape relationship.direction
  * @contractRole canonical
  */
-export declare const RelationshipDirectionSchema: z.ZodEnum<{
+export declare const RelationshipDirectionSchema: z.ZodUnion<readonly [z.ZodEnum<{
     directional: "directional";
     symmetric: "symmetric";
     typeOriented: "typeOriented";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        directional: "directional";
+        symmetric: "symmetric";
+        typeOriented: "typeOriented";
+    };
+};
 export type RelationshipDirection = z.infer<typeof RelationshipDirectionSchema>;

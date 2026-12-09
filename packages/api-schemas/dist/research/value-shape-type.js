@@ -1,13 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-/**
- * Closed write-time value shape token. Shape, not valueType, selects which write fields and validation rules apply.
- *
- * @openapiSchema ResearchValueShapeType
- * @contractShape research.value-shape-type
- * @contractRole canonical
- */
-export const ResearchValueShapeTypeSchema = z.enum([
+const ResearchValueShapeTypeSchemaKnownMembers = z.enum([
     "acceleratorParticipation",
     "enumeratedToken",
     "freeText",
@@ -22,3 +15,11 @@ export const ResearchValueShapeTypeSchema = z.enum([
     "numericScore",
     "targetDateAbsolute",
 ]);
+/**
+ * Closed write-time value shape token. Shape, not valueType, selects which write fields and validation rules apply.
+ *
+ * @openapiSchema ResearchValueShapeType
+ * @contractShape research.value-shape-type
+ * @contractRole canonical
+ */
+export const ResearchValueShapeTypeSchema = Object.assign(z.union([ResearchValueShapeTypeSchemaKnownMembers, z.string()]), { enum: ResearchValueShapeTypeSchemaKnownMembers.enum });

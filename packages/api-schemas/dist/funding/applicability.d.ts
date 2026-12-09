@@ -6,9 +6,15 @@ import { z } from "zod/v4";
  * @contractShape funding.applicability
  * @contractRole canonical
  */
-export declare const FundingApplicabilitySchema: z.ZodEnum<{
+export declare const FundingApplicabilitySchema: z.ZodUnion<readonly [z.ZodEnum<{
     NOT_APPLICABLE: "NOT_APPLICABLE";
     RECORDED: "RECORDED";
     UNKNOWN: "UNKNOWN";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        NOT_APPLICABLE: "NOT_APPLICABLE";
+        RECORDED: "RECORDED";
+        UNKNOWN: "UNKNOWN";
+    };
+};
 export type FundingApplicability = z.infer<typeof FundingApplicabilitySchema>;

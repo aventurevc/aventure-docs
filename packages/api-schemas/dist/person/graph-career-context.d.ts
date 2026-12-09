@@ -222,11 +222,17 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         }, z.core.$strip>;
         fundingDetail: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-            applicability: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            applicability: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
                 NOT_APPLICABLE: "NOT_APPLICABLE";
                 RECORDED: "RECORDED";
                 UNKNOWN: "UNKNOWN";
-            }>>>;
+            }>, z.ZodString]> & {
+                enum: {
+                    NOT_APPLICABLE: "NOT_APPLICABLE";
+                    RECORDED: "RECORDED";
+                    UNKNOWN: "UNKNOWN";
+                };
+            }>>;
             currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             currentValuation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
                 amount: z.ZodString;
@@ -239,10 +245,15 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 referenceValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                source: z.ZodEnum<{
+                source: z.ZodUnion<readonly [z.ZodEnum<{
                     fundraiseRound: "fundraiseRound";
                     researchDetail: "researchDetail";
-                }>;
+                }>, z.ZodString]> & {
+                    enum: {
+                        fundraiseRound: "fundraiseRound";
+                        researchDetail: "researchDetail";
+                    };
+                };
                 sourceRef: z.ZodString;
             }, z.core.$strip>>>;
             disclosedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -546,7 +557,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -555,7 +566,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -686,7 +697,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -695,7 +706,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;

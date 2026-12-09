@@ -6,10 +6,17 @@ import { z } from "zod/v4";
  * @contractShape entity.valuation-derivation
  * @contractRole canonical
  */
-export declare const EntityValuationDerivationSchema: z.ZodEnum<{
+export declare const EntityValuationDerivationSchema: z.ZodUnion<readonly [z.ZodEnum<{
     derivedFromPostMinusRaised: "derivedFromPostMinusRaised";
     derivedFromPreAndRaised: "derivedFromPreAndRaised";
     reportedAssumedPost: "reportedAssumedPost";
     stored: "stored";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        derivedFromPostMinusRaised: "derivedFromPostMinusRaised";
+        derivedFromPreAndRaised: "derivedFromPreAndRaised";
+        reportedAssumedPost: "reportedAssumedPost";
+        stored: "stored";
+    };
+};
 export type EntityValuationDerivation = z.infer<typeof EntityValuationDerivationSchema>;

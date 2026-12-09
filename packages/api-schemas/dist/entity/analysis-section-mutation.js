@@ -8,7 +8,7 @@ import { WriterBriefSchema } from "../writer/brief.js";
 const EntityAnalysisSectionMutationSchemaDefinition = z.object({
     /** Stored source documents and verbatim evidence quotes. */
     citation: z.array(EntityAnalysisCitationSchema),
-    /** At most two figures grounded in the section's quotes; omit for no figures. */
+    /** At most four figures grounded in the section's quotes; omit for no figures. */
     figure: z.array(EntityAnalysisFigureSchema).optional(),
     /** Exact research snippet typeValue, matching the section path key. */
     key: z.string(),

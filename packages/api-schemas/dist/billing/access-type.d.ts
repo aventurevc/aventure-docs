@@ -6,8 +6,13 @@ import { z } from "zod/v4";
  * @contractShape billing.access-type
  * @contractRole canonical
  */
-export declare const BillingAccessTypeSchema: z.ZodEnum<{
+export declare const BillingAccessTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     DAILY_ALLOWANCE: "DAILY_ALLOWANCE";
     PAID_PLAN: "PAID_PLAN";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        DAILY_ALLOWANCE: "DAILY_ALLOWANCE";
+        PAID_PLAN: "PAID_PLAN";
+    };
+};
 export type BillingAccessType = z.infer<typeof BillingAccessTypeSchema>;

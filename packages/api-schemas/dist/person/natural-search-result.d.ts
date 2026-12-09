@@ -888,7 +888,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -897,7 +897,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -941,7 +941,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                 }[] | null | undefined;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -965,7 +965,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -976,7 +976,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     transactionId: string;
                 }[];
-                unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+                unsupportedField?: string[] | undefined;
                 updatedAt?: string | null | undefined;
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
@@ -1121,7 +1121,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -1130,7 +1130,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -1174,7 +1174,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                 }[] | null | undefined;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -1198,7 +1198,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -1209,7 +1209,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     transactionId: string;
                 }[];
-                unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+                unsupportedField?: string[] | undefined;
                 updatedAt?: string | null | undefined;
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
@@ -1287,7 +1287,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;
@@ -1356,7 +1356,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;

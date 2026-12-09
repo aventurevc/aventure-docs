@@ -14,20 +14,32 @@ declare const EntityValuationTimeSeriesPointSchemaDefinition: z.ZodObject<{
         preMoney: "preMoney";
         reported: "reported";
     }>;
-    derivation: z.ZodEnum<{
+    derivation: z.ZodUnion<readonly [z.ZodEnum<{
         derivedFromPostMinusRaised: "derivedFromPostMinusRaised";
         derivedFromPreAndRaised: "derivedFromPreAndRaised";
         reportedAssumedPost: "reportedAssumedPost";
         stored: "stored";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            derivedFromPostMinusRaised: "derivedFromPostMinusRaised";
+            derivedFromPreAndRaised: "derivedFromPreAndRaised";
+            reportedAssumedPost: "reportedAssumedPost";
+            stored: "stored";
+        };
+    };
     detailId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     label: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     measurementBasis: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     reportingScope: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    source: z.ZodEnum<{
+    source: z.ZodUnion<readonly [z.ZodEnum<{
         fundraiseRound: "fundraiseRound";
         researchDetail: "researchDetail";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            fundraiseRound: "fundraiseRound";
+            researchDetail: "researchDetail";
+        };
+    };
     sourceRef: z.ZodString;
     valuationPostMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     valuationPreMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;

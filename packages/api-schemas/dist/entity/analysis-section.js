@@ -7,7 +7,7 @@ import { EntityAnalysisSectionOriginSchema } from "./analysis-section-origin.js"
 const EntityAnalysisSectionSchemaDefinition = z.object({
     /** Stored source documents and verbatim evidence quotes; verification occurs before publication. */
     citation: z.array(EntityAnalysisCitationSchema),
-    /** At most two figures illustrating this section; each cell excerpts one of its quotes. */
+    /** At most four figures illustrating this section; each cell excerpts one of its quotes. */
     figure: z.array(EntityAnalysisFigureSchema).optional(),
     /** Exact typeValue from GET /v1/entities/research-snippets/types; also the section path key. */
     key: z.string(),

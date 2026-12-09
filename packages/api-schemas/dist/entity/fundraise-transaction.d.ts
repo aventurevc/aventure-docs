@@ -168,11 +168,17 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         }, z.core.$strip>;
         fundingDetail: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-            applicability: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            applicability: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
                 NOT_APPLICABLE: "NOT_APPLICABLE";
                 RECORDED: "RECORDED";
                 UNKNOWN: "UNKNOWN";
-            }>>>;
+            }>, z.ZodString]> & {
+                enum: {
+                    NOT_APPLICABLE: "NOT_APPLICABLE";
+                    RECORDED: "RECORDED";
+                    UNKNOWN: "UNKNOWN";
+                };
+            }>>;
             currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             currentValuation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
                 amount: z.ZodString;
@@ -185,10 +191,15 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                 currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 referenceValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-                source: z.ZodEnum<{
+                source: z.ZodUnion<readonly [z.ZodEnum<{
                     fundraiseRound: "fundraiseRound";
                     researchDetail: "researchDetail";
-                }>;
+                }>, z.ZodString]> & {
+                    enum: {
+                        fundraiseRound: "fundraiseRound";
+                        researchDetail: "researchDetail";
+                    };
+                };
                 sourceRef: z.ZodString;
             }, z.core.$strip>>>;
             disclosedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -343,10 +354,15 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
     }, import("./fundraise-investor-join.ts").EntityFundraiseInvestorJoinSchemaInput>>>>>;
     investorAttribution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-        attributionType: z.ZodEnum<{
+        attributionType: z.ZodUnion<readonly [z.ZodEnum<{
             direct: "direct";
             managedFund: "managedFund";
-        }>;
+        }>, z.ZodString]> & {
+            enum: {
+                direct: "direct";
+                managedFund: "managedFund";
+            };
+        };
         beneficialEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         fundManagerRelationshipId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         joinId: z.ZodUUID;
@@ -946,10 +962,15 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
     }>>;
     sourceAttribution: z.ZodArray<z.ZodObject<{
         amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-        attributionType: z.ZodEnum<{
+        attributionType: z.ZodUnion<readonly [z.ZodEnum<{
             direct: "direct";
             managedFund: "managedFund";
-        }>;
+        }>, z.ZodString]> & {
+            enum: {
+                direct: "direct";
+                managedFund: "managedFund";
+            };
+        };
         beneficialEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         fundManagerRelationshipId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         joinId: z.ZodUUID;
@@ -1104,7 +1125,7 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
         }, z.core.$strip>>>;
         transactionId: z.ZodUUID;
     }, z.core.$strip>>;
-    unsupportedField: z.ZodOptional<z.ZodArray<z.ZodEnum<{
+    unsupportedField: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
         amountRaised: "amountRaised";
         currency: "currency";
         dateAnnounced: "dateAnnounced";
@@ -1117,7 +1138,22 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
         status: "status";
         valuationPostMoney: "valuationPostMoney";
         valuationPreMoney: "valuationPreMoney";
-    }>>>;
+    }>, z.ZodString]> & {
+        enum: {
+            amountRaised: "amountRaised";
+            currency: "currency";
+            dateAnnounced: "dateAnnounced";
+            dateFundingComplete: "dateFundingComplete";
+            dateInvestorExit: "dateInvestorExit";
+            financialInstrumentType: "financialInstrumentType";
+            investorCount: "investorCount";
+            round: "round";
+            roundType: "roundType";
+            status: "status";
+            valuationPostMoney: "valuationPostMoney";
+            valuationPreMoney: "valuationPreMoney";
+        };
+    }>>;
     updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     valuationPostMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     valuationPreMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;

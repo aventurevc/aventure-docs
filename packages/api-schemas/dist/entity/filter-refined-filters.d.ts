@@ -16,7 +16,7 @@ declare const EntityFilterRefinedFiltersSchemaDefinition: z.ZodObject<{
         }[];
         choiceOptionTotal?: number | null | undefined;
         choiceOptionTruncated?: boolean | null | undefined;
-        controlType: "checkbox" | "currencyRange" | "dateRange" | "range";
+        controlType: string;
         filterKey: string;
         filterMeta?: {
             applicableTypeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;
@@ -58,7 +58,7 @@ declare const EntityFilterRefinedFiltersSchemaDefinition: z.ZodObject<{
         }[];
         choiceOptionTotal?: number | null | undefined;
         choiceOptionTruncated?: boolean | null | undefined;
-        controlType: "checkbox" | "currencyRange" | "dateRange" | "range";
+        controlType: string;
         filterKey: string;
         filterMeta?: {
             applicableTypeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;

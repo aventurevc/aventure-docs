@@ -75,7 +75,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             funding: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -84,7 +84,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -177,7 +177,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             funding: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -186,7 +186,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;

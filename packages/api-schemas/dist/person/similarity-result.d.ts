@@ -286,7 +286,7 @@ declare const PersonSimilarityResultSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;
@@ -349,7 +349,7 @@ declare const PersonSimilarityResultSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;
@@ -399,14 +399,14 @@ declare const PersonSimilarityResultSchemaDefinition: z.ZodObject<{
         compositeScore?: number | null | undefined;
         cosineScore?: number | null | undefined;
         matchedSectionWeight?: number | null | undefined;
-        origin: "live" | "precomputed";
+        origin: string;
         rank: number;
         sharedSectionCount?: number | null | undefined;
     }, import("./similarity-context.ts").PersonSimilarityContextSchemaInput, z.core.$ZodTypeInternals<{
         compositeScore?: number | null | undefined;
         cosineScore?: number | null | undefined;
         matchedSectionWeight?: number | null | undefined;
-        origin: "live" | "precomputed";
+        origin: string;
         rank: number;
         sharedSectionCount?: number | null | undefined;
     }, import("./similarity-context.ts").PersonSimilarityContextSchemaInput>>;

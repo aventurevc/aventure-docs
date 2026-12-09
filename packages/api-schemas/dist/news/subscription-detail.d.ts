@@ -7,12 +7,19 @@ declare const NewsSubscriptionDetailSchemaDefinition: z.ZodObject<{
     lastError: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     nextAttemptAt: z.ZodISODateTime;
     refreshBefore: z.ZodISODateTime;
-    status: z.ZodEnum<{
+    status: z.ZodUnion<readonly [z.ZodEnum<{
         active: "active";
         expired: "expired";
         paused: "paused";
         retrying: "retrying";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            active: "active";
+            expired: "expired";
+            paused: "paused";
+            retrying: "retrying";
+        };
+    };
     subscription: z.ZodType<{
         arguments: {
             entityId: string;

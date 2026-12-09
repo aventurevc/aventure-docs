@@ -8,25 +8,32 @@ import { z } from "zod/v4";
  */
 export declare const HelpResolutionSchema: z.ZodObject<{
     candidate: z.ZodArray<z.ZodType<{
-        billingAccess?: "DAILY_ALLOWANCE" | "PAID_PLAN" | null | undefined;
+        billingAccess?: string | null | undefined;
         excerpt: string;
         sourceId: string;
         sourceType: string;
         sourceVersion?: string | null | undefined;
     }, import("./citation.ts").HelpCitationSchemaInput, z.core.$ZodTypeInternals<{
-        billingAccess?: "DAILY_ALLOWANCE" | "PAID_PLAN" | null | undefined;
+        billingAccess?: string | null | undefined;
         excerpt: string;
         sourceId: string;
         sourceType: string;
         sourceVersion?: string | null | undefined;
     }, import("./citation.ts").HelpCitationSchemaInput>>>;
     operationId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    outcome: z.ZodEnum<{
+    outcome: z.ZodUnion<readonly [z.ZodEnum<{
         ABSTAIN: "ABSTAIN";
         CLARIFY: "CLARIFY";
         OPERATION_ADVICE: "OPERATION_ADVICE";
         TASK_PLAN: "TASK_PLAN";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            ABSTAIN: "ABSTAIN";
+            CLARIFY: "CLARIFY";
+            OPERATION_ADVICE: "OPERATION_ADVICE";
+            TASK_PLAN: "TASK_PLAN";
+        };
+    };
     probability: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     taskKey: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     taskPlan: z.ZodOptional<z.ZodNullable<z.ZodObject<{

@@ -1377,6 +1377,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "portfolio/update-slot-type",
         schemaName: "PortfolioUpdateSlotTypeSchema",
     },
+    ProblemCode: { modulePath: "problem/code", schemaName: "ProblemCodeSchema" },
     ProblemDetail: { modulePath: "http/problem-detail", schemaName: "ProblemDetailSchema" },
     ProblemResolution: { modulePath: "problem/resolution", schemaName: "ProblemResolutionSchema" },
     ProblemType: { modulePath: "problem/type", schemaName: "ProblemTypeSchema" },
@@ -1731,10 +1732,6 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "WriterAnalysisSectionSchema",
     },
     WriterBrief: { modulePath: "writer/brief", schemaName: "WriterBriefSchema" },
-    WriterChangeSignal: {
-        modulePath: "writer/change-signal",
-        schemaName: "WriterChangeSignalSchema",
-    },
     WriterClaimSurface: {
         modulePath: "writer/claim-surface",
         schemaName: "WriterClaimSurfaceSchema",

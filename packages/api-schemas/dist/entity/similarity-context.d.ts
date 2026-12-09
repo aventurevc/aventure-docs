@@ -7,13 +7,21 @@ declare const EntitySimilarityContextSchemaDefinition: z.ZodObject<{
     curatedSource: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     derivedFromEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     matchedSectionWeight: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-    origin: z.ZodEnum<{
+    origin: z.ZodUnion<readonly [z.ZodEnum<{
         computed: "computed";
         curated: "curated";
         derived: "derived";
         precomputed: "precomputed";
         semantic: "semantic";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            computed: "computed";
+            curated: "curated";
+            derived: "derived";
+            precomputed: "precomputed";
+            semantic: "semantic";
+        };
+    };
     rank: z.ZodInt;
     sharedSectionCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
 }, z.core.$strip>;

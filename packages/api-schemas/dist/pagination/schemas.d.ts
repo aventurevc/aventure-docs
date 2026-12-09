@@ -538,7 +538,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
             sourceDetail: string;
         } | null | undefined;
         relationshipId: number;
-        status: "Acquired" | "Acquired Subsidiary" | "Acquisition";
+        status: string;
         transactionStatus?: string | null | undefined;
         updatedAt?: string | null | undefined;
     }, import("../entity/acquisition.ts").EntityAcquisitionSchemaInput, z.core.$ZodTypeInternals<{
@@ -724,7 +724,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
             sourceDetail: string;
         } | null | undefined;
         relationshipId: number;
-        status: "Acquired" | "Acquired Subsidiary" | "Acquisition";
+        status: string;
         transactionStatus?: string | null | undefined;
         updatedAt?: string | null | undefined;
     }, import("../entity/acquisition.ts").EntityAcquisitionSchemaInput>>>>;
@@ -1217,7 +1217,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -1226,7 +1226,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -1518,7 +1518,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -1527,7 +1527,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -1719,7 +1719,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -1728,7 +1728,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -1772,7 +1772,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -1796,7 +1796,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -1807,7 +1807,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -1913,7 +1913,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -1922,7 +1922,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -1966,7 +1966,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -1990,7 +1990,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -2001,7 +2001,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -2280,7 +2280,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameDisplay: string;
                 nameFirst?: string | null | undefined;
@@ -2521,7 +2521,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         fundingDetail?: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -2530,7 +2530,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -2725,7 +2725,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             fundingDetail?: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -2734,7 +2734,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -2932,7 +2932,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 investmentDate: string;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -3008,7 +3008,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             funding: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -3017,7 +3017,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -3128,7 +3128,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             similar?: {
                 currentRole?: {
@@ -3318,7 +3318,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameDisplay: string;
                     nameFirst?: string | null | undefined;
@@ -3368,7 +3368,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     compositeScore?: number | null | undefined;
                     cosineScore?: number | null | undefined;
                     matchedSectionWeight?: number | null | undefined;
-                    origin: "live" | "precomputed";
+                    origin: string;
                     rank: number;
                     sharedSectionCount?: number | null | undefined;
                 };
@@ -3584,7 +3584,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameDisplay: string;
                 nameFirst?: string | null | undefined;
@@ -3825,7 +3825,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         fundingDetail?: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -3834,7 +3834,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -4029,7 +4029,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             fundingDetail?: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -4038,7 +4038,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -4236,7 +4236,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 investmentDate: string;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -4312,7 +4312,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             funding: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -4321,7 +4321,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -4432,7 +4432,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             similar?: {
                 currentRole?: {
@@ -4622,7 +4622,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameDisplay: string;
                     nameFirst?: string | null | undefined;
@@ -4672,7 +4672,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     compositeScore?: number | null | undefined;
                     cosineScore?: number | null | undefined;
                     matchedSectionWeight?: number | null | undefined;
-                    origin: "live" | "precomputed";
+                    origin: string;
                     rank: number;
                     sharedSectionCount?: number | null | undefined;
                 };
@@ -6397,7 +6397,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -6406,7 +6406,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -6450,7 +6450,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
         }[] | null | undefined;
         investorAttribution?: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -6474,7 +6474,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
         roundType?: string | null | undefined;
         sourceAttribution: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -6485,7 +6485,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             transactionId: string;
         }[];
-        unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+        unsupportedField?: string[] | undefined;
         updatedAt?: string | null | undefined;
         valuationPostMoney?: number | null | undefined;
         valuationPreMoney?: number | null | undefined;
@@ -6591,7 +6591,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -6600,7 +6600,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -6644,7 +6644,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
         }[] | null | undefined;
         investorAttribution?: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -6668,7 +6668,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
         roundType?: string | null | undefined;
         sourceAttribution: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -6679,7 +6679,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             transactionId: string;
         }[];
-        unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+        unsupportedField?: string[] | undefined;
         updatedAt?: string | null | undefined;
         valuationPostMoney?: number | null | undefined;
         valuationPreMoney?: number | null | undefined;
@@ -7092,7 +7092,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     })[] | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -7101,7 +7101,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -7271,7 +7271,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -7280,7 +7280,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -7324,7 +7324,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 }[] | null | undefined;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -7348,7 +7348,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -7359,7 +7359,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     transactionId: string;
                 }[];
-                unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+                unsupportedField?: string[] | undefined;
                 updatedAt?: string | null | undefined;
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
@@ -7615,7 +7615,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameDisplay: string;
                     nameFirst?: string | null | undefined;
@@ -7856,7 +7856,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             fundingDetail?: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -7865,7 +7865,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -8060,7 +8060,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     updatedAt?: string | null | undefined;
                                 };
                                 fundingDetail?: {
-                                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                    applicability?: string | null | undefined;
                                     currency?: string | null | undefined;
                                     currentValuation?: {
                                         amount: string;
@@ -8069,7 +8069,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                         currency?: string | null | undefined;
                                         postMoneyUsd?: string | null | undefined;
                                         referenceValue?: string | null | undefined;
-                                        source: "fundraiseRound" | "researchDetail";
+                                        source: string;
                                         sourceRef: string;
                                     } | null | undefined;
                                     disclosedStage?: string | null | undefined;
@@ -8267,7 +8267,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     investmentDate: string;
                     investorAttribution?: {
                         amountInvested?: number | null | undefined;
-                        attributionType: "direct" | "managedFund";
+                        attributionType: string;
                         beneficialEntityId?: string | null | undefined;
                         fundManagerRelationshipId?: number | null | undefined;
                         joinId: string;
@@ -8343,7 +8343,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     updatedAt?: string | null | undefined;
                                 };
                                 funding: {
-                                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                    applicability?: string | null | undefined;
                                     currency?: string | null | undefined;
                                     currentValuation?: {
                                         amount: string;
@@ -8352,7 +8352,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                         currency?: string | null | undefined;
                                         postMoneyUsd?: string | null | undefined;
                                         referenceValue?: string | null | undefined;
-                                        source: "fundraiseRound" | "researchDetail";
+                                        source: string;
                                         sourceRef: string;
                                     } | null | undefined;
                                     disclosedStage?: string | null | undefined;
@@ -8463,7 +8463,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 similar?: {
                     currentRole?: {
@@ -8653,7 +8653,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         nameAlias: {
                             displayable?: boolean | null | undefined;
                             name: string;
-                            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                            type?: string | null | undefined;
                         }[];
                         nameDisplay: string;
                         nameFirst?: string | null | undefined;
@@ -8703,7 +8703,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         compositeScore?: number | null | undefined;
                         cosineScore?: number | null | undefined;
                         matchedSectionWeight?: number | null | undefined;
-                        origin: "live" | "precomputed";
+                        origin: string;
                         rank: number;
                         sharedSectionCount?: number | null | undefined;
                     };
@@ -9479,7 +9479,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
         };
         investorAttribution: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -9864,7 +9864,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     })[] | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -9873,7 +9873,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -10043,7 +10043,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -10052,7 +10052,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -10096,7 +10096,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 }[] | null | undefined;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -10120,7 +10120,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -10131,7 +10131,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     transactionId: string;
                 }[];
-                unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+                unsupportedField?: string[] | undefined;
                 updatedAt?: string | null | undefined;
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
@@ -10387,7 +10387,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameDisplay: string;
                     nameFirst?: string | null | undefined;
@@ -10628,7 +10628,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             fundingDetail?: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -10637,7 +10637,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -10832,7 +10832,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     updatedAt?: string | null | undefined;
                                 };
                                 fundingDetail?: {
-                                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                    applicability?: string | null | undefined;
                                     currency?: string | null | undefined;
                                     currentValuation?: {
                                         amount: string;
@@ -10841,7 +10841,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                         currency?: string | null | undefined;
                                         postMoneyUsd?: string | null | undefined;
                                         referenceValue?: string | null | undefined;
-                                        source: "fundraiseRound" | "researchDetail";
+                                        source: string;
                                         sourceRef: string;
                                     } | null | undefined;
                                     disclosedStage?: string | null | undefined;
@@ -11039,7 +11039,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     investmentDate: string;
                     investorAttribution?: {
                         amountInvested?: number | null | undefined;
-                        attributionType: "direct" | "managedFund";
+                        attributionType: string;
                         beneficialEntityId?: string | null | undefined;
                         fundManagerRelationshipId?: number | null | undefined;
                         joinId: string;
@@ -11115,7 +11115,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     updatedAt?: string | null | undefined;
                                 };
                                 funding: {
-                                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                    applicability?: string | null | undefined;
                                     currency?: string | null | undefined;
                                     currentValuation?: {
                                         amount: string;
@@ -11124,7 +11124,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                                         currency?: string | null | undefined;
                                         postMoneyUsd?: string | null | undefined;
                                         referenceValue?: string | null | undefined;
-                                        source: "fundraiseRound" | "researchDetail";
+                                        source: string;
                                         sourceRef: string;
                                     } | null | undefined;
                                     disclosedStage?: string | null | undefined;
@@ -11235,7 +11235,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 similar?: {
                     currentRole?: {
@@ -11425,7 +11425,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         nameAlias: {
                             displayable?: boolean | null | undefined;
                             name: string;
-                            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                            type?: string | null | undefined;
                         }[];
                         nameDisplay: string;
                         nameFirst?: string | null | undefined;
@@ -11475,7 +11475,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                         compositeScore?: number | null | undefined;
                         cosineScore?: number | null | undefined;
                         matchedSectionWeight?: number | null | undefined;
-                        origin: "live" | "precomputed";
+                        origin: string;
                         rank: number;
                         sharedSectionCount?: number | null | undefined;
                     };
@@ -12251,7 +12251,7 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
         };
         investorAttribution: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -12647,7 +12647,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -12656,7 +12656,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -12803,7 +12803,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -12812,7 +12812,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -12856,7 +12856,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -12880,7 +12880,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -12891,7 +12891,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -13458,7 +13458,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -13467,7 +13467,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -13614,7 +13614,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -13623,7 +13623,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -13667,7 +13667,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -13691,7 +13691,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -13702,7 +13702,7 @@ declare const PageEntityListSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -15549,7 +15549,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     })[] | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -15558,7 +15558,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -15705,7 +15705,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -15714,7 +15714,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -15758,7 +15758,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 }[] | null | undefined;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -15782,7 +15782,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -15793,7 +15793,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     transactionId: string;
                 }[];
-                unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+                unsupportedField?: string[] | undefined;
                 updatedAt?: string | null | undefined;
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
@@ -16027,7 +16027,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
             curatedSource?: string | null | undefined;
             derivedFromEntityId?: string | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -16374,7 +16374,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     })[] | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -16383,7 +16383,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -16530,7 +16530,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -16539,7 +16539,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -16583,7 +16583,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 }[] | null | undefined;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -16607,7 +16607,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -16618,7 +16618,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     } | null | undefined;
                     transactionId: string;
                 }[];
-                unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+                unsupportedField?: string[] | undefined;
                 updatedAt?: string | null | undefined;
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
@@ -16852,7 +16852,7 @@ declare const PageEntitySimilarityResultSchemaDefinition: z.ZodObject<{
             curatedSource?: string | null | undefined;
             derivedFromEntityId?: string | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -16943,7 +16943,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         };
         fundingDetail?: {
-            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+            applicability?: string | null | undefined;
             currency?: string | null | undefined;
             currentValuation?: {
                 amount: string;
@@ -16952,7 +16952,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
                 currency?: string | null | undefined;
                 postMoneyUsd?: string | null | undefined;
                 referenceValue?: string | null | undefined;
-                source: "fundraiseRound" | "researchDetail";
+                source: string;
                 sourceRef: string;
             } | null | undefined;
             disclosedStage?: string | null | undefined;
@@ -16978,7 +16978,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
             curatedSource?: string | null | undefined;
             derivedFromEntityId?: string | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -17048,7 +17048,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         };
         fundingDetail?: {
-            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+            applicability?: string | null | undefined;
             currency?: string | null | undefined;
             currentValuation?: {
                 amount: string;
@@ -17057,7 +17057,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
                 currency?: string | null | undefined;
                 postMoneyUsd?: string | null | undefined;
                 referenceValue?: string | null | undefined;
-                source: "fundraiseRound" | "researchDetail";
+                source: string;
                 sourceRef: string;
             } | null | undefined;
             disclosedStage?: string | null | undefined;
@@ -17083,7 +17083,7 @@ declare const PageEntitySimilaritySummarySchemaDefinition: z.ZodObject<{
             curatedSource?: string | null | undefined;
             derivedFromEntityId?: string | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -17359,12 +17359,12 @@ declare const PageEntityValuationTimeSeriesPointSchemaDefinition: z.ZodObject<{
         currency: string;
         decimalValue?: string | null | undefined;
         declaredBasis: "postMoney" | "preMoney" | "reported";
-        derivation: "derivedFromPostMinusRaised" | "derivedFromPreAndRaised" | "reportedAssumedPost" | "stored";
+        derivation: string;
         detailId?: number | null | undefined;
         label?: string | null | undefined;
         measurementBasis?: string | null | undefined;
         reportingScope?: string | null | undefined;
-        source: "fundraiseRound" | "researchDetail";
+        source: string;
         sourceRef: string;
         valuationPostMoney?: number | null | undefined;
         valuationPreMoney?: number | null | undefined;
@@ -17375,12 +17375,12 @@ declare const PageEntityValuationTimeSeriesPointSchemaDefinition: z.ZodObject<{
         currency: string;
         decimalValue?: string | null | undefined;
         declaredBasis: "postMoney" | "preMoney" | "reported";
-        derivation: "derivedFromPostMinusRaised" | "derivedFromPreAndRaised" | "reportedAssumedPost" | "stored";
+        derivation: string;
         detailId?: number | null | undefined;
         label?: string | null | undefined;
         measurementBasis?: string | null | undefined;
         reportingScope?: string | null | undefined;
-        source: "fundraiseRound" | "researchDetail";
+        source: string;
         sourceRef: string;
         valuationPostMoney?: number | null | undefined;
         valuationPreMoney?: number | null | undefined;
@@ -17735,7 +17735,7 @@ declare const PageInvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         };
         funding: {
-            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+            applicability?: string | null | undefined;
             currency?: string | null | undefined;
             currentValuation?: {
                 amount: string;
@@ -17744,7 +17744,7 @@ declare const PageInvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
                 currency?: string | null | undefined;
                 postMoneyUsd?: string | null | undefined;
                 referenceValue?: string | null | undefined;
-                source: "fundraiseRound" | "researchDetail";
+                source: string;
                 sourceRef: string;
             } | null | undefined;
             disclosedStage?: string | null | undefined;
@@ -17810,7 +17810,7 @@ declare const PageInvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         };
         funding: {
-            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+            applicability?: string | null | undefined;
             currency?: string | null | undefined;
             currentValuation?: {
                 amount: string;
@@ -17819,7 +17819,7 @@ declare const PageInvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
                 currency?: string | null | undefined;
                 postMoneyUsd?: string | null | undefined;
                 referenceValue?: string | null | undefined;
-                source: "fundraiseRound" | "researchDetail";
+                source: string;
                 sourceRef: string;
             } | null | undefined;
             disclosedStage?: string | null | undefined;
@@ -18071,7 +18071,7 @@ declare const PagePersonSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;
@@ -18134,7 +18134,7 @@ declare const PagePersonSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;
@@ -18429,7 +18429,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;
@@ -18670,7 +18670,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -18679,7 +18679,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -18874,7 +18874,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         fundingDetail?: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -18883,7 +18883,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -19081,7 +19081,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             investmentDate: string;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -19157,7 +19157,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         funding: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -19166,7 +19166,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -19277,7 +19277,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         similar?: {
             currentRole?: {
@@ -19467,7 +19467,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameDisplay: string;
                 nameFirst?: string | null | undefined;
@@ -19517,7 +19517,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 compositeScore?: number | null | undefined;
                 cosineScore?: number | null | undefined;
                 matchedSectionWeight?: number | null | undefined;
-                origin: "live" | "precomputed";
+                origin: string;
                 rank: number;
                 sharedSectionCount?: number | null | undefined;
             };
@@ -19733,7 +19733,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;
@@ -19974,7 +19974,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -19983,7 +19983,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -20178,7 +20178,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         fundingDetail?: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -20187,7 +20187,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -20385,7 +20385,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
             investmentDate: string;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -20461,7 +20461,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         funding: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -20470,7 +20470,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -20581,7 +20581,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         similar?: {
             currentRole?: {
@@ -20771,7 +20771,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameDisplay: string;
                 nameFirst?: string | null | undefined;
@@ -20821,7 +20821,7 @@ declare const PagePersonDetailSchemaDefinition: z.ZodObject<{
                 compositeScore?: number | null | undefined;
                 cosineScore?: number | null | undefined;
                 matchedSectionWeight?: number | null | undefined;
-                origin: "live" | "precomputed";
+                origin: string;
                 rank: number;
                 sharedSectionCount?: number | null | undefined;
             };
@@ -20954,7 +20954,7 @@ declare const PagePersonInvestmentSchemaDefinition: z.ZodObject<{
         investmentDate: string;
         investorAttribution?: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -21055,7 +21055,7 @@ declare const PagePersonInvestmentSchemaDefinition: z.ZodObject<{
         investmentDate: string;
         investorAttribution?: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -21109,7 +21109,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
     content: z.ZodOptional<z.ZodArray<z.ZodLazy<z.ZodType<{
         investorAttribution: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -21331,7 +21331,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameDisplay: string;
                 nameFirst?: string | null | undefined;
@@ -21572,7 +21572,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         fundingDetail?: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -21581,7 +21581,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -21776,7 +21776,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             fundingDetail?: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -21785,7 +21785,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -21983,7 +21983,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 investmentDate: string;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -22059,7 +22059,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             funding: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -22068,7 +22068,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -22179,7 +22179,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             similar?: {
                 currentRole?: {
@@ -22369,7 +22369,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameDisplay: string;
                     nameFirst?: string | null | undefined;
@@ -22419,7 +22419,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     compositeScore?: number | null | undefined;
                     cosineScore?: number | null | undefined;
                     matchedSectionWeight?: number | null | undefined;
-                    origin: "live" | "precomputed";
+                    origin: string;
                     rank: number;
                     sharedSectionCount?: number | null | undefined;
                 };
@@ -22432,7 +22432,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
     }, import("../person/investor-participation.ts").PersonInvestorParticipationSchemaInput, z.core.$ZodTypeInternals<{
         investorAttribution: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -22654,7 +22654,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameDisplay: string;
                 nameFirst?: string | null | undefined;
@@ -22895,7 +22895,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                             updatedAt?: string | null | undefined;
                         };
                         fundingDetail?: {
-                            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                            applicability?: string | null | undefined;
                             currency?: string | null | undefined;
                             currentValuation?: {
                                 amount: string;
@@ -22904,7 +22904,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 currency?: string | null | undefined;
                                 postMoneyUsd?: string | null | undefined;
                                 referenceValue?: string | null | undefined;
-                                source: "fundraiseRound" | "researchDetail";
+                                source: string;
                                 sourceRef: string;
                             } | null | undefined;
                             disclosedStage?: string | null | undefined;
@@ -23099,7 +23099,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             fundingDetail?: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -23108,7 +23108,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -23306,7 +23306,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 investmentDate: string;
                 investorAttribution?: {
                     amountInvested?: number | null | undefined;
-                    attributionType: "direct" | "managedFund";
+                    attributionType: string;
                     beneficialEntityId?: string | null | undefined;
                     fundManagerRelationshipId?: number | null | undefined;
                     joinId: string;
@@ -23382,7 +23382,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                 updatedAt?: string | null | undefined;
                             };
                             funding: {
-                                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                                applicability?: string | null | undefined;
                                 currency?: string | null | undefined;
                                 currentValuation?: {
                                     amount: string;
@@ -23391,7 +23391,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                                     currency?: string | null | undefined;
                                     postMoneyUsd?: string | null | undefined;
                                     referenceValue?: string | null | undefined;
-                                    source: "fundraiseRound" | "researchDetail";
+                                    source: string;
                                     sourceRef: string;
                                 } | null | undefined;
                                 disclosedStage?: string | null | undefined;
@@ -23502,7 +23502,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             similar?: {
                 currentRole?: {
@@ -23692,7 +23692,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameDisplay: string;
                     nameFirst?: string | null | undefined;
@@ -23742,7 +23742,7 @@ declare const PagePersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                     compositeScore?: number | null | undefined;
                     cosineScore?: number | null | undefined;
                     matchedSectionWeight?: number | null | undefined;
-                    origin: "live" | "precomputed";
+                    origin: string;
                     rank: number;
                     sharedSectionCount?: number | null | undefined;
                 };
@@ -23979,7 +23979,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;
@@ -24029,7 +24029,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
             compositeScore?: number | null | undefined;
             cosineScore?: number | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "live" | "precomputed";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -24221,7 +24221,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;
@@ -24271,7 +24271,7 @@ declare const PagePersonSimilarityResultSchemaDefinition: z.ZodObject<{
             compositeScore?: number | null | undefined;
             cosineScore?: number | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "live" | "precomputed";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -24739,7 +24739,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -24748,7 +24748,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -24895,7 +24895,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -24904,7 +24904,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -24948,7 +24948,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -24972,7 +24972,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -24983,7 +24983,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -25550,7 +25550,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -25559,7 +25559,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -25706,7 +25706,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -25715,7 +25715,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -25759,7 +25759,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -25783,7 +25783,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -25794,7 +25794,7 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -26132,7 +26132,7 @@ declare const PageResultPersonSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;
@@ -26195,7 +26195,7 @@ declare const PageResultPersonSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;

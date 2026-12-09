@@ -11,10 +11,10 @@ declare const EntityWriterMetaAnalysisSchemaDefinition: z.ZodObject<{
     changeSignal: z.ZodOptional<z.ZodArray<z.ZodType<{
         claim: number[];
         statement: string;
-    }, import("../writer/change-signal.ts").WriterChangeSignalSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../writer/judgment.ts").WriterJudgmentSchemaInput, z.core.$ZodTypeInternals<{
         claim: number[];
         statement: string;
-    }, import("../writer/change-signal.ts").WriterChangeSignalSchemaInput>>>>;
+    }, import("../writer/judgment.ts").WriterJudgmentSchemaInput>>>>;
     gap: z.ZodOptional<z.ZodArray<z.ZodType<{
         claim: number[];
         reason: string;

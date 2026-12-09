@@ -342,7 +342,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -351,7 +351,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -498,7 +498,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -507,7 +507,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -551,7 +551,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -575,7 +575,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -586,7 +586,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -1153,7 +1153,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 })[] | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -1162,7 +1162,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -1309,7 +1309,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -1318,7 +1318,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -1362,7 +1362,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             }[] | null | undefined;
             investorAttribution?: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -1386,7 +1386,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
-                attributionType: "direct" | "managedFund";
+                attributionType: string;
                 beneficialEntityId?: string | null | undefined;
                 fundManagerRelationshipId?: number | null | undefined;
                 joinId: string;
@@ -1397,7 +1397,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
             }[];
-            unsupportedField?: ("amountRaised" | "currency" | "dateAnnounced" | "dateFundingComplete" | "dateInvestorExit" | "financialInstrumentType" | "investorCount" | "round" | "roundType" | "status" | "valuationPostMoney" | "valuationPreMoney")[] | undefined;
+            unsupportedField?: string[] | undefined;
             updatedAt?: string | null | undefined;
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
@@ -1631,7 +1631,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
         curatedSource?: string | null | undefined;
         derivedFromEntityId?: string | null | undefined;
         matchedSectionWeight?: number | null | undefined;
-        origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+        origin: string;
         rank: number;
         sharedSectionCount?: number | null | undefined;
     }, import("./similarity-context.ts").EntitySimilarityContextSchemaInput, z.core.$ZodTypeInternals<{
@@ -1642,7 +1642,7 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
         curatedSource?: string | null | undefined;
         derivedFromEntityId?: string | null | undefined;
         matchedSectionWeight?: number | null | undefined;
-        origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+        origin: string;
         rank: number;
         sharedSectionCount?: number | null | undefined;
     }, import("./similarity-context.ts").EntitySimilarityContextSchemaInput>>;

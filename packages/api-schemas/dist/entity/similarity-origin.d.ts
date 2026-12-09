@@ -6,11 +6,19 @@ import { z } from "zod/v4";
  * @contractShape entity.similarity-origin
  * @contractRole canonical
  */
-export declare const EntitySimilarityOriginSchema: z.ZodEnum<{
+export declare const EntitySimilarityOriginSchema: z.ZodUnion<readonly [z.ZodEnum<{
     computed: "computed";
     curated: "curated";
     derived: "derived";
     precomputed: "precomputed";
     semantic: "semantic";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        computed: "computed";
+        curated: "curated";
+        derived: "derived";
+        precomputed: "precomputed";
+        semantic: "semantic";
+    };
+};
 export type EntitySimilarityOrigin = z.infer<typeof EntitySimilarityOriginSchema>;

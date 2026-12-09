@@ -138,7 +138,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -147,7 +147,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -342,7 +342,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -351,7 +351,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -519,7 +519,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 updatedAt?: string | null | undefined;
             };
             fundingDetail?: {
-                applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                applicability?: string | null | undefined;
                 currency?: string | null | undefined;
                 currentValuation?: {
                     amount: string;
@@ -528,7 +528,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     currency?: string | null | undefined;
                     postMoneyUsd?: string | null | undefined;
                     referenceValue?: string | null | undefined;
-                    source: "fundraiseRound" | "researchDetail";
+                    source: string;
                     sourceRef: string;
                 } | null | undefined;
                 disclosedStage?: string | null | undefined;
@@ -723,7 +723,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -732,7 +732,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;

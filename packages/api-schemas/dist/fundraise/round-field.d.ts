@@ -6,7 +6,7 @@ import { z } from "zod/v4";
  * @contractShape fundraise.round-field
  * @contractRole canonical
  */
-export declare const FundraiseRoundFieldSchema: z.ZodEnum<{
+export declare const FundraiseRoundFieldSchema: z.ZodUnion<readonly [z.ZodEnum<{
     amountRaised: "amountRaised";
     currency: "currency";
     dateAnnounced: "dateAnnounced";
@@ -19,5 +19,20 @@ export declare const FundraiseRoundFieldSchema: z.ZodEnum<{
     status: "status";
     valuationPostMoney: "valuationPostMoney";
     valuationPreMoney: "valuationPreMoney";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        amountRaised: "amountRaised";
+        currency: "currency";
+        dateAnnounced: "dateAnnounced";
+        dateFundingComplete: "dateFundingComplete";
+        dateInvestorExit: "dateInvestorExit";
+        financialInstrumentType: "financialInstrumentType";
+        investorCount: "investorCount";
+        round: "round";
+        roundType: "roundType";
+        status: "status";
+        valuationPostMoney: "valuationPostMoney";
+        valuationPreMoney: "valuationPreMoney";
+    };
+};
 export type FundraiseRoundField = z.infer<typeof FundraiseRoundFieldSchema>;

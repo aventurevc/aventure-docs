@@ -18,10 +18,10 @@ export declare const WriterMetaAnalysisSchema: z.ZodObject<{
     changeSignal: z.ZodArray<z.ZodType<{
         claim: number[];
         statement: string;
-    }, import("./change-signal.ts").WriterChangeSignalSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("./judgment.ts").WriterJudgmentSchemaInput, z.core.$ZodTypeInternals<{
         claim: number[];
         statement: string;
-    }, import("./change-signal.ts").WriterChangeSignalSchemaInput>>>;
+    }, import("./judgment.ts").WriterJudgmentSchemaInput>>>;
     gap: z.ZodArray<z.ZodType<{
         claim: number[];
         reason: string;

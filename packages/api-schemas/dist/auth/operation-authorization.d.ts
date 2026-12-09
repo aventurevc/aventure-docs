@@ -11,11 +11,17 @@ declare const AuthOperationAuthorizationSchemaDefinition: z.ZodObject<{
         operationId: string;
         path: string;
     }, import("./operation.ts").AuthOperationSchemaInput>>>;
-    operationAccess: z.ZodEnum<{
+    operationAccess: z.ZodUnion<readonly [z.ZodEnum<{
         ADMIN: "ADMIN";
         PERMISSION: "PERMISSION";
         READ: "READ";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            ADMIN: "ADMIN";
+            PERMISSION: "PERMISSION";
+            READ: "READ";
+        };
+    };
     permissionGrant: z.ZodType<{
         permission: string[];
         role: string[];

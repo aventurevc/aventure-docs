@@ -132,10 +132,10 @@ declare const HarnessTaskInputBindingSchemaDefinition: z.ZodObject<{
             changeSignal: z.ZodArray<z.ZodType<{
                 claim: number[];
                 statement: string;
-            }, import("../writer/change-signal.ts").WriterChangeSignalSchemaInput, z.core.$ZodTypeInternals<{
+            }, import("../writer/judgment.ts").WriterJudgmentSchemaInput, z.core.$ZodTypeInternals<{
                 claim: number[];
                 statement: string;
-            }, import("../writer/change-signal.ts").WriterChangeSignalSchemaInput>>>;
+            }, import("../writer/judgment.ts").WriterJudgmentSchemaInput>>>;
             gap: z.ZodArray<z.ZodType<{
                 claim: number[];
                 reason: string;

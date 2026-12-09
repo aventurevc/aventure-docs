@@ -6,8 +6,13 @@ import { z } from "zod/v4";
  * @contractShape fundraise.investment-attribution-type
  * @contractRole canonical
  */
-export declare const FundraiseInvestmentAttributionTypeSchema: z.ZodEnum<{
+export declare const FundraiseInvestmentAttributionTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     direct: "direct";
     managedFund: "managedFund";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        direct: "direct";
+        managedFund: "managedFund";
+    };
+};
 export type FundraiseInvestmentAttributionType = z.infer<typeof FundraiseInvestmentAttributionTypeSchema>;

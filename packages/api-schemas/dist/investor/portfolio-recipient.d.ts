@@ -78,11 +78,17 @@ declare const InvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
         updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     }, z.core.$strip>;
     funding: z.ZodObject<{
-        applicability: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        applicability: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
             NOT_APPLICABLE: "NOT_APPLICABLE";
             RECORDED: "RECORDED";
             UNKNOWN: "UNKNOWN";
-        }>>>;
+        }>, z.ZodString]> & {
+            enum: {
+                NOT_APPLICABLE: "NOT_APPLICABLE";
+                RECORDED: "RECORDED";
+                UNKNOWN: "UNKNOWN";
+            };
+        }>>;
         currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         currentValuation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             amount: z.ZodString;
@@ -95,10 +101,15 @@ declare const InvestorPortfolioRecipientSchemaDefinition: z.ZodObject<{
             currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             referenceValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-            source: z.ZodEnum<{
+            source: z.ZodUnion<readonly [z.ZodEnum<{
                 fundraiseRound: "fundraiseRound";
                 researchDetail: "researchDetail";
-            }>;
+            }>, z.ZodString]> & {
+                enum: {
+                    fundraiseRound: "fundraiseRound";
+                    researchDetail: "researchDetail";
+                };
+            };
             sourceRef: z.ZodString;
         }, z.core.$strip>>>;
         disclosedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;

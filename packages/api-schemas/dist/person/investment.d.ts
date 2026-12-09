@@ -301,10 +301,15 @@ declare const PersonInvestmentSchemaDefinition: z.ZodObject<{
     investmentDate: z.ZodISODateTime;
     investorAttribution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
-        attributionType: z.ZodEnum<{
+        attributionType: z.ZodUnion<readonly [z.ZodEnum<{
             direct: "direct";
             managedFund: "managedFund";
-        }>;
+        }>, z.ZodString]> & {
+            enum: {
+                direct: "direct";
+                managedFund: "managedFund";
+            };
+        };
         beneficialEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         fundManagerRelationshipId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         joinId: z.ZodUUID;

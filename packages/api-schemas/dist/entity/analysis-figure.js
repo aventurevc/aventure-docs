@@ -3,9 +3,9 @@ import { z } from "zod/v4";
 import { EntityAnalysisFigureEntrySchema } from "./analysis-figure-entry.js";
 import { EntityAnalysisFigureTypeSchema } from "./analysis-figure-type.js";
 const EntityAnalysisFigureSchemaDefinition = z.object({
-    /** COMPARISON column headings (1-4, each 1-48 characters), one per cell in every entry; empty otherwise. */
+    /** COMPARISON column headings (1-6, each 1-48 characters), one per cell in every entry; empty otherwise. */
     column: z.array(z.string()).optional(),
-    /** Entries in display order: 2-8, or 1-8 for METRIC. */
+    /** Entries in display order: 2-12, or 1-12 for METRIC. */
     entry: z.array(EntityAnalysisFigureEntrySchema),
     /** Caption stating what the figure shows. */
     title: z.string().min(1).max(100),

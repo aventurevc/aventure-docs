@@ -284,11 +284,17 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
         sourceDetail: z.ZodString;
     }, z.core.$strip>>>;
     relationshipId: z.ZodInt;
-    status: z.ZodEnum<{
+    status: z.ZodUnion<readonly [z.ZodEnum<{
         Acquired: "Acquired";
         "Acquired Subsidiary": "Acquired Subsidiary";
         Acquisition: "Acquisition";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            Acquired: "Acquired";
+            "Acquired Subsidiary": "Acquired Subsidiary";
+            Acquisition: "Acquisition";
+        };
+    };
     transactionStatus: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         Active: "Active";
         Announced: "Announced";

@@ -21,7 +21,7 @@ declare const ResearchDetailTypeSchemaDefinition: z.ZodObject<{
     targetPath: z.ZodString;
     timeSeries: z.ZodBoolean;
     typeValue: z.ZodString;
-    valueShape: z.ZodEnum<{
+    valueShape: z.ZodUnion<readonly [z.ZodEnum<{
         acceleratorParticipation: "acceleratorParticipation";
         enumeratedToken: "enumeratedToken";
         freeText: "freeText";
@@ -35,7 +35,23 @@ declare const ResearchDetailTypeSchemaDefinition: z.ZodObject<{
         numericRatio: "numericRatio";
         numericScore: "numericScore";
         targetDateAbsolute: "targetDateAbsolute";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            acceleratorParticipation: "acceleratorParticipation";
+            enumeratedToken: "enumeratedToken";
+            freeText: "freeText";
+            isoCurrencyCode: "isoCurrencyCode";
+            monetaryFlow: "monetaryFlow";
+            monetaryFlowOverPeriod: "monetaryFlowOverPeriod";
+            monetaryStock: "monetaryStock";
+            numericCount: "numericCount";
+            numericCountOrRange: "numericCountOrRange";
+            numericGrowthRate: "numericGrowthRate";
+            numericRatio: "numericRatio";
+            numericScore: "numericScore";
+            targetDateAbsolute: "targetDateAbsolute";
+        };
+    };
     valueType: z.ZodEnum<{
         date: "date";
         monetary: "monetary";

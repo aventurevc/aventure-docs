@@ -17,10 +17,15 @@ export declare const EntityValuationSchema: z.ZodObject<{
     currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     referenceValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    source: z.ZodEnum<{
+    source: z.ZodUnion<readonly [z.ZodEnum<{
         fundraiseRound: "fundraiseRound";
         researchDetail: "researchDetail";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            fundraiseRound: "fundraiseRound";
+            researchDetail: "researchDetail";
+        };
+    };
     sourceRef: z.ZodString;
 }, z.core.$strip>;
 export interface EntityValuationSchemaInput extends z.input<typeof EntityValuationSchema> {

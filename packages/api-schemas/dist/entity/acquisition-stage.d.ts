@@ -6,9 +6,15 @@ import { z } from "zod/v4";
  * @contractShape entity.acquisition-stage
  * @contractRole canonical
  */
-export declare const EntityAcquisitionStageSchema: z.ZodEnum<{
+export declare const EntityAcquisitionStageSchema: z.ZodUnion<readonly [z.ZodEnum<{
     Acquired: "Acquired";
     "Acquired Subsidiary": "Acquired Subsidiary";
     Acquisition: "Acquisition";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        Acquired: "Acquired";
+        "Acquired Subsidiary": "Acquired Subsidiary";
+        Acquisition: "Acquisition";
+    };
+};
 export type EntityAcquisitionStage = z.infer<typeof EntityAcquisitionStageSchema>;

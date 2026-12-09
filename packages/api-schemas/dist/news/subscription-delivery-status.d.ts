@@ -6,10 +6,17 @@ import { z } from "zod/v4";
  * @contractShape news.subscription-delivery-status
  * @contractRole canonical
  */
-export declare const NewsSubscriptionDeliveryStatusSchema: z.ZodEnum<{
+export declare const NewsSubscriptionDeliveryStatusSchema: z.ZodUnion<readonly [z.ZodEnum<{
     active: "active";
     expired: "expired";
     paused: "paused";
     retrying: "retrying";
-}>;
+}>, z.ZodString]> & {
+    enum: {
+        active: "active";
+        expired: "expired";
+        paused: "paused";
+        retrying: "retrying";
+    };
+};
 export type NewsSubscriptionDeliveryStatus = z.infer<typeof NewsSubscriptionDeliveryStatusSchema>;

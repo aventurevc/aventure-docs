@@ -26,12 +26,19 @@ declare const EntityFilterEntrySchemaDefinition: z.ZodObject<{
     }, import("./filter-choice.ts").EntityFilterChoiceSchemaInput>>>;
     choiceOptionTotal: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     choiceOptionTruncated: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
-    controlType: z.ZodEnum<{
+    controlType: z.ZodUnion<readonly [z.ZodEnum<{
         checkbox: "checkbox";
         currencyRange: "currencyRange";
         dateRange: "dateRange";
         range: "range";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            checkbox: "checkbox";
+            currencyRange: "currencyRange";
+            dateRange: "dateRange";
+            range: "range";
+        };
+    };
     filterKey: z.ZodString;
     filterMeta: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         applicableTypeRecord: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodEnum<{

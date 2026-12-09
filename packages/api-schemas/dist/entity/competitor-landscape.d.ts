@@ -1168,7 +1168,7 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         };
         fundingDetail?: {
-            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+            applicability?: string | null | undefined;
             currency?: string | null | undefined;
             currentValuation?: {
                 amount: string;
@@ -1177,7 +1177,7 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
                 currency?: string | null | undefined;
                 postMoneyUsd?: string | null | undefined;
                 referenceValue?: string | null | undefined;
-                source: "fundraiseRound" | "researchDetail";
+                source: string;
                 sourceRef: string;
             } | null | undefined;
             disclosedStage?: string | null | undefined;
@@ -1203,7 +1203,7 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
             curatedSource?: string | null | undefined;
             derivedFromEntityId?: string | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -1273,7 +1273,7 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
             updatedAt?: string | null | undefined;
         };
         fundingDetail?: {
-            applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+            applicability?: string | null | undefined;
             currency?: string | null | undefined;
             currentValuation?: {
                 amount: string;
@@ -1282,7 +1282,7 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
                 currency?: string | null | undefined;
                 postMoneyUsd?: string | null | undefined;
                 referenceValue?: string | null | undefined;
-                source: "fundraiseRound" | "researchDetail";
+                source: string;
                 sourceRef: string;
             } | null | undefined;
             disclosedStage?: string | null | undefined;
@@ -1308,7 +1308,7 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
             curatedSource?: string | null | undefined;
             derivedFromEntityId?: string | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "computed" | "curated" | "derived" | "precomputed" | "semantic";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };

@@ -16,7 +16,7 @@ declare const EntityFilterOptionSetSchemaDefinition: z.ZodObject<{
         }[];
         choiceOptionTotal?: number | null | undefined;
         choiceOptionTruncated?: boolean | null | undefined;
-        controlType: "checkbox" | "currencyRange" | "dateRange" | "range";
+        controlType: string;
         filterKey: string;
         filterMeta?: {
             applicableTypeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;
@@ -58,7 +58,7 @@ declare const EntityFilterOptionSetSchemaDefinition: z.ZodObject<{
         }[];
         choiceOptionTotal?: number | null | undefined;
         choiceOptionTruncated?: boolean | null | undefined;
-        controlType: "checkbox" | "currencyRange" | "dateRange" | "range";
+        controlType: string;
         filterKey: string;
         filterMeta?: {
             applicableTypeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;
@@ -96,10 +96,15 @@ declare const EntityFilterOptionSetSchemaDefinition: z.ZodObject<{
         includeDistribution: z.ZodBoolean;
         includedTypeRecord: z.ZodArray<z.ZodString>;
         includePrivate: z.ZodBoolean;
-        optionMode: z.ZodEnum<{
+        optionMode: z.ZodUnion<readonly [z.ZodEnum<{
             FULL_RESULTS: "FULL_RESULTS";
             TOP_RESULTS: "TOP_RESULTS";
-        }>;
+        }>, z.ZodString]> & {
+            enum: {
+                FULL_RESULTS: "FULL_RESULTS";
+                TOP_RESULTS: "TOP_RESULTS";
+            };
+        };
         requestedTypeGroup: z.ZodString;
         typeGroupMembership: z.ZodOptional<z.ZodArray<z.ZodType<{
             typeGroup: "Investor" | "Organization";
@@ -125,7 +130,7 @@ declare const EntityFilterOptionSetSchemaDefinition: z.ZodObject<{
         }[];
         choiceOptionTotal?: number | null | undefined;
         choiceOptionTruncated?: boolean | null | undefined;
-        controlType: "checkbox" | "currencyRange" | "dateRange" | "range";
+        controlType: string;
         filterKey: string;
         filterMeta?: {
             applicableTypeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;
@@ -167,7 +172,7 @@ declare const EntityFilterOptionSetSchemaDefinition: z.ZodObject<{
         }[];
         choiceOptionTotal?: number | null | undefined;
         choiceOptionTruncated?: boolean | null | undefined;
-        controlType: "checkbox" | "currencyRange" | "dateRange" | "range";
+        controlType: string;
         filterKey: string;
         filterMeta?: {
             applicableTypeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;

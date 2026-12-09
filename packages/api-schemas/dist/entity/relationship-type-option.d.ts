@@ -4,11 +4,17 @@ declare const EntityRelationshipTypeOptionSchemaDefinition: z.ZodObject<{
     alias: z.ZodArray<z.ZodString>;
     canonical: z.ZodString;
     description: z.ZodString;
-    direction: z.ZodEnum<{
+    direction: z.ZodUnion<readonly [z.ZodEnum<{
         directional: "directional";
         symmetric: "symmetric";
         typeOriented: "typeOriented";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            directional: "directional";
+            symmetric: "symmetric";
+            typeOriented: "typeOriented";
+        };
+    };
     exclusiveRelationshipType: z.ZodArray<z.ZodString>;
     joinable: z.ZodBoolean;
     pairRule: z.ZodString;

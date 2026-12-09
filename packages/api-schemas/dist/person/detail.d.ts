@@ -330,7 +330,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;
@@ -393,7 +393,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
         nameAlias: {
             displayable?: boolean | null | undefined;
             name: string;
-            type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+            type?: string | null | undefined;
         }[];
         nameDisplay: string;
         nameFirst?: string | null | undefined;
@@ -695,7 +695,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -704,7 +704,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -899,7 +899,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -908,7 +908,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -1076,7 +1076,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                     updatedAt?: string | null | undefined;
                 };
                 fundingDetail?: {
-                    applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                    applicability?: string | null | undefined;
                     currency?: string | null | undefined;
                     currentValuation?: {
                         amount: string;
@@ -1085,7 +1085,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                         currency?: string | null | undefined;
                         postMoneyUsd?: string | null | undefined;
                         referenceValue?: string | null | undefined;
-                        source: "fundraiseRound" | "researchDetail";
+                        source: string;
                         sourceRef: string;
                     } | null | undefined;
                     disclosedStage?: string | null | undefined;
@@ -1280,7 +1280,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     fundingDetail?: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -1289,7 +1289,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -1554,7 +1554,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
         investmentDate: string;
         investorAttribution?: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -1655,7 +1655,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
         investmentDate: string;
         investorAttribution?: {
             amountInvested?: number | null | undefined;
-            attributionType: "direct" | "managedFund";
+            attributionType: string;
             beneficialEntityId?: string | null | undefined;
             fundManagerRelationshipId?: number | null | undefined;
             joinId: string;
@@ -1745,7 +1745,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     funding: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -1754,7 +1754,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -1847,7 +1847,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                         updatedAt?: string | null | undefined;
                     };
                     funding: {
-                        applicability?: "NOT_APPLICABLE" | "RECORDED" | "UNKNOWN" | null | undefined;
+                        applicability?: string | null | undefined;
                         currency?: string | null | undefined;
                         currentValuation?: {
                             amount: string;
@@ -1856,7 +1856,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
                             currency?: string | null | undefined;
                             postMoneyUsd?: string | null | undefined;
                             referenceValue?: string | null | undefined;
-                            source: "fundraiseRound" | "researchDetail";
+                            source: string;
                             sourceRef: string;
                         } | null | undefined;
                         disclosedStage?: string | null | undefined;
@@ -2016,11 +2016,11 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
     nameAlias: z.ZodArray<z.ZodType<{
         displayable?: boolean | null | undefined;
         name: string;
-        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+        type?: string | null | undefined;
     }, import("../entity/name-alias-person-alias-type.ts").EntityNameAliasPersonAliasTypeSchemaInput, z.core.$ZodTypeInternals<{
         displayable?: boolean | null | undefined;
         name: string;
-        type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+        type?: string | null | undefined;
     }, import("../entity/name-alias-person-alias-type.ts").EntityNameAliasPersonAliasTypeSchemaInput>>>;
     similar: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
         currentRole?: {
@@ -2210,7 +2210,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;
@@ -2260,7 +2260,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
             compositeScore?: number | null | undefined;
             cosineScore?: number | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "live" | "precomputed";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
@@ -2452,7 +2452,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "formerName" | "maidenName" | "stageName" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameDisplay: string;
             nameFirst?: string | null | undefined;
@@ -2502,7 +2502,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
             compositeScore?: number | null | undefined;
             cosineScore?: number | null | undefined;
             matchedSectionWeight?: number | null | undefined;
-            origin: "live" | "precomputed";
+            origin: string;
             rank: number;
             sharedSectionCount?: number | null | undefined;
         };
