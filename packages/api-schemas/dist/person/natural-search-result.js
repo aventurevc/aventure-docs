@@ -19,7 +19,7 @@ const PersonNaturalSearchResultSchemaDefinition = z.object({
     searchRequestId: z.uuid().nullish(),
 });
 /**
- * Result of a natural-language people search: how the query was interpreted, and the resulting page of people.
+ * Result of a people search: how the query was interpreted, and the resulting page of people.
  *
  * @openapiSchema PersonNaturalSearchResult
  * @contractShape person.natural-search-result

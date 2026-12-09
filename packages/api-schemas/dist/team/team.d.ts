@@ -1,6 +1,7 @@
 import { z } from "zod/v4";
 declare const TeamSchemaDefinition: z.ZodObject<{
     accessRevision: z.ZodNumber;
+    aventureBrandingHidden: z.ZodOptional<z.ZodBoolean>;
     companyDomain: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     companyEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     companyLegalName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -53,6 +54,17 @@ declare const TeamSchemaDefinition: z.ZodObject<{
         }>>>;
         workflowOther: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>>;
+    entitlement: z.ZodOptional<z.ZodArray<z.ZodType<{
+        included: boolean;
+        type: string;
+        upgradeDisplayName?: string | null | undefined;
+        upgradeTier?: string | null | undefined;
+    }, import("./entitlement.ts").TeamEntitlementSchemaInput, z.core.$ZodTypeInternals<{
+        included: boolean;
+        type: string;
+        upgradeDisplayName?: string | null | undefined;
+        upgradeTier?: string | null | undefined;
+    }, import("./entitlement.ts").TeamEntitlementSchemaInput>>>>;
     id: z.ZodUUID;
     isOwner: z.ZodBoolean;
     logoPath: z.ZodOptional<z.ZodNullable<z.ZodString>>;

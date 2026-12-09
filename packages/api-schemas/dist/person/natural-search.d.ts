@@ -600,7 +600,7 @@ type PersonNaturalSearchDefinition = z.infer<typeof PersonNaturalSearchSchemaDef
 export interface PersonNaturalSearchSchemaInput extends z.input<typeof PersonNaturalSearchSchemaDefinition> {
 }
 /**
- * Natural-language people search plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
+ * People search request plus explicit hard constraints. The planner may fill only filter fields the caller leaves unset.
  *
  * @openapiSchema PersonNaturalSearch
  * @contractShape person.natural-search

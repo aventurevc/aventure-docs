@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 const SharedSearchMutationSchemaDefinition = z.object({
     /** Stable sharing UUID generated once and reused across retries. */
     id: z.uuid().nullish(),
-    /** Natural-language query to run against public records and publish. */
+    /** What to find in public records, run and then published, for example "Public companies". */
     query: z.string().max(2000).nullish(),
     /** entity.searchRequestId of the federated search response the sharing page showed. When omitted, POST runs the default public search for query. When provided, both POST and PATCH publish only the exact kept shareable answer from that signed-in search of the same query without running a second search: a missing, mismatched, unshareable, or expired kept answer is refused with 422. A search whose answer is not stored yet makes the share wait briefly when shareReceipt proves it was accepted; if it is still absent the share answers a retryable 503 that charges nothing and may be repeated unchanged, with Retry-After only when a whole second of the receipt's window remains. */
     searchRequestId: z.uuid().nullish(),

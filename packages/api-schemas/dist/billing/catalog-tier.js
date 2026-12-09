@@ -15,7 +15,7 @@ const BillingCatalogTierSchemaDefinition = z.object({
     lookupDailyLimit: z.int().nullish(),
     /** Marketing feature bullets shown on pricing cards and native paywalls. */
     marketingFeature: z.array(z.string()).optional(),
-    /** Searches per UTC day without a paid plan: natural-language company, people, and federated search, one per request; link search always needs a paid plan. Past it a search answers 402 subscription_required until the next UTC day. Absent on a paid tier, which has no daily search gate. */
+    /** Searches per UTC day without a paid plan: one per request to POST /v1/search/natural/entities, POST /v1/search/natural/people, or POST /v1/search; link search always needs a paid plan. Past it a search answers 402 subscription_required until the next UTC day. Absent on a paid tier, which has no daily search gate. */
     searchDailyLimit: z.int().nullish(),
     tier: BillingTierTypeSchema,
 });

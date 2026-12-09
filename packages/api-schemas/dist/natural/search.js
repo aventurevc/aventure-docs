@@ -15,13 +15,13 @@ const NaturalSearchSchemaDefinition = z.object({
     mode: SearchModeSchema.default("auto").optional(),
     /** Optional supported model id for planning the search. Leave the field out for the server's model; a value that is not a supported model id answers 422. */
     model: z.string().nullish(),
-    /** Natural-language search request. */
+    /** What to find: a name, keywords, or a sentence describing the records wanted. */
     query: z.string().min(1),
     /** Optional reasoning effort for every model call this search makes: the query planner and the synthesis answer. Each call sends the nearest level its model supports, the lower one on a tie. Accounts without private-data access are capped at `medium`; higher values are lowered. */
     reasoningEffort: ReasoningEffortSchema.nullish(),
 });
 /**
- * Natural-language search request. The server turns the query into a filter and sort for the target record type, then runs that type's standard list search.
+ * Search request. The server turns the query into a filter and sort for the target record type, then runs that type's standard list search.
  *
  * @openapiSchema NaturalSearch
  * @contractShape natural.search

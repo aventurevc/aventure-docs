@@ -12,6 +12,8 @@ import { HarnessTaskNoWriteOutcomeSchema } from "./task-no-write-outcome.js";
 export const HarnessRunTerminalDecisionSchema = z.object({
     /** Lease owner at the terminal transition */
     engineId: z.string().nullish(),
+    /** Exclusive lower sequence bound of this execution, null when unverified */
+    executionStartAfterSequence: z.int().nullish(),
     /** Finish time accepted by the terminal transition */
     finishedAt: z.iso.datetime({ offset: true }).nullish(),
     /** Iteration accepted by the terminal transition */

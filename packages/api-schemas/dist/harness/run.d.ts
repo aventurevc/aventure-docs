@@ -119,6 +119,7 @@ export declare const HarnessRunSchema: z.ZodObject<{
     taskPresetKey: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
     terminalDecision: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         engineId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        executionStartAfterSequence: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         finishedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         iteration: z.ZodInt;
         lockedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;

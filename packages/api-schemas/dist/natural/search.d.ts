@@ -51,7 +51,7 @@ type NaturalSearchDefinition = z.infer<typeof NaturalSearchSchemaDefinition>;
 export interface NaturalSearchSchemaInput extends z.input<typeof NaturalSearchSchemaDefinition> {
 }
 /**
- * Natural-language search request. The server turns the query into a filter and sort for the target record type, then runs that type's standard list search.
+ * Search request. The server turns the query into a filter and sort for the target record type, then runs that type's standard list search.
  *
  * @openapiSchema NaturalSearch
  * @contractShape natural.search

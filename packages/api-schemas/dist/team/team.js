@@ -1,10 +1,13 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 import { TeamEngagementProfileSchema } from "./engagement-profile.js";
+import { TeamEntitlementSchema } from "./entitlement.js";
 import { TeamMemberRoleSchema } from "./member-role.js";
 const TeamSchemaDefinition = z.object({
     /** Monotonic revision bumped on membership or access changes */
     accessRevision: z.number().int(),
+    /** True when the team chose to hide aVenture from the pages its visitors see; it takes effect only while entitlement AVENTURE_BRANDING_OPT_OUT is included */
+    aventureBrandingHidden: z.boolean().optional(),
     /** Lowercase website host of the team's company, without scheme, path, or www, or null when unset */
     companyDomain: z.string().nullish(),
     /** aVenture entity id of the team's company, or null when its website resolves to no stored record */
@@ -18,6 +21,8 @@ const TeamSchemaDefinition = z.object({
     createdAt: z.iso.datetime({ offset: true }),
     /** Workspace engagement profile describing relationship types, relationship stage, and primary workflows, or null when unset */
     engagementProfile: TeamEngagementProfileSchema.nullish(),
+    /** Plan-gated team options and whether the owner's current plan includes each */
+    entitlement: z.array(TeamEntitlementSchema).optional(),
     id: z.uuid(),
     /** Whether the authenticated caller is the team owner */
     isOwner: z.boolean(),

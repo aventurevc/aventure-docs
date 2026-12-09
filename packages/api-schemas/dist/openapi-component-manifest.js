@@ -1672,6 +1672,11 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "team/engagement-workflow",
         schemaName: "TeamEngagementWorkflowSchema",
     },
+    TeamEntitlement: { modulePath: "team/entitlement", schemaName: "TeamEntitlementSchema" },
+    TeamEntitlementType: {
+        modulePath: "team/entitlement-type",
+        schemaName: "TeamEntitlementTypeSchema",
+    },
     TeamMemberRole: { modulePath: "team/member-role", schemaName: "TeamMemberRoleSchema" },
     TeamRelationship: { modulePath: "team/relationship", schemaName: "TeamRelationshipSchema" },
     TeamRelationshipCreate: {

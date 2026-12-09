@@ -13,7 +13,7 @@ type AgentHelpQuestionDefinition = z.infer<typeof AgentHelpQuestionSchemaDefinit
 export interface AgentHelpQuestionSchemaInput extends z.input<typeof AgentHelpQuestionSchemaDefinition> {
 }
 /**
- * A natural-language question about how to use aVenture, answered with references to the operations that do it.
+ * A question about how to use aVenture, answered with references to the operations that do it.
  *
  * @openapiSchema AgentHelpQuestion
  * @contractShape agent.help-question

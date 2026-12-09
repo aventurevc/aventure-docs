@@ -8,6 +8,7 @@ import { z } from "zod/v4";
  */
 export declare const HarnessRunTerminalDecisionSchema: z.ZodObject<{
     engineId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    executionStartAfterSequence: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     finishedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     iteration: z.ZodInt;
     lockedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
