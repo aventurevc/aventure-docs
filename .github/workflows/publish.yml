@@ -34,6 +34,13 @@ concurrency:
   group: ${{ github.workflow }}-${{ inputs.version }}
   cancel-in-progress: false
 
+env:
+  # Name the initial branch explicitly so actions/checkout's `git init` prints no
+  # "Using 'master' as the name for the initial branch" hint.
+  GIT_CONFIG_COUNT: "1"
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
 jobs:
   publish:
     # npm trusted publishing accepts only GitHub-hosted runners.
