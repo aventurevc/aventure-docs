@@ -2,6 +2,7 @@
 import { z } from "zod/v4";
 import { PortfolioUpdateProgressSummarySchema } from "./update-progress-summary.js";
 import { PortfolioUpdateSlotSchema } from "./update-slot.js";
+import { VaultFileRequestStatusSchema } from "../vault/file-request-status.js";
 import { VaultTableColumnSchema } from "../vault/table-column.js";
 const PortfolioUpdateSchemaDefinition = z.object({
     closedAt: z.iso.datetime({ offset: true }).nullish(),
@@ -21,8 +22,7 @@ const PortfolioUpdateSchemaDefinition = z.object({
     senderName: z.string().nullish(),
     senderTitle: z.string().nullish(),
     slot: z.array(PortfolioUpdateSlotSchema),
-    /** Lifecycle state of a private workspace file request */
-    status: z.enum(["ACTIVE", "CLOSED", "REVOKED"]),
+    status: VaultFileRequestStatusSchema,
     summary: PortfolioUpdateProgressSummarySchema,
     tableId: z.uuid().nullish(),
     teamId: z.uuid(),

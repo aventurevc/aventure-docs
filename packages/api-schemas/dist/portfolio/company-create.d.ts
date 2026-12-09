@@ -5,11 +5,13 @@ declare const PortfolioCompanyCreateSchemaDefinition: z.ZodObject<{
         email: string;
         isPrimary: boolean;
         name: string;
+        personEntityId?: string | null | undefined;
         roleTitle?: string | null | undefined;
     }, import("./contact-create.ts").PortfolioContactCreateSchemaInput, z.core.$ZodTypeInternals<{
         email: string;
         isPrimary: boolean;
         name: string;
+        personEntityId?: string | null | undefined;
         roleTitle?: string | null | undefined;
     }, import("./contact-create.ts").PortfolioContactCreateSchemaInput>>>;
     creationKey: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;

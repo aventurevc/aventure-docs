@@ -4,6 +4,7 @@ const PortfolioContactCreateSchemaDefinition = z.object({
     email: z.email().max(320),
     isPrimary: z.boolean(),
     name: z.string().max(200),
+    personEntityId: z.uuid().nullish(),
     roleTitle: z.string().max(120).nullish(),
 });
 /**

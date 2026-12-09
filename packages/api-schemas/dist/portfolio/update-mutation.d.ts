@@ -10,11 +10,17 @@ declare const PortfolioUpdateMutationSchemaDefinition: z.ZodObject<{
     replyToEmail: z.ZodOptional<z.ZodNullable<z.ZodEmail>>;
     senderName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     senderTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    status: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+    status: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         ACTIVE: "ACTIVE";
         CLOSED: "CLOSED";
         REVOKED: "REVOKED";
-    }>>>;
+    }>, z.ZodString]> & {
+        enum: {
+            ACTIVE: "ACTIVE";
+            CLOSED: "CLOSED";
+            REVOKED: "REVOKED";
+        };
+    }>>;
     title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type PortfolioUpdateMutationDefinition = z.infer<typeof PortfolioUpdateMutationSchemaDefinition>;

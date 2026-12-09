@@ -4,6 +4,7 @@ const PortfolioContactMutationSchemaDefinition = z.object({
     email: z.email().max(320).nullish(),
     isPrimary: z.boolean().nullish(),
     name: z.string().max(200).nullish(),
+    personEntityId: z.uuid().nullish(),
     roleTitle: z.string().max(120).nullish(),
 });
 /**

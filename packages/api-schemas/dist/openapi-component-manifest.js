@@ -1409,6 +1409,11 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "relationship/direction",
         schemaName: "RelationshipDirectionSchema",
     },
+    RequestInbox: { modulePath: "request/inbox", schemaName: "RequestInboxSchema" },
+    RequestInboxDetail: {
+        modulePath: "request/inbox-detail",
+        schemaName: "RequestInboxDetailSchema",
+    },
     ResearchAccessType: {
         modulePath: "research/access-type",
         schemaName: "ResearchAccessTypeSchema",
@@ -1659,7 +1664,84 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "SystemGlobalMetricsSchema",
     },
     Team: { modulePath: "team/team", schemaName: "TeamSchema" },
+    TeamEngagementProfile: {
+        modulePath: "team/engagement-profile",
+        schemaName: "TeamEngagementProfileSchema",
+    },
+    TeamEngagementWorkflow: {
+        modulePath: "team/engagement-workflow",
+        schemaName: "TeamEngagementWorkflowSchema",
+    },
     TeamMemberRole: { modulePath: "team/member-role", schemaName: "TeamMemberRoleSchema" },
+    TeamRelationship: { modulePath: "team/relationship", schemaName: "TeamRelationshipSchema" },
+    TeamRelationshipCreate: {
+        modulePath: "team/relationship-create",
+        schemaName: "TeamRelationshipCreateSchema",
+    },
+    TeamRelationshipImport: {
+        modulePath: "team/relationship-import",
+        schemaName: "TeamRelationshipImportSchema",
+    },
+    TeamRelationshipImportEntry: {
+        modulePath: "team/relationship-import-entry",
+        schemaName: "TeamRelationshipImportEntrySchema",
+    },
+    TeamRelationshipImportOutcome: {
+        modulePath: "team/relationship-import-outcome",
+        schemaName: "TeamRelationshipImportOutcomeSchema",
+    },
+    TeamRelationshipMutation: {
+        modulePath: "team/relationship-mutation",
+        schemaName: "TeamRelationshipMutationSchema",
+    },
+    TeamRelationshipPerson: {
+        modulePath: "team/relationship-person",
+        schemaName: "TeamRelationshipPersonSchema",
+    },
+    TeamRelationshipStage: {
+        modulePath: "team/relationship-stage",
+        schemaName: "TeamRelationshipStageSchema",
+    },
+    TeamRelationshipTargetType: {
+        modulePath: "team/relationship-target-type",
+        schemaName: "TeamRelationshipTargetTypeSchema",
+    },
+    TeamRelationshipType: {
+        modulePath: "team/relationship-type",
+        schemaName: "TeamRelationshipTypeSchema",
+    },
+    TeamRequest: { modulePath: "team/request", schemaName: "TeamRequestSchema" },
+    TeamRequestCreate: { modulePath: "team/request-create", schemaName: "TeamRequestCreateSchema" },
+    TeamRequestInlineRecipient: {
+        modulePath: "team/request-inline-recipient",
+        schemaName: "TeamRequestInlineRecipientSchema",
+    },
+    TeamRequestMode: { modulePath: "team/request-mode", schemaName: "TeamRequestModeSchema" },
+    TeamRequestMutation: {
+        modulePath: "team/request-mutation",
+        schemaName: "TeamRequestMutationSchema",
+    },
+    TeamRequestRecipient: {
+        modulePath: "team/request-recipient",
+        schemaName: "TeamRequestRecipientSchema",
+    },
+    TeamRequestRecipientAddition: {
+        modulePath: "team/request-recipient-addition",
+        schemaName: "TeamRequestRecipientAdditionSchema",
+    },
+    TeamRequestRecipientDetail: {
+        modulePath: "team/request-recipient-detail",
+        schemaName: "TeamRequestRecipientDetailSchema",
+    },
+    TeamRequestSendOutcome: {
+        modulePath: "team/request-send-outcome",
+        schemaName: "TeamRequestSendOutcomeSchema",
+    },
+    TeamRequestSlot: { modulePath: "team/request-slot", schemaName: "TeamRequestSlotSchema" },
+    TeamRequestSlotMutation: {
+        modulePath: "team/request-slot-mutation",
+        schemaName: "TeamRequestSlotMutationSchema",
+    },
     TextTypeOption: { modulePath: "text/type-option", schemaName: "TextTypeOptionSchema" },
     UniqueId: { modulePath: "unique/id", schemaName: "UniqueIdSchema" },
     UniqueIdListingStanding: {
@@ -1688,6 +1770,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     UrlMatchMode: { modulePath: "url/match-mode", schemaName: "UrlMatchModeSchema" },
     UrlTypeAlias: { modulePath: "url/type-alias", schemaName: "UrlTypeAliasSchema" },
     ValuationType: { modulePath: "valuation/type", schemaName: "ValuationTypeSchema" },
+    VaultFileRequestStatus: {
+        modulePath: "vault/file-request-status",
+        schemaName: "VaultFileRequestStatusSchema",
+    },
+    VaultFileRequestSubmission: {
+        modulePath: "vault/file-request-submission",
+        schemaName: "VaultFileRequestSubmissionSchema",
+    },
+    VaultFileRequestSubmissionReviewMutation: {
+        modulePath: "vault/file-request-submission-review-mutation",
+        schemaName: "VaultFileRequestSubmissionReviewMutationSchema",
+    },
     VaultTable: { modulePath: "vault/table", schemaName: "VaultTableSchema" },
     VaultTableCellValue: {
         modulePath: "vault/table-cell-value",

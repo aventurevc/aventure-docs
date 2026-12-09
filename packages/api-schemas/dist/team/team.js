@@ -1,5 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
+import { TeamEngagementProfileSchema } from "./engagement-profile.js";
 import { TeamMemberRoleSchema } from "./member-role.js";
 const TeamSchemaDefinition = z.object({
     /** Monotonic revision bumped on membership or access changes */
@@ -15,6 +16,8 @@ const TeamSchemaDefinition = z.object({
     /** Brand name the team shows for its company, or null when unset */
     companyName: z.string().max(100).nullish(),
     createdAt: z.iso.datetime({ offset: true }),
+    /** Workspace engagement profile describing relationship types, relationship stage, and primary workflows, or null when unset */
+    engagementProfile: TeamEngagementProfileSchema.nullish(),
     id: z.uuid(),
     /** Whether the authenticated caller is the team owner */
     isOwner: z.boolean(),

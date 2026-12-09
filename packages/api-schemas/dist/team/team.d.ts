@@ -7,6 +7,52 @@ declare const TeamSchemaDefinition: z.ZodObject<{
     companyLogoHidden: z.ZodOptional<z.ZodBoolean>;
     companyName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     createdAt: z.ZodISODateTime;
+    engagementProfile: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        relationshipStage: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+            BOTH: "BOTH";
+            CURRENT: "CURRENT";
+            PROSPECTIVE: "PROSPECTIVE";
+        }>, z.ZodString]> & {
+            enum: {
+                BOTH: "BOTH";
+                CURRENT: "CURRENT";
+                PROSPECTIVE: "PROSPECTIVE";
+            };
+        }>>;
+        relationshipType: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
+            CLIENT: "CLIENT";
+            INVESTOR: "INVESTOR";
+            PORTFOLIO_COMPANY: "PORTFOLIO_COMPANY";
+            VENDOR: "VENDOR";
+        }>, z.ZodString]> & {
+            enum: {
+                CLIENT: "CLIENT";
+                INVESTOR: "INVESTOR";
+                PORTFOLIO_COMPANY: "PORTFOLIO_COMPANY";
+                VENDOR: "VENDOR";
+            };
+        }>>>;
+        workflow: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
+            COLLECT_DOCUMENTS: "COLLECT_DOCUMENTS";
+            COLLECT_FINANCIALS: "COLLECT_FINANCIALS";
+            COLLECT_PERFORMANCE_METRICS: "COLLECT_PERFORMANCE_METRICS";
+            EXECUTE_CONTRACTS: "EXECUTE_CONTRACTS";
+            OTHER: "OTHER";
+            SHARE_FINANCIALS: "SHARE_FINANCIALS";
+            SHARE_PERFORMANCE_METRICS: "SHARE_PERFORMANCE_METRICS";
+        }>, z.ZodString]> & {
+            enum: {
+                COLLECT_DOCUMENTS: "COLLECT_DOCUMENTS";
+                COLLECT_FINANCIALS: "COLLECT_FINANCIALS";
+                COLLECT_PERFORMANCE_METRICS: "COLLECT_PERFORMANCE_METRICS";
+                EXECUTE_CONTRACTS: "EXECUTE_CONTRACTS";
+                OTHER: "OTHER";
+                SHARE_FINANCIALS: "SHARE_FINANCIALS";
+                SHARE_PERFORMANCE_METRICS: "SHARE_PERFORMANCE_METRICS";
+            };
+        }>>>;
+        workflowOther: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>>;
     id: z.ZodUUID;
     isOwner: z.ZodBoolean;
     logoPath: z.ZodOptional<z.ZodNullable<z.ZodString>>;

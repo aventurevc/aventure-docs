@@ -69,28 +69,26 @@ declare const PortfolioUpdateSchemaDefinition: z.ZodObject<{
         slotKey?: string | null | undefined;
         slotType: string;
     }, import("./update-slot.ts").PortfolioUpdateSlotSchemaInput>>>;
-    status: z.ZodEnum<{
+    status: z.ZodUnion<readonly [z.ZodEnum<{
         ACTIVE: "ACTIVE";
         CLOSED: "CLOSED";
         REVOKED: "REVOKED";
-    }>;
-    summary: z.ZodType<{
-        approvedCount: number;
-        bouncedEmailCount: number;
-        inProgressCount: number;
-        notStartedCount: number;
-        revisionRequestedCount: number;
-        submittedCount: number;
-        totalCount: number;
-    }, import("./update-progress-summary.ts").PortfolioUpdateProgressSummarySchemaInput, z.core.$ZodTypeInternals<{
-        approvedCount: number;
-        bouncedEmailCount: number;
-        inProgressCount: number;
-        notStartedCount: number;
-        revisionRequestedCount: number;
-        submittedCount: number;
-        totalCount: number;
-    }, import("./update-progress-summary.ts").PortfolioUpdateProgressSummarySchemaInput>>;
+    }>, z.ZodString]> & {
+        enum: {
+            ACTIVE: "ACTIVE";
+            CLOSED: "CLOSED";
+            REVOKED: "REVOKED";
+        };
+    };
+    summary: z.ZodObject<{
+        approvedCount: z.ZodInt;
+        bouncedEmailCount: z.ZodInt;
+        inProgressCount: z.ZodInt;
+        notStartedCount: z.ZodInt;
+        revisionRequestedCount: z.ZodInt;
+        submittedCount: z.ZodInt;
+        totalCount: z.ZodInt;
+    }, z.core.$strip>;
     tableId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     teamId: z.ZodUUID;
     title: z.ZodString;

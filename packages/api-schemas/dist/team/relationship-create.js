@@ -1,0 +1,28 @@
+// LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
+import { z } from "zod/v4";
+import { PortfolioCompanyStatusSchema } from "../portfolio/company-status.js";
+import { PortfolioContactCreateSchema } from "../portfolio/contact-create.js";
+import { TeamRelationshipStageSchema } from "./relationship-stage.js";
+import { TeamRelationshipTargetTypeSchema } from "./relationship-target-type.js";
+import { TeamRelationshipTypeSchema } from "./relationship-type.js";
+const TeamRelationshipCreateSchemaDefinition = z.object({
+    cohort: z.string().max(120).nullish(),
+    creationKey: z.uuid().nullish(),
+    name: z.string().max(200),
+    notes: z.string().max(4000).nullish(),
+    ownerUserId: z.uuid().nullish(),
+    person: z.array(PortfolioContactCreateSchema).max(100),
+    personEntityId: z.uuid().nullish(),
+    relationshipStage: TeamRelationshipStageSchema.nullish(),
+    relationshipType: z.array(TeamRelationshipTypeSchema).max(20).nullish(),
+    stage: z.string().max(80).nullish(),
+    status: PortfolioCompanyStatusSchema,
+    targetType: TeamRelationshipTargetTypeSchema,
+    website: z.string().max(2048).nullish(),
+});
+/**
+ * @openapiSchema TeamRelationshipCreate
+ * @contractShape team.relationship-create
+ * @contractRole canonical
+ */
+export const TeamRelationshipCreateSchema = TeamRelationshipCreateSchemaDefinition;

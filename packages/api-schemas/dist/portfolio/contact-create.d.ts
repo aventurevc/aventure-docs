@@ -3,6 +3,7 @@ declare const PortfolioContactCreateSchemaDefinition: z.ZodObject<{
     email: z.ZodEmail;
     isPrimary: z.ZodBoolean;
     name: z.ZodString;
+    personEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     roleTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type PortfolioContactCreateDefinition = z.infer<typeof PortfolioContactCreateSchemaDefinition>;
