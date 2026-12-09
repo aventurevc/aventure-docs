@@ -17,6 +17,8 @@ export const IdentificationSubjectSchema = z.object({
     email: z.string().nullish(),
     /** Companies the subject is known to work at; a person filing accepts a LinkedIn profile only when one of them appears in the profile's employer fields. */
     employer: z.array(z.string().max(200)).max(10).optional(),
+    /** The source article's updatedAt from the read the caller judged. A filing whose source article has moved past it is refused with a 409 and writes nothing, so the caller rereads the article and files from the new revision. Requires sourceNewsId. */
+    expectedUpdatedAt: z.iso.datetime({ offset: true }).nullish(),
     filing: RegistryFilingSchema.nullish(),
     /** Kind of record to identify when you know it: ENTITY for companies, funds, and firms (and their products or services); PERSON for people. Only that kind is looked up; typeRecord or productServiceProviderId implies ENTITY. */
     kind: z.enum(["ENTITY", "PERSON"]).nullish(),

@@ -2756,6 +2756,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             context?: string | null | undefined;
             email?: string | null | undefined;
             employer?: string[] | undefined;
+            expectedUpdatedAt?: string | null | undefined;
             filing?: {
                 address?: {
                     addressLine1?: string | null | undefined;
@@ -2822,6 +2823,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             context?: string | null | undefined;
             email?: string | null | undefined;
             employer?: string[] | undefined;
+            expectedUpdatedAt?: string | null | undefined;
             filing?: {
                 address?: {
                     addressLine1?: string | null | undefined;

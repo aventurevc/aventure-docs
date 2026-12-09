@@ -20,6 +20,7 @@ declare const LookupJobMutationSchemaDefinition: z.ZodObject<{
         context: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         employer: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        expectedUpdatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         filing: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             address: z.ZodOptional<z.ZodArray<z.ZodType<{
                 addressLine1?: string | null | undefined;
