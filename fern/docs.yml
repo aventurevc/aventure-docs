@@ -144,6 +144,9 @@ navigation:
             skip-slug: true
             contents:
               - teams
+              - relationships
+              - requests
+              - incomingRequests
               - portfolio
               - dataTables
               - portfolioUpdates
