@@ -147,6 +147,7 @@ navigation:
               - relationships
               - requests
               - incomingRequests
+              - shareLinks
               - portfolio
               - dataTables
               - portfolioUpdates
