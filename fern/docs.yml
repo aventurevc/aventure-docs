@@ -186,6 +186,7 @@ navigation:
             contents:
               - auth
               - billing
+              - app
           - section: Agents and System
             skip-slug: true
             contents:
