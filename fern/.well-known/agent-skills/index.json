@@ -34,7 +34,7 @@
       "type": "archive",
       "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, diligence write-up, or investment memo on a company, startup, public issuer, or small business. For a person use person-investment-dossier; for a sector or theme use sector-research-report.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:7069702aaa4b2c5bc07c140b2d8549b049e4dbd76b55c28f12a1b2ba747827d5"
+      "digest": "sha256:4083b6ab8d923ce247cb62b0663309be061c952eb46834c4e5dd32224164c5bd"
     },
     {
       "name": "competitive-landscape",
@@ -58,6 +58,13 @@
       "digest": "sha256:964a9529a94244ea6220ec022fe8480f79acf0b38abeae098069af6782102931"
     },
     {
+      "name": "dataroom-financial-diligence",
+      "type": "archive",
+      "description": "Builds an acquisition diligence report from a seller or broker data room: quality of earnings, bank-statement P&L reconstruction against the seller P&L, revenue rebuilt from membership or customer counts and list prices, the coach or staff schedule priced against payroll, owner add-backs and pro-forma cost cuts in an SDE bridge, and SBA and seller-note financing with DSCR and levered IRR sensitivity. Use when a user shares a data room (Google Drive folder, local directory, or virtual data room) and wants to know what a small or mid-size business really earns and what it can bear to pay. Produces a Markdown report file and a PDF.",
+      "url": "/.well-known/agent-skills/dataroom-financial-diligence.tgz",
+      "digest": "sha256:22b9dcaed6801fcd3a2f79b28a11d0b1d470cebd8a7734fdd5a0f79026049487"
+    },
+    {
       "name": "fundraising-environment",
       "type": "skill-md",
       "description": "Use only when asked about the venture and growth capital environment for a company's specific sub-sector: round counts and sizes, valuation direction, active and retreating investors, exits, and implications for its next raise.",
@@ -69,7 +76,7 @@
       "type": "skill-md",
       "description": "Institutional investment committee (IC) memo workflow for private or public companies: falsifiable thesis, proprietary aVenture data audit, valuation/return framing, bear-case red-team, key milestones, and decision-complete tables.",
       "url": "/.well-known/agent-skills/investment-memo/SKILL.md",
-      "digest": "sha256:3b49981a40e1b1e91567bb2183bfd91688f6489ad87e23dd14bf921ed18a224c"
+      "digest": "sha256:0e53d393a4117567c7fcb985e1cec14c9e03356a1203059687542153fecd2e22"
     },
     {
       "name": "investor-portfolio-analysis",
@@ -104,7 +111,7 @@
       "type": "archive",
       "description": "Produces a diligence dossier on one person (founder, executive, operator, or investor) as one Markdown file that renders to a designed PDF: a verdict and key points, a verified career chronology with tenure attribution, the operating record against named peers, governance and capital alignment, the litigation and regulatory record with a negative-proof ledger, return or earnings sensitivity, and an off-list reference plan. Covers executives of public companies and founder-CEOs of private companies. Use for founder, executive, or investor diligence; use leadership-track-record for a compact track record.",
       "url": "/.well-known/agent-skills/person-investment-dossier.tgz",
-      "digest": "sha256:95bc8aef5b04a0a6ab38f631900e0ae8c7dc2a8534659f2feabe24da9a97cc4a"
+      "digest": "sha256:2ee09b02e14b9898418fddcfcb5239187d87ac95a4c273d640ad8166e94f784f"
     },
     {
       "name": "porters-five-forces",
@@ -125,7 +132,7 @@
       "type": "archive",
       "description": "Produces a sector, market, or theme research report as one Markdown file that renders to a designed PDF: a verdict and key points, a stated company set built from aVenture with its inclusion rule, capital flows by year and stage, who leads and who funds them, demand and sizing with measured spend kept apart from forecasts, economics and bottlenecks, risks with observable triggers, and a gaps register. Use for a sector map, market landscape, or thematic report; for one company use company-research-report, for one founder or executive use person-investment-dossier.",
       "url": "/.well-known/agent-skills/sector-research-report.tgz",
-      "digest": "sha256:4331035aab5779877445a5d3f51556e37aabc74e94bd8d9f0a468131805b9810"
+      "digest": "sha256:41a2bc7d43dacd2c035d2c4602050d75ae02d4a3aedf1a97acd50acd2f72a3f2"
     },
     {
       "name": "swot-analysis",
@@ -146,7 +153,7 @@
       "type": "skill-md",
       "description": "Deep company unit-economics and pricing strategy diligence: revenue unit, gross margin structure, cost incidence, capital intensity, pricing architecture against named rivals, and sensitivity levers.",
       "url": "/.well-known/agent-skills/unit-economics-and-pricing/SKILL.md",
-      "digest": "sha256:bd9f7eea1656be14cd9e51206f6381ce299f4eb51ac7748628d21cbe2bfe2cc7"
+      "digest": "sha256:4cee596e1fb3c7f65322ebcbfe9931d945e455d389bb2a4f70943a441a888966"
     },
     {
       "name": "use-case-analysis",
