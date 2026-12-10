@@ -34,7 +34,7 @@
       "type": "archive",
       "description": "Institutional investment-banking company and organization research workflow using aVenture structured records, multi-step chain-of-thought reasoning, bear-case red-teaming, archetype-specific analysis, dynamic comparison tables, and automated PDF report generation.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:b85174d1198acc837990dd439fd11f30bc7adc85626a893574ba7658902ad626"
+      "digest": "sha256:ce0450f5c3a79415f1d97d89b31ed0eae68d1f4a289f8d783167734728ca6fb7"
     },
     {
       "name": "competitive-landscape",
@@ -55,7 +55,7 @@
       "type": "archive",
       "description": "Identifies a company's customers from public evidence. Use for who buys or uses a product, current adoption, named accounts, buying roles and motives, and evidence-backed purchase rankings. For full buyer persona profiles use buyer-persona-analysis; for a tiered inventory of what a product is used for, use-case-analysis; for what published testimonials and case studies prove, testimonial-case-study-analysis.",
       "url": "/.well-known/agent-skills/customer-analysis.tgz",
-      "digest": "sha256:70024ca7fc600564cc2093296a964ffe76fb3d5492b82c455a3a67aa4f5eee86"
+      "digest": "sha256:964a9529a94244ea6220ec022fe8480f79acf0b38abeae098069af6782102931"
     },
     {
       "name": "fundraising-environment",
@@ -97,14 +97,14 @@
       "type": "archive",
       "description": "Use only when asked to size the market a company or product sells into: TAM, SAM, and SOM, current spend versus addressable potential, penetration, implied share, and growth, built bottom-up from counted buyers and prices, checked top-down against published totals and a rival-revenue floor, with every input cited or flagged. For the full market report (segments, buyers, pricing, regulation, position), use market-research, which loads this skill for its sizing.",
       "url": "/.well-known/agent-skills/market-sizing.tgz",
-      "digest": "sha256:50e05cc066205d2ff5f0967e2d953a0407b55c8a955db15d6f934b5fd0a99d1d"
+      "digest": "sha256:20fee060d21d534ed40ed000de8741ea120b20cdb0dfa767641fc70e6d681c35"
     },
     {
       "name": "person-investment-dossier",
       "type": "archive",
       "description": "Produce an institutional Investment Banking or Venture Capital executive diligence dossier on an individual executive, founder, operator, or investor across any archetype (Large Established Private, Brand-New Emerging Private, Established Public, or Tiny/Micro SMB) with counterfactual attribution, sector-peer benchmarks, SEC/court forensics, a standalone Negative-Proof Ledger, Updateable Evidence Triggers, and off-list kill-signal reference probes.",
       "url": "/.well-known/agent-skills/person-investment-dossier.tgz",
-      "digest": "sha256:703cedb26545ffcccaf7f7c94a037583538611b82a0d976b2f5a46106dc24aa0"
+      "digest": "sha256:56e7f240856647cbeeeb661e2b666964e4976294567a797c8eca10bd11d01560"
     },
     {
       "name": "porters-five-forces",
