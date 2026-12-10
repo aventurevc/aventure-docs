@@ -109,3 +109,23 @@ test('observes a real interrupted JSON body while preserving the original read e
     assert.match(lines[2], /^\[ledger-body\] phase=finish read=error errorName=TypeError causeCode=UND_ERR_SOCKET durationMs=\d+$/);
   });
 });
+
+test('records a finish request that fails before response headers and preserves its error', async () => {
+  const server = createServer((request) => request.socket.destroy()).listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const nativeFetch = globalThis.fetch;
+  const log = console.log;
+  const lines = [];
+  globalThis.fetch = () => nativeFetch(`http://127.0.0.1:${server.address().port}`);
+  console.log = (line) => lines.push(line);
+  try {
+    await import(`./fern-ledger-response.mjs?case=${Math.random()}`);
+    const request = new Request('https://registry.buildwithfern.com/docs-ledger/register/finish');
+    await assert.rejects(fetch(request, {}, undefined, ['finish'], {}), TypeError);
+    assert.match(lines.at(-1), /^\[ledger-request\] phase=finish error errorName=TypeError causeCode=\w+ durationMs=\d+$/);
+  } finally {
+    globalThis.fetch = nativeFetch;
+    console.log = log;
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

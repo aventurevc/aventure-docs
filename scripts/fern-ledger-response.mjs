@@ -83,5 +83,11 @@ globalThis.fetch = function (...args) {
       };
     }
     return response;
+  }, (error) => {
+    // A request that fails before response headers arrive (a timeout or reset) has no response to observe.
+    const name = errorNames.includes(error?.name) ? error.name : 'other';
+    const cause = causeCodes.includes(error?.cause?.code) ? error.cause.code : 'other';
+    console.log(`[ledger-request] phase=${phase} error errorName=${name} causeCode=${cause} durationMs=${Math.round(performance.now() - start)}`);
+    throw error;
   });
 };
