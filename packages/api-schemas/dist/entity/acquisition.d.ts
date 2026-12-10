@@ -1,46 +1,45 @@
 import { z } from "zod/v4";
-declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
+/**
+ * Canonical acquisition event: scoped entity is acquired, acquirerEntity is buyer.
+ *
+ * @openapiSchema EntityAcquisition
+ * @contractShape entity.acquisition
+ * @contractRole canonical
+ */
+export declare const EntityAcquisitionSchema: z.ZodObject<{
     acquiredEntity: z.ZodObject<{
         defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
-        image: z.ZodType<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+        image: z.ZodObject<{
+            hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isMonogram: z.ZodBoolean;
+            logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("./image.ts").EntityImageSchemaInput>>;
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+        }, z.core.$strip>;
         lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         nameAlias: z.ZodArray<z.ZodObject<{
             displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -81,43 +80,35 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
         defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
-        image: z.ZodType<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+        image: z.ZodObject<{
+            hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isMonogram: z.ZodBoolean;
+            logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("./image.ts").EntityImageSchemaInput>>;
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+        }, z.core.$strip>;
         lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         nameAlias: z.ZodArray<z.ZodObject<{
             displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -318,16 +309,6 @@ declare const EntityAcquisitionSchemaDefinition: z.ZodObject<{
     }>>;
     updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
 }, z.core.$strip>;
-type EntityAcquisitionDefinition = z.infer<typeof EntityAcquisitionSchemaDefinition>;
-export interface EntityAcquisitionSchemaInput extends z.input<typeof EntityAcquisitionSchemaDefinition> {
+export interface EntityAcquisitionSchemaInput extends z.input<typeof EntityAcquisitionSchema> {
 }
-/**
- * Canonical acquisition event: scoped entity is acquired, acquirerEntity is buyer.
- *
- * @openapiSchema EntityAcquisition
- * @contractShape entity.acquisition
- * @contractRole canonical
- */
-export declare const EntityAcquisitionSchema: z.ZodType<EntityAcquisitionDefinition, EntityAcquisitionSchemaInput>;
 export type EntityAcquisition = z.infer<typeof EntityAcquisitionSchema>;
-export {};

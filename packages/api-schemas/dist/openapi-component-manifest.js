@@ -775,6 +775,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "entity/writer-paragraph-analysis",
         schemaName: "EntityWriterParagraphAnalysisSchema",
     },
+    ExternalSocialPostList: {
+        modulePath: "external/social-post-list",
+        schemaName: "ExternalSocialPostListSchema",
+    },
+    ExternalSocialPostPermalink: {
+        modulePath: "external/social-post-permalink",
+        schemaName: "ExternalSocialPostPermalinkSchema",
+    },
+    ExternalSocialPostPlatform: {
+        modulePath: "external/social-post-platform",
+        schemaName: "ExternalSocialPostPlatformSchema",
+    },
     FederatedNaturalSearch: {
         modulePath: "federated/natural-search",
         schemaName: "FederatedNaturalSearchSchema",
@@ -791,6 +803,11 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     FederatedSearchSection: {
         modulePath: "federated/search-section",
         schemaName: "FederatedSearchSectionSchema",
+    },
+    FollowedActivity: { modulePath: "followed/activity", schemaName: "FollowedActivitySchema" },
+    FollowedActivityType: {
+        modulePath: "followed/activity-type",
+        schemaName: "FollowedActivityTypeSchema",
     },
     FundingApplicability: {
         modulePath: "funding/applicability",
@@ -1004,7 +1021,13 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "NaturalSearchResultSchema",
     },
     News: { modulePath: "news/news", schemaName: "NewsSchema" },
+    NewsAlert: { modulePath: "news/alert", schemaName: "NewsAlertSchema" },
     NewsAnalysis: { modulePath: "news/analysis", schemaName: "NewsAnalysisSchema" },
+    NewsAnalysisRun: { modulePath: "news/analysis-run", schemaName: "NewsAnalysisRunSchema" },
+    NewsAnalysisRunStatus: {
+        modulePath: "news/analysis-run-status",
+        schemaName: "NewsAnalysisRunStatusSchema",
+    },
     NewsAnalysisSection: {
         modulePath: "news/analysis-section",
         schemaName: "NewsAnalysisSectionSchema",
@@ -1083,6 +1106,25 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "NewsSubscriptionTestEventSchema",
     },
     NewsTitleMention: { modulePath: "news/title-mention", schemaName: "NewsTitleMentionSchema" },
+    Notification: { modulePath: "notification/notification", schemaName: "NotificationSchema" },
+    NotificationRunState: {
+        modulePath: "notification/run-state",
+        schemaName: "NotificationRunStateSchema",
+    },
+    NotificationSettingCategory: {
+        modulePath: "notification/setting-category",
+        schemaName: "NotificationSettingCategorySchema",
+    },
+    NotificationSettingType: {
+        modulePath: "notification/setting-type",
+        schemaName: "NotificationSettingTypeSchema",
+    },
+    NotificationState: { modulePath: "notification/state", schemaName: "NotificationStateSchema" },
+    NotificationSubject: {
+        modulePath: "notification/subject",
+        schemaName: "NotificationSubjectSchema",
+    },
+    NotificationType: { modulePath: "notification/type", schemaName: "NotificationTypeSchema" },
     OperatingLocationFilter: {
         modulePath: "operating/location-filter",
         schemaName: "OperatingLocationFilterSchema",
@@ -1143,6 +1185,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "pagination/schemas",
         schemaName: "PageEntityValuationTimeSeriesPointSchema",
     },
+    PageFollowedActivity: {
+        modulePath: "pagination/schemas",
+        schemaName: "PageFollowedActivitySchema",
+    },
     PageGithubRepo: { modulePath: "pagination/schemas", schemaName: "PageGithubRepoSchema" },
     PageHarnessRun: { modulePath: "pagination/schemas", schemaName: "PageHarnessRunSchema" },
     PageInvestorPortfolioRecipient: {
@@ -1154,6 +1200,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "PageInvestorPortfolioSectorSchema",
     },
     PageNews: { modulePath: "pagination/schemas", schemaName: "PageNewsSchema" },
+    PageNotification: { modulePath: "pagination/schemas", schemaName: "PageNotificationSchema" },
     PagePerson: { modulePath: "pagination/schemas", schemaName: "PagePersonSchema" },
     PagePersonDetail: { modulePath: "pagination/schemas", schemaName: "PagePersonDetailSchema" },
     PagePersonInvestment: {
@@ -1175,6 +1222,8 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     PageResultNews: { modulePath: "pagination/schemas", schemaName: "PageResultNewsSchema" },
     PageResultPerson: { modulePath: "pagination/schemas", schemaName: "PageResultPersonSchema" },
+    PageSavedList: { modulePath: "pagination/schemas", schemaName: "PageSavedListSchema" },
+    PageSavedView: { modulePath: "pagination/schemas", schemaName: "PageSavedViewSchema" },
     PageUniqueId: { modulePath: "pagination/schemas", schemaName: "PageUniqueIdSchema" },
     Person: { modulePath: "person/person", schemaName: "PersonSchema" },
     PersonAliasType: { modulePath: "person/alias-type", schemaName: "PersonAliasTypeSchema" },
@@ -1483,6 +1532,17 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "RevenueEstimateRegimeSchema",
     },
     RoundLabel: { modulePath: "round/label", schemaName: "RoundLabelSchema" },
+    SavedList: { modulePath: "saved/list", schemaName: "SavedListSchema" },
+    SavedResourceFrontmatter: {
+        modulePath: "saved/resource-frontmatter",
+        schemaName: "SavedResourceFrontmatterSchema",
+    },
+    SavedView: { modulePath: "saved/view", schemaName: "SavedViewSchema" },
+    SavedViewParam: { modulePath: "saved/view-param", schemaName: "SavedViewParamSchema" },
+    SavedViewSortField: {
+        modulePath: "saved/view-sort-field",
+        schemaName: "SavedViewSortFieldSchema",
+    },
     Search: { modulePath: "search/search", schemaName: "SearchSchema" },
     SearchAccountingReceipt: {
         modulePath: "search/accounting-receipt",
@@ -1786,6 +1846,66 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     VaultFileRequestSubmissionReviewMutation: {
         modulePath: "vault/file-request-submission-review-mutation",
         schemaName: "VaultFileRequestSubmissionReviewMutationSchema",
+    },
+    VaultLink: { modulePath: "vault/link", schemaName: "VaultLinkSchema" },
+    VaultLinkAudienceType: {
+        modulePath: "vault/link-audience-type",
+        schemaName: "VaultLinkAudienceTypeSchema",
+    },
+    VaultLinkCustomField: {
+        modulePath: "vault/link-custom-field",
+        schemaName: "VaultLinkCustomFieldSchema",
+    },
+    VaultLinkCustomFieldAnswer: {
+        modulePath: "vault/link-custom-field-answer",
+        schemaName: "VaultLinkCustomFieldAnswerSchema",
+    },
+    VaultLinkCustomFieldMutation: {
+        modulePath: "vault/link-custom-field-mutation",
+        schemaName: "VaultLinkCustomFieldMutationSchema",
+    },
+    VaultLinkCustomFieldType: {
+        modulePath: "vault/link-custom-field-type",
+        schemaName: "VaultLinkCustomFieldTypeSchema",
+    },
+    VaultLinkEmail: { modulePath: "vault/link-email", schemaName: "VaultLinkEmailSchema" },
+    VaultLinkEmailPreview: {
+        modulePath: "vault/link-email-preview",
+        schemaName: "VaultLinkEmailPreviewSchema",
+    },
+    VaultLinkEmailPreviewTarget: {
+        modulePath: "vault/link-email-preview-target",
+        schemaName: "VaultLinkEmailPreviewTargetSchema",
+    },
+    VaultLinkEmailRecipientInput: {
+        modulePath: "vault/link-email-recipient",
+        schemaName: "VaultLinkEmailRecipientSchema",
+    },
+    VaultLinkEmailSendMutation: {
+        modulePath: "vault/link-email-send-mutation",
+        schemaName: "VaultLinkEmailSendMutationSchema",
+    },
+    VaultLinkEmailSendOutcome: {
+        modulePath: "vault/link-email-send-outcome",
+        schemaName: "VaultLinkEmailSendOutcomeSchema",
+    },
+    VaultLinkEmailStatus: {
+        modulePath: "vault/link-email-status",
+        schemaName: "VaultLinkEmailStatusSchema",
+    },
+    VaultLinkEmailType: {
+        modulePath: "vault/link-email-type",
+        schemaName: "VaultLinkEmailTypeSchema",
+    },
+    VaultLinkMutation: { modulePath: "vault/link-mutation", schemaName: "VaultLinkMutationSchema" },
+    VaultLinkTargetType: {
+        modulePath: "vault/link-target-type",
+        schemaName: "VaultLinkTargetTypeSchema",
+    },
+    VaultLinkView: { modulePath: "vault/link-view", schemaName: "VaultLinkViewSchema" },
+    VaultLinkWatermark: {
+        modulePath: "vault/link-watermark",
+        schemaName: "VaultLinkWatermarkSchema",
     },
     VaultTable: { modulePath: "vault/table", schemaName: "VaultTableSchema" },
     VaultTableCellValue: {

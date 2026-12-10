@@ -8,7 +8,7 @@ import { PersonSchema } from "../person/person.js";
 const LookupJobMentionSchemaDefinition = z.object({
     /** The current titled role, at a company aVenture shows publicly, of the highest-ranked listed person visible to the caller that has one (its personId names whom); null when none does or omitRecords is true. A bulk lookup job reads it on each status read. */
     currentRole: EntityPersonAssociationSchema.nullish(),
-    /** Research request filed for this mention, if any. */
+    /** Research run covering the created or matched record: one this lookup filed, or one already running that the caller may see. Absent when no such run covers the record. */
     enrichmentRunId: z.uuid().nullish(),
     /** The candidate companies as search results show them, the match first, then by match probability and duplicate-check score; empty when omitRecords is true. */
     entity: z.array(EntityListSchema),

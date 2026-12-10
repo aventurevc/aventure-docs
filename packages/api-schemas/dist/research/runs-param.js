@@ -22,6 +22,8 @@ export const ResearchRunsParamSchema = z.object({
     size: z.int().min(1).optional(),
     /** Research presets to include (listResearchRunPresets keys); omit for all. */
     taskPresetKey: z.array(z.string()).optional(),
+    /** Exact URL the runs were filed for */
+    url: z.string().optional(),
     /** FULL (default) pages full run rows; SUMMARY returns compact rows for polling */
     view: ResearchRunViewSchema.optional(),
 });

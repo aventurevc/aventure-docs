@@ -4,6 +4,7 @@ declare const TeamRequestRecipientSchemaDefinition: z.ZodObject<{
     hasBouncedEmail: z.ZodBoolean;
     id: z.ZodUUID;
     lastReminderSentAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    linkId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     name: z.ZodString;
     relationshipId: z.ZodUUID;
     relationshipStage: z.ZodUnion<readonly [z.ZodEnum<{
@@ -35,6 +36,7 @@ declare const TeamRequestRecipientSchemaDefinition: z.ZodObject<{
     requestId: z.ZodUUID;
     reviewedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     revision: z.ZodInt;
+    shareToken: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     status: z.ZodUnion<readonly [z.ZodEnum<{
         APPROVED: "APPROVED";
         IN_PROGRESS: "IN_PROGRESS";

@@ -8,7 +8,14 @@ import { FundraiseFinancialInstrumentTypeSchema } from "../fundraise/financial-i
 import { FundraiseInvestmentAttributionSchema } from "../fundraise/investment-attribution.js";
 import { FundraiseRoundFieldSchema } from "../fundraise/round-field.js";
 import { FundraiseRoundLabelSchema } from "../fundraise/round-label.js";
-const EntityFundraiseTransactionSchemaDefinition = z.object({
+/**
+ * One funding round. ONE row per discrete round. An entity that raised pre-seed, seed, and Series A is THREE rows. Combined or rolled-up totals are never modeled here — total raised is a sum across rows.
+ *
+ * @openapiSchema EntityFundraiseTransaction
+ * @contractShape entity.fundraise-transaction
+ * @contractRole canonical
+ */
+export const EntityFundraiseTransactionSchema = z.object({
     amountRaised: z.number().int().nullish(),
     createdAt: z.iso.datetime({ offset: true }).nullish(),
     currency: z.string().nullish(),
@@ -52,11 +59,3 @@ const EntityFundraiseTransactionSchemaDefinition = z.object({
     valuationPostMoney: z.number().int().nullish(),
     valuationPreMoney: z.number().int().nullish(),
 });
-/**
- * One funding round. ONE row per discrete round. An entity that raised pre-seed, seed, and Series A is THREE rows. Combined or rolled-up totals are never modeled here — total raised is a sum across rows.
- *
- * @openapiSchema EntityFundraiseTransaction
- * @contractShape entity.fundraise-transaction
- * @contractRole canonical
- */
-export const EntityFundraiseTransactionSchema = EntityFundraiseTransactionSchemaDefinition;

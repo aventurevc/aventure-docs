@@ -3,25 +3,21 @@ declare const PersonSchemaDefinition: z.ZodObject<{
     createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     gender: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     id: z.ZodUUID;
-    image: z.ZodType<{
-        isMonogram: boolean;
-        picture?: string | null | undefined;
-        pictureVariant?: {
+    image: z.ZodObject<{
+        isMonogram: z.ZodBoolean;
+        picture: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        pictureVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
             contentType: string;
             height: number;
             path: string;
             width: number;
-        }[] | null | undefined;
-    }, import("./image.ts").PersonImageSchemaInput, z.core.$ZodTypeInternals<{
-        isMonogram: boolean;
-        picture?: string | null | undefined;
-        pictureVariant?: {
+        }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
             contentType: string;
             height: number;
             path: string;
             width: number;
-        }[] | null | undefined;
-    }, import("./image.ts").PersonImageSchemaInput>>;
+        }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+    }, z.core.$strip>;
     lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     nameAlias: z.ZodArray<z.ZodType<{
         displayable?: boolean | null | undefined;

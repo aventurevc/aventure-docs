@@ -2,25 +2,21 @@ import { z } from "zod/v4";
 declare const PersonGraphMemberSchemaDefinition: z.ZodObject<{
     isCurrent: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     personId: z.ZodUUID;
-    personImage: z.ZodType<{
-        isMonogram: boolean;
-        picture?: string | null | undefined;
-        pictureVariant?: {
+    personImage: z.ZodObject<{
+        isMonogram: z.ZodBoolean;
+        picture: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        pictureVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
             contentType: string;
             height: number;
             path: string;
             width: number;
-        }[] | null | undefined;
-    }, import("./image.ts").PersonImageSchemaInput, z.core.$ZodTypeInternals<{
-        isMonogram: boolean;
-        picture?: string | null | undefined;
-        pictureVariant?: {
+        }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
             contentType: string;
             height: number;
             path: string;
             width: number;
-        }[] | null | undefined;
-    }, import("./image.ts").PersonImageSchemaInput>>;
+        }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+    }, z.core.$strip>;
     personName: z.ZodString;
     personSlug: z.ZodString;
     titleName: z.ZodOptional<z.ZodNullable<z.ZodString>>;

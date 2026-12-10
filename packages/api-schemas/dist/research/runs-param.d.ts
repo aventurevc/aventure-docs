@@ -15,6 +15,7 @@ export declare const ResearchRunsParamSchema: z.ZodObject<{
     page: z.ZodOptional<z.ZodInt>;
     size: z.ZodOptional<z.ZodInt>;
     taskPresetKey: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    url: z.ZodOptional<z.ZodString>;
     view: z.ZodOptional<z.ZodEnum<{
         FULL: "FULL";
         SUMMARY: "SUMMARY";

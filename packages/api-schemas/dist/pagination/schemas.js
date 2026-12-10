@@ -20,11 +20,13 @@ import { EntityTagSchema } from "../entity/tag.js";
 import { EntityTextSchema } from "../entity/text.js";
 import { EntityUrlLinkSchema } from "../entity/url-link.js";
 import { EntityValuationTimeSeriesPointSchema } from "../entity/valuation-time-series-point.js";
+import { FollowedActivitySchema } from "../followed/activity.js";
 import { GithubRepoSchema } from "../github/repo.js";
 import { HarnessRunSchema } from "../harness/run.js";
 import { InvestorPortfolioRecipientSchema } from "../investor/portfolio-recipient.js";
 import { InvestorPortfolioSectorSchema } from "../investor/portfolio-sector.js";
 import { NewsSchema } from "../news/news.js";
+import { NotificationSchema } from "../notification/notification.js";
 import { PageableObjectSchema } from "../pageable/object.js";
 import { PersonDetailSchema } from "../person/detail.js";
 import { PersonInvestmentSchema } from "../person/investment.js";
@@ -32,6 +34,8 @@ import { PersonInvestorParticipationSchema } from "../person/investor-participat
 import { PersonSchema } from "../person/person.js";
 import { PersonSimilarityResultSchema } from "../person/similarity-result.js";
 import { PublicationSchema } from "../publication/publication.js";
+import { SavedListSchema } from "../saved/list.js";
+import { SavedViewSchema } from "../saved/view.js";
 import { SortObjectSchema } from "../sort/object.js";
 import { StandardizedClassificationSchema } from "../standardized/classification.js";
 import { UniqueIdSchema } from "../unique/id.js";
@@ -415,6 +419,26 @@ const PageEntityValuationTimeSeriesPointSchemaDefinition = z.object({
  * @ownerModule pagination/schemas.ts
  */
 export const PageEntityValuationTimeSeriesPointSchema = PageEntityValuationTimeSeriesPointSchemaDefinition;
+const PageFollowedActivitySchemaDefinition = z.object({
+    content: z.array(FollowedActivitySchema).optional(),
+    empty: z.boolean().optional(),
+    first: z.boolean().optional(),
+    last: z.boolean().optional(),
+    number: z.int().optional(),
+    numberOfElements: z.int().optional(),
+    pageable: PageableObjectSchema.optional(),
+    size: z.int().optional(),
+    sort: SortObjectSchema.optional(),
+    totalElements: z.number().int().optional(),
+    totalPages: z.int().optional(),
+});
+/**
+ * @openapiSchema PageFollowedActivity
+ * @contractShape pagination.page-followed-activity
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export const PageFollowedActivitySchema = PageFollowedActivitySchemaDefinition;
 const PageGithubRepoSchemaDefinition = z.object({
     content: z.array(GithubRepoSchema).optional(),
     empty: z.boolean().optional(),
@@ -515,6 +539,26 @@ const PageNewsSchemaDefinition = z.object({
  * @ownerModule pagination/schemas.ts
  */
 export const PageNewsSchema = PageNewsSchemaDefinition;
+const PageNotificationSchemaDefinition = z.object({
+    content: z.array(NotificationSchema).optional(),
+    empty: z.boolean().optional(),
+    first: z.boolean().optional(),
+    last: z.boolean().optional(),
+    number: z.int().optional(),
+    numberOfElements: z.int().optional(),
+    pageable: PageableObjectSchema.optional(),
+    size: z.int().optional(),
+    sort: SortObjectSchema.optional(),
+    totalElements: z.number().int().optional(),
+    totalPages: z.int().optional(),
+});
+/**
+ * @openapiSchema PageNotification
+ * @contractShape pagination.page-notification
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export const PageNotificationSchema = PageNotificationSchemaDefinition;
 const PagePersonSchemaDefinition = z.object({
     content: z.array(PersonSchema).optional(),
     empty: z.boolean().optional(),
@@ -674,6 +718,46 @@ const PageResultPersonSchemaDefinition = z.object({
  * @contractRole canonical
  */
 export const PageResultPersonSchema = PageResultPersonSchemaDefinition;
+const PageSavedListSchemaDefinition = z.object({
+    content: z.array(SavedListSchema).optional(),
+    empty: z.boolean().optional(),
+    first: z.boolean().optional(),
+    last: z.boolean().optional(),
+    number: z.int().optional(),
+    numberOfElements: z.int().optional(),
+    pageable: PageableObjectSchema.optional(),
+    size: z.int().optional(),
+    sort: SortObjectSchema.optional(),
+    totalElements: z.number().int().optional(),
+    totalPages: z.int().optional(),
+});
+/**
+ * @openapiSchema PageSavedList
+ * @contractShape pagination.page-saved-list
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export const PageSavedListSchema = PageSavedListSchemaDefinition;
+const PageSavedViewSchemaDefinition = z.object({
+    content: z.array(SavedViewSchema).optional(),
+    empty: z.boolean().optional(),
+    first: z.boolean().optional(),
+    last: z.boolean().optional(),
+    number: z.int().optional(),
+    numberOfElements: z.int().optional(),
+    pageable: PageableObjectSchema.optional(),
+    size: z.int().optional(),
+    sort: SortObjectSchema.optional(),
+    totalElements: z.number().int().optional(),
+    totalPages: z.int().optional(),
+});
+/**
+ * @openapiSchema PageSavedView
+ * @contractShape pagination.page-saved-view
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export const PageSavedViewSchema = PageSavedViewSchemaDefinition;
 const PageUniqueIdSchemaDefinition = z.object({
     content: z.array(UniqueIdSchema).optional(),
     empty: z.boolean().optional(),

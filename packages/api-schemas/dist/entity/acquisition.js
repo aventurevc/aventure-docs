@@ -8,7 +8,14 @@ import { EntityResearchPublicSourceSchema } from "./research-public-source.js";
 import { EntitySummarySignalsSchema } from "./summary-signals.js";
 import { FundraiseDataConfidenceSchema } from "../fundraise/data-confidence.js";
 import { FundraiseTransactionStatusSchema } from "../fundraise/transaction-status.js";
-const EntityAcquisitionSchemaDefinition = z.object({
+/**
+ * Canonical acquisition event: scoped entity is acquired, acquirerEntity is buyer.
+ *
+ * @openapiSchema EntityAcquisition
+ * @contractShape entity.acquisition
+ * @contractRole canonical
+ */
+export const EntityAcquisitionSchema = z.object({
     /** The acquired company (the entity in the request path); read-only. */
     acquiredEntity: EntitySchema,
     /** The buyer; read-only. Mutations identify the buyer only via the flat acquirerEntityId UUID, never a nested entity object. */
@@ -51,11 +58,3 @@ const EntityAcquisitionSchemaDefinition = z.object({
     transactionStatus: FundraiseTransactionStatusSchema.nullish(),
     updatedAt: z.iso.datetime({ offset: true }).nullish(),
 });
-/**
- * Canonical acquisition event: scoped entity is acquired, acquirerEntity is buyer.
- *
- * @openapiSchema EntityAcquisition
- * @contractShape entity.acquisition
- * @contractRole canonical
- */
-export const EntityAcquisitionSchema = EntityAcquisitionSchemaDefinition;

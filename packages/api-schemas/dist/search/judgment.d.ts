@@ -5,43 +5,35 @@ declare const SearchJudgmentSchemaDefinition: z.ZodObject<{
         defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
-        image: z.ZodType<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+        image: z.ZodObject<{
+            hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isMonogram: z.ZodBoolean;
+            logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../entity/image.ts").EntityImageSchemaInput>>;
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+        }, z.core.$strip>;
         lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         nameAlias: z.ZodArray<z.ZodObject<{
             displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;

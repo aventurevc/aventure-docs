@@ -1,5 +1,12 @@
 import { z } from "zod/v4";
-declare const EntityImageSchemaDefinition: z.ZodObject<{
+/**
+ * Grouped entity image fields for square, standard, and monogram logo state
+ *
+ * @openapiSchema EntityImage
+ * @contractShape entity.image
+ * @contractRole canonical
+ */
+export declare const EntityImageSchema: z.ZodObject<{
     hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     isMonogram: z.ZodBoolean;
     logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -28,16 +35,6 @@ declare const EntityImageSchemaDefinition: z.ZodObject<{
         width: number;
     }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
 }, z.core.$strip>;
-type EntityImageDefinition = z.infer<typeof EntityImageSchemaDefinition>;
-export interface EntityImageSchemaInput extends z.input<typeof EntityImageSchemaDefinition> {
+export interface EntityImageSchemaInput extends z.input<typeof EntityImageSchema> {
 }
-/**
- * Grouped entity image fields for square, standard, and monogram logo state
- *
- * @openapiSchema EntityImage
- * @contractShape entity.image
- * @contractRole canonical
- */
-export declare const EntityImageSchema: z.ZodType<EntityImageDefinition, EntityImageSchemaInput>;
 export type EntityImage = z.infer<typeof EntityImageSchema>;
-export {};

@@ -244,43 +244,35 @@ declare const PageEntitySchemaDefinition: z.ZodObject<{
         defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
         id: z.ZodUUID;
-        image: z.ZodType<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+        image: z.ZodObject<{
+            hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isMonogram: z.ZodBoolean;
+            logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../entity/image.ts").EntityImageSchemaInput>>;
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+        }, z.core.$strip>;
         lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         nameAlias: z.ZodArray<z.ZodObject<{
             displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -355,107 +347,153 @@ export interface PageEntitySchemaInput extends z.input<typeof PageEntitySchemaDe
 export declare const PageEntitySchema: z.ZodType<PageEntityDefinition, PageEntitySchemaInput>;
 export type PageEntity = z.infer<typeof PageEntitySchema>;
 declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
-    content: z.ZodOptional<z.ZodArray<z.ZodType<{
-        acquiredEntity: {
-            defaultCurrency?: string | null | undefined;
-            foundedYear?: number | null | undefined;
-            id: string;
-            image: {
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+    content: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        acquiredEntity: z.ZodObject<{
+            defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            id: z.ZodUUID;
+            image: z.ZodObject<{
+                hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isMonogram: z.ZodBoolean;
+                logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            };
-            lastModifiedAt?: string | null | undefined;
-            nameAlias: {
-                displayable?: boolean | null | undefined;
-                name: string;
-                type?: "alternativeDba" | "relatedLegal" | null | undefined;
-            }[];
-            nameBrand: string;
-            nameLegal?: string | null | undefined;
-            operatingStatus?: string | null | undefined;
-            publicId?: string | null | undefined;
-            publicUrl?: string | null | undefined;
-            sitemap?: {
-                hasAcquisitions?: boolean | undefined;
-                hasAnalysis: boolean;
-                hasEmployees: boolean;
-                hasFundraising: boolean;
-                hasNews: boolean;
-                productServiceSlug: string[];
-            } | null | undefined;
-            slug: string;
-            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-            updatedAt?: string | null | undefined;
-        };
-        acquirerEntity: {
-            defaultCurrency?: string | null | undefined;
-            foundedYear?: number | null | undefined;
-            id: string;
-            image: {
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            };
-            lastModifiedAt?: string | null | undefined;
-            nameAlias: {
-                displayable?: boolean | null | undefined;
-                name: string;
-                type?: "alternativeDba" | "relatedLegal" | null | undefined;
-            }[];
-            nameBrand: string;
-            nameLegal?: string | null | undefined;
-            operatingStatus?: string | null | undefined;
-            publicId?: string | null | undefined;
-            publicUrl?: string | null | undefined;
-            sitemap?: {
-                hasAcquisitions?: boolean | undefined;
-                hasAnalysis: boolean;
-                hasEmployees: boolean;
-                hasFundraising: boolean;
-                hasNews: boolean;
-                productServiceSlug: string[];
-            } | null | undefined;
-            slug: string;
-            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-            updatedAt?: string | null | undefined;
-        };
-        amount?: number | null | undefined;
-        announcedAt?: string | null | undefined;
-        asOf?: string | null | undefined;
-        completedAt?: string | null | undefined;
-        counterpartSignals?: {
-            employeeCount?: {
-                asOfDate?: string | null | undefined;
-                fact: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            }, z.core.$strip>;
+            lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            nameAlias: z.ZodArray<z.ZodObject<{
+                displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                name: z.ZodString;
+                type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                    alternativeDba: "alternativeDba";
+                    relatedLegal: "relatedLegal";
+                }>>>;
+            }, z.core.$strip>>;
+            nameBrand: z.ZodString;
+            nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+                hasAnalysis: z.ZodBoolean;
+                hasEmployees: z.ZodBoolean;
+                hasFundraising: z.ZodBoolean;
+                hasNews: z.ZodBoolean;
+                productServiceSlug: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>>>;
+            slug: z.ZodString;
+            typeRecord: z.ZodEnum<{
+                "Business Line": "Business Line";
+                Company: "Company";
+                Fund: "Fund";
+                Government: "Government";
+                "Investment Firm": "Investment Firm";
+                Nonprofit: "Nonprofit";
+                Organization: "Organization";
+                Product: "Product";
+                Service: "Service";
+            }>;
+            updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        }, z.core.$strip>;
+        acquirerEntity: z.ZodObject<{
+            defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            id: z.ZodUUID;
+            image: z.ZodObject<{
+                hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isMonogram: z.ZodBoolean;
+                logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            }, z.core.$strip>;
+            lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            nameAlias: z.ZodArray<z.ZodObject<{
+                displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                name: z.ZodString;
+                type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                    alternativeDba: "alternativeDba";
+                    relatedLegal: "relatedLegal";
+                }>>>;
+            }, z.core.$strip>>;
+            nameBrand: z.ZodString;
+            nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+                hasAnalysis: z.ZodBoolean;
+                hasEmployees: z.ZodBoolean;
+                hasFundraising: z.ZodBoolean;
+                hasNews: z.ZodBoolean;
+                productServiceSlug: z.ZodArray<z.ZodString>;
+            }, z.core.$strip>>>;
+            slug: z.ZodString;
+            typeRecord: z.ZodEnum<{
+                "Business Line": "Business Line";
+                Company: "Company";
+                Fund: "Fund";
+                Government: "Government";
+                "Investment Firm": "Investment Firm";
+                Nonprofit: "Nonprofit";
+                Organization: "Organization";
+                Product: "Product";
+                Service: "Service";
+            }>;
+            updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        }, z.core.$strip>;
+        amount: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        announcedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        asOf: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        completedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        counterpartSignals: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            employeeCount: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                asOfDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                fact: z.ZodType<{
                     asOfDate?: string | null | undefined;
                     currentEligible?: boolean | null | undefined;
                     dataConfidence?: "high" | "low" | "medium" | null | undefined;
@@ -469,179 +507,7 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
                     textValue?: string | null | undefined;
                     updatedAt?: string | null | undefined;
                     valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
-                };
-                id: string;
-            } | null | undefined;
-            hq?: {
-                address?: number | null | undefined;
-                addressLine1?: string | null | undefined;
-                addressLine2?: string | null | undefined;
-                association?: {
-                    endDate?: string | null | undefined;
-                    id: number;
-                    isCurrent: boolean;
-                    role?: string | null | undefined;
-                    startDate?: string | null | undefined;
-                }[] | undefined;
-                city?: {
-                    id?: number | null | undefined;
-                    name: string;
-                } | null | undefined;
-                country?: {
-                    countryCodeChar2?: string | null | undefined;
-                    countryCodeChar3?: string | null | undefined;
-                    id?: number | null | undefined;
-                    name: string;
-                    unRegion?: string | null | undefined;
-                    unSubregion?: string | null | undefined;
-                } | null | undefined;
-                countryAbbrev?: string | null | undefined;
-                createdAt?: string | null | undefined;
-                fullAddress?: string | null | undefined;
-                id?: number | null | undefined;
-                isCurrent?: boolean | null | undefined;
-                isHq?: boolean | null | undefined;
-                isPrimary?: boolean | null | undefined;
-                latitude?: number | null | undefined;
-                longitude?: number | null | undefined;
-                postalCode?: string | null | undefined;
-                state?: {
-                    id?: number | null | undefined;
-                    name: string;
-                    stateAbbrev?: string | null | undefined;
-                } | null | undefined;
-                stateAbbrev?: string | null | undefined;
-                street?: string | null | undefined;
-                updatedAt?: string | null | undefined;
-            } | null | undefined;
-            industry: string[];
-            short?: string | null | undefined;
-            totalRaisedUsd?: number | null | undefined;
-        } | null | undefined;
-        createdAt?: string | null | undefined;
-        currency?: string | null | undefined;
-        dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
-        dealStatus?: string | undefined;
-        evidence: {
-            fundraiseInvestorJoin: boolean;
-            fundraiseTransaction: boolean;
-            operatingStatus: boolean;
-            relationship: boolean;
-        };
-        fundraiseTransactionId?: string | null | undefined;
-        investorJoinId?: string | null | undefined;
-        isCurrent?: boolean | null | undefined;
-        publicSource?: {
-            lastFetchedAt?: string | null | undefined;
-            publishedAt?: string | null | undefined;
-            recordedAt: string;
-            sourceDetail: string;
-        } | null | undefined;
-        relationshipId: number;
-        status: string;
-        transactionStatus?: string | null | undefined;
-        updatedAt?: string | null | undefined;
-    }, import("../entity/acquisition.ts").EntityAcquisitionSchemaInput, z.core.$ZodTypeInternals<{
-        acquiredEntity: {
-            defaultCurrency?: string | null | undefined;
-            foundedYear?: number | null | undefined;
-            id: string;
-            image: {
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
-                    contentType: string;
-                    height: number;
-                    path: string;
-                    width: number;
-                }[] | null | undefined;
-                logoVariant?: {
-                    contentType: string;
-                    height: number;
-                    path: string;
-                    width: number;
-                }[] | null | undefined;
-            };
-            lastModifiedAt?: string | null | undefined;
-            nameAlias: {
-                displayable?: boolean | null | undefined;
-                name: string;
-                type?: "alternativeDba" | "relatedLegal" | null | undefined;
-            }[];
-            nameBrand: string;
-            nameLegal?: string | null | undefined;
-            operatingStatus?: string | null | undefined;
-            publicId?: string | null | undefined;
-            publicUrl?: string | null | undefined;
-            sitemap?: {
-                hasAcquisitions?: boolean | undefined;
-                hasAnalysis: boolean;
-                hasEmployees: boolean;
-                hasFundraising: boolean;
-                hasNews: boolean;
-                productServiceSlug: string[];
-            } | null | undefined;
-            slug: string;
-            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-            updatedAt?: string | null | undefined;
-        };
-        acquirerEntity: {
-            defaultCurrency?: string | null | undefined;
-            foundedYear?: number | null | undefined;
-            id: string;
-            image: {
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
-                    contentType: string;
-                    height: number;
-                    path: string;
-                    width: number;
-                }[] | null | undefined;
-                logoVariant?: {
-                    contentType: string;
-                    height: number;
-                    path: string;
-                    width: number;
-                }[] | null | undefined;
-            };
-            lastModifiedAt?: string | null | undefined;
-            nameAlias: {
-                displayable?: boolean | null | undefined;
-                name: string;
-                type?: "alternativeDba" | "relatedLegal" | null | undefined;
-            }[];
-            nameBrand: string;
-            nameLegal?: string | null | undefined;
-            operatingStatus?: string | null | undefined;
-            publicId?: string | null | undefined;
-            publicUrl?: string | null | undefined;
-            sitemap?: {
-                hasAcquisitions?: boolean | undefined;
-                hasAnalysis: boolean;
-                hasEmployees: boolean;
-                hasFundraising: boolean;
-                hasNews: boolean;
-                productServiceSlug: string[];
-            } | null | undefined;
-            slug: string;
-            typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-            updatedAt?: string | null | undefined;
-        };
-        amount?: number | null | undefined;
-        announcedAt?: string | null | undefined;
-        asOf?: string | null | undefined;
-        completedAt?: string | null | undefined;
-        counterpartSignals?: {
-            employeeCount?: {
-                asOfDate?: string | null | undefined;
-                fact: {
+                }, import("../entity/research-fact-value.ts").EntityResearchFactValueSchemaInput, z.core.$ZodTypeInternals<{
                     asOfDate?: string | null | undefined;
                     currentEligible?: boolean | null | undefined;
                     dataConfidence?: "high" | "low" | "medium" | null | undefined;
@@ -655,79 +521,135 @@ declare const PageEntityAcquisitionSchemaDefinition: z.ZodObject<{
                     textValue?: string | null | undefined;
                     updatedAt?: string | null | undefined;
                     valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
-                };
-                id: string;
-            } | null | undefined;
-            hq?: {
-                address?: number | null | undefined;
-                addressLine1?: string | null | undefined;
-                addressLine2?: string | null | undefined;
-                association?: {
+                }, import("../entity/research-fact-value.ts").EntityResearchFactValueSchemaInput>>;
+                id: z.ZodString;
+            }, z.core.$strip>>>;
+            hq: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                address: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                addressLine1: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                addressLine2: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                association: z.ZodOptional<z.ZodArray<z.ZodType<{
                     endDate?: string | null | undefined;
                     id: number;
                     isCurrent: boolean;
                     role?: string | null | undefined;
                     startDate?: string | null | undefined;
-                }[] | undefined;
-                city?: {
-                    id?: number | null | undefined;
-                    name: string;
-                } | null | undefined;
-                country?: {
-                    countryCodeChar2?: string | null | undefined;
-                    countryCodeChar3?: string | null | undefined;
-                    id?: number | null | undefined;
-                    name: string;
-                    unRegion?: string | null | undefined;
-                    unSubregion?: string | null | undefined;
-                } | null | undefined;
-                countryAbbrev?: string | null | undefined;
-                createdAt?: string | null | undefined;
-                fullAddress?: string | null | undefined;
-                id?: number | null | undefined;
-                isCurrent?: boolean | null | undefined;
-                isHq?: boolean | null | undefined;
-                isPrimary?: boolean | null | undefined;
-                latitude?: number | null | undefined;
-                longitude?: number | null | undefined;
-                postalCode?: string | null | undefined;
-                state?: {
-                    id?: number | null | undefined;
-                    name: string;
-                    stateAbbrev?: string | null | undefined;
-                } | null | undefined;
-                stateAbbrev?: string | null | undefined;
-                street?: string | null | undefined;
-                updatedAt?: string | null | undefined;
-            } | null | undefined;
-            industry: string[];
-            short?: string | null | undefined;
-            totalRaisedUsd?: number | null | undefined;
-        } | null | undefined;
-        createdAt?: string | null | undefined;
-        currency?: string | null | undefined;
-        dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
-        dealStatus?: string | undefined;
-        evidence: {
+                }, import("../address/association.ts").AddressAssociationSchemaInput, z.core.$ZodTypeInternals<{
+                    endDate?: string | null | undefined;
+                    id: number;
+                    isCurrent: boolean;
+                    role?: string | null | undefined;
+                    startDate?: string | null | undefined;
+                }, import("../address/association.ts").AddressAssociationSchemaInput>>>>;
+                city: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    name: z.ZodString;
+                }, z.core.$strip>>>;
+                country: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    countryCodeChar2: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    countryCodeChar3: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    name: z.ZodString;
+                    unRegion: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    unSubregion: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                }, z.core.$strip>>>;
+                countryAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                fullAddress: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                isCurrent: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isHq: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isPrimary: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                latitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                longitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                postalCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                state: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    id: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    name: z.ZodString;
+                    stateAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                }, z.core.$strip>>>;
+                stateAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                street: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            }, z.core.$strip>>>;
+            industry: z.ZodArray<z.ZodString>;
+            short: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            totalRaisedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        }, z.core.$strip>>>;
+        createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        dataConfidence: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            High: "High";
+            Low: "Low";
+            Medium: "Medium";
+            Verified: "Verified";
+        }>>>;
+        dealStatus: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+            Canceled: "Canceled";
+            Completed: "Completed";
+            Pending: "Pending";
+        }>, z.ZodString]> & {
+            enum: {
+                Canceled: "Canceled";
+                Completed: "Completed";
+                Pending: "Pending";
+            };
+        }>;
+        evidence: z.ZodType<{
             fundraiseInvestorJoin: boolean;
             fundraiseTransaction: boolean;
             operatingStatus: boolean;
             relationship: boolean;
+        }, import("../entity/acquisition-evidence.ts").EntityAcquisitionEvidenceSchemaInput, z.core.$ZodTypeInternals<{
+            fundraiseInvestorJoin: boolean;
+            fundraiseTransaction: boolean;
+            operatingStatus: boolean;
+            relationship: boolean;
+        }, import("../entity/acquisition-evidence.ts").EntityAcquisitionEvidenceSchemaInput>>;
+        fundraiseTransactionId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+        investorJoinId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+        isCurrent: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        publicSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            lastFetchedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            publishedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            recordedAt: z.ZodISODateTime;
+            sourceDetail: z.ZodString;
+        }, z.core.$strip>>>;
+        relationshipId: z.ZodInt;
+        status: z.ZodUnion<readonly [z.ZodEnum<{
+            Acquired: "Acquired";
+            "Acquired Subsidiary": "Acquired Subsidiary";
+            Acquisition: "Acquisition";
+        }>, z.ZodString]> & {
+            enum: {
+                Acquired: "Acquired";
+                "Acquired Subsidiary": "Acquired Subsidiary";
+                Acquisition: "Acquisition";
+            };
         };
-        fundraiseTransactionId?: string | null | undefined;
-        investorJoinId?: string | null | undefined;
-        isCurrent?: boolean | null | undefined;
-        publicSource?: {
-            lastFetchedAt?: string | null | undefined;
-            publishedAt?: string | null | undefined;
-            recordedAt: string;
-            sourceDetail: string;
-        } | null | undefined;
-        relationshipId: number;
-        status: string;
-        transactionStatus?: string | null | undefined;
-        updatedAt?: string | null | undefined;
-    }, import("../entity/acquisition.ts").EntityAcquisitionSchemaInput>>>>;
+        transactionStatus: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+            Active: "Active";
+            Announced: "Announced";
+            "Announced; subject to approvals and closing conditions": "Announced; subject to approvals and closing conditions";
+            Canceled: "Canceled";
+            Closed: "Closed";
+            Completed: "Completed";
+            "In Progress": "In Progress";
+            Open: "Open";
+        }>, z.ZodString]> & {
+            enum: {
+                Active: "Active";
+                Announced: "Announced";
+                "Announced; subject to approvals and closing conditions": "Announced; subject to approvals and closing conditions";
+                Canceled: "Canceled";
+                Closed: "Closed";
+                Completed: "Completed";
+                "In Progress": "In Progress";
+                Open: "Open";
+            };
+        }>>;
+        updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    }, z.core.$strip>>>;
     empty: z.ZodOptional<z.ZodBoolean>;
     first: z.ZodOptional<z.ZodBoolean>;
     last: z.ZodOptional<z.ZodBoolean>;
@@ -771,43 +693,35 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
-            image: z.ZodType<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+            image: z.ZodObject<{
+                hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isMonogram: z.ZodBoolean;
+                logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("../entity/image.ts").EntityImageSchemaInput>>;
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            }, z.core.$strip>;
             lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             nameAlias: z.ZodArray<z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -895,43 +809,35 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
-            image: z.ZodType<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+            image: z.ZodObject<{
+                hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isMonogram: z.ZodBoolean;
+                logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("../entity/image.ts").EntityImageSchemaInput>>;
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            }, z.core.$strip>;
             lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             nameAlias: z.ZodArray<z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -1617,139 +1523,303 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             url?: string | null | undefined;
             year?: number | null | undefined;
         }, import("../publication/publication.ts").PublicationSchemaInput>>>>;
-        fundraiseRound: z.ZodArray<z.ZodType<{
-            amountRaised?: number | null | undefined;
-            createdAt?: string | null | undefined;
-            currency?: string | null | undefined;
-            dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
-            dateAnnounced?: string | null | undefined;
-            dateFundingComplete?: string | null | undefined;
-            dateInvestorExit?: string | null | undefined;
-            entity?: {
-                acquirer?: {
-                    defaultCurrency?: string | null | undefined;
-                    foundedYear?: number | null | undefined;
-                    id: string;
-                    image: {
-                        hasOwnLogo?: boolean | null | undefined;
-                        isMonogram: boolean;
-                        logo?: string | null | undefined;
-                        logoSquare?: string | null | undefined;
-                        logoSquareHash?: string | null | undefined;
-                        logoSquareVariant?: {
+        fundraiseRound: z.ZodArray<z.ZodObject<{
+            amountRaised: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            dataConfidence: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                High: "High";
+                Low: "Low";
+                Medium: "Medium";
+                Verified: "Verified";
+            }>>>;
+            dateAnnounced: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            dateFundingComplete: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            dateInvestorExit: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            entity: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                acquirer: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    id: z.ZodUUID;
+                    image: z.ZodObject<{
+                        hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                        isMonogram: z.ZodBoolean;
+                        logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                             contentType: string;
                             height: number;
                             path: string;
                             width: number;
-                        }[] | null | undefined;
-                        logoVariant?: {
+                        }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                             contentType: string;
                             height: number;
                             path: string;
                             width: number;
-                        }[] | null | undefined;
-                    };
-                    lastModifiedAt?: string | null | undefined;
-                    nameAlias: {
-                        displayable?: boolean | null | undefined;
-                        name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                    }[];
-                    nameBrand: string;
-                    nameLegal?: string | null | undefined;
-                    operatingStatus?: string | null | undefined;
-                    publicId?: string | null | undefined;
-                    publicUrl?: string | null | undefined;
-                    sitemap?: {
-                        hasAcquisitions?: boolean | undefined;
-                        hasAnalysis: boolean;
-                        hasEmployees: boolean;
-                        hasFundraising: boolean;
-                        hasNews: boolean;
-                        productServiceSlug: string[];
-                    } | null | undefined;
-                    slug: string;
-                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                    updatedAt?: string | null | undefined;
-                } | null | undefined;
-                core: {
-                    defaultCurrency?: string | null | undefined;
-                    foundedYear?: number | null | undefined;
-                    id: string;
-                    image: {
-                        hasOwnLogo?: boolean | null | undefined;
-                        isMonogram: boolean;
-                        logo?: string | null | undefined;
-                        logoSquare?: string | null | undefined;
-                        logoSquareHash?: string | null | undefined;
-                        logoSquareVariant?: {
+                        }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                        logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                             contentType: string;
                             height: number;
                             path: string;
                             width: number;
-                        }[] | null | undefined;
-                        logoVariant?: {
+                        }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                             contentType: string;
                             height: number;
                             path: string;
                             width: number;
-                        }[] | null | undefined;
-                    };
-                    lastModifiedAt?: string | null | undefined;
-                    nameAlias: {
-                        displayable?: boolean | null | undefined;
-                        name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                    }[];
-                    nameBrand: string;
-                    nameLegal?: string | null | undefined;
-                    operatingStatus?: string | null | undefined;
-                    publicId?: string | null | undefined;
-                    publicUrl?: string | null | undefined;
-                    sitemap?: {
-                        hasAcquisitions?: boolean | undefined;
-                        hasAnalysis: boolean;
-                        hasEmployees: boolean;
-                        hasFundraising: boolean;
-                        hasNews: boolean;
-                        productServiceSlug: string[];
-                    } | null | undefined;
-                    slug: string;
-                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                    updatedAt?: string | null | undefined;
-                };
-                fundingDetail?: {
-                    applicability?: string | null | undefined;
-                    currency?: string | null | undefined;
-                    currentValuation?: {
-                        amount: string;
-                        asOfDate?: string | null | undefined;
-                        basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
-                        currency?: string | null | undefined;
-                        postMoneyUsd?: string | null | undefined;
-                        referenceValue?: string | null | undefined;
-                        source: string;
-                        sourceRef: string;
-                    } | null | undefined;
-                    disclosedStage?: string | null | undefined;
-                    disclosedStageTransactionId?: string | null | undefined;
-                    fundingRoundCount: number;
-                    investorCount: number;
-                    latestValuation?: number | null | undefined;
-                    mostRecentAmount?: number | null | undefined;
-                    mostRecentDate?: string | null | undefined;
-                    stage?: string | null | undefined;
-                    totalRaised: number;
-                    totalRaisedAmountRoundCount?: number | null | undefined;
-                    totalRaisedRoundCount?: number | null | undefined;
-                    totalRaisedUsd?: number | null | undefined;
-                    totalRaisedUsdRoundCount?: number | null | undefined;
-                    unconvertedRoundCount: number;
-                } | null | undefined;
-            } | null | undefined;
-            financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
-            id: string;
-            investor?: {
+                        }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                    }, z.core.$strip>;
+                    lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                    nameAlias: z.ZodArray<z.ZodObject<{
+                        displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                        name: z.ZodString;
+                        type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                            alternativeDba: "alternativeDba";
+                            relatedLegal: "relatedLegal";
+                        }>>>;
+                    }, z.core.$strip>>;
+                    nameBrand: z.ZodString;
+                    nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+                        hasAnalysis: z.ZodBoolean;
+                        hasEmployees: z.ZodBoolean;
+                        hasFundraising: z.ZodBoolean;
+                        hasNews: z.ZodBoolean;
+                        productServiceSlug: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>>>;
+                    slug: z.ZodString;
+                    typeRecord: z.ZodEnum<{
+                        "Business Line": "Business Line";
+                        Company: "Company";
+                        Fund: "Fund";
+                        Government: "Government";
+                        "Investment Firm": "Investment Firm";
+                        Nonprofit: "Nonprofit";
+                        Organization: "Organization";
+                        Product: "Product";
+                        Service: "Service";
+                    }>;
+                    updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                }, z.core.$strip>>>;
+                core: z.ZodObject<{
+                    defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    id: z.ZodUUID;
+                    image: z.ZodObject<{
+                        hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                        isMonogram: z.ZodBoolean;
+                        logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                        logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                    }, z.core.$strip>;
+                    lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                    nameAlias: z.ZodArray<z.ZodObject<{
+                        displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                        name: z.ZodString;
+                        type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                            alternativeDba: "alternativeDba";
+                            relatedLegal: "relatedLegal";
+                        }>>>;
+                    }, z.core.$strip>>;
+                    nameBrand: z.ZodString;
+                    nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+                        hasAnalysis: z.ZodBoolean;
+                        hasEmployees: z.ZodBoolean;
+                        hasFundraising: z.ZodBoolean;
+                        hasNews: z.ZodBoolean;
+                        productServiceSlug: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>>>;
+                    slug: z.ZodString;
+                    typeRecord: z.ZodEnum<{
+                        "Business Line": "Business Line";
+                        Company: "Company";
+                        Fund: "Fund";
+                        Government: "Government";
+                        "Investment Firm": "Investment Firm";
+                        Nonprofit: "Nonprofit";
+                        Organization: "Organization";
+                        Product: "Product";
+                        Service: "Service";
+                    }>;
+                    updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                }, z.core.$strip>;
+                fundingDetail: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    applicability: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                        NOT_APPLICABLE: "NOT_APPLICABLE";
+                        RECORDED: "RECORDED";
+                        UNKNOWN: "UNKNOWN";
+                    }>, z.ZodString]> & {
+                        enum: {
+                            NOT_APPLICABLE: "NOT_APPLICABLE";
+                            RECORDED: "RECORDED";
+                            UNKNOWN: "UNKNOWN";
+                        };
+                    }>>;
+                    currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    currentValuation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                        amount: z.ZodString;
+                        asOfDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        basis: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                            postMoney: "postMoney";
+                            preMoney: "preMoney";
+                            reported: "reported";
+                        }>>>;
+                        currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        referenceValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                        source: z.ZodUnion<readonly [z.ZodEnum<{
+                            fundraiseRound: "fundraiseRound";
+                            researchDetail: "researchDetail";
+                        }>, z.ZodString]> & {
+                            enum: {
+                                fundraiseRound: "fundraiseRound";
+                                researchDetail: "researchDetail";
+                            };
+                        };
+                        sourceRef: z.ZodString;
+                    }, z.core.$strip>>>;
+                    disclosedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    disclosedStageTransactionId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+                    fundingRoundCount: z.ZodInt;
+                    investorCount: z.ZodInt;
+                    latestValuation: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                    mostRecentAmount: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                    mostRecentDate: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
+                    stage: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                        Acquired: "Acquired";
+                        "Acquired Subsidiary": "Acquired Subsidiary";
+                        Angel: "Angel";
+                        Bankrupt: "Bankrupt";
+                        Fund: "Fund";
+                        Government: "Government";
+                        "Investment Firm": "Investment Firm";
+                        "Late Stage Private": "Late Stage Private";
+                        Nonprofit: "Nonprofit";
+                        "Pre-Seed": "Pre-Seed";
+                        Public: "Public";
+                        Seed: "Seed";
+                        "Series A": "Series A";
+                        "Series B": "Series B";
+                        "Series C": "Series C";
+                        "Series D": "Series D";
+                        "Series E": "Series E";
+                        "Series F": "Series F";
+                        "Series G": "Series G";
+                        "Series H": "Series H";
+                        "Series I": "Series I";
+                        "Series J": "Series J";
+                        "Series K": "Series K";
+                        "Series L": "Series L";
+                        "Series M": "Series M";
+                        "Series N": "Series N";
+                        "Series O": "Series O";
+                        "Series P": "Series P";
+                        "Series Q": "Series Q";
+                        "Series R": "Series R";
+                        "Series S": "Series S";
+                        "Series T": "Series T";
+                        "Series U": "Series U";
+                        "Series V": "Series V";
+                        "Series W": "Series W";
+                        "Series X": "Series X";
+                        "Series Y": "Series Y";
+                        "Series Z": "Series Z";
+                    }>, z.ZodString]> & {
+                        enum: {
+                            Acquired: "Acquired";
+                            "Acquired Subsidiary": "Acquired Subsidiary";
+                            Angel: "Angel";
+                            Bankrupt: "Bankrupt";
+                            Fund: "Fund";
+                            Government: "Government";
+                            "Investment Firm": "Investment Firm";
+                            "Late Stage Private": "Late Stage Private";
+                            Nonprofit: "Nonprofit";
+                            "Pre-Seed": "Pre-Seed";
+                            Public: "Public";
+                            Seed: "Seed";
+                            "Series A": "Series A";
+                            "Series B": "Series B";
+                            "Series C": "Series C";
+                            "Series D": "Series D";
+                            "Series E": "Series E";
+                            "Series F": "Series F";
+                            "Series G": "Series G";
+                            "Series H": "Series H";
+                            "Series I": "Series I";
+                            "Series J": "Series J";
+                            "Series K": "Series K";
+                            "Series L": "Series L";
+                            "Series M": "Series M";
+                            "Series N": "Series N";
+                            "Series O": "Series O";
+                            "Series P": "Series P";
+                            "Series Q": "Series Q";
+                            "Series R": "Series R";
+                            "Series S": "Series S";
+                            "Series T": "Series T";
+                            "Series U": "Series U";
+                            "Series V": "Series V";
+                            "Series W": "Series W";
+                            "Series X": "Series X";
+                            "Series Y": "Series Y";
+                            "Series Z": "Series Z";
+                        };
+                    }>>;
+                    totalRaised: z.ZodNumber;
+                    totalRaisedAmountRoundCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    totalRaisedRoundCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    totalRaisedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                    totalRaisedUsdRoundCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                    unconvertedRoundCount: z.ZodInt;
+                }, z.core.$strip>>>;
+            }, z.core.$strip>>>;
+            financialInstrumentType: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                Bond: "Bond";
+                "Common Stock": "Common Stock";
+                "Convertible Note": "Convertible Note";
+                Grant: "Grant";
+                Loan: "Loan";
+                "Other Debt": "Other Debt";
+                "Other Equity": "Other Equity";
+                "Preferred Stock": "Preferred Stock";
+                SAFE: "SAFE";
+                Token: "Token";
+            }>>>;
+            id: z.ZodUUID;
+            investor: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 amountInvested?: number | null | undefined;
                 createdAt: string;
                 financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
@@ -1769,181 +1839,7 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
                 updatedAt: string;
-            }[] | null | undefined;
-            investorAttribution?: {
-                amountInvested?: number | null | undefined;
-                attributionType: string;
-                beneficialEntityId?: string | null | undefined;
-                fundManagerRelationshipId?: number | null | undefined;
-                joinId: string;
-                leadInvestor: boolean;
-                recordedEntityId?: string | null | undefined;
-                round?: {
-                    round: string;
-                } | null | undefined;
-                transactionId: string;
-            } | null | undefined;
-            investorCount?: number | null | undefined;
-            publicSource?: {
-                lastFetchedAt?: string | null | undefined;
-                publishedAt?: string | null | undefined;
-                recordedAt: string;
-                sourceDetail: string;
-            } | null | undefined;
-            rawInvestorCount?: number | null | undefined;
-            rawRoundLabel?: string | null | undefined;
-            round?: string | null | undefined;
-            roundType?: string | null | undefined;
-            sourceAttribution: {
-                amountInvested?: number | null | undefined;
-                attributionType: string;
-                beneficialEntityId?: string | null | undefined;
-                fundManagerRelationshipId?: number | null | undefined;
-                joinId: string;
-                leadInvestor: boolean;
-                recordedEntityId?: string | null | undefined;
-                round?: {
-                    round: string;
-                } | null | undefined;
-                transactionId: string;
-            }[];
-            unsupportedField?: string[] | undefined;
-            updatedAt?: string | null | undefined;
-            valuationPostMoney?: number | null | undefined;
-            valuationPreMoney?: number | null | undefined;
-        }, import("../entity/fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput, z.core.$ZodTypeInternals<{
-            amountRaised?: number | null | undefined;
-            createdAt?: string | null | undefined;
-            currency?: string | null | undefined;
-            dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
-            dateAnnounced?: string | null | undefined;
-            dateFundingComplete?: string | null | undefined;
-            dateInvestorExit?: string | null | undefined;
-            entity?: {
-                acquirer?: {
-                    defaultCurrency?: string | null | undefined;
-                    foundedYear?: number | null | undefined;
-                    id: string;
-                    image: {
-                        hasOwnLogo?: boolean | null | undefined;
-                        isMonogram: boolean;
-                        logo?: string | null | undefined;
-                        logoSquare?: string | null | undefined;
-                        logoSquareHash?: string | null | undefined;
-                        logoSquareVariant?: {
-                            contentType: string;
-                            height: number;
-                            path: string;
-                            width: number;
-                        }[] | null | undefined;
-                        logoVariant?: {
-                            contentType: string;
-                            height: number;
-                            path: string;
-                            width: number;
-                        }[] | null | undefined;
-                    };
-                    lastModifiedAt?: string | null | undefined;
-                    nameAlias: {
-                        displayable?: boolean | null | undefined;
-                        name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                    }[];
-                    nameBrand: string;
-                    nameLegal?: string | null | undefined;
-                    operatingStatus?: string | null | undefined;
-                    publicId?: string | null | undefined;
-                    publicUrl?: string | null | undefined;
-                    sitemap?: {
-                        hasAcquisitions?: boolean | undefined;
-                        hasAnalysis: boolean;
-                        hasEmployees: boolean;
-                        hasFundraising: boolean;
-                        hasNews: boolean;
-                        productServiceSlug: string[];
-                    } | null | undefined;
-                    slug: string;
-                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                    updatedAt?: string | null | undefined;
-                } | null | undefined;
-                core: {
-                    defaultCurrency?: string | null | undefined;
-                    foundedYear?: number | null | undefined;
-                    id: string;
-                    image: {
-                        hasOwnLogo?: boolean | null | undefined;
-                        isMonogram: boolean;
-                        logo?: string | null | undefined;
-                        logoSquare?: string | null | undefined;
-                        logoSquareHash?: string | null | undefined;
-                        logoSquareVariant?: {
-                            contentType: string;
-                            height: number;
-                            path: string;
-                            width: number;
-                        }[] | null | undefined;
-                        logoVariant?: {
-                            contentType: string;
-                            height: number;
-                            path: string;
-                            width: number;
-                        }[] | null | undefined;
-                    };
-                    lastModifiedAt?: string | null | undefined;
-                    nameAlias: {
-                        displayable?: boolean | null | undefined;
-                        name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                    }[];
-                    nameBrand: string;
-                    nameLegal?: string | null | undefined;
-                    operatingStatus?: string | null | undefined;
-                    publicId?: string | null | undefined;
-                    publicUrl?: string | null | undefined;
-                    sitemap?: {
-                        hasAcquisitions?: boolean | undefined;
-                        hasAnalysis: boolean;
-                        hasEmployees: boolean;
-                        hasFundraising: boolean;
-                        hasNews: boolean;
-                        productServiceSlug: string[];
-                    } | null | undefined;
-                    slug: string;
-                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                    updatedAt?: string | null | undefined;
-                };
-                fundingDetail?: {
-                    applicability?: string | null | undefined;
-                    currency?: string | null | undefined;
-                    currentValuation?: {
-                        amount: string;
-                        asOfDate?: string | null | undefined;
-                        basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
-                        currency?: string | null | undefined;
-                        postMoneyUsd?: string | null | undefined;
-                        referenceValue?: string | null | undefined;
-                        source: string;
-                        sourceRef: string;
-                    } | null | undefined;
-                    disclosedStage?: string | null | undefined;
-                    disclosedStageTransactionId?: string | null | undefined;
-                    fundingRoundCount: number;
-                    investorCount: number;
-                    latestValuation?: number | null | undefined;
-                    mostRecentAmount?: number | null | undefined;
-                    mostRecentDate?: string | null | undefined;
-                    stage?: string | null | undefined;
-                    totalRaised: number;
-                    totalRaisedAmountRoundCount?: number | null | undefined;
-                    totalRaisedRoundCount?: number | null | undefined;
-                    totalRaisedUsd?: number | null | undefined;
-                    totalRaisedUsdRoundCount?: number | null | undefined;
-                    unconvertedRoundCount: number;
-                } | null | undefined;
-            } | null | undefined;
-            financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
-            id: string;
-            investor?: {
+            }, import("../entity/fundraise-investor-join.ts").EntityFundraiseInvestorJoinSchemaInput, z.core.$ZodTypeInternals<{
                 amountInvested?: number | null | undefined;
                 createdAt: string;
                 financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
@@ -1963,49 +1859,813 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 } | null | undefined;
                 transactionId: string;
                 updatedAt: string;
-            }[] | null | undefined;
-            investorAttribution?: {
-                amountInvested?: number | null | undefined;
-                attributionType: string;
-                beneficialEntityId?: string | null | undefined;
-                fundManagerRelationshipId?: number | null | undefined;
-                joinId: string;
-                leadInvestor: boolean;
-                recordedEntityId?: string | null | undefined;
-                round?: {
-                    round: string;
-                } | null | undefined;
-                transactionId: string;
-            } | null | undefined;
-            investorCount?: number | null | undefined;
-            publicSource?: {
-                lastFetchedAt?: string | null | undefined;
-                publishedAt?: string | null | undefined;
-                recordedAt: string;
-                sourceDetail: string;
-            } | null | undefined;
-            rawInvestorCount?: number | null | undefined;
-            rawRoundLabel?: string | null | undefined;
-            round?: string | null | undefined;
-            roundType?: string | null | undefined;
-            sourceAttribution: {
-                amountInvested?: number | null | undefined;
-                attributionType: string;
-                beneficialEntityId?: string | null | undefined;
-                fundManagerRelationshipId?: number | null | undefined;
-                joinId: string;
-                leadInvestor: boolean;
-                recordedEntityId?: string | null | undefined;
-                round?: {
-                    round: string;
-                } | null | undefined;
-                transactionId: string;
-            }[];
-            unsupportedField?: string[] | undefined;
-            updatedAt?: string | null | undefined;
-            valuationPostMoney?: number | null | undefined;
-            valuationPreMoney?: number | null | undefined;
-        }, import("../entity/fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput>>>;
+            }, import("../entity/fundraise-investor-join.ts").EntityFundraiseInvestorJoinSchemaInput>>>>>;
+            investorAttribution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                attributionType: z.ZodUnion<readonly [z.ZodEnum<{
+                    direct: "direct";
+                    managedFund: "managedFund";
+                }>, z.ZodString]> & {
+                    enum: {
+                        direct: "direct";
+                        managedFund: "managedFund";
+                    };
+                };
+                beneficialEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+                fundManagerRelationshipId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                joinId: z.ZodUUID;
+                leadInvestor: z.ZodBoolean;
+                recordedEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+                round: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    round: z.ZodUnion<readonly [z.ZodEnum<{
+                        Accelerator: "Accelerator";
+                        Acquisition: "Acquisition";
+                        Angel: "Angel";
+                        Bankruptcy: "Bankruptcy";
+                        "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                        "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                        "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                        "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                        "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                        "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                        "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                        "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                        Bridge: "Bridge";
+                        "Convertible Note": "Convertible Note";
+                        "Corporate Round": "Corporate Round";
+                        Debt: "Debt";
+                        "Equity Crowdfunding": "Equity Crowdfunding";
+                        "Fund Close": "Fund Close";
+                        Grant: "Grant";
+                        IPO: "IPO";
+                        "Initial Coin Offering": "Initial Coin Offering";
+                        "Late Stage Private": "Late Stage Private";
+                        "Non-Equity Assistance": "Non-Equity Assistance";
+                        "Post IPO": "Post IPO";
+                        "Post IPO Debt": "Post IPO Debt";
+                        "Post IPO Equity": "Post IPO Equity";
+                        "Post IPO Secondary": "Post IPO Secondary";
+                        "Pre-Seed": "Pre-Seed";
+                        "Pre-Series A": "Pre-Series A";
+                        "Pre-Series B": "Pre-Series B";
+                        "Pre-Series C": "Pre-Series C";
+                        "Pre-Series D": "Pre-Series D";
+                        "Pre-Series E": "Pre-Series E";
+                        "Private Equity": "Private Equity";
+                        "Private Placement": "Private Placement";
+                        "Product Crowdfunding": "Product Crowdfunding";
+                        Public: "Public";
+                        "Rights Issue": "Rights Issue";
+                        SAFE: "SAFE";
+                        "Secondary Market": "Secondary Market";
+                        Seed: "Seed";
+                        "Series A": "Series A";
+                        "Series B": "Series B";
+                        "Series C": "Series C";
+                        "Series D": "Series D";
+                        "Series E": "Series E";
+                        "Series F": "Series F";
+                        "Series G": "Series G";
+                        "Series H": "Series H";
+                        "Series I": "Series I";
+                        "Series J": "Series J";
+                        "Series K": "Series K";
+                        "Series L": "Series L";
+                        "Series M": "Series M";
+                        "Series N": "Series N";
+                        "Series O": "Series O";
+                        "Series P": "Series P";
+                        "Series Q": "Series Q";
+                        "Series R": "Series R";
+                        "Series S": "Series S";
+                        "Series T": "Series T";
+                        "Series U": "Series U";
+                        "Series Unknown": "Series Unknown";
+                        "Series V": "Series V";
+                        "Series W": "Series W";
+                        "Series X": "Series X";
+                        "Series Y": "Series Y";
+                        "Series Z": "Series Z";
+                        "Take Private": "Take Private";
+                        Undisclosed: "Undisclosed";
+                    }>, z.ZodString]> & {
+                        enum: {
+                            Accelerator: "Accelerator";
+                            Acquisition: "Acquisition";
+                            Angel: "Angel";
+                            Bankruptcy: "Bankruptcy";
+                            "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                            "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                            "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                            "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                            "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                            "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                            "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                            "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                            Bridge: "Bridge";
+                            "Convertible Note": "Convertible Note";
+                            "Corporate Round": "Corporate Round";
+                            Debt: "Debt";
+                            "Equity Crowdfunding": "Equity Crowdfunding";
+                            "Fund Close": "Fund Close";
+                            Grant: "Grant";
+                            IPO: "IPO";
+                            "Initial Coin Offering": "Initial Coin Offering";
+                            "Late Stage Private": "Late Stage Private";
+                            "Non-Equity Assistance": "Non-Equity Assistance";
+                            "Post IPO": "Post IPO";
+                            "Post IPO Debt": "Post IPO Debt";
+                            "Post IPO Equity": "Post IPO Equity";
+                            "Post IPO Secondary": "Post IPO Secondary";
+                            "Pre-Seed": "Pre-Seed";
+                            "Pre-Series A": "Pre-Series A";
+                            "Pre-Series B": "Pre-Series B";
+                            "Pre-Series C": "Pre-Series C";
+                            "Pre-Series D": "Pre-Series D";
+                            "Pre-Series E": "Pre-Series E";
+                            "Private Equity": "Private Equity";
+                            "Private Placement": "Private Placement";
+                            "Product Crowdfunding": "Product Crowdfunding";
+                            Public: "Public";
+                            "Rights Issue": "Rights Issue";
+                            SAFE: "SAFE";
+                            "Secondary Market": "Secondary Market";
+                            Seed: "Seed";
+                            "Series A": "Series A";
+                            "Series B": "Series B";
+                            "Series C": "Series C";
+                            "Series D": "Series D";
+                            "Series E": "Series E";
+                            "Series F": "Series F";
+                            "Series G": "Series G";
+                            "Series H": "Series H";
+                            "Series I": "Series I";
+                            "Series J": "Series J";
+                            "Series K": "Series K";
+                            "Series L": "Series L";
+                            "Series M": "Series M";
+                            "Series N": "Series N";
+                            "Series O": "Series O";
+                            "Series P": "Series P";
+                            "Series Q": "Series Q";
+                            "Series R": "Series R";
+                            "Series S": "Series S";
+                            "Series T": "Series T";
+                            "Series U": "Series U";
+                            "Series Unknown": "Series Unknown";
+                            "Series V": "Series V";
+                            "Series W": "Series W";
+                            "Series X": "Series X";
+                            "Series Y": "Series Y";
+                            "Series Z": "Series Z";
+                            "Take Private": "Take Private";
+                            Undisclosed: "Undisclosed";
+                        };
+                    };
+                }, z.core.$strip>>>;
+                transactionId: z.ZodUUID;
+            }, z.core.$strip>>>;
+            investorCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            publicSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                lastFetchedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                publishedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                recordedAt: z.ZodISODateTime;
+                sourceDetail: z.ZodString;
+            }, z.core.$strip>>>;
+            rawInvestorCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            rawRoundLabel: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                Accelerator: "Accelerator";
+                Acquisition: "Acquisition";
+                Angel: "Angel";
+                Bankruptcy: "Bankruptcy";
+                "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                Bridge: "Bridge";
+                "Convertible Note": "Convertible Note";
+                "Corporate Round": "Corporate Round";
+                Debt: "Debt";
+                "Equity Crowdfunding": "Equity Crowdfunding";
+                "Fund Close": "Fund Close";
+                Grant: "Grant";
+                IPO: "IPO";
+                "Initial Coin Offering": "Initial Coin Offering";
+                "Late Stage Private": "Late Stage Private";
+                "Non-Equity Assistance": "Non-Equity Assistance";
+                "Post IPO": "Post IPO";
+                "Post IPO Debt": "Post IPO Debt";
+                "Post IPO Equity": "Post IPO Equity";
+                "Post IPO Secondary": "Post IPO Secondary";
+                "Pre-Seed": "Pre-Seed";
+                "Pre-Series A": "Pre-Series A";
+                "Pre-Series B": "Pre-Series B";
+                "Pre-Series C": "Pre-Series C";
+                "Pre-Series D": "Pre-Series D";
+                "Pre-Series E": "Pre-Series E";
+                "Private Equity": "Private Equity";
+                "Private Placement": "Private Placement";
+                "Product Crowdfunding": "Product Crowdfunding";
+                Public: "Public";
+                "Rights Issue": "Rights Issue";
+                SAFE: "SAFE";
+                "Secondary Market": "Secondary Market";
+                Seed: "Seed";
+                "Series A": "Series A";
+                "Series B": "Series B";
+                "Series C": "Series C";
+                "Series D": "Series D";
+                "Series E": "Series E";
+                "Series F": "Series F";
+                "Series G": "Series G";
+                "Series H": "Series H";
+                "Series I": "Series I";
+                "Series J": "Series J";
+                "Series K": "Series K";
+                "Series L": "Series L";
+                "Series M": "Series M";
+                "Series N": "Series N";
+                "Series O": "Series O";
+                "Series P": "Series P";
+                "Series Q": "Series Q";
+                "Series R": "Series R";
+                "Series S": "Series S";
+                "Series T": "Series T";
+                "Series U": "Series U";
+                "Series Unknown": "Series Unknown";
+                "Series V": "Series V";
+                "Series W": "Series W";
+                "Series X": "Series X";
+                "Series Y": "Series Y";
+                "Series Z": "Series Z";
+                "Take Private": "Take Private";
+                Undisclosed: "Undisclosed";
+            }>, z.ZodString]> & {
+                enum: {
+                    Accelerator: "Accelerator";
+                    Acquisition: "Acquisition";
+                    Angel: "Angel";
+                    Bankruptcy: "Bankruptcy";
+                    "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                    "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                    "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                    "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                    "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                    "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                    "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                    "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                    Bridge: "Bridge";
+                    "Convertible Note": "Convertible Note";
+                    "Corporate Round": "Corporate Round";
+                    Debt: "Debt";
+                    "Equity Crowdfunding": "Equity Crowdfunding";
+                    "Fund Close": "Fund Close";
+                    Grant: "Grant";
+                    IPO: "IPO";
+                    "Initial Coin Offering": "Initial Coin Offering";
+                    "Late Stage Private": "Late Stage Private";
+                    "Non-Equity Assistance": "Non-Equity Assistance";
+                    "Post IPO": "Post IPO";
+                    "Post IPO Debt": "Post IPO Debt";
+                    "Post IPO Equity": "Post IPO Equity";
+                    "Post IPO Secondary": "Post IPO Secondary";
+                    "Pre-Seed": "Pre-Seed";
+                    "Pre-Series A": "Pre-Series A";
+                    "Pre-Series B": "Pre-Series B";
+                    "Pre-Series C": "Pre-Series C";
+                    "Pre-Series D": "Pre-Series D";
+                    "Pre-Series E": "Pre-Series E";
+                    "Private Equity": "Private Equity";
+                    "Private Placement": "Private Placement";
+                    "Product Crowdfunding": "Product Crowdfunding";
+                    Public: "Public";
+                    "Rights Issue": "Rights Issue";
+                    SAFE: "SAFE";
+                    "Secondary Market": "Secondary Market";
+                    Seed: "Seed";
+                    "Series A": "Series A";
+                    "Series B": "Series B";
+                    "Series C": "Series C";
+                    "Series D": "Series D";
+                    "Series E": "Series E";
+                    "Series F": "Series F";
+                    "Series G": "Series G";
+                    "Series H": "Series H";
+                    "Series I": "Series I";
+                    "Series J": "Series J";
+                    "Series K": "Series K";
+                    "Series L": "Series L";
+                    "Series M": "Series M";
+                    "Series N": "Series N";
+                    "Series O": "Series O";
+                    "Series P": "Series P";
+                    "Series Q": "Series Q";
+                    "Series R": "Series R";
+                    "Series S": "Series S";
+                    "Series T": "Series T";
+                    "Series U": "Series U";
+                    "Series Unknown": "Series Unknown";
+                    "Series V": "Series V";
+                    "Series W": "Series W";
+                    "Series X": "Series X";
+                    "Series Y": "Series Y";
+                    "Series Z": "Series Z";
+                    "Take Private": "Take Private";
+                    Undisclosed: "Undisclosed";
+                };
+            }>>;
+            round: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                Accelerator: "Accelerator";
+                Acquisition: "Acquisition";
+                Angel: "Angel";
+                Bankruptcy: "Bankruptcy";
+                "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                Bridge: "Bridge";
+                "Convertible Note": "Convertible Note";
+                "Corporate Round": "Corporate Round";
+                Debt: "Debt";
+                "Equity Crowdfunding": "Equity Crowdfunding";
+                "Fund Close": "Fund Close";
+                Grant: "Grant";
+                IPO: "IPO";
+                "Initial Coin Offering": "Initial Coin Offering";
+                "Late Stage Private": "Late Stage Private";
+                "Non-Equity Assistance": "Non-Equity Assistance";
+                "Post IPO": "Post IPO";
+                "Post IPO Debt": "Post IPO Debt";
+                "Post IPO Equity": "Post IPO Equity";
+                "Post IPO Secondary": "Post IPO Secondary";
+                "Pre-Seed": "Pre-Seed";
+                "Pre-Series A": "Pre-Series A";
+                "Pre-Series B": "Pre-Series B";
+                "Pre-Series C": "Pre-Series C";
+                "Pre-Series D": "Pre-Series D";
+                "Pre-Series E": "Pre-Series E";
+                "Private Equity": "Private Equity";
+                "Private Placement": "Private Placement";
+                "Product Crowdfunding": "Product Crowdfunding";
+                Public: "Public";
+                "Rights Issue": "Rights Issue";
+                SAFE: "SAFE";
+                "Secondary Market": "Secondary Market";
+                Seed: "Seed";
+                "Series A": "Series A";
+                "Series B": "Series B";
+                "Series C": "Series C";
+                "Series D": "Series D";
+                "Series E": "Series E";
+                "Series F": "Series F";
+                "Series G": "Series G";
+                "Series H": "Series H";
+                "Series I": "Series I";
+                "Series J": "Series J";
+                "Series K": "Series K";
+                "Series L": "Series L";
+                "Series M": "Series M";
+                "Series N": "Series N";
+                "Series O": "Series O";
+                "Series P": "Series P";
+                "Series Q": "Series Q";
+                "Series R": "Series R";
+                "Series S": "Series S";
+                "Series T": "Series T";
+                "Series U": "Series U";
+                "Series Unknown": "Series Unknown";
+                "Series V": "Series V";
+                "Series W": "Series W";
+                "Series X": "Series X";
+                "Series Y": "Series Y";
+                "Series Z": "Series Z";
+                "Take Private": "Take Private";
+                Undisclosed: "Undisclosed";
+            }>, z.ZodString]> & {
+                enum: {
+                    Accelerator: "Accelerator";
+                    Acquisition: "Acquisition";
+                    Angel: "Angel";
+                    Bankruptcy: "Bankruptcy";
+                    "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                    "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                    "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                    "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                    "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                    "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                    "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                    "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                    Bridge: "Bridge";
+                    "Convertible Note": "Convertible Note";
+                    "Corporate Round": "Corporate Round";
+                    Debt: "Debt";
+                    "Equity Crowdfunding": "Equity Crowdfunding";
+                    "Fund Close": "Fund Close";
+                    Grant: "Grant";
+                    IPO: "IPO";
+                    "Initial Coin Offering": "Initial Coin Offering";
+                    "Late Stage Private": "Late Stage Private";
+                    "Non-Equity Assistance": "Non-Equity Assistance";
+                    "Post IPO": "Post IPO";
+                    "Post IPO Debt": "Post IPO Debt";
+                    "Post IPO Equity": "Post IPO Equity";
+                    "Post IPO Secondary": "Post IPO Secondary";
+                    "Pre-Seed": "Pre-Seed";
+                    "Pre-Series A": "Pre-Series A";
+                    "Pre-Series B": "Pre-Series B";
+                    "Pre-Series C": "Pre-Series C";
+                    "Pre-Series D": "Pre-Series D";
+                    "Pre-Series E": "Pre-Series E";
+                    "Private Equity": "Private Equity";
+                    "Private Placement": "Private Placement";
+                    "Product Crowdfunding": "Product Crowdfunding";
+                    Public: "Public";
+                    "Rights Issue": "Rights Issue";
+                    SAFE: "SAFE";
+                    "Secondary Market": "Secondary Market";
+                    Seed: "Seed";
+                    "Series A": "Series A";
+                    "Series B": "Series B";
+                    "Series C": "Series C";
+                    "Series D": "Series D";
+                    "Series E": "Series E";
+                    "Series F": "Series F";
+                    "Series G": "Series G";
+                    "Series H": "Series H";
+                    "Series I": "Series I";
+                    "Series J": "Series J";
+                    "Series K": "Series K";
+                    "Series L": "Series L";
+                    "Series M": "Series M";
+                    "Series N": "Series N";
+                    "Series O": "Series O";
+                    "Series P": "Series P";
+                    "Series Q": "Series Q";
+                    "Series R": "Series R";
+                    "Series S": "Series S";
+                    "Series T": "Series T";
+                    "Series U": "Series U";
+                    "Series Unknown": "Series Unknown";
+                    "Series V": "Series V";
+                    "Series W": "Series W";
+                    "Series X": "Series X";
+                    "Series Y": "Series Y";
+                    "Series Z": "Series Z";
+                    "Take Private": "Take Private";
+                    Undisclosed: "Undisclosed";
+                };
+            }>>;
+            roundType: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                Accelerator: "Accelerator";
+                Acquisition: "Acquisition";
+                Angel: "Angel";
+                Bankruptcy: "Bankruptcy";
+                "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                Bridge: "Bridge";
+                "Convertible Note": "Convertible Note";
+                "Corporate Round": "Corporate Round";
+                Debt: "Debt";
+                "Equity Crowdfunding": "Equity Crowdfunding";
+                "Fund Close": "Fund Close";
+                Grant: "Grant";
+                IPO: "IPO";
+                "Initial Coin Offering": "Initial Coin Offering";
+                "Late Stage Private": "Late Stage Private";
+                "Non-Equity Assistance": "Non-Equity Assistance";
+                "Post IPO": "Post IPO";
+                "Post IPO Debt": "Post IPO Debt";
+                "Post IPO Equity": "Post IPO Equity";
+                "Post IPO Secondary": "Post IPO Secondary";
+                "Pre-Seed": "Pre-Seed";
+                "Pre-Series A": "Pre-Series A";
+                "Pre-Series B": "Pre-Series B";
+                "Pre-Series C": "Pre-Series C";
+                "Pre-Series D": "Pre-Series D";
+                "Pre-Series E": "Pre-Series E";
+                "Private Equity": "Private Equity";
+                "Private Placement": "Private Placement";
+                "Product Crowdfunding": "Product Crowdfunding";
+                Public: "Public";
+                "Rights Issue": "Rights Issue";
+                SAFE: "SAFE";
+                "Secondary Market": "Secondary Market";
+                Seed: "Seed";
+                "Series A": "Series A";
+                "Series B": "Series B";
+                "Series C": "Series C";
+                "Series D": "Series D";
+                "Series E": "Series E";
+                "Series F": "Series F";
+                "Series G": "Series G";
+                "Series H": "Series H";
+                "Series I": "Series I";
+                "Series J": "Series J";
+                "Series K": "Series K";
+                "Series L": "Series L";
+                "Series M": "Series M";
+                "Series N": "Series N";
+                "Series O": "Series O";
+                "Series P": "Series P";
+                "Series Q": "Series Q";
+                "Series R": "Series R";
+                "Series S": "Series S";
+                "Series T": "Series T";
+                "Series U": "Series U";
+                "Series Unknown": "Series Unknown";
+                "Series V": "Series V";
+                "Series W": "Series W";
+                "Series X": "Series X";
+                "Series Y": "Series Y";
+                "Series Z": "Series Z";
+                "Take Private": "Take Private";
+                Undisclosed: "Undisclosed";
+            }>, z.ZodString]> & {
+                enum: {
+                    Accelerator: "Accelerator";
+                    Acquisition: "Acquisition";
+                    Angel: "Angel";
+                    Bankruptcy: "Bankruptcy";
+                    "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                    "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                    "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                    "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                    "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                    "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                    "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                    "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                    Bridge: "Bridge";
+                    "Convertible Note": "Convertible Note";
+                    "Corporate Round": "Corporate Round";
+                    Debt: "Debt";
+                    "Equity Crowdfunding": "Equity Crowdfunding";
+                    "Fund Close": "Fund Close";
+                    Grant: "Grant";
+                    IPO: "IPO";
+                    "Initial Coin Offering": "Initial Coin Offering";
+                    "Late Stage Private": "Late Stage Private";
+                    "Non-Equity Assistance": "Non-Equity Assistance";
+                    "Post IPO": "Post IPO";
+                    "Post IPO Debt": "Post IPO Debt";
+                    "Post IPO Equity": "Post IPO Equity";
+                    "Post IPO Secondary": "Post IPO Secondary";
+                    "Pre-Seed": "Pre-Seed";
+                    "Pre-Series A": "Pre-Series A";
+                    "Pre-Series B": "Pre-Series B";
+                    "Pre-Series C": "Pre-Series C";
+                    "Pre-Series D": "Pre-Series D";
+                    "Pre-Series E": "Pre-Series E";
+                    "Private Equity": "Private Equity";
+                    "Private Placement": "Private Placement";
+                    "Product Crowdfunding": "Product Crowdfunding";
+                    Public: "Public";
+                    "Rights Issue": "Rights Issue";
+                    SAFE: "SAFE";
+                    "Secondary Market": "Secondary Market";
+                    Seed: "Seed";
+                    "Series A": "Series A";
+                    "Series B": "Series B";
+                    "Series C": "Series C";
+                    "Series D": "Series D";
+                    "Series E": "Series E";
+                    "Series F": "Series F";
+                    "Series G": "Series G";
+                    "Series H": "Series H";
+                    "Series I": "Series I";
+                    "Series J": "Series J";
+                    "Series K": "Series K";
+                    "Series L": "Series L";
+                    "Series M": "Series M";
+                    "Series N": "Series N";
+                    "Series O": "Series O";
+                    "Series P": "Series P";
+                    "Series Q": "Series Q";
+                    "Series R": "Series R";
+                    "Series S": "Series S";
+                    "Series T": "Series T";
+                    "Series U": "Series U";
+                    "Series Unknown": "Series Unknown";
+                    "Series V": "Series V";
+                    "Series W": "Series W";
+                    "Series X": "Series X";
+                    "Series Y": "Series Y";
+                    "Series Z": "Series Z";
+                    "Take Private": "Take Private";
+                    Undisclosed: "Undisclosed";
+                };
+            }>>;
+            sourceAttribution: z.ZodArray<z.ZodObject<{
+                amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                attributionType: z.ZodUnion<readonly [z.ZodEnum<{
+                    direct: "direct";
+                    managedFund: "managedFund";
+                }>, z.ZodString]> & {
+                    enum: {
+                        direct: "direct";
+                        managedFund: "managedFund";
+                    };
+                };
+                beneficialEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+                fundManagerRelationshipId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                joinId: z.ZodUUID;
+                leadInvestor: z.ZodBoolean;
+                recordedEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+                round: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    round: z.ZodUnion<readonly [z.ZodEnum<{
+                        Accelerator: "Accelerator";
+                        Acquisition: "Acquisition";
+                        Angel: "Angel";
+                        Bankruptcy: "Bankruptcy";
+                        "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                        "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                        "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                        "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                        "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                        "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                        "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                        "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                        Bridge: "Bridge";
+                        "Convertible Note": "Convertible Note";
+                        "Corporate Round": "Corporate Round";
+                        Debt: "Debt";
+                        "Equity Crowdfunding": "Equity Crowdfunding";
+                        "Fund Close": "Fund Close";
+                        Grant: "Grant";
+                        IPO: "IPO";
+                        "Initial Coin Offering": "Initial Coin Offering";
+                        "Late Stage Private": "Late Stage Private";
+                        "Non-Equity Assistance": "Non-Equity Assistance";
+                        "Post IPO": "Post IPO";
+                        "Post IPO Debt": "Post IPO Debt";
+                        "Post IPO Equity": "Post IPO Equity";
+                        "Post IPO Secondary": "Post IPO Secondary";
+                        "Pre-Seed": "Pre-Seed";
+                        "Pre-Series A": "Pre-Series A";
+                        "Pre-Series B": "Pre-Series B";
+                        "Pre-Series C": "Pre-Series C";
+                        "Pre-Series D": "Pre-Series D";
+                        "Pre-Series E": "Pre-Series E";
+                        "Private Equity": "Private Equity";
+                        "Private Placement": "Private Placement";
+                        "Product Crowdfunding": "Product Crowdfunding";
+                        Public: "Public";
+                        "Rights Issue": "Rights Issue";
+                        SAFE: "SAFE";
+                        "Secondary Market": "Secondary Market";
+                        Seed: "Seed";
+                        "Series A": "Series A";
+                        "Series B": "Series B";
+                        "Series C": "Series C";
+                        "Series D": "Series D";
+                        "Series E": "Series E";
+                        "Series F": "Series F";
+                        "Series G": "Series G";
+                        "Series H": "Series H";
+                        "Series I": "Series I";
+                        "Series J": "Series J";
+                        "Series K": "Series K";
+                        "Series L": "Series L";
+                        "Series M": "Series M";
+                        "Series N": "Series N";
+                        "Series O": "Series O";
+                        "Series P": "Series P";
+                        "Series Q": "Series Q";
+                        "Series R": "Series R";
+                        "Series S": "Series S";
+                        "Series T": "Series T";
+                        "Series U": "Series U";
+                        "Series Unknown": "Series Unknown";
+                        "Series V": "Series V";
+                        "Series W": "Series W";
+                        "Series X": "Series X";
+                        "Series Y": "Series Y";
+                        "Series Z": "Series Z";
+                        "Take Private": "Take Private";
+                        Undisclosed: "Undisclosed";
+                    }>, z.ZodString]> & {
+                        enum: {
+                            Accelerator: "Accelerator";
+                            Acquisition: "Acquisition";
+                            Angel: "Angel";
+                            Bankruptcy: "Bankruptcy";
+                            "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                            "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                            "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                            "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                            "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                            "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                            "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                            "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                            Bridge: "Bridge";
+                            "Convertible Note": "Convertible Note";
+                            "Corporate Round": "Corporate Round";
+                            Debt: "Debt";
+                            "Equity Crowdfunding": "Equity Crowdfunding";
+                            "Fund Close": "Fund Close";
+                            Grant: "Grant";
+                            IPO: "IPO";
+                            "Initial Coin Offering": "Initial Coin Offering";
+                            "Late Stage Private": "Late Stage Private";
+                            "Non-Equity Assistance": "Non-Equity Assistance";
+                            "Post IPO": "Post IPO";
+                            "Post IPO Debt": "Post IPO Debt";
+                            "Post IPO Equity": "Post IPO Equity";
+                            "Post IPO Secondary": "Post IPO Secondary";
+                            "Pre-Seed": "Pre-Seed";
+                            "Pre-Series A": "Pre-Series A";
+                            "Pre-Series B": "Pre-Series B";
+                            "Pre-Series C": "Pre-Series C";
+                            "Pre-Series D": "Pre-Series D";
+                            "Pre-Series E": "Pre-Series E";
+                            "Private Equity": "Private Equity";
+                            "Private Placement": "Private Placement";
+                            "Product Crowdfunding": "Product Crowdfunding";
+                            Public: "Public";
+                            "Rights Issue": "Rights Issue";
+                            SAFE: "SAFE";
+                            "Secondary Market": "Secondary Market";
+                            Seed: "Seed";
+                            "Series A": "Series A";
+                            "Series B": "Series B";
+                            "Series C": "Series C";
+                            "Series D": "Series D";
+                            "Series E": "Series E";
+                            "Series F": "Series F";
+                            "Series G": "Series G";
+                            "Series H": "Series H";
+                            "Series I": "Series I";
+                            "Series J": "Series J";
+                            "Series K": "Series K";
+                            "Series L": "Series L";
+                            "Series M": "Series M";
+                            "Series N": "Series N";
+                            "Series O": "Series O";
+                            "Series P": "Series P";
+                            "Series Q": "Series Q";
+                            "Series R": "Series R";
+                            "Series S": "Series S";
+                            "Series T": "Series T";
+                            "Series U": "Series U";
+                            "Series Unknown": "Series Unknown";
+                            "Series V": "Series V";
+                            "Series W": "Series W";
+                            "Series X": "Series X";
+                            "Series Y": "Series Y";
+                            "Series Z": "Series Z";
+                            "Take Private": "Take Private";
+                            Undisclosed: "Undisclosed";
+                        };
+                    };
+                }, z.core.$strip>>>;
+                transactionId: z.ZodUUID;
+            }, z.core.$strip>>;
+            unsupportedField: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
+                amountRaised: "amountRaised";
+                currency: "currency";
+                dateAnnounced: "dateAnnounced";
+                dateFundingComplete: "dateFundingComplete";
+                dateInvestorExit: "dateInvestorExit";
+                financialInstrumentType: "financialInstrumentType";
+                investorCount: "investorCount";
+                round: "round";
+                roundType: "roundType";
+                status: "status";
+                valuationPostMoney: "valuationPostMoney";
+                valuationPreMoney: "valuationPreMoney";
+            }>, z.ZodString]> & {
+                enum: {
+                    amountRaised: "amountRaised";
+                    currency: "currency";
+                    dateAnnounced: "dateAnnounced";
+                    dateFundingComplete: "dateFundingComplete";
+                    dateInvestorExit: "dateInvestorExit";
+                    financialInstrumentType: "financialInstrumentType";
+                    investorCount: "investorCount";
+                    round: "round";
+                    roundType: "roundType";
+                    status: "status";
+                    valuationPostMoney: "valuationPostMoney";
+                    valuationPreMoney: "valuationPreMoney";
+                };
+            }>>;
+            updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            valuationPostMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            valuationPreMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        }, z.core.$strip>>;
         hasMinimumProfile: z.ZodOptional<z.ZodBoolean>;
         newsArticle: z.ZodArray<z.ZodObject<{
             author: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -4725,43 +5385,35 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
                 id: z.ZodUUID;
-                image: z.ZodType<{
-                    hasOwnLogo?: boolean | null | undefined;
-                    isMonogram: boolean;
-                    logo?: string | null | undefined;
-                    logoSquare?: string | null | undefined;
-                    logoSquareHash?: string | null | undefined;
-                    logoSquareVariant?: {
+                image: z.ZodObject<{
+                    hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                    isMonogram: z.ZodBoolean;
+                    logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                    logoVariant?: {
+                    }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-                    hasOwnLogo?: boolean | null | undefined;
-                    isMonogram: boolean;
-                    logo?: string | null | undefined;
-                    logoSquare?: string | null | undefined;
-                    logoSquareHash?: string | null | undefined;
-                    logoSquareVariant?: {
+                    }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                    logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                    logoVariant?: {
+                    }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                }, import("../entity/image.ts").EntityImageSchemaInput>>;
+                    }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                }, z.core.$strip>;
                 lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
                 nameAlias: z.ZodArray<z.ZodObject<{
                     displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -6295,139 +6947,303 @@ export interface PageEntityFundraiseInvestorJoinSchemaInput extends z.input<type
 export declare const PageEntityFundraiseInvestorJoinSchema: z.ZodType<PageEntityFundraiseInvestorJoinDefinition, PageEntityFundraiseInvestorJoinSchemaInput>;
 export type PageEntityFundraiseInvestorJoin = z.infer<typeof PageEntityFundraiseInvestorJoinSchema>;
 declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
-    content: z.ZodOptional<z.ZodArray<z.ZodType<{
-        amountRaised?: number | null | undefined;
-        createdAt?: string | null | undefined;
-        currency?: string | null | undefined;
-        dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
-        dateAnnounced?: string | null | undefined;
-        dateFundingComplete?: string | null | undefined;
-        dateInvestorExit?: string | null | undefined;
-        entity?: {
-            acquirer?: {
-                defaultCurrency?: string | null | undefined;
-                foundedYear?: number | null | undefined;
-                id: string;
-                image: {
-                    hasOwnLogo?: boolean | null | undefined;
-                    isMonogram: boolean;
-                    logo?: string | null | undefined;
-                    logoSquare?: string | null | undefined;
-                    logoSquareHash?: string | null | undefined;
-                    logoSquareVariant?: {
+    content: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        amountRaised: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        dataConfidence: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            High: "High";
+            Low: "Low";
+            Medium: "Medium";
+            Verified: "Verified";
+        }>>>;
+        dateAnnounced: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        dateFundingComplete: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        dateInvestorExit: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        entity: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            acquirer: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                id: z.ZodUUID;
+                image: z.ZodObject<{
+                    hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                    isMonogram: z.ZodBoolean;
+                    logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                    logoVariant?: {
+                    }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                };
-                lastModifiedAt?: string | null | undefined;
-                nameAlias: {
-                    displayable?: boolean | null | undefined;
-                    name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                }[];
-                nameBrand: string;
-                nameLegal?: string | null | undefined;
-                operatingStatus?: string | null | undefined;
-                publicId?: string | null | undefined;
-                publicUrl?: string | null | undefined;
-                sitemap?: {
-                    hasAcquisitions?: boolean | undefined;
-                    hasAnalysis: boolean;
-                    hasEmployees: boolean;
-                    hasFundraising: boolean;
-                    hasNews: boolean;
-                    productServiceSlug: string[];
-                } | null | undefined;
-                slug: string;
-                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                updatedAt?: string | null | undefined;
-            } | null | undefined;
-            core: {
-                defaultCurrency?: string | null | undefined;
-                foundedYear?: number | null | undefined;
-                id: string;
-                image: {
-                    hasOwnLogo?: boolean | null | undefined;
-                    isMonogram: boolean;
-                    logo?: string | null | undefined;
-                    logoSquare?: string | null | undefined;
-                    logoSquareHash?: string | null | undefined;
-                    logoSquareVariant?: {
+                    }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                    logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                    logoVariant?: {
+                    }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                         contentType: string;
                         height: number;
                         path: string;
                         width: number;
-                    }[] | null | undefined;
-                };
-                lastModifiedAt?: string | null | undefined;
-                nameAlias: {
-                    displayable?: boolean | null | undefined;
-                    name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                }[];
-                nameBrand: string;
-                nameLegal?: string | null | undefined;
-                operatingStatus?: string | null | undefined;
-                publicId?: string | null | undefined;
-                publicUrl?: string | null | undefined;
-                sitemap?: {
-                    hasAcquisitions?: boolean | undefined;
-                    hasAnalysis: boolean;
-                    hasEmployees: boolean;
-                    hasFundraising: boolean;
-                    hasNews: boolean;
-                    productServiceSlug: string[];
-                } | null | undefined;
-                slug: string;
-                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                updatedAt?: string | null | undefined;
-            };
-            fundingDetail?: {
-                applicability?: string | null | undefined;
-                currency?: string | null | undefined;
-                currentValuation?: {
-                    amount: string;
-                    asOfDate?: string | null | undefined;
-                    basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
-                    currency?: string | null | undefined;
-                    postMoneyUsd?: string | null | undefined;
-                    referenceValue?: string | null | undefined;
-                    source: string;
-                    sourceRef: string;
-                } | null | undefined;
-                disclosedStage?: string | null | undefined;
-                disclosedStageTransactionId?: string | null | undefined;
-                fundingRoundCount: number;
-                investorCount: number;
-                latestValuation?: number | null | undefined;
-                mostRecentAmount?: number | null | undefined;
-                mostRecentDate?: string | null | undefined;
-                stage?: string | null | undefined;
-                totalRaised: number;
-                totalRaisedAmountRoundCount?: number | null | undefined;
-                totalRaisedRoundCount?: number | null | undefined;
-                totalRaisedUsd?: number | null | undefined;
-                totalRaisedUsdRoundCount?: number | null | undefined;
-                unconvertedRoundCount: number;
-            } | null | undefined;
-        } | null | undefined;
-        financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
-        id: string;
-        investor?: {
+                    }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                }, z.core.$strip>;
+                lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                nameAlias: z.ZodArray<z.ZodObject<{
+                    displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                    name: z.ZodString;
+                    type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                        alternativeDba: "alternativeDba";
+                        relatedLegal: "relatedLegal";
+                    }>>>;
+                }, z.core.$strip>>;
+                nameBrand: z.ZodString;
+                nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+                    hasAnalysis: z.ZodBoolean;
+                    hasEmployees: z.ZodBoolean;
+                    hasFundraising: z.ZodBoolean;
+                    hasNews: z.ZodBoolean;
+                    productServiceSlug: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>>>;
+                slug: z.ZodString;
+                typeRecord: z.ZodEnum<{
+                    "Business Line": "Business Line";
+                    Company: "Company";
+                    Fund: "Fund";
+                    Government: "Government";
+                    "Investment Firm": "Investment Firm";
+                    Nonprofit: "Nonprofit";
+                    Organization: "Organization";
+                    Product: "Product";
+                    Service: "Service";
+                }>;
+                updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            }, z.core.$strip>>>;
+            core: z.ZodObject<{
+                defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                id: z.ZodUUID;
+                image: z.ZodObject<{
+                    hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                    isMonogram: z.ZodBoolean;
+                    logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                    logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                }, z.core.$strip>;
+                lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                nameAlias: z.ZodArray<z.ZodObject<{
+                    displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                    name: z.ZodString;
+                    type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                        alternativeDba: "alternativeDba";
+                        relatedLegal: "relatedLegal";
+                    }>>>;
+                }, z.core.$strip>>;
+                nameBrand: z.ZodString;
+                nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                publicId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                sitemap: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    hasAcquisitions: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+                    hasAnalysis: z.ZodBoolean;
+                    hasEmployees: z.ZodBoolean;
+                    hasFundraising: z.ZodBoolean;
+                    hasNews: z.ZodBoolean;
+                    productServiceSlug: z.ZodArray<z.ZodString>;
+                }, z.core.$strip>>>;
+                slug: z.ZodString;
+                typeRecord: z.ZodEnum<{
+                    "Business Line": "Business Line";
+                    Company: "Company";
+                    Fund: "Fund";
+                    Government: "Government";
+                    "Investment Firm": "Investment Firm";
+                    Nonprofit: "Nonprofit";
+                    Organization: "Organization";
+                    Product: "Product";
+                    Service: "Service";
+                }>;
+                updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            }, z.core.$strip>;
+            fundingDetail: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                applicability: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                    NOT_APPLICABLE: "NOT_APPLICABLE";
+                    RECORDED: "RECORDED";
+                    UNKNOWN: "UNKNOWN";
+                }>, z.ZodString]> & {
+                    enum: {
+                        NOT_APPLICABLE: "NOT_APPLICABLE";
+                        RECORDED: "RECORDED";
+                        UNKNOWN: "UNKNOWN";
+                    };
+                }>>;
+                currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                currentValuation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                    amount: z.ZodString;
+                    asOfDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    basis: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                        postMoney: "postMoney";
+                        preMoney: "preMoney";
+                        reported: "reported";
+                    }>>>;
+                    currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    referenceValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                    source: z.ZodUnion<readonly [z.ZodEnum<{
+                        fundraiseRound: "fundraiseRound";
+                        researchDetail: "researchDetail";
+                    }>, z.ZodString]> & {
+                        enum: {
+                            fundraiseRound: "fundraiseRound";
+                            researchDetail: "researchDetail";
+                        };
+                    };
+                    sourceRef: z.ZodString;
+                }, z.core.$strip>>>;
+                disclosedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                disclosedStageTransactionId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+                fundingRoundCount: z.ZodInt;
+                investorCount: z.ZodInt;
+                latestValuation: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                mostRecentAmount: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                mostRecentDate: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
+                stage: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                    Acquired: "Acquired";
+                    "Acquired Subsidiary": "Acquired Subsidiary";
+                    Angel: "Angel";
+                    Bankrupt: "Bankrupt";
+                    Fund: "Fund";
+                    Government: "Government";
+                    "Investment Firm": "Investment Firm";
+                    "Late Stage Private": "Late Stage Private";
+                    Nonprofit: "Nonprofit";
+                    "Pre-Seed": "Pre-Seed";
+                    Public: "Public";
+                    Seed: "Seed";
+                    "Series A": "Series A";
+                    "Series B": "Series B";
+                    "Series C": "Series C";
+                    "Series D": "Series D";
+                    "Series E": "Series E";
+                    "Series F": "Series F";
+                    "Series G": "Series G";
+                    "Series H": "Series H";
+                    "Series I": "Series I";
+                    "Series J": "Series J";
+                    "Series K": "Series K";
+                    "Series L": "Series L";
+                    "Series M": "Series M";
+                    "Series N": "Series N";
+                    "Series O": "Series O";
+                    "Series P": "Series P";
+                    "Series Q": "Series Q";
+                    "Series R": "Series R";
+                    "Series S": "Series S";
+                    "Series T": "Series T";
+                    "Series U": "Series U";
+                    "Series V": "Series V";
+                    "Series W": "Series W";
+                    "Series X": "Series X";
+                    "Series Y": "Series Y";
+                    "Series Z": "Series Z";
+                }>, z.ZodString]> & {
+                    enum: {
+                        Acquired: "Acquired";
+                        "Acquired Subsidiary": "Acquired Subsidiary";
+                        Angel: "Angel";
+                        Bankrupt: "Bankrupt";
+                        Fund: "Fund";
+                        Government: "Government";
+                        "Investment Firm": "Investment Firm";
+                        "Late Stage Private": "Late Stage Private";
+                        Nonprofit: "Nonprofit";
+                        "Pre-Seed": "Pre-Seed";
+                        Public: "Public";
+                        Seed: "Seed";
+                        "Series A": "Series A";
+                        "Series B": "Series B";
+                        "Series C": "Series C";
+                        "Series D": "Series D";
+                        "Series E": "Series E";
+                        "Series F": "Series F";
+                        "Series G": "Series G";
+                        "Series H": "Series H";
+                        "Series I": "Series I";
+                        "Series J": "Series J";
+                        "Series K": "Series K";
+                        "Series L": "Series L";
+                        "Series M": "Series M";
+                        "Series N": "Series N";
+                        "Series O": "Series O";
+                        "Series P": "Series P";
+                        "Series Q": "Series Q";
+                        "Series R": "Series R";
+                        "Series S": "Series S";
+                        "Series T": "Series T";
+                        "Series U": "Series U";
+                        "Series V": "Series V";
+                        "Series W": "Series W";
+                        "Series X": "Series X";
+                        "Series Y": "Series Y";
+                        "Series Z": "Series Z";
+                    };
+                }>>;
+                totalRaised: z.ZodNumber;
+                totalRaisedAmountRoundCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                totalRaisedRoundCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                totalRaisedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+                totalRaisedUsdRoundCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+                unconvertedRoundCount: z.ZodInt;
+            }, z.core.$strip>>>;
+        }, z.core.$strip>>>;
+        financialInstrumentType: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            Bond: "Bond";
+            "Common Stock": "Common Stock";
+            "Convertible Note": "Convertible Note";
+            Grant: "Grant";
+            Loan: "Loan";
+            "Other Debt": "Other Debt";
+            "Other Equity": "Other Equity";
+            "Preferred Stock": "Preferred Stock";
+            SAFE: "SAFE";
+            Token: "Token";
+        }>>>;
+        id: z.ZodUUID;
+        investor: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
             amountInvested?: number | null | undefined;
             createdAt: string;
             financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
@@ -6447,181 +7263,7 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             transactionId: string;
             updatedAt: string;
-        }[] | null | undefined;
-        investorAttribution?: {
-            amountInvested?: number | null | undefined;
-            attributionType: string;
-            beneficialEntityId?: string | null | undefined;
-            fundManagerRelationshipId?: number | null | undefined;
-            joinId: string;
-            leadInvestor: boolean;
-            recordedEntityId?: string | null | undefined;
-            round?: {
-                round: string;
-            } | null | undefined;
-            transactionId: string;
-        } | null | undefined;
-        investorCount?: number | null | undefined;
-        publicSource?: {
-            lastFetchedAt?: string | null | undefined;
-            publishedAt?: string | null | undefined;
-            recordedAt: string;
-            sourceDetail: string;
-        } | null | undefined;
-        rawInvestorCount?: number | null | undefined;
-        rawRoundLabel?: string | null | undefined;
-        round?: string | null | undefined;
-        roundType?: string | null | undefined;
-        sourceAttribution: {
-            amountInvested?: number | null | undefined;
-            attributionType: string;
-            beneficialEntityId?: string | null | undefined;
-            fundManagerRelationshipId?: number | null | undefined;
-            joinId: string;
-            leadInvestor: boolean;
-            recordedEntityId?: string | null | undefined;
-            round?: {
-                round: string;
-            } | null | undefined;
-            transactionId: string;
-        }[];
-        unsupportedField?: string[] | undefined;
-        updatedAt?: string | null | undefined;
-        valuationPostMoney?: number | null | undefined;
-        valuationPreMoney?: number | null | undefined;
-    }, import("../entity/fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput, z.core.$ZodTypeInternals<{
-        amountRaised?: number | null | undefined;
-        createdAt?: string | null | undefined;
-        currency?: string | null | undefined;
-        dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
-        dateAnnounced?: string | null | undefined;
-        dateFundingComplete?: string | null | undefined;
-        dateInvestorExit?: string | null | undefined;
-        entity?: {
-            acquirer?: {
-                defaultCurrency?: string | null | undefined;
-                foundedYear?: number | null | undefined;
-                id: string;
-                image: {
-                    hasOwnLogo?: boolean | null | undefined;
-                    isMonogram: boolean;
-                    logo?: string | null | undefined;
-                    logoSquare?: string | null | undefined;
-                    logoSquareHash?: string | null | undefined;
-                    logoSquareVariant?: {
-                        contentType: string;
-                        height: number;
-                        path: string;
-                        width: number;
-                    }[] | null | undefined;
-                    logoVariant?: {
-                        contentType: string;
-                        height: number;
-                        path: string;
-                        width: number;
-                    }[] | null | undefined;
-                };
-                lastModifiedAt?: string | null | undefined;
-                nameAlias: {
-                    displayable?: boolean | null | undefined;
-                    name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                }[];
-                nameBrand: string;
-                nameLegal?: string | null | undefined;
-                operatingStatus?: string | null | undefined;
-                publicId?: string | null | undefined;
-                publicUrl?: string | null | undefined;
-                sitemap?: {
-                    hasAcquisitions?: boolean | undefined;
-                    hasAnalysis: boolean;
-                    hasEmployees: boolean;
-                    hasFundraising: boolean;
-                    hasNews: boolean;
-                    productServiceSlug: string[];
-                } | null | undefined;
-                slug: string;
-                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                updatedAt?: string | null | undefined;
-            } | null | undefined;
-            core: {
-                defaultCurrency?: string | null | undefined;
-                foundedYear?: number | null | undefined;
-                id: string;
-                image: {
-                    hasOwnLogo?: boolean | null | undefined;
-                    isMonogram: boolean;
-                    logo?: string | null | undefined;
-                    logoSquare?: string | null | undefined;
-                    logoSquareHash?: string | null | undefined;
-                    logoSquareVariant?: {
-                        contentType: string;
-                        height: number;
-                        path: string;
-                        width: number;
-                    }[] | null | undefined;
-                    logoVariant?: {
-                        contentType: string;
-                        height: number;
-                        path: string;
-                        width: number;
-                    }[] | null | undefined;
-                };
-                lastModifiedAt?: string | null | undefined;
-                nameAlias: {
-                    displayable?: boolean | null | undefined;
-                    name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
-                }[];
-                nameBrand: string;
-                nameLegal?: string | null | undefined;
-                operatingStatus?: string | null | undefined;
-                publicId?: string | null | undefined;
-                publicUrl?: string | null | undefined;
-                sitemap?: {
-                    hasAcquisitions?: boolean | undefined;
-                    hasAnalysis: boolean;
-                    hasEmployees: boolean;
-                    hasFundraising: boolean;
-                    hasNews: boolean;
-                    productServiceSlug: string[];
-                } | null | undefined;
-                slug: string;
-                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
-                updatedAt?: string | null | undefined;
-            };
-            fundingDetail?: {
-                applicability?: string | null | undefined;
-                currency?: string | null | undefined;
-                currentValuation?: {
-                    amount: string;
-                    asOfDate?: string | null | undefined;
-                    basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
-                    currency?: string | null | undefined;
-                    postMoneyUsd?: string | null | undefined;
-                    referenceValue?: string | null | undefined;
-                    source: string;
-                    sourceRef: string;
-                } | null | undefined;
-                disclosedStage?: string | null | undefined;
-                disclosedStageTransactionId?: string | null | undefined;
-                fundingRoundCount: number;
-                investorCount: number;
-                latestValuation?: number | null | undefined;
-                mostRecentAmount?: number | null | undefined;
-                mostRecentDate?: string | null | undefined;
-                stage?: string | null | undefined;
-                totalRaised: number;
-                totalRaisedAmountRoundCount?: number | null | undefined;
-                totalRaisedRoundCount?: number | null | undefined;
-                totalRaisedUsd?: number | null | undefined;
-                totalRaisedUsdRoundCount?: number | null | undefined;
-                unconvertedRoundCount: number;
-            } | null | undefined;
-        } | null | undefined;
-        financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
-        id: string;
-        investor?: {
+        }, import("../entity/fundraise-investor-join.ts").EntityFundraiseInvestorJoinSchemaInput, z.core.$ZodTypeInternals<{
             amountInvested?: number | null | undefined;
             createdAt: string;
             financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
@@ -6641,49 +7283,813 @@ declare const PageEntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             transactionId: string;
             updatedAt: string;
-        }[] | null | undefined;
-        investorAttribution?: {
-            amountInvested?: number | null | undefined;
-            attributionType: string;
-            beneficialEntityId?: string | null | undefined;
-            fundManagerRelationshipId?: number | null | undefined;
-            joinId: string;
-            leadInvestor: boolean;
-            recordedEntityId?: string | null | undefined;
-            round?: {
-                round: string;
-            } | null | undefined;
-            transactionId: string;
-        } | null | undefined;
-        investorCount?: number | null | undefined;
-        publicSource?: {
-            lastFetchedAt?: string | null | undefined;
-            publishedAt?: string | null | undefined;
-            recordedAt: string;
-            sourceDetail: string;
-        } | null | undefined;
-        rawInvestorCount?: number | null | undefined;
-        rawRoundLabel?: string | null | undefined;
-        round?: string | null | undefined;
-        roundType?: string | null | undefined;
-        sourceAttribution: {
-            amountInvested?: number | null | undefined;
-            attributionType: string;
-            beneficialEntityId?: string | null | undefined;
-            fundManagerRelationshipId?: number | null | undefined;
-            joinId: string;
-            leadInvestor: boolean;
-            recordedEntityId?: string | null | undefined;
-            round?: {
-                round: string;
-            } | null | undefined;
-            transactionId: string;
-        }[];
-        unsupportedField?: string[] | undefined;
-        updatedAt?: string | null | undefined;
-        valuationPostMoney?: number | null | undefined;
-        valuationPreMoney?: number | null | undefined;
-    }, import("../entity/fundraise-transaction.ts").EntityFundraiseTransactionSchemaInput>>>>;
+        }, import("../entity/fundraise-investor-join.ts").EntityFundraiseInvestorJoinSchemaInput>>>>>;
+        investorAttribution: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            attributionType: z.ZodUnion<readonly [z.ZodEnum<{
+                direct: "direct";
+                managedFund: "managedFund";
+            }>, z.ZodString]> & {
+                enum: {
+                    direct: "direct";
+                    managedFund: "managedFund";
+                };
+            };
+            beneficialEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+            fundManagerRelationshipId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            joinId: z.ZodUUID;
+            leadInvestor: z.ZodBoolean;
+            recordedEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+            round: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                round: z.ZodUnion<readonly [z.ZodEnum<{
+                    Accelerator: "Accelerator";
+                    Acquisition: "Acquisition";
+                    Angel: "Angel";
+                    Bankruptcy: "Bankruptcy";
+                    "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                    "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                    "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                    "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                    "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                    "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                    "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                    "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                    Bridge: "Bridge";
+                    "Convertible Note": "Convertible Note";
+                    "Corporate Round": "Corporate Round";
+                    Debt: "Debt";
+                    "Equity Crowdfunding": "Equity Crowdfunding";
+                    "Fund Close": "Fund Close";
+                    Grant: "Grant";
+                    IPO: "IPO";
+                    "Initial Coin Offering": "Initial Coin Offering";
+                    "Late Stage Private": "Late Stage Private";
+                    "Non-Equity Assistance": "Non-Equity Assistance";
+                    "Post IPO": "Post IPO";
+                    "Post IPO Debt": "Post IPO Debt";
+                    "Post IPO Equity": "Post IPO Equity";
+                    "Post IPO Secondary": "Post IPO Secondary";
+                    "Pre-Seed": "Pre-Seed";
+                    "Pre-Series A": "Pre-Series A";
+                    "Pre-Series B": "Pre-Series B";
+                    "Pre-Series C": "Pre-Series C";
+                    "Pre-Series D": "Pre-Series D";
+                    "Pre-Series E": "Pre-Series E";
+                    "Private Equity": "Private Equity";
+                    "Private Placement": "Private Placement";
+                    "Product Crowdfunding": "Product Crowdfunding";
+                    Public: "Public";
+                    "Rights Issue": "Rights Issue";
+                    SAFE: "SAFE";
+                    "Secondary Market": "Secondary Market";
+                    Seed: "Seed";
+                    "Series A": "Series A";
+                    "Series B": "Series B";
+                    "Series C": "Series C";
+                    "Series D": "Series D";
+                    "Series E": "Series E";
+                    "Series F": "Series F";
+                    "Series G": "Series G";
+                    "Series H": "Series H";
+                    "Series I": "Series I";
+                    "Series J": "Series J";
+                    "Series K": "Series K";
+                    "Series L": "Series L";
+                    "Series M": "Series M";
+                    "Series N": "Series N";
+                    "Series O": "Series O";
+                    "Series P": "Series P";
+                    "Series Q": "Series Q";
+                    "Series R": "Series R";
+                    "Series S": "Series S";
+                    "Series T": "Series T";
+                    "Series U": "Series U";
+                    "Series Unknown": "Series Unknown";
+                    "Series V": "Series V";
+                    "Series W": "Series W";
+                    "Series X": "Series X";
+                    "Series Y": "Series Y";
+                    "Series Z": "Series Z";
+                    "Take Private": "Take Private";
+                    Undisclosed: "Undisclosed";
+                }>, z.ZodString]> & {
+                    enum: {
+                        Accelerator: "Accelerator";
+                        Acquisition: "Acquisition";
+                        Angel: "Angel";
+                        Bankruptcy: "Bankruptcy";
+                        "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                        "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                        "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                        "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                        "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                        "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                        "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                        "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                        Bridge: "Bridge";
+                        "Convertible Note": "Convertible Note";
+                        "Corporate Round": "Corporate Round";
+                        Debt: "Debt";
+                        "Equity Crowdfunding": "Equity Crowdfunding";
+                        "Fund Close": "Fund Close";
+                        Grant: "Grant";
+                        IPO: "IPO";
+                        "Initial Coin Offering": "Initial Coin Offering";
+                        "Late Stage Private": "Late Stage Private";
+                        "Non-Equity Assistance": "Non-Equity Assistance";
+                        "Post IPO": "Post IPO";
+                        "Post IPO Debt": "Post IPO Debt";
+                        "Post IPO Equity": "Post IPO Equity";
+                        "Post IPO Secondary": "Post IPO Secondary";
+                        "Pre-Seed": "Pre-Seed";
+                        "Pre-Series A": "Pre-Series A";
+                        "Pre-Series B": "Pre-Series B";
+                        "Pre-Series C": "Pre-Series C";
+                        "Pre-Series D": "Pre-Series D";
+                        "Pre-Series E": "Pre-Series E";
+                        "Private Equity": "Private Equity";
+                        "Private Placement": "Private Placement";
+                        "Product Crowdfunding": "Product Crowdfunding";
+                        Public: "Public";
+                        "Rights Issue": "Rights Issue";
+                        SAFE: "SAFE";
+                        "Secondary Market": "Secondary Market";
+                        Seed: "Seed";
+                        "Series A": "Series A";
+                        "Series B": "Series B";
+                        "Series C": "Series C";
+                        "Series D": "Series D";
+                        "Series E": "Series E";
+                        "Series F": "Series F";
+                        "Series G": "Series G";
+                        "Series H": "Series H";
+                        "Series I": "Series I";
+                        "Series J": "Series J";
+                        "Series K": "Series K";
+                        "Series L": "Series L";
+                        "Series M": "Series M";
+                        "Series N": "Series N";
+                        "Series O": "Series O";
+                        "Series P": "Series P";
+                        "Series Q": "Series Q";
+                        "Series R": "Series R";
+                        "Series S": "Series S";
+                        "Series T": "Series T";
+                        "Series U": "Series U";
+                        "Series Unknown": "Series Unknown";
+                        "Series V": "Series V";
+                        "Series W": "Series W";
+                        "Series X": "Series X";
+                        "Series Y": "Series Y";
+                        "Series Z": "Series Z";
+                        "Take Private": "Take Private";
+                        Undisclosed: "Undisclosed";
+                    };
+                };
+            }, z.core.$strip>>>;
+            transactionId: z.ZodUUID;
+        }, z.core.$strip>>>;
+        investorCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        publicSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            lastFetchedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            publishedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            recordedAt: z.ZodISODateTime;
+            sourceDetail: z.ZodString;
+        }, z.core.$strip>>>;
+        rawInvestorCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        rawRoundLabel: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+            Accelerator: "Accelerator";
+            Acquisition: "Acquisition";
+            Angel: "Angel";
+            Bankruptcy: "Bankruptcy";
+            "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+            "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+            "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+            "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+            "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+            "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+            "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+            "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+            Bridge: "Bridge";
+            "Convertible Note": "Convertible Note";
+            "Corporate Round": "Corporate Round";
+            Debt: "Debt";
+            "Equity Crowdfunding": "Equity Crowdfunding";
+            "Fund Close": "Fund Close";
+            Grant: "Grant";
+            IPO: "IPO";
+            "Initial Coin Offering": "Initial Coin Offering";
+            "Late Stage Private": "Late Stage Private";
+            "Non-Equity Assistance": "Non-Equity Assistance";
+            "Post IPO": "Post IPO";
+            "Post IPO Debt": "Post IPO Debt";
+            "Post IPO Equity": "Post IPO Equity";
+            "Post IPO Secondary": "Post IPO Secondary";
+            "Pre-Seed": "Pre-Seed";
+            "Pre-Series A": "Pre-Series A";
+            "Pre-Series B": "Pre-Series B";
+            "Pre-Series C": "Pre-Series C";
+            "Pre-Series D": "Pre-Series D";
+            "Pre-Series E": "Pre-Series E";
+            "Private Equity": "Private Equity";
+            "Private Placement": "Private Placement";
+            "Product Crowdfunding": "Product Crowdfunding";
+            Public: "Public";
+            "Rights Issue": "Rights Issue";
+            SAFE: "SAFE";
+            "Secondary Market": "Secondary Market";
+            Seed: "Seed";
+            "Series A": "Series A";
+            "Series B": "Series B";
+            "Series C": "Series C";
+            "Series D": "Series D";
+            "Series E": "Series E";
+            "Series F": "Series F";
+            "Series G": "Series G";
+            "Series H": "Series H";
+            "Series I": "Series I";
+            "Series J": "Series J";
+            "Series K": "Series K";
+            "Series L": "Series L";
+            "Series M": "Series M";
+            "Series N": "Series N";
+            "Series O": "Series O";
+            "Series P": "Series P";
+            "Series Q": "Series Q";
+            "Series R": "Series R";
+            "Series S": "Series S";
+            "Series T": "Series T";
+            "Series U": "Series U";
+            "Series Unknown": "Series Unknown";
+            "Series V": "Series V";
+            "Series W": "Series W";
+            "Series X": "Series X";
+            "Series Y": "Series Y";
+            "Series Z": "Series Z";
+            "Take Private": "Take Private";
+            Undisclosed: "Undisclosed";
+        }>, z.ZodString]> & {
+            enum: {
+                Accelerator: "Accelerator";
+                Acquisition: "Acquisition";
+                Angel: "Angel";
+                Bankruptcy: "Bankruptcy";
+                "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                Bridge: "Bridge";
+                "Convertible Note": "Convertible Note";
+                "Corporate Round": "Corporate Round";
+                Debt: "Debt";
+                "Equity Crowdfunding": "Equity Crowdfunding";
+                "Fund Close": "Fund Close";
+                Grant: "Grant";
+                IPO: "IPO";
+                "Initial Coin Offering": "Initial Coin Offering";
+                "Late Stage Private": "Late Stage Private";
+                "Non-Equity Assistance": "Non-Equity Assistance";
+                "Post IPO": "Post IPO";
+                "Post IPO Debt": "Post IPO Debt";
+                "Post IPO Equity": "Post IPO Equity";
+                "Post IPO Secondary": "Post IPO Secondary";
+                "Pre-Seed": "Pre-Seed";
+                "Pre-Series A": "Pre-Series A";
+                "Pre-Series B": "Pre-Series B";
+                "Pre-Series C": "Pre-Series C";
+                "Pre-Series D": "Pre-Series D";
+                "Pre-Series E": "Pre-Series E";
+                "Private Equity": "Private Equity";
+                "Private Placement": "Private Placement";
+                "Product Crowdfunding": "Product Crowdfunding";
+                Public: "Public";
+                "Rights Issue": "Rights Issue";
+                SAFE: "SAFE";
+                "Secondary Market": "Secondary Market";
+                Seed: "Seed";
+                "Series A": "Series A";
+                "Series B": "Series B";
+                "Series C": "Series C";
+                "Series D": "Series D";
+                "Series E": "Series E";
+                "Series F": "Series F";
+                "Series G": "Series G";
+                "Series H": "Series H";
+                "Series I": "Series I";
+                "Series J": "Series J";
+                "Series K": "Series K";
+                "Series L": "Series L";
+                "Series M": "Series M";
+                "Series N": "Series N";
+                "Series O": "Series O";
+                "Series P": "Series P";
+                "Series Q": "Series Q";
+                "Series R": "Series R";
+                "Series S": "Series S";
+                "Series T": "Series T";
+                "Series U": "Series U";
+                "Series Unknown": "Series Unknown";
+                "Series V": "Series V";
+                "Series W": "Series W";
+                "Series X": "Series X";
+                "Series Y": "Series Y";
+                "Series Z": "Series Z";
+                "Take Private": "Take Private";
+                Undisclosed: "Undisclosed";
+            };
+        }>>;
+        round: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+            Accelerator: "Accelerator";
+            Acquisition: "Acquisition";
+            Angel: "Angel";
+            Bankruptcy: "Bankruptcy";
+            "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+            "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+            "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+            "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+            "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+            "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+            "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+            "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+            Bridge: "Bridge";
+            "Convertible Note": "Convertible Note";
+            "Corporate Round": "Corporate Round";
+            Debt: "Debt";
+            "Equity Crowdfunding": "Equity Crowdfunding";
+            "Fund Close": "Fund Close";
+            Grant: "Grant";
+            IPO: "IPO";
+            "Initial Coin Offering": "Initial Coin Offering";
+            "Late Stage Private": "Late Stage Private";
+            "Non-Equity Assistance": "Non-Equity Assistance";
+            "Post IPO": "Post IPO";
+            "Post IPO Debt": "Post IPO Debt";
+            "Post IPO Equity": "Post IPO Equity";
+            "Post IPO Secondary": "Post IPO Secondary";
+            "Pre-Seed": "Pre-Seed";
+            "Pre-Series A": "Pre-Series A";
+            "Pre-Series B": "Pre-Series B";
+            "Pre-Series C": "Pre-Series C";
+            "Pre-Series D": "Pre-Series D";
+            "Pre-Series E": "Pre-Series E";
+            "Private Equity": "Private Equity";
+            "Private Placement": "Private Placement";
+            "Product Crowdfunding": "Product Crowdfunding";
+            Public: "Public";
+            "Rights Issue": "Rights Issue";
+            SAFE: "SAFE";
+            "Secondary Market": "Secondary Market";
+            Seed: "Seed";
+            "Series A": "Series A";
+            "Series B": "Series B";
+            "Series C": "Series C";
+            "Series D": "Series D";
+            "Series E": "Series E";
+            "Series F": "Series F";
+            "Series G": "Series G";
+            "Series H": "Series H";
+            "Series I": "Series I";
+            "Series J": "Series J";
+            "Series K": "Series K";
+            "Series L": "Series L";
+            "Series M": "Series M";
+            "Series N": "Series N";
+            "Series O": "Series O";
+            "Series P": "Series P";
+            "Series Q": "Series Q";
+            "Series R": "Series R";
+            "Series S": "Series S";
+            "Series T": "Series T";
+            "Series U": "Series U";
+            "Series Unknown": "Series Unknown";
+            "Series V": "Series V";
+            "Series W": "Series W";
+            "Series X": "Series X";
+            "Series Y": "Series Y";
+            "Series Z": "Series Z";
+            "Take Private": "Take Private";
+            Undisclosed: "Undisclosed";
+        }>, z.ZodString]> & {
+            enum: {
+                Accelerator: "Accelerator";
+                Acquisition: "Acquisition";
+                Angel: "Angel";
+                Bankruptcy: "Bankruptcy";
+                "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                Bridge: "Bridge";
+                "Convertible Note": "Convertible Note";
+                "Corporate Round": "Corporate Round";
+                Debt: "Debt";
+                "Equity Crowdfunding": "Equity Crowdfunding";
+                "Fund Close": "Fund Close";
+                Grant: "Grant";
+                IPO: "IPO";
+                "Initial Coin Offering": "Initial Coin Offering";
+                "Late Stage Private": "Late Stage Private";
+                "Non-Equity Assistance": "Non-Equity Assistance";
+                "Post IPO": "Post IPO";
+                "Post IPO Debt": "Post IPO Debt";
+                "Post IPO Equity": "Post IPO Equity";
+                "Post IPO Secondary": "Post IPO Secondary";
+                "Pre-Seed": "Pre-Seed";
+                "Pre-Series A": "Pre-Series A";
+                "Pre-Series B": "Pre-Series B";
+                "Pre-Series C": "Pre-Series C";
+                "Pre-Series D": "Pre-Series D";
+                "Pre-Series E": "Pre-Series E";
+                "Private Equity": "Private Equity";
+                "Private Placement": "Private Placement";
+                "Product Crowdfunding": "Product Crowdfunding";
+                Public: "Public";
+                "Rights Issue": "Rights Issue";
+                SAFE: "SAFE";
+                "Secondary Market": "Secondary Market";
+                Seed: "Seed";
+                "Series A": "Series A";
+                "Series B": "Series B";
+                "Series C": "Series C";
+                "Series D": "Series D";
+                "Series E": "Series E";
+                "Series F": "Series F";
+                "Series G": "Series G";
+                "Series H": "Series H";
+                "Series I": "Series I";
+                "Series J": "Series J";
+                "Series K": "Series K";
+                "Series L": "Series L";
+                "Series M": "Series M";
+                "Series N": "Series N";
+                "Series O": "Series O";
+                "Series P": "Series P";
+                "Series Q": "Series Q";
+                "Series R": "Series R";
+                "Series S": "Series S";
+                "Series T": "Series T";
+                "Series U": "Series U";
+                "Series Unknown": "Series Unknown";
+                "Series V": "Series V";
+                "Series W": "Series W";
+                "Series X": "Series X";
+                "Series Y": "Series Y";
+                "Series Z": "Series Z";
+                "Take Private": "Take Private";
+                Undisclosed: "Undisclosed";
+            };
+        }>>;
+        roundType: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+            Accelerator: "Accelerator";
+            Acquisition: "Acquisition";
+            Angel: "Angel";
+            Bankruptcy: "Bankruptcy";
+            "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+            "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+            "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+            "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+            "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+            "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+            "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+            "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+            Bridge: "Bridge";
+            "Convertible Note": "Convertible Note";
+            "Corporate Round": "Corporate Round";
+            Debt: "Debt";
+            "Equity Crowdfunding": "Equity Crowdfunding";
+            "Fund Close": "Fund Close";
+            Grant: "Grant";
+            IPO: "IPO";
+            "Initial Coin Offering": "Initial Coin Offering";
+            "Late Stage Private": "Late Stage Private";
+            "Non-Equity Assistance": "Non-Equity Assistance";
+            "Post IPO": "Post IPO";
+            "Post IPO Debt": "Post IPO Debt";
+            "Post IPO Equity": "Post IPO Equity";
+            "Post IPO Secondary": "Post IPO Secondary";
+            "Pre-Seed": "Pre-Seed";
+            "Pre-Series A": "Pre-Series A";
+            "Pre-Series B": "Pre-Series B";
+            "Pre-Series C": "Pre-Series C";
+            "Pre-Series D": "Pre-Series D";
+            "Pre-Series E": "Pre-Series E";
+            "Private Equity": "Private Equity";
+            "Private Placement": "Private Placement";
+            "Product Crowdfunding": "Product Crowdfunding";
+            Public: "Public";
+            "Rights Issue": "Rights Issue";
+            SAFE: "SAFE";
+            "Secondary Market": "Secondary Market";
+            Seed: "Seed";
+            "Series A": "Series A";
+            "Series B": "Series B";
+            "Series C": "Series C";
+            "Series D": "Series D";
+            "Series E": "Series E";
+            "Series F": "Series F";
+            "Series G": "Series G";
+            "Series H": "Series H";
+            "Series I": "Series I";
+            "Series J": "Series J";
+            "Series K": "Series K";
+            "Series L": "Series L";
+            "Series M": "Series M";
+            "Series N": "Series N";
+            "Series O": "Series O";
+            "Series P": "Series P";
+            "Series Q": "Series Q";
+            "Series R": "Series R";
+            "Series S": "Series S";
+            "Series T": "Series T";
+            "Series U": "Series U";
+            "Series Unknown": "Series Unknown";
+            "Series V": "Series V";
+            "Series W": "Series W";
+            "Series X": "Series X";
+            "Series Y": "Series Y";
+            "Series Z": "Series Z";
+            "Take Private": "Take Private";
+            Undisclosed: "Undisclosed";
+        }>, z.ZodString]> & {
+            enum: {
+                Accelerator: "Accelerator";
+                Acquisition: "Acquisition";
+                Angel: "Angel";
+                Bankruptcy: "Bankruptcy";
+                "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                Bridge: "Bridge";
+                "Convertible Note": "Convertible Note";
+                "Corporate Round": "Corporate Round";
+                Debt: "Debt";
+                "Equity Crowdfunding": "Equity Crowdfunding";
+                "Fund Close": "Fund Close";
+                Grant: "Grant";
+                IPO: "IPO";
+                "Initial Coin Offering": "Initial Coin Offering";
+                "Late Stage Private": "Late Stage Private";
+                "Non-Equity Assistance": "Non-Equity Assistance";
+                "Post IPO": "Post IPO";
+                "Post IPO Debt": "Post IPO Debt";
+                "Post IPO Equity": "Post IPO Equity";
+                "Post IPO Secondary": "Post IPO Secondary";
+                "Pre-Seed": "Pre-Seed";
+                "Pre-Series A": "Pre-Series A";
+                "Pre-Series B": "Pre-Series B";
+                "Pre-Series C": "Pre-Series C";
+                "Pre-Series D": "Pre-Series D";
+                "Pre-Series E": "Pre-Series E";
+                "Private Equity": "Private Equity";
+                "Private Placement": "Private Placement";
+                "Product Crowdfunding": "Product Crowdfunding";
+                Public: "Public";
+                "Rights Issue": "Rights Issue";
+                SAFE: "SAFE";
+                "Secondary Market": "Secondary Market";
+                Seed: "Seed";
+                "Series A": "Series A";
+                "Series B": "Series B";
+                "Series C": "Series C";
+                "Series D": "Series D";
+                "Series E": "Series E";
+                "Series F": "Series F";
+                "Series G": "Series G";
+                "Series H": "Series H";
+                "Series I": "Series I";
+                "Series J": "Series J";
+                "Series K": "Series K";
+                "Series L": "Series L";
+                "Series M": "Series M";
+                "Series N": "Series N";
+                "Series O": "Series O";
+                "Series P": "Series P";
+                "Series Q": "Series Q";
+                "Series R": "Series R";
+                "Series S": "Series S";
+                "Series T": "Series T";
+                "Series U": "Series U";
+                "Series Unknown": "Series Unknown";
+                "Series V": "Series V";
+                "Series W": "Series W";
+                "Series X": "Series X";
+                "Series Y": "Series Y";
+                "Series Z": "Series Z";
+                "Take Private": "Take Private";
+                Undisclosed: "Undisclosed";
+            };
+        }>>;
+        sourceAttribution: z.ZodArray<z.ZodObject<{
+            amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            attributionType: z.ZodUnion<readonly [z.ZodEnum<{
+                direct: "direct";
+                managedFund: "managedFund";
+            }>, z.ZodString]> & {
+                enum: {
+                    direct: "direct";
+                    managedFund: "managedFund";
+                };
+            };
+            beneficialEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+            fundManagerRelationshipId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+            joinId: z.ZodUUID;
+            leadInvestor: z.ZodBoolean;
+            recordedEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+            round: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                round: z.ZodUnion<readonly [z.ZodEnum<{
+                    Accelerator: "Accelerator";
+                    Acquisition: "Acquisition";
+                    Angel: "Angel";
+                    Bankruptcy: "Bankruptcy";
+                    "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                    "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                    "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                    "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                    "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                    "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                    "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                    "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                    Bridge: "Bridge";
+                    "Convertible Note": "Convertible Note";
+                    "Corporate Round": "Corporate Round";
+                    Debt: "Debt";
+                    "Equity Crowdfunding": "Equity Crowdfunding";
+                    "Fund Close": "Fund Close";
+                    Grant: "Grant";
+                    IPO: "IPO";
+                    "Initial Coin Offering": "Initial Coin Offering";
+                    "Late Stage Private": "Late Stage Private";
+                    "Non-Equity Assistance": "Non-Equity Assistance";
+                    "Post IPO": "Post IPO";
+                    "Post IPO Debt": "Post IPO Debt";
+                    "Post IPO Equity": "Post IPO Equity";
+                    "Post IPO Secondary": "Post IPO Secondary";
+                    "Pre-Seed": "Pre-Seed";
+                    "Pre-Series A": "Pre-Series A";
+                    "Pre-Series B": "Pre-Series B";
+                    "Pre-Series C": "Pre-Series C";
+                    "Pre-Series D": "Pre-Series D";
+                    "Pre-Series E": "Pre-Series E";
+                    "Private Equity": "Private Equity";
+                    "Private Placement": "Private Placement";
+                    "Product Crowdfunding": "Product Crowdfunding";
+                    Public: "Public";
+                    "Rights Issue": "Rights Issue";
+                    SAFE: "SAFE";
+                    "Secondary Market": "Secondary Market";
+                    Seed: "Seed";
+                    "Series A": "Series A";
+                    "Series B": "Series B";
+                    "Series C": "Series C";
+                    "Series D": "Series D";
+                    "Series E": "Series E";
+                    "Series F": "Series F";
+                    "Series G": "Series G";
+                    "Series H": "Series H";
+                    "Series I": "Series I";
+                    "Series J": "Series J";
+                    "Series K": "Series K";
+                    "Series L": "Series L";
+                    "Series M": "Series M";
+                    "Series N": "Series N";
+                    "Series O": "Series O";
+                    "Series P": "Series P";
+                    "Series Q": "Series Q";
+                    "Series R": "Series R";
+                    "Series S": "Series S";
+                    "Series T": "Series T";
+                    "Series U": "Series U";
+                    "Series Unknown": "Series Unknown";
+                    "Series V": "Series V";
+                    "Series W": "Series W";
+                    "Series X": "Series X";
+                    "Series Y": "Series Y";
+                    "Series Z": "Series Z";
+                    "Take Private": "Take Private";
+                    Undisclosed: "Undisclosed";
+                }>, z.ZodString]> & {
+                    enum: {
+                        Accelerator: "Accelerator";
+                        Acquisition: "Acquisition";
+                        Angel: "Angel";
+                        Bankruptcy: "Bankruptcy";
+                        "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+                        "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+                        "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+                        "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+                        "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+                        "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+                        "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+                        "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+                        Bridge: "Bridge";
+                        "Convertible Note": "Convertible Note";
+                        "Corporate Round": "Corporate Round";
+                        Debt: "Debt";
+                        "Equity Crowdfunding": "Equity Crowdfunding";
+                        "Fund Close": "Fund Close";
+                        Grant: "Grant";
+                        IPO: "IPO";
+                        "Initial Coin Offering": "Initial Coin Offering";
+                        "Late Stage Private": "Late Stage Private";
+                        "Non-Equity Assistance": "Non-Equity Assistance";
+                        "Post IPO": "Post IPO";
+                        "Post IPO Debt": "Post IPO Debt";
+                        "Post IPO Equity": "Post IPO Equity";
+                        "Post IPO Secondary": "Post IPO Secondary";
+                        "Pre-Seed": "Pre-Seed";
+                        "Pre-Series A": "Pre-Series A";
+                        "Pre-Series B": "Pre-Series B";
+                        "Pre-Series C": "Pre-Series C";
+                        "Pre-Series D": "Pre-Series D";
+                        "Pre-Series E": "Pre-Series E";
+                        "Private Equity": "Private Equity";
+                        "Private Placement": "Private Placement";
+                        "Product Crowdfunding": "Product Crowdfunding";
+                        Public: "Public";
+                        "Rights Issue": "Rights Issue";
+                        SAFE: "SAFE";
+                        "Secondary Market": "Secondary Market";
+                        Seed: "Seed";
+                        "Series A": "Series A";
+                        "Series B": "Series B";
+                        "Series C": "Series C";
+                        "Series D": "Series D";
+                        "Series E": "Series E";
+                        "Series F": "Series F";
+                        "Series G": "Series G";
+                        "Series H": "Series H";
+                        "Series I": "Series I";
+                        "Series J": "Series J";
+                        "Series K": "Series K";
+                        "Series L": "Series L";
+                        "Series M": "Series M";
+                        "Series N": "Series N";
+                        "Series O": "Series O";
+                        "Series P": "Series P";
+                        "Series Q": "Series Q";
+                        "Series R": "Series R";
+                        "Series S": "Series S";
+                        "Series T": "Series T";
+                        "Series U": "Series U";
+                        "Series Unknown": "Series Unknown";
+                        "Series V": "Series V";
+                        "Series W": "Series W";
+                        "Series X": "Series X";
+                        "Series Y": "Series Y";
+                        "Series Z": "Series Z";
+                        "Take Private": "Take Private";
+                        Undisclosed: "Undisclosed";
+                    };
+                };
+            }, z.core.$strip>>>;
+            transactionId: z.ZodUUID;
+        }, z.core.$strip>>;
+        unsupportedField: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
+            amountRaised: "amountRaised";
+            currency: "currency";
+            dateAnnounced: "dateAnnounced";
+            dateFundingComplete: "dateFundingComplete";
+            dateInvestorExit: "dateInvestorExit";
+            financialInstrumentType: "financialInstrumentType";
+            investorCount: "investorCount";
+            round: "round";
+            roundType: "roundType";
+            status: "status";
+            valuationPostMoney: "valuationPostMoney";
+            valuationPreMoney: "valuationPreMoney";
+        }>, z.ZodString]> & {
+            enum: {
+                amountRaised: "amountRaised";
+                currency: "currency";
+                dateAnnounced: "dateAnnounced";
+                dateFundingComplete: "dateFundingComplete";
+                dateInvestorExit: "dateInvestorExit";
+                financialInstrumentType: "financialInstrumentType";
+                investorCount: "investorCount";
+                round: "round";
+                roundType: "roundType";
+                status: "status";
+                valuationPostMoney: "valuationPostMoney";
+                valuationPreMoney: "valuationPreMoney";
+            };
+        }>>;
+        updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        valuationPostMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        valuationPreMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    }, z.core.$strip>>>;
     empty: z.ZodOptional<z.ZodBoolean>;
     first: z.ZodOptional<z.ZodBoolean>;
     last: z.ZodOptional<z.ZodBoolean>;
@@ -14019,43 +15425,35 @@ declare const PageEntityPersonAssociationSchemaDefinition: z.ZodObject<{
         }, z.core.$strip>>;
         entityId: z.ZodUUID;
         entityIsPublic: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
-        entityLogo: z.ZodType<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+        entityLogo: z.ZodObject<{
+            hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            isMonogram: z.ZodBoolean;
+            logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../entity/image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-            hasOwnLogo?: boolean | null | undefined;
-            isMonogram: boolean;
-            logo?: string | null | undefined;
-            logoSquare?: string | null | undefined;
-            logoSquareHash?: string | null | undefined;
-            logoSquareVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-            logoVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../entity/image.ts").EntityImageSchemaInput>>;
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+        }, z.core.$strip>;
         entityName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         entityOperatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         entitySlug: z.ZodString;
@@ -14163,25 +15561,21 @@ declare const PageEntityPersonAssociationSchemaDefinition: z.ZodObject<{
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         }, z.core.$strip>>;
         personId: z.ZodUUID;
-        personImage: z.ZodType<{
-            isMonogram: boolean;
-            picture?: string | null | undefined;
-            pictureVariant?: {
+        personImage: z.ZodObject<{
+            isMonogram: z.ZodBoolean;
+            picture: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            pictureVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../person/image.ts").PersonImageSchemaInput, z.core.$ZodTypeInternals<{
-            isMonogram: boolean;
-            picture?: string | null | undefined;
-            pictureVariant?: {
+            }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                 contentType: string;
                 height: number;
                 path: string;
                 width: number;
-            }[] | null | undefined;
-        }, import("../person/image.ts").PersonImageSchemaInput>>;
+            }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+        }, z.core.$strip>;
         personName: z.ZodString;
         personSlug: z.ZodString;
         personUrlLink: z.ZodArray<z.ZodObject<{
@@ -17422,6 +18816,1085 @@ export interface PageEntityValuationTimeSeriesPointSchemaInput extends z.input<t
  */
 export declare const PageEntityValuationTimeSeriesPointSchema: z.ZodType<PageEntityValuationTimeSeriesPointDefinition, PageEntityValuationTimeSeriesPointSchemaInput>;
 export type PageEntityValuationTimeSeriesPoint = z.infer<typeof PageEntityValuationTimeSeriesPointSchema>;
+declare const PageFollowedActivitySchemaDefinition: z.ZodObject<{
+    content: z.ZodOptional<z.ZodArray<z.ZodType<{
+        acquisition?: {
+            acquiredEntity: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            };
+            acquirerEntity: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            };
+            amount?: number | null | undefined;
+            announcedAt?: string | null | undefined;
+            asOf?: string | null | undefined;
+            completedAt?: string | null | undefined;
+            counterpartSignals?: {
+                employeeCount?: {
+                    asOfDate?: string | null | undefined;
+                    fact: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                        dateValue?: string | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        measurementBasis?: string | null | undefined;
+                        numericValue?: number | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        source?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    };
+                    id: string;
+                } | null | undefined;
+                hq?: {
+                    address?: number | null | undefined;
+                    addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
+                    association?: {
+                        endDate?: string | null | undefined;
+                        id: number;
+                        isCurrent: boolean;
+                        role?: string | null | undefined;
+                        startDate?: string | null | undefined;
+                    }[] | undefined;
+                    city?: {
+                        id?: number | null | undefined;
+                        name: string;
+                    } | null | undefined;
+                    country?: {
+                        countryCodeChar2?: string | null | undefined;
+                        countryCodeChar3?: string | null | undefined;
+                        id?: number | null | undefined;
+                        name: string;
+                        unRegion?: string | null | undefined;
+                        unSubregion?: string | null | undefined;
+                    } | null | undefined;
+                    countryAbbrev?: string | null | undefined;
+                    createdAt?: string | null | undefined;
+                    fullAddress?: string | null | undefined;
+                    id?: number | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    isHq?: boolean | null | undefined;
+                    isPrimary?: boolean | null | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string | null | undefined;
+                    state?: {
+                        id?: number | null | undefined;
+                        name: string;
+                        stateAbbrev?: string | null | undefined;
+                    } | null | undefined;
+                    stateAbbrev?: string | null | undefined;
+                    street?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                industry: string[];
+                short?: string | null | undefined;
+                totalRaisedUsd?: number | null | undefined;
+            } | null | undefined;
+            createdAt?: string | null | undefined;
+            currency?: string | null | undefined;
+            dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
+            dealStatus?: string | undefined;
+            evidence: {
+                fundraiseInvestorJoin: boolean;
+                fundraiseTransaction: boolean;
+                operatingStatus: boolean;
+                relationship: boolean;
+            };
+            fundraiseTransactionId?: string | null | undefined;
+            investorJoinId?: string | null | undefined;
+            isCurrent?: boolean | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            relationshipId: number;
+            status: string;
+            transactionStatus?: string | null | undefined;
+            updatedAt?: string | null | undefined;
+        } | null | undefined;
+        fundraiseRound?: {
+            amountRaised?: number | null | undefined;
+            createdAt?: string | null | undefined;
+            currency?: string | null | undefined;
+            dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
+            dateAnnounced?: string | null | undefined;
+            dateFundingComplete?: string | null | undefined;
+            dateInvestorExit?: string | null | undefined;
+            entity?: {
+                acquirer?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                core: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                };
+                fundingDetail?: {
+                    applicability?: string | null | undefined;
+                    currency?: string | null | undefined;
+                    currentValuation?: {
+                        amount: string;
+                        asOfDate?: string | null | undefined;
+                        basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+                        currency?: string | null | undefined;
+                        postMoneyUsd?: string | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        source: string;
+                        sourceRef: string;
+                    } | null | undefined;
+                    disclosedStage?: string | null | undefined;
+                    disclosedStageTransactionId?: string | null | undefined;
+                    fundingRoundCount: number;
+                    investorCount: number;
+                    latestValuation?: number | null | undefined;
+                    mostRecentAmount?: number | null | undefined;
+                    mostRecentDate?: string | null | undefined;
+                    stage?: string | null | undefined;
+                    totalRaised: number;
+                    totalRaisedAmountRoundCount?: number | null | undefined;
+                    totalRaisedRoundCount?: number | null | undefined;
+                    totalRaisedUsd?: number | null | undefined;
+                    totalRaisedUsdRoundCount?: number | null | undefined;
+                    unconvertedRoundCount: number;
+                } | null | undefined;
+            } | null | undefined;
+            financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
+            id: string;
+            investor?: {
+                amountInvested?: number | null | undefined;
+                createdAt: string;
+                financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
+                id: string;
+                investor: {
+                    entityId?: string | null | undefined;
+                    personId?: string | null | undefined;
+                };
+                investorName?: string | null | undefined;
+                investorSlug?: string | null | undefined;
+                leadInvestor: boolean;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                transactionId: string;
+                updatedAt: string;
+            }[] | null | undefined;
+            investorAttribution?: {
+                amountInvested?: number | null | undefined;
+                attributionType: string;
+                beneficialEntityId?: string | null | undefined;
+                fundManagerRelationshipId?: number | null | undefined;
+                joinId: string;
+                leadInvestor: boolean;
+                recordedEntityId?: string | null | undefined;
+                round?: {
+                    round: string;
+                } | null | undefined;
+                transactionId: string;
+            } | null | undefined;
+            investorCount?: number | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            rawInvestorCount?: number | null | undefined;
+            rawRoundLabel?: string | null | undefined;
+            round?: string | null | undefined;
+            roundType?: string | null | undefined;
+            sourceAttribution: {
+                amountInvested?: number | null | undefined;
+                attributionType: string;
+                beneficialEntityId?: string | null | undefined;
+                fundManagerRelationshipId?: number | null | undefined;
+                joinId: string;
+                leadInvestor: boolean;
+                recordedEntityId?: string | null | undefined;
+                round?: {
+                    round: string;
+                } | null | undefined;
+                transactionId: string;
+            }[];
+            unsupportedField?: string[] | undefined;
+            updatedAt?: string | null | undefined;
+            valuationPostMoney?: number | null | undefined;
+            valuationPreMoney?: number | null | undefined;
+        } | null | undefined;
+        occurredAt: string;
+        savedListId?: number | null | undefined;
+        socialPost?: {
+            author?: string | null | undefined;
+            entity?: {
+                acquirer?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                core: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                };
+                fundingDetail?: {
+                    applicability?: string | null | undefined;
+                    currency?: string | null | undefined;
+                    currentValuation?: {
+                        amount: string;
+                        asOfDate?: string | null | undefined;
+                        basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+                        currency?: string | null | undefined;
+                        postMoneyUsd?: string | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        source: string;
+                        sourceRef: string;
+                    } | null | undefined;
+                    disclosedStage?: string | null | undefined;
+                    disclosedStageTransactionId?: string | null | undefined;
+                    fundingRoundCount: number;
+                    investorCount: number;
+                    latestValuation?: number | null | undefined;
+                    mostRecentAmount?: number | null | undefined;
+                    mostRecentDate?: string | null | undefined;
+                    stage?: string | null | undefined;
+                    totalRaised: number;
+                    totalRaisedAmountRoundCount?: number | null | undefined;
+                    totalRaisedRoundCount?: number | null | undefined;
+                    totalRaisedUsd?: number | null | undefined;
+                    totalRaisedUsdRoundCount?: number | null | undefined;
+                    unconvertedRoundCount: number;
+                } | null | undefined;
+            } | null | undefined;
+            excerpt?: string | null | undefined;
+            id: string;
+            permalink: {
+                externalPostId?: string | null | undefined;
+                platform: "facebook" | "instagram" | "linkedin" | "other" | "reddit" | "threads" | "tiktok" | "xTwitter" | "youtube";
+                url: string;
+            };
+            publishedAt: string;
+            title?: string | null | undefined;
+        } | null | undefined;
+        type: string;
+    }, import("../followed/activity.ts").FollowedActivitySchemaInput, z.core.$ZodTypeInternals<{
+        acquisition?: {
+            acquiredEntity: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            };
+            acquirerEntity: {
+                defaultCurrency?: string | null | undefined;
+                foundedYear?: number | null | undefined;
+                id: string;
+                image: {
+                    hasOwnLogo?: boolean | null | undefined;
+                    isMonogram: boolean;
+                    logo?: string | null | undefined;
+                    logoSquare?: string | null | undefined;
+                    logoSquareHash?: string | null | undefined;
+                    logoSquareVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                    logoVariant?: {
+                        contentType: string;
+                        height: number;
+                        path: string;
+                        width: number;
+                    }[] | null | undefined;
+                };
+                lastModifiedAt?: string | null | undefined;
+                nameAlias: {
+                    displayable?: boolean | null | undefined;
+                    name: string;
+                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                }[];
+                nameBrand: string;
+                nameLegal?: string | null | undefined;
+                operatingStatus?: string | null | undefined;
+                publicId?: string | null | undefined;
+                publicUrl?: string | null | undefined;
+                sitemap?: {
+                    hasAcquisitions?: boolean | undefined;
+                    hasAnalysis: boolean;
+                    hasEmployees: boolean;
+                    hasFundraising: boolean;
+                    hasNews: boolean;
+                    productServiceSlug: string[];
+                } | null | undefined;
+                slug: string;
+                typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                updatedAt?: string | null | undefined;
+            };
+            amount?: number | null | undefined;
+            announcedAt?: string | null | undefined;
+            asOf?: string | null | undefined;
+            completedAt?: string | null | undefined;
+            counterpartSignals?: {
+                employeeCount?: {
+                    asOfDate?: string | null | undefined;
+                    fact: {
+                        asOfDate?: string | null | undefined;
+                        currentEligible?: boolean | null | undefined;
+                        dataConfidence?: "high" | "low" | "medium" | null | undefined;
+                        dateValue?: string | null | undefined;
+                        decimalValue?: string | null | undefined;
+                        measurementBasis?: string | null | undefined;
+                        numericValue?: number | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        reportingScope?: string | null | undefined;
+                        source?: string | null | undefined;
+                        textValue?: string | null | undefined;
+                        updatedAt?: string | null | undefined;
+                        valueType: "date" | "monetary" | "numeric" | "percentage" | "text";
+                    };
+                    id: string;
+                } | null | undefined;
+                hq?: {
+                    address?: number | null | undefined;
+                    addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
+                    association?: {
+                        endDate?: string | null | undefined;
+                        id: number;
+                        isCurrent: boolean;
+                        role?: string | null | undefined;
+                        startDate?: string | null | undefined;
+                    }[] | undefined;
+                    city?: {
+                        id?: number | null | undefined;
+                        name: string;
+                    } | null | undefined;
+                    country?: {
+                        countryCodeChar2?: string | null | undefined;
+                        countryCodeChar3?: string | null | undefined;
+                        id?: number | null | undefined;
+                        name: string;
+                        unRegion?: string | null | undefined;
+                        unSubregion?: string | null | undefined;
+                    } | null | undefined;
+                    countryAbbrev?: string | null | undefined;
+                    createdAt?: string | null | undefined;
+                    fullAddress?: string | null | undefined;
+                    id?: number | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    isHq?: boolean | null | undefined;
+                    isPrimary?: boolean | null | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string | null | undefined;
+                    state?: {
+                        id?: number | null | undefined;
+                        name: string;
+                        stateAbbrev?: string | null | undefined;
+                    } | null | undefined;
+                    stateAbbrev?: string | null | undefined;
+                    street?: string | null | undefined;
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                industry: string[];
+                short?: string | null | undefined;
+                totalRaisedUsd?: number | null | undefined;
+            } | null | undefined;
+            createdAt?: string | null | undefined;
+            currency?: string | null | undefined;
+            dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
+            dealStatus?: string | undefined;
+            evidence: {
+                fundraiseInvestorJoin: boolean;
+                fundraiseTransaction: boolean;
+                operatingStatus: boolean;
+                relationship: boolean;
+            };
+            fundraiseTransactionId?: string | null | undefined;
+            investorJoinId?: string | null | undefined;
+            isCurrent?: boolean | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            relationshipId: number;
+            status: string;
+            transactionStatus?: string | null | undefined;
+            updatedAt?: string | null | undefined;
+        } | null | undefined;
+        fundraiseRound?: {
+            amountRaised?: number | null | undefined;
+            createdAt?: string | null | undefined;
+            currency?: string | null | undefined;
+            dataConfidence?: "High" | "Low" | "Medium" | "Verified" | null | undefined;
+            dateAnnounced?: string | null | undefined;
+            dateFundingComplete?: string | null | undefined;
+            dateInvestorExit?: string | null | undefined;
+            entity?: {
+                acquirer?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                core: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                };
+                fundingDetail?: {
+                    applicability?: string | null | undefined;
+                    currency?: string | null | undefined;
+                    currentValuation?: {
+                        amount: string;
+                        asOfDate?: string | null | undefined;
+                        basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+                        currency?: string | null | undefined;
+                        postMoneyUsd?: string | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        source: string;
+                        sourceRef: string;
+                    } | null | undefined;
+                    disclosedStage?: string | null | undefined;
+                    disclosedStageTransactionId?: string | null | undefined;
+                    fundingRoundCount: number;
+                    investorCount: number;
+                    latestValuation?: number | null | undefined;
+                    mostRecentAmount?: number | null | undefined;
+                    mostRecentDate?: string | null | undefined;
+                    stage?: string | null | undefined;
+                    totalRaised: number;
+                    totalRaisedAmountRoundCount?: number | null | undefined;
+                    totalRaisedRoundCount?: number | null | undefined;
+                    totalRaisedUsd?: number | null | undefined;
+                    totalRaisedUsdRoundCount?: number | null | undefined;
+                    unconvertedRoundCount: number;
+                } | null | undefined;
+            } | null | undefined;
+            financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
+            id: string;
+            investor?: {
+                amountInvested?: number | null | undefined;
+                createdAt: string;
+                financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
+                id: string;
+                investor: {
+                    entityId?: string | null | undefined;
+                    personId?: string | null | undefined;
+                };
+                investorName?: string | null | undefined;
+                investorSlug?: string | null | undefined;
+                leadInvestor: boolean;
+                publicSource?: {
+                    lastFetchedAt?: string | null | undefined;
+                    publishedAt?: string | null | undefined;
+                    recordedAt: string;
+                    sourceDetail: string;
+                } | null | undefined;
+                transactionId: string;
+                updatedAt: string;
+            }[] | null | undefined;
+            investorAttribution?: {
+                amountInvested?: number | null | undefined;
+                attributionType: string;
+                beneficialEntityId?: string | null | undefined;
+                fundManagerRelationshipId?: number | null | undefined;
+                joinId: string;
+                leadInvestor: boolean;
+                recordedEntityId?: string | null | undefined;
+                round?: {
+                    round: string;
+                } | null | undefined;
+                transactionId: string;
+            } | null | undefined;
+            investorCount?: number | null | undefined;
+            publicSource?: {
+                lastFetchedAt?: string | null | undefined;
+                publishedAt?: string | null | undefined;
+                recordedAt: string;
+                sourceDetail: string;
+            } | null | undefined;
+            rawInvestorCount?: number | null | undefined;
+            rawRoundLabel?: string | null | undefined;
+            round?: string | null | undefined;
+            roundType?: string | null | undefined;
+            sourceAttribution: {
+                amountInvested?: number | null | undefined;
+                attributionType: string;
+                beneficialEntityId?: string | null | undefined;
+                fundManagerRelationshipId?: number | null | undefined;
+                joinId: string;
+                leadInvestor: boolean;
+                recordedEntityId?: string | null | undefined;
+                round?: {
+                    round: string;
+                } | null | undefined;
+                transactionId: string;
+            }[];
+            unsupportedField?: string[] | undefined;
+            updatedAt?: string | null | undefined;
+            valuationPostMoney?: number | null | undefined;
+            valuationPreMoney?: number | null | undefined;
+        } | null | undefined;
+        occurredAt: string;
+        savedListId?: number | null | undefined;
+        socialPost?: {
+            author?: string | null | undefined;
+            entity?: {
+                acquirer?: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                } | null | undefined;
+                core: {
+                    defaultCurrency?: string | null | undefined;
+                    foundedYear?: number | null | undefined;
+                    id: string;
+                    image: {
+                        hasOwnLogo?: boolean | null | undefined;
+                        isMonogram: boolean;
+                        logo?: string | null | undefined;
+                        logoSquare?: string | null | undefined;
+                        logoSquareHash?: string | null | undefined;
+                        logoSquareVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                        logoVariant?: {
+                            contentType: string;
+                            height: number;
+                            path: string;
+                            width: number;
+                        }[] | null | undefined;
+                    };
+                    lastModifiedAt?: string | null | undefined;
+                    nameAlias: {
+                        displayable?: boolean | null | undefined;
+                        name: string;
+                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    }[];
+                    nameBrand: string;
+                    nameLegal?: string | null | undefined;
+                    operatingStatus?: string | null | undefined;
+                    publicId?: string | null | undefined;
+                    publicUrl?: string | null | undefined;
+                    sitemap?: {
+                        hasAcquisitions?: boolean | undefined;
+                        hasAnalysis: boolean;
+                        hasEmployees: boolean;
+                        hasFundraising: boolean;
+                        hasNews: boolean;
+                        productServiceSlug: string[];
+                    } | null | undefined;
+                    slug: string;
+                    typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
+                    updatedAt?: string | null | undefined;
+                };
+                fundingDetail?: {
+                    applicability?: string | null | undefined;
+                    currency?: string | null | undefined;
+                    currentValuation?: {
+                        amount: string;
+                        asOfDate?: string | null | undefined;
+                        basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+                        currency?: string | null | undefined;
+                        postMoneyUsd?: string | null | undefined;
+                        referenceValue?: string | null | undefined;
+                        source: string;
+                        sourceRef: string;
+                    } | null | undefined;
+                    disclosedStage?: string | null | undefined;
+                    disclosedStageTransactionId?: string | null | undefined;
+                    fundingRoundCount: number;
+                    investorCount: number;
+                    latestValuation?: number | null | undefined;
+                    mostRecentAmount?: number | null | undefined;
+                    mostRecentDate?: string | null | undefined;
+                    stage?: string | null | undefined;
+                    totalRaised: number;
+                    totalRaisedAmountRoundCount?: number | null | undefined;
+                    totalRaisedRoundCount?: number | null | undefined;
+                    totalRaisedUsd?: number | null | undefined;
+                    totalRaisedUsdRoundCount?: number | null | undefined;
+                    unconvertedRoundCount: number;
+                } | null | undefined;
+            } | null | undefined;
+            excerpt?: string | null | undefined;
+            id: string;
+            permalink: {
+                externalPostId?: string | null | undefined;
+                platform: "facebook" | "instagram" | "linkedin" | "other" | "reddit" | "threads" | "tiktok" | "xTwitter" | "youtube";
+                url: string;
+            };
+            publishedAt: string;
+            title?: string | null | undefined;
+        } | null | undefined;
+        type: string;
+    }, import("../followed/activity.ts").FollowedActivitySchemaInput>>>>;
+    empty: z.ZodOptional<z.ZodBoolean>;
+    first: z.ZodOptional<z.ZodBoolean>;
+    last: z.ZodOptional<z.ZodBoolean>;
+    number: z.ZodOptional<z.ZodInt>;
+    numberOfElements: z.ZodOptional<z.ZodInt>;
+    pageable: z.ZodOptional<z.ZodObject<{
+        offset: z.ZodOptional<z.ZodNumber>;
+        paged: z.ZodOptional<z.ZodBoolean>;
+        pageNumber: z.ZodOptional<z.ZodInt>;
+        pageSize: z.ZodOptional<z.ZodInt>;
+        sort: z.ZodOptional<z.ZodObject<{
+            empty: z.ZodOptional<z.ZodBoolean>;
+            sorted: z.ZodOptional<z.ZodBoolean>;
+            unsorted: z.ZodOptional<z.ZodBoolean>;
+        }, z.core.$strip>>;
+        unpaged: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    size: z.ZodOptional<z.ZodInt>;
+    sort: z.ZodOptional<z.ZodObject<{
+        empty: z.ZodOptional<z.ZodBoolean>;
+        sorted: z.ZodOptional<z.ZodBoolean>;
+        unsorted: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    totalElements: z.ZodOptional<z.ZodNumber>;
+    totalPages: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>;
+type PageFollowedActivityDefinition = z.infer<typeof PageFollowedActivitySchemaDefinition>;
+export interface PageFollowedActivitySchemaInput extends z.input<typeof PageFollowedActivitySchemaDefinition> {
+}
+/**
+ * @openapiSchema PageFollowedActivity
+ * @contractShape pagination.page-followed-activity
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export declare const PageFollowedActivitySchema: z.ZodType<PageFollowedActivityDefinition, PageFollowedActivitySchemaInput>;
+export type PageFollowedActivity = z.infer<typeof PageFollowedActivitySchema>;
 declare const PageGithubRepoSchemaDefinition: z.ZodObject<{
     content: z.ZodOptional<z.ZodArray<z.ZodType<{
         createdAt?: string | null | undefined;
@@ -18053,6 +20526,229 @@ export interface PageNewsSchemaInput extends z.input<typeof PageNewsSchemaDefini
  */
 export declare const PageNewsSchema: z.ZodType<PageNewsDefinition, PageNewsSchemaInput>;
 export type PageNews = z.infer<typeof PageNewsSchema>;
+declare const PageNotificationSchemaDefinition: z.ZodObject<{
+    content: z.ZodOptional<z.ZodArray<z.ZodType<{
+        archived: boolean;
+        category: string;
+        createdAt: string;
+        description?: string | null | undefined;
+        id: string;
+        lookupJobId?: string | null | undefined;
+        lookupQuery?: string | null | undefined;
+        news?: {
+            author?: string | null | undefined;
+            category?: string | null | undefined;
+            createdAt?: string | null | undefined;
+            excerpt?: string | null | undefined;
+            externalNewsArticle?: boolean | null | undefined;
+            id: number;
+            newsImageThumbnail?: string | null | undefined;
+            newsUrlOriginal?: string | null | undefined;
+            publication?: string | null | undefined;
+            publishedAt?: string | null | undefined;
+            slug?: string | null | undefined;
+            title: string;
+            titleMention?: {
+                end: number;
+                entity?: {
+                    createdAt: string;
+                    entityId: string;
+                    href?: string | null | undefined;
+                    internal: boolean;
+                    matchStatus?: "approved" | "auto-match" | "needs-review" | "rejected" | null | undefined;
+                    mention?: string | null | undefined;
+                    slug?: string | null | undefined;
+                    typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+                    updatedAt: string;
+                } | null | undefined;
+                person?: {
+                    createdAt: string;
+                    href?: string | null | undefined;
+                    matchStatus?: "approved" | "auto-match" | "needs-review" | "rejected" | null | undefined;
+                    mention?: string | null | undefined;
+                    personId: string;
+                    slug?: string | null | undefined;
+                    updatedAt: string;
+                } | null | undefined;
+                start: number;
+            }[] | undefined;
+            updatedAt?: string | null | undefined;
+        } | null | undefined;
+        read: boolean;
+        runId?: string | null | undefined;
+        runState?: string | null | undefined;
+        setting?: string | undefined;
+        subject?: {
+            entityImage?: {
+                hasOwnLogo?: boolean | null | undefined;
+                isMonogram: boolean;
+                logo?: string | null | undefined;
+                logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
+                logoSquareVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                logoVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            } | null | undefined;
+            name: string;
+            path: string;
+            personImage?: {
+                isMonogram: boolean;
+                picture?: string | null | undefined;
+                pictureVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            } | null | undefined;
+            record: {
+                entityId?: string | null | undefined;
+                personId?: string | null | undefined;
+            };
+            typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+        } | null | undefined;
+        title: string;
+        type: string;
+        url?: string | null | undefined;
+    }, import("../notification/notification.ts").NotificationSchemaInput, z.core.$ZodTypeInternals<{
+        archived: boolean;
+        category: string;
+        createdAt: string;
+        description?: string | null | undefined;
+        id: string;
+        lookupJobId?: string | null | undefined;
+        lookupQuery?: string | null | undefined;
+        news?: {
+            author?: string | null | undefined;
+            category?: string | null | undefined;
+            createdAt?: string | null | undefined;
+            excerpt?: string | null | undefined;
+            externalNewsArticle?: boolean | null | undefined;
+            id: number;
+            newsImageThumbnail?: string | null | undefined;
+            newsUrlOriginal?: string | null | undefined;
+            publication?: string | null | undefined;
+            publishedAt?: string | null | undefined;
+            slug?: string | null | undefined;
+            title: string;
+            titleMention?: {
+                end: number;
+                entity?: {
+                    createdAt: string;
+                    entityId: string;
+                    href?: string | null | undefined;
+                    internal: boolean;
+                    matchStatus?: "approved" | "auto-match" | "needs-review" | "rejected" | null | undefined;
+                    mention?: string | null | undefined;
+                    slug?: string | null | undefined;
+                    typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+                    updatedAt: string;
+                } | null | undefined;
+                person?: {
+                    createdAt: string;
+                    href?: string | null | undefined;
+                    matchStatus?: "approved" | "auto-match" | "needs-review" | "rejected" | null | undefined;
+                    mention?: string | null | undefined;
+                    personId: string;
+                    slug?: string | null | undefined;
+                    updatedAt: string;
+                } | null | undefined;
+                start: number;
+            }[] | undefined;
+            updatedAt?: string | null | undefined;
+        } | null | undefined;
+        read: boolean;
+        runId?: string | null | undefined;
+        runState?: string | null | undefined;
+        setting?: string | undefined;
+        subject?: {
+            entityImage?: {
+                hasOwnLogo?: boolean | null | undefined;
+                isMonogram: boolean;
+                logo?: string | null | undefined;
+                logoSquare?: string | null | undefined;
+                logoSquareHash?: string | null | undefined;
+                logoSquareVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+                logoVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            } | null | undefined;
+            name: string;
+            path: string;
+            personImage?: {
+                isMonogram: boolean;
+                picture?: string | null | undefined;
+                pictureVariant?: {
+                    contentType: string;
+                    height: number;
+                    path: string;
+                    width: number;
+                }[] | null | undefined;
+            } | null | undefined;
+            record: {
+                entityId?: string | null | undefined;
+                personId?: string | null | undefined;
+            };
+            typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+        } | null | undefined;
+        title: string;
+        type: string;
+        url?: string | null | undefined;
+    }, import("../notification/notification.ts").NotificationSchemaInput>>>>;
+    empty: z.ZodOptional<z.ZodBoolean>;
+    first: z.ZodOptional<z.ZodBoolean>;
+    last: z.ZodOptional<z.ZodBoolean>;
+    number: z.ZodOptional<z.ZodInt>;
+    numberOfElements: z.ZodOptional<z.ZodInt>;
+    pageable: z.ZodOptional<z.ZodObject<{
+        offset: z.ZodOptional<z.ZodNumber>;
+        paged: z.ZodOptional<z.ZodBoolean>;
+        pageNumber: z.ZodOptional<z.ZodInt>;
+        pageSize: z.ZodOptional<z.ZodInt>;
+        sort: z.ZodOptional<z.ZodObject<{
+            empty: z.ZodOptional<z.ZodBoolean>;
+            sorted: z.ZodOptional<z.ZodBoolean>;
+            unsorted: z.ZodOptional<z.ZodBoolean>;
+        }, z.core.$strip>>;
+        unpaged: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    size: z.ZodOptional<z.ZodInt>;
+    sort: z.ZodOptional<z.ZodObject<{
+        empty: z.ZodOptional<z.ZodBoolean>;
+        sorted: z.ZodOptional<z.ZodBoolean>;
+        unsorted: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    totalElements: z.ZodOptional<z.ZodNumber>;
+    totalPages: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>;
+type PageNotificationDefinition = z.infer<typeof PageNotificationSchemaDefinition>;
+export interface PageNotificationSchemaInput extends z.input<typeof PageNotificationSchemaDefinition> {
+}
+/**
+ * @openapiSchema PageNotification
+ * @contractShape pagination.page-notification
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export declare const PageNotificationSchema: z.ZodType<PageNotificationDefinition, PageNotificationSchemaInput>;
+export type PageNotification = z.infer<typeof PageNotificationSchema>;
 declare const PagePersonSchemaDefinition: z.ZodObject<{
     content: z.ZodOptional<z.ZodArray<z.ZodType<{
         createdAt?: string | null | undefined;
@@ -26257,6 +28953,1194 @@ export interface PageResultPersonSchemaInput extends z.input<typeof PageResultPe
  */
 export declare const PageResultPersonSchema: z.ZodType<PageResultPersonDefinition, PageResultPersonSchemaInput>;
 export type PageResultPerson = z.infer<typeof PageResultPersonSchema>;
+declare const PageSavedListSchemaDefinition: z.ZodObject<{
+    content: z.ZodOptional<z.ZodArray<z.ZodType<{
+        createdAt: string;
+        description?: string | null | undefined;
+        entityCount: number;
+        entityId: string[];
+        id: number;
+        newsCount?: number | undefined;
+        newsId?: number[] | undefined;
+        personCount: number;
+        personId: string[];
+        title: string;
+        updatedAt: string;
+    }, import("../saved/list.ts").SavedListSchemaInput, z.core.$ZodTypeInternals<{
+        createdAt: string;
+        description?: string | null | undefined;
+        entityCount: number;
+        entityId: string[];
+        id: number;
+        newsCount?: number | undefined;
+        newsId?: number[] | undefined;
+        personCount: number;
+        personId: string[];
+        title: string;
+        updatedAt: string;
+    }, import("../saved/list.ts").SavedListSchemaInput>>>>;
+    empty: z.ZodOptional<z.ZodBoolean>;
+    first: z.ZodOptional<z.ZodBoolean>;
+    last: z.ZodOptional<z.ZodBoolean>;
+    number: z.ZodOptional<z.ZodInt>;
+    numberOfElements: z.ZodOptional<z.ZodInt>;
+    pageable: z.ZodOptional<z.ZodObject<{
+        offset: z.ZodOptional<z.ZodNumber>;
+        paged: z.ZodOptional<z.ZodBoolean>;
+        pageNumber: z.ZodOptional<z.ZodInt>;
+        pageSize: z.ZodOptional<z.ZodInt>;
+        sort: z.ZodOptional<z.ZodObject<{
+            empty: z.ZodOptional<z.ZodBoolean>;
+            sorted: z.ZodOptional<z.ZodBoolean>;
+            unsorted: z.ZodOptional<z.ZodBoolean>;
+        }, z.core.$strip>>;
+        unpaged: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    size: z.ZodOptional<z.ZodInt>;
+    sort: z.ZodOptional<z.ZodObject<{
+        empty: z.ZodOptional<z.ZodBoolean>;
+        sorted: z.ZodOptional<z.ZodBoolean>;
+        unsorted: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    totalElements: z.ZodOptional<z.ZodNumber>;
+    totalPages: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>;
+type PageSavedListDefinition = z.infer<typeof PageSavedListSchemaDefinition>;
+export interface PageSavedListSchemaInput extends z.input<typeof PageSavedListSchemaDefinition> {
+}
+/**
+ * @openapiSchema PageSavedList
+ * @contractShape pagination.page-saved-list
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export declare const PageSavedListSchema: z.ZodType<PageSavedListDefinition, PageSavedListSchemaInput>;
+export type PageSavedList = z.infer<typeof PageSavedListSchema>;
+declare const PageSavedViewSchemaDefinition: z.ZodObject<{
+    content: z.ZodOptional<z.ZodArray<z.ZodType<{
+        createdAt: string;
+        frontmatter: {
+            description?: string | null | undefined;
+            title: string;
+        };
+        id: number;
+        param: {
+            column: string[];
+            columnWidth: number[];
+            direction?: string | null | undefined;
+            filter: {
+                acceleratorBrand?: string[] | undefined;
+                acceleratorCohort?: string[] | undefined;
+                acceleratorName?: string[] | undefined;
+                acceleratorParticipation?: {
+                    acceleratorEntityId: string;
+                    detail: {
+                        batch: string;
+                        program?: string | null | undefined;
+                    };
+                }[] | undefined;
+                acceleratorStatus?: string[] | undefined;
+                affinity?: string[] | undefined;
+                closedLast?: boolean | undefined;
+                employeeCountRange?: {
+                    matchMode?: string | null | undefined;
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }[] | undefined;
+                entityId?: string[] | undefined;
+                entityName?: string[] | undefined;
+                featured?: boolean | null | undefined;
+                fundraiseActivity?: {
+                    amountInvestedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    amountRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    dateAnnouncedRange?: {
+                        max?: string | null | undefined;
+                        min?: string | null | undefined;
+                    } | null | undefined;
+                    dateFundingCompleteRange?: {
+                        max?: string | null | undefined;
+                        min?: string | null | undefined;
+                    } | null | undefined;
+                    investedAmountRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    investedCompanyName?: string[] | undefined;
+                    investedCountry?: string[] | undefined;
+                    investedIndustry?: string[] | undefined;
+                    investedRound?: string[] | undefined;
+                    investorActivity?: {
+                        averageAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        largestAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        smallestAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        totalAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        totalInvestmentRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                    } | undefined;
+                    investorEntityId?: string[] | undefined;
+                    investorFamilyEntityId?: string[] | undefined;
+                    investorName?: string[] | undefined;
+                    investorNameMatch?: "any" | "every" | null | undefined;
+                    lastRoundYearRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    rankByInvestmentActivity?: boolean | null | undefined;
+                    round?: string[] | undefined;
+                    totalRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    valuationRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                } | undefined;
+                hasFundraising?: boolean | null | undefined;
+                headquartersCity?: string[] | undefined;
+                headquartersCountry?: string[] | undefined;
+                headquartersState?: string[] | undefined;
+                industry?: string[] | undefined;
+                investorPopulation?: boolean | null | undefined;
+                letter?: string | null | undefined;
+                location?: string[] | undefined;
+                logoOption?: {
+                    sortPriority?: "ANY_LOGO_FIRST" | "NONE" | "REAL_LOGO_FIRST" | undefined;
+                } | undefined;
+                mainProduct?: string[] | undefined;
+                noteworthyOnly?: boolean | undefined;
+                operatingLocation?: {
+                    city?: string[] | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string[] | undefined;
+                    radiusKm?: number | null | undefined;
+                    state?: string[] | undefined;
+                } | null | undefined;
+                operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
+                originCountry?: string[] | undefined;
+                person?: string[] | undefined;
+                portfolioHeadquartersCity?: string[] | undefined;
+                portfolioHeadquartersCountry?: string[] | undefined;
+                portfolioHeadquartersState?: string[] | undefined;
+                qualityGate?: "COMPANY_LISTING_READY" | "NONE" | undefined;
+                rankByProminence?: boolean | null | undefined;
+                semanticQuery?: string | null | undefined;
+                slug?: string[] | undefined;
+                stage?: string[] | undefined;
+                standardizedClassification?: {
+                    category: string;
+                    code?: number | null | undefined;
+                    codeText?: string | null | undefined;
+                    edition?: string | null | undefined;
+                    hasEdition?: boolean | null | undefined;
+                }[] | undefined;
+                suppressLateStage?: boolean | null | undefined;
+                suppressNonOperating?: boolean | null | undefined;
+                suppressZeroTotalRaised?: boolean | null | undefined;
+                tag?: string[] | undefined;
+                textSearch?: string | null | undefined;
+                typeCustomer?: string[] | undefined;
+                typeInvestor?: string[] | undefined;
+                typeModel?: string[] | undefined;
+                typeOwnership?: string[] | undefined;
+                typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | undefined;
+                typeRegulatory?: string[] | undefined;
+                typeRevenue?: string[] | undefined;
+                typeTechnologyUsed?: string[] | undefined;
+                uniqueId?: {
+                    identifier?: string | null | undefined;
+                    idType: string;
+                }[] | undefined;
+                url?: string | null | undefined;
+                urlDomain?: string | null | undefined;
+                urlMatchMode?: "domain" | "hostPath" | null | undefined;
+                urlType?: string | null | undefined;
+                yearFoundedRange?: {
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }[] | undefined;
+            };
+            orderBy?: {
+                id?: string | null | undefined;
+                label?: string | null | undefined;
+                value: string;
+            } | null | undefined;
+            page?: number | null | undefined;
+            personFilter?: {
+                additionalAssociation?: {
+                    entityFilter?: {
+                        acceleratorBrand?: string[] | undefined;
+                        acceleratorCohort?: string[] | undefined;
+                        acceleratorName?: string[] | undefined;
+                        acceleratorParticipation?: {
+                            acceleratorEntityId: string;
+                            detail: {
+                                batch: string;
+                                program?: string | null | undefined;
+                            };
+                        }[] | undefined;
+                        acceleratorStatus?: string[] | undefined;
+                        affinity?: string[] | undefined;
+                        closedLast?: boolean | undefined;
+                        employeeCountRange?: {
+                            matchMode?: string | null | undefined;
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        entityId?: string[] | undefined;
+                        entityName?: string[] | undefined;
+                        featured?: boolean | null | undefined;
+                        fundraiseActivity?: {
+                            amountInvestedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            amountRaisedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            dateAnnouncedRange?: {
+                                max?: string | null | undefined;
+                                min?: string | null | undefined;
+                            } | null | undefined;
+                            dateFundingCompleteRange?: {
+                                max?: string | null | undefined;
+                                min?: string | null | undefined;
+                            } | null | undefined;
+                            investedAmountRaisedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            investedCompanyName?: string[] | undefined;
+                            investedCountry?: string[] | undefined;
+                            investedIndustry?: string[] | undefined;
+                            investedRound?: string[] | undefined;
+                            investorActivity?: {
+                                averageAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                largestAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                smallestAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                totalAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                totalInvestmentRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                            } | undefined;
+                            investorEntityId?: string[] | undefined;
+                            investorFamilyEntityId?: string[] | undefined;
+                            investorName?: string[] | undefined;
+                            investorNameMatch?: "any" | "every" | null | undefined;
+                            lastRoundYearRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            rankByInvestmentActivity?: boolean | null | undefined;
+                            round?: string[] | undefined;
+                            totalRaisedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            valuationRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                        } | undefined;
+                        hasFundraising?: boolean | null | undefined;
+                        headquartersCity?: string[] | undefined;
+                        headquartersCountry?: string[] | undefined;
+                        headquartersState?: string[] | undefined;
+                        industry?: string[] | undefined;
+                        investorPopulation?: boolean | null | undefined;
+                        letter?: string | null | undefined;
+                        location?: string[] | undefined;
+                        logoOption?: {
+                            sortPriority?: "ANY_LOGO_FIRST" | "NONE" | "REAL_LOGO_FIRST" | undefined;
+                        } | undefined;
+                        mainProduct?: string[] | undefined;
+                        noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
+                        operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
+                        originCountry?: string[] | undefined;
+                        person?: string[] | undefined;
+                        portfolioHeadquartersCity?: string[] | undefined;
+                        portfolioHeadquartersCountry?: string[] | undefined;
+                        portfolioHeadquartersState?: string[] | undefined;
+                        qualityGate?: "COMPANY_LISTING_READY" | "NONE" | undefined;
+                        rankByProminence?: boolean | null | undefined;
+                        slug?: string[] | undefined;
+                        stage?: string[] | undefined;
+                        standardizedClassification?: {
+                            category: string;
+                            code?: number | null | undefined;
+                            codeText?: string | null | undefined;
+                            edition?: string | null | undefined;
+                            hasEdition?: boolean | null | undefined;
+                        }[] | undefined;
+                        suppressLateStage?: boolean | null | undefined;
+                        suppressNonOperating?: boolean | null | undefined;
+                        suppressZeroTotalRaised?: boolean | null | undefined;
+                        tag?: string[] | undefined;
+                        textSearch?: string | null | undefined;
+                        typeCustomer?: string[] | undefined;
+                        typeInvestor?: string[] | undefined;
+                        typeModel?: string[] | undefined;
+                        typeOwnership?: string[] | undefined;
+                        typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | undefined;
+                        typeRegulatory?: string[] | undefined;
+                        typeRevenue?: string[] | undefined;
+                        typeTechnologyUsed?: string[] | undefined;
+                        uniqueId?: {
+                            identifier?: string | null | undefined;
+                            idType: string;
+                        }[] | undefined;
+                        url?: string | null | undefined;
+                        urlDomain?: string | null | undefined;
+                        urlMatchMode?: "domain" | "hostPath" | null | undefined;
+                        urlType?: string | null | undefined;
+                        yearFoundedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                    } | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    personTitle?: string[] | undefined;
+                } | null | undefined;
+                arrayFilter?: {
+                    amountInvestedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | null | undefined;
+                    amountRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | null | undefined;
+                    entityName?: string[] | null | undefined;
+                    investedCompany?: string[] | null | undefined;
+                    personTitle?: string[] | null | undefined;
+                    round?: string[] | null | undefined;
+                    totalInvestmentCount?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | null | undefined;
+                    typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;
+                } | undefined;
+                entityFilter?: {
+                    acceleratorBrand?: string[] | undefined;
+                    acceleratorCohort?: string[] | undefined;
+                    acceleratorName?: string[] | undefined;
+                    acceleratorParticipation?: {
+                        acceleratorEntityId: string;
+                        detail: {
+                            batch: string;
+                            program?: string | null | undefined;
+                        };
+                    }[] | undefined;
+                    acceleratorStatus?: string[] | undefined;
+                    affinity?: string[] | undefined;
+                    closedLast?: boolean | undefined;
+                    employeeCountRange?: {
+                        matchMode?: string | null | undefined;
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    entityId?: string[] | undefined;
+                    entityName?: string[] | undefined;
+                    featured?: boolean | null | undefined;
+                    fundraiseActivity?: {
+                        amountInvestedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        amountRaisedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        dateAnnouncedRange?: {
+                            max?: string | null | undefined;
+                            min?: string | null | undefined;
+                        } | null | undefined;
+                        dateFundingCompleteRange?: {
+                            max?: string | null | undefined;
+                            min?: string | null | undefined;
+                        } | null | undefined;
+                        investedAmountRaisedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        investedCompanyName?: string[] | undefined;
+                        investedCountry?: string[] | undefined;
+                        investedIndustry?: string[] | undefined;
+                        investedRound?: string[] | undefined;
+                        investorActivity?: {
+                            averageAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            largestAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            smallestAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            totalAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            totalInvestmentRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                        } | undefined;
+                        investorEntityId?: string[] | undefined;
+                        investorFamilyEntityId?: string[] | undefined;
+                        investorName?: string[] | undefined;
+                        investorNameMatch?: "any" | "every" | null | undefined;
+                        lastRoundYearRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        rankByInvestmentActivity?: boolean | null | undefined;
+                        round?: string[] | undefined;
+                        totalRaisedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        valuationRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                    } | undefined;
+                    hasFundraising?: boolean | null | undefined;
+                    headquartersCity?: string[] | undefined;
+                    headquartersCountry?: string[] | undefined;
+                    headquartersState?: string[] | undefined;
+                    industry?: string[] | undefined;
+                    investorPopulation?: boolean | null | undefined;
+                    letter?: string | null | undefined;
+                    location?: string[] | undefined;
+                    logoOption?: {
+                        sortPriority?: "ANY_LOGO_FIRST" | "NONE" | "REAL_LOGO_FIRST" | undefined;
+                    } | undefined;
+                    mainProduct?: string[] | undefined;
+                    noteworthyOnly?: boolean | undefined;
+                    operatingLocation?: {
+                        city?: string[] | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string[] | undefined;
+                        radiusKm?: number | null | undefined;
+                        state?: string[] | undefined;
+                    } | null | undefined;
+                    operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
+                    originCountry?: string[] | undefined;
+                    person?: string[] | undefined;
+                    portfolioHeadquartersCity?: string[] | undefined;
+                    portfolioHeadquartersCountry?: string[] | undefined;
+                    portfolioHeadquartersState?: string[] | undefined;
+                    qualityGate?: "COMPANY_LISTING_READY" | "NONE" | undefined;
+                    rankByProminence?: boolean | null | undefined;
+                    slug?: string[] | undefined;
+                    stage?: string[] | undefined;
+                    standardizedClassification?: {
+                        category: string;
+                        code?: number | null | undefined;
+                        codeText?: string | null | undefined;
+                        edition?: string | null | undefined;
+                        hasEdition?: boolean | null | undefined;
+                    }[] | undefined;
+                    suppressLateStage?: boolean | null | undefined;
+                    suppressNonOperating?: boolean | null | undefined;
+                    suppressZeroTotalRaised?: boolean | null | undefined;
+                    tag?: string[] | undefined;
+                    textSearch?: string | null | undefined;
+                    typeCustomer?: string[] | undefined;
+                    typeInvestor?: string[] | undefined;
+                    typeModel?: string[] | undefined;
+                    typeOwnership?: string[] | undefined;
+                    typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | undefined;
+                    typeRegulatory?: string[] | undefined;
+                    typeRevenue?: string[] | undefined;
+                    typeTechnologyUsed?: string[] | undefined;
+                    uniqueId?: {
+                        identifier?: string | null | undefined;
+                        idType: string;
+                    }[] | undefined;
+                    url?: string | null | undefined;
+                    urlDomain?: string | null | undefined;
+                    urlMatchMode?: "domain" | "hostPath" | null | undefined;
+                    urlType?: string | null | undefined;
+                    yearFoundedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                } | undefined;
+                entityId?: string | null | undefined;
+                entitySlug?: string | null | undefined;
+                firstName?: string | null | undefined;
+                hasRealPhoto?: boolean | null | undefined;
+                includeAddress?: boolean | null | undefined;
+                includeUrl?: boolean | null | undefined;
+                investorActivity?: {
+                    averageAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    largestAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    smallestAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    totalAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    totalInvestmentRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                } | undefined;
+                isCurrent?: boolean | null | undefined;
+                lastName?: string | null | undefined;
+                leadInvestorOnly?: boolean | undefined;
+                letter?: string | null | undefined;
+                nameQuery?: string | null | undefined;
+                personId?: string[] | undefined;
+                personName?: string[] | undefined;
+                rankByEmployer?: boolean | null | undefined;
+                role?: string | null | undefined;
+                search?: string | null | undefined;
+                semanticQuery?: string | null | undefined;
+                status?: string | null | undefined;
+                tenure?: "ANY" | "CURRENT" | "PAST" | null | undefined;
+            } | null | undefined;
+            size?: number | null | undefined;
+        };
+        updatedAt: string;
+    }, import("../saved/view.ts").SavedViewSchemaInput, z.core.$ZodTypeInternals<{
+        createdAt: string;
+        frontmatter: {
+            description?: string | null | undefined;
+            title: string;
+        };
+        id: number;
+        param: {
+            column: string[];
+            columnWidth: number[];
+            direction?: string | null | undefined;
+            filter: {
+                acceleratorBrand?: string[] | undefined;
+                acceleratorCohort?: string[] | undefined;
+                acceleratorName?: string[] | undefined;
+                acceleratorParticipation?: {
+                    acceleratorEntityId: string;
+                    detail: {
+                        batch: string;
+                        program?: string | null | undefined;
+                    };
+                }[] | undefined;
+                acceleratorStatus?: string[] | undefined;
+                affinity?: string[] | undefined;
+                closedLast?: boolean | undefined;
+                employeeCountRange?: {
+                    matchMode?: string | null | undefined;
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }[] | undefined;
+                entityId?: string[] | undefined;
+                entityName?: string[] | undefined;
+                featured?: boolean | null | undefined;
+                fundraiseActivity?: {
+                    amountInvestedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    amountRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    dateAnnouncedRange?: {
+                        max?: string | null | undefined;
+                        min?: string | null | undefined;
+                    } | null | undefined;
+                    dateFundingCompleteRange?: {
+                        max?: string | null | undefined;
+                        min?: string | null | undefined;
+                    } | null | undefined;
+                    investedAmountRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    investedCompanyName?: string[] | undefined;
+                    investedCountry?: string[] | undefined;
+                    investedIndustry?: string[] | undefined;
+                    investedRound?: string[] | undefined;
+                    investorActivity?: {
+                        averageAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        largestAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        smallestAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        totalAmountInvestedUsdRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        totalInvestmentRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                    } | undefined;
+                    investorEntityId?: string[] | undefined;
+                    investorFamilyEntityId?: string[] | undefined;
+                    investorName?: string[] | undefined;
+                    investorNameMatch?: "any" | "every" | null | undefined;
+                    lastRoundYearRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    rankByInvestmentActivity?: boolean | null | undefined;
+                    round?: string[] | undefined;
+                    totalRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    valuationRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                } | undefined;
+                hasFundraising?: boolean | null | undefined;
+                headquartersCity?: string[] | undefined;
+                headquartersCountry?: string[] | undefined;
+                headquartersState?: string[] | undefined;
+                industry?: string[] | undefined;
+                investorPopulation?: boolean | null | undefined;
+                letter?: string | null | undefined;
+                location?: string[] | undefined;
+                logoOption?: {
+                    sortPriority?: "ANY_LOGO_FIRST" | "NONE" | "REAL_LOGO_FIRST" | undefined;
+                } | undefined;
+                mainProduct?: string[] | undefined;
+                noteworthyOnly?: boolean | undefined;
+                operatingLocation?: {
+                    city?: string[] | undefined;
+                    latitude?: number | null | undefined;
+                    longitude?: number | null | undefined;
+                    postalCode?: string[] | undefined;
+                    radiusKm?: number | null | undefined;
+                    state?: string[] | undefined;
+                } | null | undefined;
+                operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
+                originCountry?: string[] | undefined;
+                person?: string[] | undefined;
+                portfolioHeadquartersCity?: string[] | undefined;
+                portfolioHeadquartersCountry?: string[] | undefined;
+                portfolioHeadquartersState?: string[] | undefined;
+                qualityGate?: "COMPANY_LISTING_READY" | "NONE" | undefined;
+                rankByProminence?: boolean | null | undefined;
+                semanticQuery?: string | null | undefined;
+                slug?: string[] | undefined;
+                stage?: string[] | undefined;
+                standardizedClassification?: {
+                    category: string;
+                    code?: number | null | undefined;
+                    codeText?: string | null | undefined;
+                    edition?: string | null | undefined;
+                    hasEdition?: boolean | null | undefined;
+                }[] | undefined;
+                suppressLateStage?: boolean | null | undefined;
+                suppressNonOperating?: boolean | null | undefined;
+                suppressZeroTotalRaised?: boolean | null | undefined;
+                tag?: string[] | undefined;
+                textSearch?: string | null | undefined;
+                typeCustomer?: string[] | undefined;
+                typeInvestor?: string[] | undefined;
+                typeModel?: string[] | undefined;
+                typeOwnership?: string[] | undefined;
+                typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | undefined;
+                typeRegulatory?: string[] | undefined;
+                typeRevenue?: string[] | undefined;
+                typeTechnologyUsed?: string[] | undefined;
+                uniqueId?: {
+                    identifier?: string | null | undefined;
+                    idType: string;
+                }[] | undefined;
+                url?: string | null | undefined;
+                urlDomain?: string | null | undefined;
+                urlMatchMode?: "domain" | "hostPath" | null | undefined;
+                urlType?: string | null | undefined;
+                yearFoundedRange?: {
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }[] | undefined;
+            };
+            orderBy?: {
+                id?: string | null | undefined;
+                label?: string | null | undefined;
+                value: string;
+            } | null | undefined;
+            page?: number | null | undefined;
+            personFilter?: {
+                additionalAssociation?: {
+                    entityFilter?: {
+                        acceleratorBrand?: string[] | undefined;
+                        acceleratorCohort?: string[] | undefined;
+                        acceleratorName?: string[] | undefined;
+                        acceleratorParticipation?: {
+                            acceleratorEntityId: string;
+                            detail: {
+                                batch: string;
+                                program?: string | null | undefined;
+                            };
+                        }[] | undefined;
+                        acceleratorStatus?: string[] | undefined;
+                        affinity?: string[] | undefined;
+                        closedLast?: boolean | undefined;
+                        employeeCountRange?: {
+                            matchMode?: string | null | undefined;
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        entityId?: string[] | undefined;
+                        entityName?: string[] | undefined;
+                        featured?: boolean | null | undefined;
+                        fundraiseActivity?: {
+                            amountInvestedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            amountRaisedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            dateAnnouncedRange?: {
+                                max?: string | null | undefined;
+                                min?: string | null | undefined;
+                            } | null | undefined;
+                            dateFundingCompleteRange?: {
+                                max?: string | null | undefined;
+                                min?: string | null | undefined;
+                            } | null | undefined;
+                            investedAmountRaisedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            investedCompanyName?: string[] | undefined;
+                            investedCountry?: string[] | undefined;
+                            investedIndustry?: string[] | undefined;
+                            investedRound?: string[] | undefined;
+                            investorActivity?: {
+                                averageAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                largestAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                smallestAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                totalAmountInvestedUsdRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                                totalInvestmentRange?: {
+                                    max?: number | null | undefined;
+                                    min?: number | null | undefined;
+                                }[] | undefined;
+                            } | undefined;
+                            investorEntityId?: string[] | undefined;
+                            investorFamilyEntityId?: string[] | undefined;
+                            investorName?: string[] | undefined;
+                            investorNameMatch?: "any" | "every" | null | undefined;
+                            lastRoundYearRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            rankByInvestmentActivity?: boolean | null | undefined;
+                            round?: string[] | undefined;
+                            totalRaisedRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            valuationRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                        } | undefined;
+                        hasFundraising?: boolean | null | undefined;
+                        headquartersCity?: string[] | undefined;
+                        headquartersCountry?: string[] | undefined;
+                        headquartersState?: string[] | undefined;
+                        industry?: string[] | undefined;
+                        investorPopulation?: boolean | null | undefined;
+                        letter?: string | null | undefined;
+                        location?: string[] | undefined;
+                        logoOption?: {
+                            sortPriority?: "ANY_LOGO_FIRST" | "NONE" | "REAL_LOGO_FIRST" | undefined;
+                        } | undefined;
+                        mainProduct?: string[] | undefined;
+                        noteworthyOnly?: boolean | undefined;
+                        operatingLocation?: {
+                            city?: string[] | undefined;
+                            latitude?: number | null | undefined;
+                            longitude?: number | null | undefined;
+                            postalCode?: string[] | undefined;
+                            radiusKm?: number | null | undefined;
+                            state?: string[] | undefined;
+                        } | null | undefined;
+                        operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
+                        originCountry?: string[] | undefined;
+                        person?: string[] | undefined;
+                        portfolioHeadquartersCity?: string[] | undefined;
+                        portfolioHeadquartersCountry?: string[] | undefined;
+                        portfolioHeadquartersState?: string[] | undefined;
+                        qualityGate?: "COMPANY_LISTING_READY" | "NONE" | undefined;
+                        rankByProminence?: boolean | null | undefined;
+                        slug?: string[] | undefined;
+                        stage?: string[] | undefined;
+                        standardizedClassification?: {
+                            category: string;
+                            code?: number | null | undefined;
+                            codeText?: string | null | undefined;
+                            edition?: string | null | undefined;
+                            hasEdition?: boolean | null | undefined;
+                        }[] | undefined;
+                        suppressLateStage?: boolean | null | undefined;
+                        suppressNonOperating?: boolean | null | undefined;
+                        suppressZeroTotalRaised?: boolean | null | undefined;
+                        tag?: string[] | undefined;
+                        textSearch?: string | null | undefined;
+                        typeCustomer?: string[] | undefined;
+                        typeInvestor?: string[] | undefined;
+                        typeModel?: string[] | undefined;
+                        typeOwnership?: string[] | undefined;
+                        typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | undefined;
+                        typeRegulatory?: string[] | undefined;
+                        typeRevenue?: string[] | undefined;
+                        typeTechnologyUsed?: string[] | undefined;
+                        uniqueId?: {
+                            identifier?: string | null | undefined;
+                            idType: string;
+                        }[] | undefined;
+                        url?: string | null | undefined;
+                        urlDomain?: string | null | undefined;
+                        urlMatchMode?: "domain" | "hostPath" | null | undefined;
+                        urlType?: string | null | undefined;
+                        yearFoundedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                    } | null | undefined;
+                    isCurrent?: boolean | null | undefined;
+                    personTitle?: string[] | undefined;
+                } | null | undefined;
+                arrayFilter?: {
+                    amountInvestedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | null | undefined;
+                    amountRaisedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | null | undefined;
+                    entityName?: string[] | null | undefined;
+                    investedCompany?: string[] | null | undefined;
+                    personTitle?: string[] | null | undefined;
+                    round?: string[] | null | undefined;
+                    totalInvestmentCount?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | null | undefined;
+                    typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | null | undefined;
+                } | undefined;
+                entityFilter?: {
+                    acceleratorBrand?: string[] | undefined;
+                    acceleratorCohort?: string[] | undefined;
+                    acceleratorName?: string[] | undefined;
+                    acceleratorParticipation?: {
+                        acceleratorEntityId: string;
+                        detail: {
+                            batch: string;
+                            program?: string | null | undefined;
+                        };
+                    }[] | undefined;
+                    acceleratorStatus?: string[] | undefined;
+                    affinity?: string[] | undefined;
+                    closedLast?: boolean | undefined;
+                    employeeCountRange?: {
+                        matchMode?: string | null | undefined;
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    entityId?: string[] | undefined;
+                    entityName?: string[] | undefined;
+                    featured?: boolean | null | undefined;
+                    fundraiseActivity?: {
+                        amountInvestedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        amountRaisedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        dateAnnouncedRange?: {
+                            max?: string | null | undefined;
+                            min?: string | null | undefined;
+                        } | null | undefined;
+                        dateFundingCompleteRange?: {
+                            max?: string | null | undefined;
+                            min?: string | null | undefined;
+                        } | null | undefined;
+                        investedAmountRaisedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        investedCompanyName?: string[] | undefined;
+                        investedCountry?: string[] | undefined;
+                        investedIndustry?: string[] | undefined;
+                        investedRound?: string[] | undefined;
+                        investorActivity?: {
+                            averageAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            largestAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            smallestAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            totalAmountInvestedUsdRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                            totalInvestmentRange?: {
+                                max?: number | null | undefined;
+                                min?: number | null | undefined;
+                            }[] | undefined;
+                        } | undefined;
+                        investorEntityId?: string[] | undefined;
+                        investorFamilyEntityId?: string[] | undefined;
+                        investorName?: string[] | undefined;
+                        investorNameMatch?: "any" | "every" | null | undefined;
+                        lastRoundYearRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        rankByInvestmentActivity?: boolean | null | undefined;
+                        round?: string[] | undefined;
+                        totalRaisedRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                        valuationRange?: {
+                            max?: number | null | undefined;
+                            min?: number | null | undefined;
+                        }[] | undefined;
+                    } | undefined;
+                    hasFundraising?: boolean | null | undefined;
+                    headquartersCity?: string[] | undefined;
+                    headquartersCountry?: string[] | undefined;
+                    headquartersState?: string[] | undefined;
+                    industry?: string[] | undefined;
+                    investorPopulation?: boolean | null | undefined;
+                    letter?: string | null | undefined;
+                    location?: string[] | undefined;
+                    logoOption?: {
+                        sortPriority?: "ANY_LOGO_FIRST" | "NONE" | "REAL_LOGO_FIRST" | undefined;
+                    } | undefined;
+                    mainProduct?: string[] | undefined;
+                    noteworthyOnly?: boolean | undefined;
+                    operatingLocation?: {
+                        city?: string[] | undefined;
+                        latitude?: number | null | undefined;
+                        longitude?: number | null | undefined;
+                        postalCode?: string[] | undefined;
+                        radiusKm?: number | null | undefined;
+                        state?: string[] | undefined;
+                    } | null | undefined;
+                    operatingStatus?: ("Acquired" | "Acquired Subsidiary" | "Closed" | "Closed (Acquihire)" | "Inactive" | "Operating")[] | undefined;
+                    originCountry?: string[] | undefined;
+                    person?: string[] | undefined;
+                    portfolioHeadquartersCity?: string[] | undefined;
+                    portfolioHeadquartersCountry?: string[] | undefined;
+                    portfolioHeadquartersState?: string[] | undefined;
+                    qualityGate?: "COMPANY_LISTING_READY" | "NONE" | undefined;
+                    rankByProminence?: boolean | null | undefined;
+                    slug?: string[] | undefined;
+                    stage?: string[] | undefined;
+                    standardizedClassification?: {
+                        category: string;
+                        code?: number | null | undefined;
+                        codeText?: string | null | undefined;
+                        edition?: string | null | undefined;
+                        hasEdition?: boolean | null | undefined;
+                    }[] | undefined;
+                    suppressLateStage?: boolean | null | undefined;
+                    suppressNonOperating?: boolean | null | undefined;
+                    suppressZeroTotalRaised?: boolean | null | undefined;
+                    tag?: string[] | undefined;
+                    textSearch?: string | null | undefined;
+                    typeCustomer?: string[] | undefined;
+                    typeInvestor?: string[] | undefined;
+                    typeModel?: string[] | undefined;
+                    typeOwnership?: string[] | undefined;
+                    typeRecord?: ("Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service")[] | undefined;
+                    typeRegulatory?: string[] | undefined;
+                    typeRevenue?: string[] | undefined;
+                    typeTechnologyUsed?: string[] | undefined;
+                    uniqueId?: {
+                        identifier?: string | null | undefined;
+                        idType: string;
+                    }[] | undefined;
+                    url?: string | null | undefined;
+                    urlDomain?: string | null | undefined;
+                    urlMatchMode?: "domain" | "hostPath" | null | undefined;
+                    urlType?: string | null | undefined;
+                    yearFoundedRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                } | undefined;
+                entityId?: string | null | undefined;
+                entitySlug?: string | null | undefined;
+                firstName?: string | null | undefined;
+                hasRealPhoto?: boolean | null | undefined;
+                includeAddress?: boolean | null | undefined;
+                includeUrl?: boolean | null | undefined;
+                investorActivity?: {
+                    averageAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    largestAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    smallestAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    totalAmountInvestedUsdRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                    totalInvestmentRange?: {
+                        max?: number | null | undefined;
+                        min?: number | null | undefined;
+                    }[] | undefined;
+                } | undefined;
+                isCurrent?: boolean | null | undefined;
+                lastName?: string | null | undefined;
+                leadInvestorOnly?: boolean | undefined;
+                letter?: string | null | undefined;
+                nameQuery?: string | null | undefined;
+                personId?: string[] | undefined;
+                personName?: string[] | undefined;
+                rankByEmployer?: boolean | null | undefined;
+                role?: string | null | undefined;
+                search?: string | null | undefined;
+                semanticQuery?: string | null | undefined;
+                status?: string | null | undefined;
+                tenure?: "ANY" | "CURRENT" | "PAST" | null | undefined;
+            } | null | undefined;
+            size?: number | null | undefined;
+        };
+        updatedAt: string;
+    }, import("../saved/view.ts").SavedViewSchemaInput>>>>;
+    empty: z.ZodOptional<z.ZodBoolean>;
+    first: z.ZodOptional<z.ZodBoolean>;
+    last: z.ZodOptional<z.ZodBoolean>;
+    number: z.ZodOptional<z.ZodInt>;
+    numberOfElements: z.ZodOptional<z.ZodInt>;
+    pageable: z.ZodOptional<z.ZodObject<{
+        offset: z.ZodOptional<z.ZodNumber>;
+        paged: z.ZodOptional<z.ZodBoolean>;
+        pageNumber: z.ZodOptional<z.ZodInt>;
+        pageSize: z.ZodOptional<z.ZodInt>;
+        sort: z.ZodOptional<z.ZodObject<{
+            empty: z.ZodOptional<z.ZodBoolean>;
+            sorted: z.ZodOptional<z.ZodBoolean>;
+            unsorted: z.ZodOptional<z.ZodBoolean>;
+        }, z.core.$strip>>;
+        unpaged: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    size: z.ZodOptional<z.ZodInt>;
+    sort: z.ZodOptional<z.ZodObject<{
+        empty: z.ZodOptional<z.ZodBoolean>;
+        sorted: z.ZodOptional<z.ZodBoolean>;
+        unsorted: z.ZodOptional<z.ZodBoolean>;
+    }, z.core.$strip>>;
+    totalElements: z.ZodOptional<z.ZodNumber>;
+    totalPages: z.ZodOptional<z.ZodInt>;
+}, z.core.$strip>;
+type PageSavedViewDefinition = z.infer<typeof PageSavedViewSchemaDefinition>;
+export interface PageSavedViewSchemaInput extends z.input<typeof PageSavedViewSchemaDefinition> {
+}
+/**
+ * @openapiSchema PageSavedView
+ * @contractShape pagination.page-saved-view
+ * @contractRole canonical
+ * @ownerModule pagination/schemas.ts
+ */
+export declare const PageSavedViewSchema: z.ZodType<PageSavedViewDefinition, PageSavedViewSchemaInput>;
+export type PageSavedView = z.infer<typeof PageSavedViewSchema>;
 declare const PageUniqueIdSchemaDefinition: z.ZodObject<{
     content: z.ZodOptional<z.ZodArray<z.ZodType<{
         createdAt: string;

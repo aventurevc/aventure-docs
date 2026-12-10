@@ -47,6 +47,7 @@ declare const TeamRequestSchemaDefinition: z.ZodObject<{
     id: z.ZodUUID;
     instructions: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     launchedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    linkId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     maxFileBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     maxSubmissions: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     mode: z.ZodUnion<readonly [z.ZodEnum<{

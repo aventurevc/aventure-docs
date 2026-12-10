@@ -26,7 +26,7 @@ export const IdentificationSchema = z.object({
     deterministicMatch: z.boolean().optional(),
     /** Other records that appear to describe the same subject as match. Empty when none were found. */
     duplicate: z.array(IdentificationCandidateSchema),
-    /** Research request filed for the created record; absent without created, when the lookup did not request research on it, and when the record is already public. */
+    /** Research run covering the created or matched record: one this lookup filed, or one already running that the caller may see. Absent when no such run covers the record. */
     enrichmentRunId: z.uuid().nullish(),
     /** The identification is settled, but filing is pending after the live wait or Prefer: respond-async skipped that wait. Poll statusUrl until the lookup job completes and use its identification; do not treat this as a final unfiled absence. */
     filing: JobEnqueueSchema.nullish(),

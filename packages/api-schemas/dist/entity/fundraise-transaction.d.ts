@@ -1,5 +1,12 @@
 import { z } from "zod/v4";
-declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
+/**
+ * One funding round. ONE row per discrete round. An entity that raised pre-seed, seed, and Series A is THREE rows. Combined or rolled-up totals are never modeled here — total raised is a sum across rows.
+ *
+ * @openapiSchema EntityFundraiseTransaction
+ * @contractShape entity.fundraise-transaction
+ * @contractRole canonical
+ */
+export declare const EntityFundraiseTransactionSchema: z.ZodObject<{
     amountRaised: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -17,43 +24,35 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
             defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
-            image: z.ZodType<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+            image: z.ZodObject<{
+                hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isMonogram: z.ZodBoolean;
+                logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("./image.ts").EntityImageSchemaInput>>;
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            }, z.core.$strip>;
             lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             nameAlias: z.ZodArray<z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -94,43 +93,35 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
             defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
             id: z.ZodUUID;
-            image: z.ZodType<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+            image: z.ZodObject<{
+                hasOwnLogo: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+                isMonogram: z.ZodBoolean;
+                logo: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareHash: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+                logoSquareVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("./image.ts").EntityImageSchemaInput, z.core.$ZodTypeInternals<{
-                hasOwnLogo?: boolean | null | undefined;
-                isMonogram: boolean;
-                logo?: string | null | undefined;
-                logoSquare?: string | null | undefined;
-                logoSquareHash?: string | null | undefined;
-                logoSquareVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+                logoVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-                logoVariant?: {
+                }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
                     contentType: string;
                     height: number;
                     path: string;
                     width: number;
-                }[] | null | undefined;
-            }, import("./image.ts").EntityImageSchemaInput>>;
+                }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
+            }, z.core.$strip>;
             lastModifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             nameAlias: z.ZodArray<z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -1158,16 +1149,6 @@ declare const EntityFundraiseTransactionSchemaDefinition: z.ZodObject<{
     valuationPostMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     valuationPreMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 }, z.core.$strip>;
-type EntityFundraiseTransactionDefinition = z.infer<typeof EntityFundraiseTransactionSchemaDefinition>;
-export interface EntityFundraiseTransactionSchemaInput extends z.input<typeof EntityFundraiseTransactionSchemaDefinition> {
+export interface EntityFundraiseTransactionSchemaInput extends z.input<typeof EntityFundraiseTransactionSchema> {
 }
-/**
- * One funding round. ONE row per discrete round. An entity that raised pre-seed, seed, and Series A is THREE rows. Combined or rolled-up totals are never modeled here — total raised is a sum across rows.
- *
- * @openapiSchema EntityFundraiseTransaction
- * @contractShape entity.fundraise-transaction
- * @contractRole canonical
- */
-export declare const EntityFundraiseTransactionSchema: z.ZodType<EntityFundraiseTransactionDefinition, EntityFundraiseTransactionSchemaInput>;
 export type EntityFundraiseTransaction = z.infer<typeof EntityFundraiseTransactionSchema>;
-export {};

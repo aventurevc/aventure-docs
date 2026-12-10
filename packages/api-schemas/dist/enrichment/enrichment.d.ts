@@ -6,15 +6,21 @@ declare const EnrichmentSchemaDefinition: z.ZodObject<{
     }, z.core.$strip>;
     refusal: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         ALLOWANCE_EXHAUSTED: "ALLOWANCE_EXHAUSTED";
+        ALREADY_REQUESTED: "ALREADY_REQUESTED";
         AMBIGUOUS: "AMBIGUOUS";
         NOT_FOUND: "NOT_FOUND";
+        RECENTLY_UPDATED: "RECENTLY_UPDATED";
+        REQUEST_BLOCKED: "REQUEST_BLOCKED";
         SUBSCRIPTION_REQUIRED: "SUBSCRIPTION_REQUIRED";
         TURN_CAPPED: "TURN_CAPPED";
     }>, z.ZodString]> & {
         enum: {
             ALLOWANCE_EXHAUSTED: "ALLOWANCE_EXHAUSTED";
+            ALREADY_REQUESTED: "ALREADY_REQUESTED";
             AMBIGUOUS: "AMBIGUOUS";
             NOT_FOUND: "NOT_FOUND";
+            RECENTLY_UPDATED: "RECENTLY_UPDATED";
+            REQUEST_BLOCKED: "REQUEST_BLOCKED";
             SUBSCRIPTION_REQUIRED: "SUBSCRIPTION_REQUIRED";
             TURN_CAPPED: "TURN_CAPPED";
         };

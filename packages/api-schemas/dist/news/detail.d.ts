@@ -24,6 +24,29 @@ declare const NewsDetailSchemaDefinition: z.ZodObject<{
         }, import("./analysis-section.ts").NewsAnalysisSectionSchemaInput>>>;
         version: z.ZodInt;
     }, z.core.$strip>>>;
+    analysisRun: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        endedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        queuedAt: z.ZodISODateTime;
+        retryAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        startedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+        status: z.ZodUnion<readonly [z.ZodEnum<{
+            COMPLETED_WITHOUT_REPORT: "COMPLETED_WITHOUT_REPORT";
+            FAILED: "FAILED";
+            PUBLISHED: "PUBLISHED";
+            QUEUED: "QUEUED";
+            RUNNING: "RUNNING";
+            STOPPED: "STOPPED";
+        }>, z.ZodString]> & {
+            enum: {
+                COMPLETED_WITHOUT_REPORT: "COMPLETED_WITHOUT_REPORT";
+                FAILED: "FAILED";
+                PUBLISHED: "PUBLISHED";
+                QUEUED: "QUEUED";
+                RUNNING: "RUNNING";
+                STOPPED: "STOPPED";
+            };
+        };
+    }, z.core.$strip>>>;
     content: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     core: z.ZodObject<{
         author: z.ZodOptional<z.ZodNullable<z.ZodString>>;

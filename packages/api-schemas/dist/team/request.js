@@ -17,6 +17,7 @@ const TeamRequestSchemaDefinition = z.object({
     id: z.uuid(),
     instructions: z.string().nullish(),
     launchedAt: z.iso.datetime({ offset: true }).nullish(),
+    linkId: z.uuid().nullish(),
     maxFileBytes: z.number().int().nullish(),
     maxSubmissions: z.int().nullish(),
     mode: TeamRequestModeSchema,
