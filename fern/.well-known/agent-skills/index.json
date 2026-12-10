@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Use for multi-step aVenture research: company briefs, funding and investors, portfolios, founder backgrounds, competitors, news monitoring, and resolving name lists.",
       "url": "/.well-known/agent-skills/aventure-cookbook/SKILL.md",
-      "digest": "sha256:e0ce1c95483c399ec8e9d5075d1452db51456c955ca2b44cc974110bd405341e"
+      "digest": "sha256:f076938319085ce36ab1357c64d43609c63143e4708ea34cbd4cee7d88da3d02"
     },
     {
       "name": "aventure",
@@ -32,9 +32,9 @@
     {
       "name": "company-research-report",
       "type": "archive",
-      "description": "Institutional investment-banking company and organization research workflow using aVenture structured records, multi-step chain-of-thought reasoning, bear-case red-teaming, archetype-specific analysis, dynamic comparison tables, and automated PDF report generation.",
+      "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, diligence write-up, or investment memo on a company, startup, public issuer, or small business. For a person use person-investment-dossier; for a sector or theme use sector-research-report.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:ce0450f5c3a79415f1d97d89b31ed0eae68d1f4a289f8d783167734728ca6fb7"
+      "digest": "sha256:7069702aaa4b2c5bc07c140b2d8549b049e4dbd76b55c28f12a1b2ba747827d5"
     },
     {
       "name": "competitive-landscape",
@@ -69,7 +69,7 @@
       "type": "skill-md",
       "description": "Institutional investment committee (IC) memo workflow for private or public companies: falsifiable thesis, proprietary aVenture data audit, valuation/return framing, bear-case red-team, key milestones, and decision-complete tables.",
       "url": "/.well-known/agent-skills/investment-memo/SKILL.md",
-      "digest": "sha256:bf31ece36dfa1077c9c2959f10352229d249144a28dd640d730e1b4b4005ce2f"
+      "digest": "sha256:3b49981a40e1b1e91567bb2183bfd91688f6489ad87e23dd14bf921ed18a224c"
     },
     {
       "name": "investor-portfolio-analysis",
@@ -90,7 +90,7 @@
       "type": "skill-md",
       "description": "Use only when asked for a market research report on the market a company or product sells into: market boundary, size with shown arithmetic, growth, segments, buyers, pricing, regulation, and the subject's position.",
       "url": "/.well-known/agent-skills/market-research/SKILL.md",
-      "digest": "sha256:150fa7a9b10d58a38426635852b53b4d3b967e1fe338b6ad1afe69a6d71466c8"
+      "digest": "sha256:c02eeeecb16be98ebbd470564676a8c7bb30f2adc50b1a689356ed1f76be4a71"
     },
     {
       "name": "market-sizing",
@@ -102,9 +102,9 @@
     {
       "name": "person-investment-dossier",
       "type": "archive",
-      "description": "Produce an institutional Investment Banking or Venture Capital executive diligence dossier on an individual executive, founder, operator, or investor across any archetype (Large Established Private, Brand-New Emerging Private, Established Public, or Tiny/Micro SMB) with counterfactual attribution, sector-peer benchmarks, SEC/court forensics, a standalone Negative-Proof Ledger, Updateable Evidence Triggers, and off-list kill-signal reference probes.",
+      "description": "Produces a diligence dossier on one person (founder, executive, operator, or investor) as one Markdown file that renders to a designed PDF: a verdict and key points, a verified career chronology with tenure attribution, the operating record against named peers, governance and capital alignment, the litigation and regulatory record with a negative-proof ledger, return or earnings sensitivity, and an off-list reference plan. Covers executives of public companies and founder-CEOs of private companies. Use for founder, executive, or investor diligence; use leadership-track-record for a compact track record.",
       "url": "/.well-known/agent-skills/person-investment-dossier.tgz",
-      "digest": "sha256:56e7f240856647cbeeeb661e2b666964e4976294567a797c8eca10bd11d01560"
+      "digest": "sha256:95bc8aef5b04a0a6ab38f631900e0ae8c7dc2a8534659f2feabe24da9a97cc4a"
     },
     {
       "name": "porters-five-forces",
@@ -119,6 +119,13 @@
       "description": "Joint diligence framework for company risk factors, downside exposure, operating mitigants, and durable growth drivers with quantitative causal chains and falsification signals.",
       "url": "/.well-known/agent-skills/risk-and-growth-analysis/SKILL.md",
       "digest": "sha256:bfc67a8592dad41cdc68a908cc6bd6d79a9bda77162ebfe96496e94d9f8a40e6"
+    },
+    {
+      "name": "sector-research-report",
+      "type": "archive",
+      "description": "Produces a sector, market, or theme research report as one Markdown file that renders to a designed PDF: a verdict and key points, a stated company set built from aVenture with its inclusion rule, capital flows by year and stage, who leads and who funds them, demand and sizing with measured spend kept apart from forecasts, economics and bottlenecks, risks with observable triggers, and a gaps register. Use for a sector map, market landscape, or thematic report; for one company use company-research-report, for one founder or executive use person-investment-dossier.",
+      "url": "/.well-known/agent-skills/sector-research-report.tgz",
+      "digest": "sha256:4331035aab5779877445a5d3f51556e37aabc74e94bd8d9f0a468131805b9810"
     },
     {
       "name": "swot-analysis",
