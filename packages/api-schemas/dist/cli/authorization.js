@@ -10,8 +10,8 @@ const CliAuthorizationSchemaDefinition = z.object({
     clientLabel: z.string(),
     /** Coarse client operating-system family */
     clientPlatform: CliAuthorizationClientPlatformSchema,
-    /** Human comparison code shown by both the CLI and browser. Withheld (null) from the browser while the request is pending when the deployment requires the approver to type the code shown by the CLI. */
-    comparisonCode: z.string().nullish(),
+    /** Human comparison code shown by both the CLI and browser */
+    comparisonCode: z.string(),
     /** Time the CLI acknowledged durable local storage */
     consumedAt: z.iso.datetime({ offset: true }).nullish(),
     /** Authorization request creation timestamp */

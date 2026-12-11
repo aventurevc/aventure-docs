@@ -8,7 +8,7 @@ declare const CliAuthorizationSchemaDefinition: z.ZodObject<{
         OTHER: "OTHER";
         WINDOWS: "WINDOWS";
     }>;
-    comparisonCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    comparisonCode: z.ZodString;
     consumedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     createdAt: z.ZodISODateTime;
     expiresAt: z.ZodISODateTime;
