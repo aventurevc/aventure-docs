@@ -18,6 +18,18 @@ export const RequestBodyFileMapSchema = z.object({
     }))
         .readonly(),
 });
+/**
+ * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI body field requirement; not direct because it is generated command metadata
+ * @contractShape http.openapi-body-field-anchor
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export const OpenApiBodyFieldAnchorSchema = z.object({
+    bodyPath: z.string().min(1),
+    anchorPath: z.string().min(1),
+    description: z.string().optional(),
+});
 const OpenApiJsonPointerSchema = z.union([
     z.literal(""),
     z.string().regex(/^(?:\/(?:[^~/]|~[01])*)+$/),

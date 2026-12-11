@@ -2,6 +2,15 @@ import { z } from "zod/v4";
 declare const IncomingUpdateSubmitSchemaDefinition: z.ZodObject<{
     existingDocumentId: z.ZodArray<z.ZodUUID>;
     expectedRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    inlineFile: z.ZodOptional<z.ZodArray<z.ZodType<{
+        contentBase64: string;
+        filename: string;
+        mediaType?: string | null | undefined;
+    }, import("./update-inline-file.ts").IncomingUpdateInlineFileSchemaInput, z.core.$ZodTypeInternals<{
+        contentBase64: string;
+        filename: string;
+        mediaType?: string | null | undefined;
+    }, import("./update-inline-file.ts").IncomingUpdateInlineFileSchemaInput>>>>;
     linkAttachment: z.ZodArray<z.ZodType<{
         itemId?: string | null | undefined;
         label?: string | null | undefined;

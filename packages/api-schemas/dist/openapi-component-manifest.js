@@ -680,6 +680,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "EntityPersonAssociationFilterSchema",
     },
     EntityPersonOwner: { modulePath: "entity/person-owner", schemaName: "EntityPersonOwnerSchema" },
+    EntityPrecedentExit: {
+        modulePath: "entity/precedent-exit",
+        schemaName: "EntityPrecedentExitSchema",
+    },
+    EntityPrecedentExitList: {
+        modulePath: "entity/precedent-exit-list",
+        schemaName: "EntityPrecedentExitListSchema",
+    },
+    EntityPrecedentExitType: {
+        modulePath: "entity/precedent-exit-type",
+        schemaName: "EntityPrecedentExitTypeSchema",
+    },
     EntityProductServiceCatalog: {
         modulePath: "entity/product-service-catalog",
         schemaName: "EntityProductServiceCatalogSchema",
@@ -1001,6 +1013,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     IncomingUpdateDraftMutation: {
         modulePath: "incoming/update-draft-mutation",
         schemaName: "IncomingUpdateDraftMutationSchema",
+    },
+    IncomingUpdateInlineFile: {
+        modulePath: "incoming/update-inline-file",
+        schemaName: "IncomingUpdateInlineFileSchema",
     },
     IncomingUpdateSubmit: {
         modulePath: "incoming/update-submit",

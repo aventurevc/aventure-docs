@@ -21,9 +21,52 @@ declare const EntityComparablesEntrySchemaDefinition: z.ZodObject<{
         reported: "reported";
     }>>>;
     latestValuationDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    latestValuationSource: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        fundraiseRound: "fundraiseRound";
+        researchDetail: "researchDetail";
+    }>, z.ZodString]> & {
+        enum: {
+            fundraiseRound: "fundraiseRound";
+            researchDetail: "researchDetail";
+        };
+    }>>;
     latestValuationUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     logoUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     marketCapitalizationUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    marketValuation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        cashAndShortTermInvestmentsUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        closePriceUsd: z.ZodNumber;
+        computedAt: z.ZodISODateTime;
+        ebitdaMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        enterpriseValueUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        evToEbit: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        evToEbitda: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        evToFreeCashFlow: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        evToGrossProfit: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        evToRevenue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        exchange: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        freeCashFlowMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        grossMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ltmEbitdaUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ltmEbitUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ltmFreeCashFlowUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ltmGrossProfitUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ltmNetIncomeUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ltmOperatingCashFlowUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ltmRevenueUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        marketCapUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        netDebtUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        netMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        operatingMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        priceDate: z.ZodISODate;
+        priceSource: z.ZodString;
+        priceStatus: z.ZodString;
+        priceToEarnings: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        revenueGrowthYoy: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        sharesOutstanding: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        ticker: z.ZodString;
+        totalDebtUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    }, z.core.$strip>>>;
     mostRecentRoundAmountUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     mostRecentRoundDate: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     nameBrand: z.ZodOptional<z.ZodNullable<z.ZodString>>;

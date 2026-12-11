@@ -10,7 +10,7 @@ const ProseViolationSchemaDefinition = z.object({
     fix: z.string().nullish(),
     /** Whether proseOverrideReason can accept this problem; ProblemDetail.hint says when an override is allowed. */
     overridable: z.boolean(),
-    /** The rejected sentence or paragraph, the whole text for a global text-contract violation, or the source URL for a legal-page source. */
+    /** The rejected sentence or paragraph, the whole text for a global text-contract violation, the source URL for a legal-page source, or empty when the refused writer draft as a whole is at fault (reason says why; the draft is not repeated). */
     passage: z.string(),
     /** The problem this passage shows. */
     problem: ProseProblemSchema,

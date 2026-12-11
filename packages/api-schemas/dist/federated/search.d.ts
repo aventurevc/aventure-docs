@@ -9767,6 +9767,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;
@@ -11071,6 +11072,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;
@@ -15748,6 +15750,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             name: string;
             type?: string | null | undefined;
         }[];
+        publicUrl?: string | null | undefined;
         similar?: {
             currentRole?: {
                 associationId: number;
@@ -17052,6 +17055,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             name: string;
             type?: string | null | undefined;
         }[];
+        publicUrl?: string | null | undefined;
         similar?: {
             currentRole?: {
                 associationId: number;

@@ -1,6 +1,7 @@
 import { z } from "zod/v4";
 declare const EntityComparablesLookupSchemaDefinition: z.ZodObject<{
     entityId: z.ZodArray<z.ZodUUID>;
+    exitAsOfDate: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
 }, z.core.$strict>;
 type EntityComparablesLookupDefinition = z.infer<typeof EntityComparablesLookupSchemaDefinition>;
 export interface EntityComparablesLookupSchemaInput extends z.input<typeof EntityComparablesLookupSchemaDefinition> {

@@ -29,6 +29,8 @@ const PersonDetailSchemaDefinition = z.object({
     investorActivity: EntityFundraiseInvestorActivitySchema.nullish(),
     /** Display and search aliases for this person */
     nameAlias: z.array(EntityNameAliasPersonAliasTypeSchema),
+    /** Canonical production profile URL when this person has a public page. */
+    publicUrl: z.string().nullish(),
     /** Most similar people, highest score first; present only when include names similar */
     similar: z.array(PersonSimilarityResultSchema).nullish(),
 });

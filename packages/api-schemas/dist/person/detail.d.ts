@@ -2010,6 +2010,7 @@ declare const PersonDetailSchemaDefinition: z.ZodObject<{
         name: string;
         type?: string | null | undefined;
     }, import("../entity/name-alias-person-alias-type.ts").EntityNameAliasPersonAliasTypeSchemaInput>>>;
+    publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     similar: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
         currentRole?: {
             associationId: number;

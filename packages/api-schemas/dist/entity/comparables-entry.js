@@ -1,5 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
+import { EntityPeerValuationSnapshotSchema } from "./peer-valuation-snapshot.js";
+import { EntityValuationSourceSchema } from "./valuation-source.js";
 import { ValuationTypeSchema } from "../valuation/type.js";
 const EntityComparablesEntrySchemaDefinition = z.object({
     /** Canonical UUID of the publicly visible acquirer entity. */
@@ -39,12 +41,16 @@ const EntityComparablesEntrySchemaDefinition = z.object({
         .string()
         .regex(/^(?!0000)[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01])(?:T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,9})?)?(?:Z|[+-](?:(?:0[0-9]|1[0-7]):[0-5][0-9]|18:00)))?)?)?$/)
         .nullish(),
+    /** Where the latest valuation came from: a fundraise round or a research detail. */
+    latestValuationSource: EntityValuationSourceSchema.nullish(),
     /** Latest eligible post-money valuation in USD. */
     latestValuationUsd: z.number().nullish(),
     /** Canonical public entity logo URL. */
     logoUrl: z.string().nullish(),
     /** Market capitalization in USD. */
     marketCapitalizationUsd: z.number().nullish(),
+    /** Dated public-market valuation with its quote date, quote source, and fundamentals; absent for entities without a listed security. */
+    marketValuation: EntityPeerValuationSnapshotSchema.nullish(),
     /** Amount raised in the most recent disclosed round when in USD. */
     mostRecentRoundAmountUsd: z.number().int().nullish(),
     /** Timestamp of the most recent disclosed fundraise round. */

@@ -5077,6 +5077,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     name: string;
                     type?: string | null | undefined;
                 }[];
+                publicUrl?: string | null | undefined;
                 similar?: {
                     currentRole?: {
                         associationId: number;
@@ -8094,6 +8095,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;
@@ -13448,6 +13450,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     name: string;
                     type?: string | null | undefined;
                 }[];
+                publicUrl?: string | null | undefined;
                 similar?: {
                     currentRole?: {
                         associationId: number;
@@ -16465,6 +16468,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;

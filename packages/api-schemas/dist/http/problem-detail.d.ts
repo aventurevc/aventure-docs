@@ -25,6 +25,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             WEB_SEARCH: "WEB_SEARCH";
         };
     }>>;
+    beforeProseWriter: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     campusProofRefusal: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         NAME_NOT_DECLARED: "NAME_NOT_DECLARED";
         REGISTRY_CONTACT_MISSING: "REGISTRY_CONTACT_MISSING";

@@ -21,7 +21,7 @@ const AlertMutationSchemaDefinition = z.object({
     /** Target saved view ID when targetType is SAVED_VIEW. */
     savedViewId: z.int().nullish(),
     signal: z.array(AlertSignalSchema).min(1).max(16).nullish(),
-    /** Minimum cosine similarity threshold (0.0 to 1.0, default 0.72). */
+    /** Minimum cosine similarity threshold (0.0 to 1.0). Defaults to 0.55 for QUERY and SAVED_VIEW targets, whose matches compare a query with companies, and to 0.72 for ENTITY and SAVED_LIST targets. */
     similarityFloor: z.number().min(0).max(1).nullish(),
     /** Discriminated subject kind (ENTITY, SAVED_LIST, SAVED_VIEW, QUERY). Required on create. */
     targetType: AlertTargetTypeSchema.nullish(),

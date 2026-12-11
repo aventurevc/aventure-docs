@@ -20,6 +20,8 @@ import { ResearchAllowanceTypeSchema } from "../research/allowance-type.js";
 export const ProblemDetailSchema = z.object({
     /** Which monthly allowance a BILLING_ALLOWANCE refusal exhausted. */
     allowanceType: ResearchAllowanceTypeSchema.nullish(),
+    /** True when a prose write was refused by checks that run before the paid prose writer, so no draft was written or billed for it. Absent when the writer ran or the stage is unknown. */
+    beforeProseWriter: z.boolean().nullish(),
     /** For a school campus lookup (NCES records), the evidence from the campus's own website that is still missing; absent for other failures. */
     campusProofRefusal: IdentificationCampusRefusalSchema.nullish(),
     circuitBreaker: z.string().nullish(),

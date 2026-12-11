@@ -25,6 +25,19 @@ export declare const RequestBodyFileMapSchema: z.ZodObject<{
 export type RequestBodyFileMap = z.infer<typeof RequestBodyFileMapSchema>;
 /**
  * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI body field requirement; not direct because it is generated command metadata
+ * @contractShape http.openapi-body-field-anchor
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export declare const OpenApiBodyFieldAnchorSchema: z.ZodObject<{
+    bodyPath: z.ZodString;
+    anchorPath: z.ZodString;
+    description: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export type OpenApiBodyFieldAnchor = z.infer<typeof OpenApiBodyFieldAnchorSchema>;
+/**
+ * @usedByEndpoint none:external-root
  * @shared primitive:multi OpenAPI readback boundary metadata; not direct because consumers interpret source-owned extension values rather than endpoint payloads
  * @contractShape http.openapi-mutation-readback
  * @contractRole canonical

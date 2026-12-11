@@ -3110,6 +3110,7 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;
@@ -4414,6 +4415,7 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;

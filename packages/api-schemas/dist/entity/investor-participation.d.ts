@@ -3102,6 +3102,7 @@ declare const EntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;
@@ -4406,6 +4407,7 @@ declare const EntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 name: string;
                 type?: string | null | undefined;
             }[];
+            publicUrl?: string | null | undefined;
             similar?: {
                 currentRole?: {
                     associationId: number;

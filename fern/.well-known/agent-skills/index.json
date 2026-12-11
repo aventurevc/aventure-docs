@@ -6,14 +6,14 @@
       "type": "skill-md",
       "description": "Use for multi-step aVenture research: company briefs, funding and investors, portfolios, founder backgrounds, competitors, news monitoring, and resolving name lists.",
       "url": "/.well-known/agent-skills/aventure-cookbook/SKILL.md",
-      "digest": "sha256:f076938319085ce36ab1357c64d43609c63143e4708ea34cbd4cee7d88da3d02"
+      "digest": "sha256:9b2b98c7482ce69ddebcbb0a984aedcc5d7485f1d90dc53d076cb8f1d71f934b"
     },
     {
       "name": "aventure",
       "type": "skill-md",
       "description": "Use to read aVenture research data on private companies, founders, investors, funding rounds, and news through its API, CLI, or MCP server.",
       "url": "/.well-known/agent-skills/aventure/SKILL.md",
-      "digest": "sha256:5b60ea2c618ce5249628f0b1fdbbf5c0f6f06287d3c58e73dd05b159f4d84092"
+      "digest": "sha256:811e4b1662e377f136fe2e8cb1dc9250a5340b352e80dc1f0895b5712de552b4"
     },
     {
       "name": "business-cycle-analysis",
