@@ -4,6 +4,8 @@ import { EnrichmentRefusalTypeSchema } from "./refusal-type.js";
 import { EntityPersonOwnerSchema } from "../entity/person-owner.js";
 import { HarnessRunSchema } from "../harness/run.js";
 const EnrichmentSchemaDefinition = z.object({
+    /** The record's display name: the company, product, service or fund name, or the person's full name; absent when the record was not found */
+    name: z.string().nullish(),
     /** The requested entity or person */
     record: EntityPersonOwnerSchema,
     /** Why no run was filed; absent when run is set */

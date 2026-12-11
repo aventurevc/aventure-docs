@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 declare const EnrichmentSchemaDefinition: z.ZodObject<{
+    name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     record: z.ZodObject<{
         entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
