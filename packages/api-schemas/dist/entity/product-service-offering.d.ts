@@ -118,6 +118,16 @@ declare const EntityProductServiceOfferingSchemaDefinition: z.ZodObject<{
                 typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
                 updatedAt?: string | null | undefined;
             } | null | undefined;
+            currentValuation?: {
+                amount: string;
+                asOfDate?: string | null | undefined;
+                basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+                currency?: string | null | undefined;
+                postMoneyUsd?: string | null | undefined;
+                referenceValue?: string | null | undefined;
+                source: string;
+                sourceRef: string;
+            } | null | undefined;
             disclosedStage?: string | null | undefined;
             fundingStage?: string | null | undefined;
             marketValuation?: {
@@ -489,6 +499,16 @@ declare const EntityProductServiceOfferingSchemaDefinition: z.ZodObject<{
                 slug: string;
                 typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
                 updatedAt?: string | null | undefined;
+            } | null | undefined;
+            currentValuation?: {
+                amount: string;
+                asOfDate?: string | null | undefined;
+                basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+                currency?: string | null | undefined;
+                postMoneyUsd?: string | null | undefined;
+                referenceValue?: string | null | undefined;
+                source: string;
+                sourceRef: string;
             } | null | undefined;
             disclosedStage?: string | null | undefined;
             fundingStage?: string | null | undefined;

@@ -257,6 +257,28 @@ declare const EntityRelatedCompetitorSchemaDefinition: z.ZodObject<{
             }>;
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         }, z.core.$strip>>>;
+        currentValuation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            amount: z.ZodString;
+            asOfDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            basis: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                postMoney: "postMoney";
+                preMoney: "preMoney";
+                reported: "reported";
+            }>>>;
+            currency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            referenceValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            source: z.ZodUnion<readonly [z.ZodEnum<{
+                fundraiseRound: "fundraiseRound";
+                researchDetail: "researchDetail";
+            }>, z.ZodString]> & {
+                enum: {
+                    fundraiseRound: "fundraiseRound";
+                    researchDetail: "researchDetail";
+                };
+            };
+            sourceRef: z.ZodString;
+        }, z.core.$strip>>>;
         disclosedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         fundingStage: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
             Acquired: "Acquired";

@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 import { EntitySchema } from "./entity.js";
 import { EntityPeerValuationSnapshotSchema } from "./peer-valuation-snapshot.js";
 import { EntityProfileStatusSchema } from "./profile-status.js";
+import { EntityValuationSchema } from "./valuation.js";
 import { FundingStageSchema } from "../funding/stage.js";
 /**
  * Competitive comparison signals for a provider entity — sells-to customers, pricing model, ownership, funding stage, total raised, and website. Taken from the entity's additional data for side-by-side comparison; the founding year is in the entity's core fields.
@@ -14,6 +15,8 @@ import { FundingStageSchema } from "../funding/stage.js";
 export const EntityComparisonSignalsSchema = z.object({
     /** Public buyer of the newest completed acquisition; null for announced or non-public buyers. */
     acquirer: EntitySchema.nullish(),
+    /** Current source valuation when its observation has an as-of date. */
+    currentValuation: EntityValuationSchema.nullish(),
     /** Disclosed equity ladder label from fundingDetail.disclosedStage; financing history, not the provider operating status or current market standing. */
     disclosedStage: z.string().nullish(),
     /** Latest funding stage when known */
