@@ -1,8 +1,8 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 import { EntityListSchema } from "../entity/list.js";
+import { PageResultEntityListSchema } from "../entity/page-result-list.js";
 import { EntitySimilarityResultSchema } from "../entity/similarity-result.js";
-import { PageResultEntityListSchema } from "../pagination/schemas.js";
 import { SearchAnswerSchema } from "../search/answer.js";
 import { SearchDiscoveryFilingSchema } from "../search/discovery-filing.js";
 import { SearchInterpretationSchema } from "../search/interpretation.js";

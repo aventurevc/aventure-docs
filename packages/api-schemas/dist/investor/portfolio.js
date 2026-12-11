@@ -1,8 +1,8 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
-// oxlint-disable import/no-cycle -- Generated recursive module references are deferred with z.lazy.
 import { z } from "zod/v4";
+import { PageInvestorPortfolioRecipientSchema } from "./page-portfolio-recipient.js";
+import { PageInvestorPortfolioSectorSchema } from "./page-portfolio-sector.js";
 import { InvestorPortfolioOutcomeSchema } from "./portfolio-outcome.js";
-import { PageInvestorPortfolioRecipientSchema, PageInvestorPortfolioSectorSchema, } from "../pagination/schemas.js";
 /**
  * Current public-detail-visible recipients of this investor's direct and current primary managed-fund participations, excluding bankruptcy proceedings and funds without public-detail visibility. Counts are distinct recipients in the selected current-status cohort, not investor holdings, dated exits, realized returns or losses. Both pages use the requested page and size independently; their totals and coverage describe the complete cohort.
  *
@@ -21,10 +21,10 @@ export const InvestorPortfolioSchema = z.object({
     /** Recipients with a recorded USD capital-raised aggregate. Its round/amount/FX coverage remains on each recipient's funding object. Not a count of known returns. */
     rankableRecipientCount: z.int(),
     /** Complete selected recipient population, paged in descending recorded funding.totalRaisedUsd order (unknown last), then entity id. Capital raised is only a declared ordering proxy, not exit consideration or investor success. Funding coverage and missing values must remain visible. Closed/inactive recipients do not establish a realized loss, cause of failure or historical rate. */
-    recipient: z.lazy(() => PageInvestorPortfolioRecipientSchema),
+    recipient: PageInvestorPortfolioRecipientSchema,
     recipientCount: z.int(),
     /** Exclusive single-primary editorial industry groups, ordered by recipient count descending then canonical industry id. Missing and ambiguous industries are counted separately, never assigned the first tag. Page totalElements counts groups. */
-    sector: z.lazy(() => PageInvestorPortfolioSectorSchema),
+    sector: PageInvestorPortfolioSectorSchema,
     /** Recipients with no current primary editorial industry. */
     unknownSectorCount: z.int(),
 });

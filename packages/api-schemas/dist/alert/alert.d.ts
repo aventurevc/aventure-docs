@@ -1,0 +1,310 @@
+import { z } from "zod/v4";
+declare const AlertSchemaDefinition: z.ZodObject<{
+    createdAt: z.ZodISODateTime;
+    entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    id: z.ZodUUID;
+    isPaused: z.ZodBoolean;
+    matchScope: z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
+        COMPETITOR: "COMPETITOR";
+        DIRECT: "DIRECT";
+        SEMANTIC_SIMILAR: "SEMANTIC_SIMILAR";
+    }>, z.ZodString]> & {
+        enum: {
+            COMPETITOR: "COMPETITOR";
+            DIRECT: "DIRECT";
+            SEMANTIC_SIMILAR: "SEMANTIC_SIMILAR";
+        };
+    }>;
+    notifyInbox: z.ZodBoolean;
+    notifyPush: z.ZodBoolean;
+    query: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        acceleratorBrand: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        acceleratorCohort: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        acceleratorName: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        acceleratorParticipation: z.ZodOptional<z.ZodArray<z.ZodType<{
+            acceleratorEntityId: string;
+            detail: {
+                batch: string;
+                program?: string | null | undefined;
+            };
+        }, import("../accelerator/participation-filter.ts").AcceleratorParticipationFilterSchemaInput, z.core.$ZodTypeInternals<{
+            acceleratorEntityId: string;
+            detail: {
+                batch: string;
+                program?: string | null | undefined;
+            };
+        }, import("../accelerator/participation-filter.ts").AcceleratorParticipationFilterSchemaInput>>>>;
+        acceleratorStatus: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        affinity: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        closedLast: z.ZodOptional<z.ZodBoolean>;
+        employeeCountRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+            matchMode?: string | null | undefined;
+            max?: number | null | undefined;
+            min?: number | null | undefined;
+        }, import("../employee/count-range.ts").EmployeeCountRangeSchemaInput, z.core.$ZodTypeInternals<{
+            matchMode?: string | null | undefined;
+            max?: number | null | undefined;
+            min?: number | null | undefined;
+        }, import("../employee/count-range.ts").EmployeeCountRangeSchemaInput>>>>;
+        entityId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
+        entityName: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        featured: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        fundraiseActivity: z.ZodOptional<z.ZodObject<{
+            amountInvestedRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+            amountRaisedRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+            dateAnnouncedRange: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                max: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                min: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            }, z.core.$strip>>>;
+            dateFundingCompleteRange: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                max: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+                min: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            }, z.core.$strip>>>;
+            investedAmountRaisedRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+            investedCompanyName: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            investedCountry: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            investedIndustry: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            investedRound: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            investorActivity: z.ZodOptional<z.ZodObject<{
+                averageAmountInvestedUsdRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+                largestAmountInvestedUsdRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+                smallestAmountInvestedUsdRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+                totalAmountInvestedUsdRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+                totalInvestmentRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../int/range.ts").IntRangeSchemaInput, z.core.$ZodTypeInternals<{
+                    max?: number | null | undefined;
+                    min?: number | null | undefined;
+                }, import("../int/range.ts").IntRangeSchemaInput>>>>;
+            }, z.core.$strip>>;
+            investorEntityId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
+            investorFamilyEntityId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
+            investorName: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            investorNameMatch: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                any: "any";
+                every: "every";
+            }>>>;
+            lastRoundYearRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../int/range.ts").IntRangeSchemaInput, z.core.$ZodTypeInternals<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../int/range.ts").IntRangeSchemaInput>>>>;
+            rankByInvestmentActivity: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+            round: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            totalRaisedRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+            valuationRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput, z.core.$ZodTypeInternals<{
+                max?: number | null | undefined;
+                min?: number | null | undefined;
+            }, import("../decimal/range.ts").DecimalRangeSchemaInput>>>>;
+        }, z.core.$strip>>;
+        hasFundraising: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        headquartersCity: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        headquartersCountry: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        headquartersState: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        industry: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        investorPopulation: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        letter: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        location: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        logoOption: z.ZodOptional<z.ZodObject<{
+            sortPriority: z.ZodOptional<z.ZodEnum<{
+                ANY_LOGO_FIRST: "ANY_LOGO_FIRST";
+                NONE: "NONE";
+                REAL_LOGO_FIRST: "REAL_LOGO_FIRST";
+            }>>;
+        }, z.core.$strip>>;
+        mainProduct: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        noteworthyOnly: z.ZodOptional<z.ZodBoolean>;
+        operatingLocation: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            city: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            latitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            longitude: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            postalCode: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            radiusKm: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            state: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        }, z.core.$strip>>>;
+        operatingStatus: z.ZodOptional<z.ZodArray<z.ZodEnum<{
+            Acquired: "Acquired";
+            "Acquired Subsidiary": "Acquired Subsidiary";
+            Closed: "Closed";
+            "Closed (Acquihire)": "Closed (Acquihire)";
+            Inactive: "Inactive";
+            Operating: "Operating";
+        }>>>;
+        originCountry: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        person: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        portfolioHeadquartersCity: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        portfolioHeadquartersCountry: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        portfolioHeadquartersState: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        qualityGate: z.ZodOptional<z.ZodEnum<{
+            COMPANY_LISTING_READY: "COMPANY_LISTING_READY";
+            NONE: "NONE";
+        }>>;
+        rankByProminence: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        semanticQuery: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        slug: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        stage: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        standardizedClassification: z.ZodOptional<z.ZodArray<z.ZodType<{
+            category: string;
+            code?: number | null | undefined;
+            codeText?: string | null | undefined;
+            edition?: string | null | undefined;
+            hasEdition?: boolean | null | undefined;
+        }, import("../standardized/classification-filter.ts").StandardizedClassificationFilterSchemaInput, z.core.$ZodTypeInternals<{
+            category: string;
+            code?: number | null | undefined;
+            codeText?: string | null | undefined;
+            edition?: string | null | undefined;
+            hasEdition?: boolean | null | undefined;
+        }, import("../standardized/classification-filter.ts").StandardizedClassificationFilterSchemaInput>>>>;
+        suppressLateStage: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        suppressNonOperating: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        suppressZeroTotalRaised: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        tag: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        textSearch: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        typeCustomer: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        typeInvestor: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        typeModel: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        typeOwnership: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        typeRecord: z.ZodOptional<z.ZodArray<z.ZodEnum<{
+            "Business Line": "Business Line";
+            Company: "Company";
+            Fund: "Fund";
+            Government: "Government";
+            "Investment Firm": "Investment Firm";
+            Nonprofit: "Nonprofit";
+            Organization: "Organization";
+            Product: "Product";
+            Service: "Service";
+        }>>>;
+        typeRegulatory: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        typeRevenue: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        typeTechnologyUsed: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        uniqueId: z.ZodOptional<z.ZodArray<z.ZodType<{
+            identifier?: string | null | undefined;
+            idType: string;
+        }, import("../entity/unique-id-filter.ts").EntityUniqueIdFilterSchemaInput, z.core.$ZodTypeInternals<{
+            identifier?: string | null | undefined;
+            idType: string;
+        }, import("../entity/unique-id-filter.ts").EntityUniqueIdFilterSchemaInput>>>>;
+        url: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        urlDomain: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        urlMatchMode: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            domain: "domain";
+            hostPath: "hostPath";
+        }>>>;
+        urlType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        yearFoundedRange: z.ZodOptional<z.ZodArray<z.ZodType<{
+            max?: number | null | undefined;
+            min?: number | null | undefined;
+        }, import("../int/range.ts").IntRangeSchemaInput, z.core.$ZodTypeInternals<{
+            max?: number | null | undefined;
+            min?: number | null | undefined;
+        }, import("../int/range.ts").IntRangeSchemaInput>>>>;
+    }, z.core.$strict>>>;
+    savedListId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    savedViewId: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    signal: z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
+        ACQUISITION: "ACQUISITION";
+        FUNDRAISE: "FUNDRAISE";
+        NEWS: "NEWS";
+        PROFILE_CHANGE: "PROFILE_CHANGE";
+        SAVED_VIEW_MATCH: "SAVED_VIEW_MATCH";
+        SOCIAL: "SOCIAL";
+    }>, z.ZodString]> & {
+        enum: {
+            ACQUISITION: "ACQUISITION";
+            FUNDRAISE: "FUNDRAISE";
+            NEWS: "NEWS";
+            PROFILE_CHANGE: "PROFILE_CHANGE";
+            SAVED_VIEW_MATCH: "SAVED_VIEW_MATCH";
+            SOCIAL: "SOCIAL";
+        };
+    }>;
+    similarityFloor: z.ZodNumber;
+    targetType: z.ZodUnion<readonly [z.ZodEnum<{
+        ENTITY: "ENTITY";
+        QUERY: "QUERY";
+        SAVED_LIST: "SAVED_LIST";
+        SAVED_VIEW: "SAVED_VIEW";
+    }>, z.ZodString]> & {
+        enum: {
+            ENTITY: "ENTITY";
+            QUERY: "QUERY";
+            SAVED_LIST: "SAVED_LIST";
+            SAVED_VIEW: "SAVED_VIEW";
+        };
+    };
+    title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    topK: z.ZodInt;
+    updatedAt: z.ZodISODateTime;
+    version: z.ZodInt;
+    webhookRefreshBefore: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    webhookUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>;
+type AlertDefinition = z.infer<typeof AlertSchemaDefinition>;
+export interface AlertSchemaInput extends z.input<typeof AlertSchemaDefinition> {
+}
+/**
+ * Unified alert rule watching an entity, saved list, saved view, or ad-hoc query across combinable match scopes and signals. Signing secrets are never returned.
+ *
+ * @openapiSchema Alert
+ * @contractShape alert.alert
+ * @contractRole canonical
+ */
+export declare const AlertSchema: z.ZodType<AlertDefinition, AlertSchemaInput>;
+export type Alert = z.infer<typeof AlertSchema>;
+export {};

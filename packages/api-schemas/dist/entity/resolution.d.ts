@@ -2049,7 +2049,7 @@ export declare const EntityResolutionSchema: z.ZodObject<{
             }, import("../news/title-mention.ts").NewsTitleMentionSchemaInput>>>>;
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         }, z.core.$strip>>;
-        person: z.ZodArray<z.ZodLazy<z.ZodType<{
+        person: z.ZodArray<z.ZodType<{
             articleCount?: number | null | undefined;
             association: {
                 associationId: number;
@@ -4657,7 +4657,7 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                     sharedSectionCount?: number | null | undefined;
                 };
             }[] | null | undefined;
-        }, import("../person/detail.ts").PersonDetailSchemaInput>>>>;
+        }, import("../person/detail.ts").PersonDetailSchemaInput>>>;
         profileStatus: z.ZodOptional<z.ZodObject<{
             headline: z.ZodUnion<readonly [z.ZodEnum<{
                 Acquired: "Acquired";

@@ -1,5 +1,19 @@
 import { z } from "zod/v4";
 declare const SavedViewSchemaDefinition: z.ZodObject<{
+    change: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        added: z.ZodArray<z.ZodObject<{
+            entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+            personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+        }, z.core.$strip>>;
+        count: z.ZodInt;
+        foundAt: z.ZodISODateTime;
+        previousCheckedAt: z.ZodISODateTime;
+        previousCount: z.ZodInt;
+        removed: z.ZodArray<z.ZodObject<{
+            entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+            personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>>;
     createdAt: z.ZodISODateTime;
     frontmatter: z.ZodType<{
         description?: string | null | undefined;
@@ -9,6 +23,11 @@ declare const SavedViewSchemaDefinition: z.ZodObject<{
         title: string;
     }, import("./resource-frontmatter.ts").SavedResourceFrontmatterSchemaInput>>;
     id: z.ZodInt;
+    member: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+        personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    }, z.core.$strip>>>;
+    notifyOnChange: z.ZodOptional<z.ZodBoolean>;
     param: z.ZodType<{
         column: string[];
         columnWidth: number[];

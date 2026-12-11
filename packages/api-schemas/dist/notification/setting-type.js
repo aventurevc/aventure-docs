@@ -9,6 +9,7 @@ const NotificationSettingTypeSchemaKnownMembers = z.enum([
     "LOOKUP_FINISHED",
     "NEWS_MENTION",
     "NEWS_ALERT",
+    "SAVED_VIEW_CHANGE",
 ]);
 /**
  * Notification setting whose default enablement may be overridden per user.

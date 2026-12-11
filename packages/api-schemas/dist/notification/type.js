@@ -5,6 +5,7 @@ const NotificationTypeSchemaKnownMembers = z.enum([
     "RESEARCH_UPDATE_FINISHED",
     "NEWS_MENTION",
     "LOOKUP_FINISHED",
+    "SAVED_VIEW_CHANGE",
 ]);
 /**
  * Kind of event reported by an inbox notification

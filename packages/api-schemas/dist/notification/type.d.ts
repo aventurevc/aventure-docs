@@ -11,12 +11,14 @@ export declare const NotificationTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     LOOKUP_FINISHED: "LOOKUP_FINISHED";
     NEWS_MENTION: "NEWS_MENTION";
     RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+    SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
 }>, z.ZodString]> & {
     enum: {
         LOGIN_EVERY: "LOGIN_EVERY";
         LOOKUP_FINISHED: "LOOKUP_FINISHED";
         NEWS_MENTION: "NEWS_MENTION";
         RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+        SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
     };
 };
 export type NotificationType = z.infer<typeof NotificationTypeSchema>;

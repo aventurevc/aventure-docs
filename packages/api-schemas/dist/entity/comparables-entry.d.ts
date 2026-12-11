@@ -1,0 +1,54 @@
+import { z } from "zod/v4";
+declare const EntityComparablesEntrySchemaDefinition: z.ZodObject<{
+    acquirerEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    acquirerName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    acquirerSlug: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    annualRevenueUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    calculatedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    ebitdaMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    employeeCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    enterpriseValueUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    entityId: z.ZodUUID;
+    evToEbitda: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    evToRevenue: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    exchange: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    exitDate: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
+    exitValueUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    grossMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    latestValuationBasis: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        postMoney: "postMoney";
+        preMoney: "preMoney";
+        reported: "reported";
+    }>>>;
+    latestValuationDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    latestValuationUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    logoUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    marketCapitalizationUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    mostRecentRoundAmountUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    mostRecentRoundDate: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    nameBrand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    operatingStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    revenueGrowthEstimate: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    roundCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    ruleOf40: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    slug: z.ZodString;
+    ticker: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    totalRaisedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    typeOwnership: z.ZodArray<z.ZodString>;
+    typeRecord: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    websiteUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    yearFounded: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+}, z.core.$strip>;
+type EntityComparablesEntryDefinition = z.infer<typeof EntityComparablesEntrySchemaDefinition>;
+export interface EntityComparablesEntrySchemaInput extends z.input<typeof EntityComparablesEntrySchemaDefinition> {
+}
+/**
+ * Comparable company entry containing public core metadata, fundraise rollup, canonical current valuation, latest completed exit, and financial multiples.
+ *
+ * @openapiSchema EntityComparablesEntry
+ * @contractShape entity.comparables-entry
+ * @contractRole canonical
+ */
+export declare const EntityComparablesEntrySchema: z.ZodType<EntityComparablesEntryDefinition, EntityComparablesEntrySchemaInput>;
+export type EntityComparablesEntry = z.infer<typeof EntityComparablesEntrySchema>;
+export {};

@@ -11,12 +11,14 @@ export declare const NotificationSettingCategorySchema: z.ZodUnion<readonly [z.Z
     LOOKUP: "LOOKUP";
     NEWS: "NEWS";
     RESEARCH: "RESEARCH";
+    SAVED_VIEW: "SAVED_VIEW";
 }>, z.ZodString]> & {
     enum: {
         ACCOUNT: "ACCOUNT";
         LOOKUP: "LOOKUP";
         NEWS: "NEWS";
         RESEARCH: "RESEARCH";
+        SAVED_VIEW: "SAVED_VIEW";
     };
 };
 export type NotificationSettingCategory = z.infer<typeof NotificationSettingCategorySchema>;

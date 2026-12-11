@@ -6,12 +6,14 @@ declare const NotificationSchemaDefinition: z.ZodObject<{
         LOOKUP: "LOOKUP";
         NEWS: "NEWS";
         RESEARCH: "RESEARCH";
+        SAVED_VIEW: "SAVED_VIEW";
     }>, z.ZodString]> & {
         enum: {
             ACCOUNT: "ACCOUNT";
             LOOKUP: "LOOKUP";
             NEWS: "NEWS";
             RESEARCH: "RESEARCH";
+            SAVED_VIEW: "SAVED_VIEW";
         };
     };
     createdAt: z.ZodISODateTime;
@@ -98,6 +100,11 @@ declare const NotificationSchemaDefinition: z.ZodObject<{
             STOPPED: "STOPPED";
         };
     }>>;
+    savedView: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        id: z.ZodInt;
+        path: z.ZodString;
+        title: z.ZodString;
+    }, z.core.$strip>>>;
     setting: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
         LOGIN_EVERY: "LOGIN_EVERY";
         LOGIN_NEW_DEVICE: "LOGIN_NEW_DEVICE";
@@ -107,6 +114,7 @@ declare const NotificationSchemaDefinition: z.ZodObject<{
         RESEARCH_NEW_COMPANY: "RESEARCH_NEW_COMPANY";
         RESEARCH_NEW_FUND: "RESEARCH_NEW_FUND";
         RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+        SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
     }>, z.ZodString]> & {
         enum: {
             LOGIN_EVERY: "LOGIN_EVERY";
@@ -117,6 +125,7 @@ declare const NotificationSchemaDefinition: z.ZodObject<{
             RESEARCH_NEW_COMPANY: "RESEARCH_NEW_COMPANY";
             RESEARCH_NEW_FUND: "RESEARCH_NEW_FUND";
             RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+            SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
         };
     }>;
     subject: z.ZodOptional<z.ZodNullable<z.ZodObject<{
@@ -188,12 +197,14 @@ declare const NotificationSchemaDefinition: z.ZodObject<{
         LOOKUP_FINISHED: "LOOKUP_FINISHED";
         NEWS_MENTION: "NEWS_MENTION";
         RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+        SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
     }>, z.ZodString]> & {
         enum: {
             LOGIN_EVERY: "LOGIN_EVERY";
             LOOKUP_FINISHED: "LOOKUP_FINISHED";
             NEWS_MENTION: "NEWS_MENTION";
             RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+            SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
         };
     };
     url: z.ZodOptional<z.ZodNullable<z.ZodString>>;

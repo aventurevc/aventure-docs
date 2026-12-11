@@ -4200,7 +4200,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
         size: number;
         totalElements: number;
         totalPages: number;
-    }, import("../pagination/schemas.ts").PageResultEntityListSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../entity/page-result-list.ts").PageResultEntityListSchemaInput, z.core.$ZodTypeInternals<{
         content: {
             acquirer?: {
                 defaultCurrency?: string | null | undefined;
@@ -5017,7 +5017,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
         size: number;
         totalElements: number;
         totalPages: number;
-    }, import("../pagination/schemas.ts").PageResultEntityListSchemaInput>>;
+    }, import("../entity/page-result-list.ts").PageResultEntityListSchemaInput>>;
     searchRequestId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     subject: z.ZodArray<z.ZodType<{
         acquirer?: {

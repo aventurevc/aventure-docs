@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 declare const EntityInvestorParticipationSchemaDefinition: z.ZodObject<{
-    entity: z.ZodLazy<z.ZodObject<{
+    entity: z.ZodObject<{
         acquirer: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
@@ -2041,7 +2041,7 @@ declare const EntityInvestorParticipationSchemaDefinition: z.ZodObject<{
             }, import("../news/title-mention.ts").NewsTitleMentionSchemaInput>>>>;
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         }, z.core.$strip>>;
-        person: z.ZodArray<z.ZodLazy<z.ZodType<{
+        person: z.ZodArray<z.ZodType<{
             articleCount?: number | null | undefined;
             association: {
                 associationId: number;
@@ -4649,7 +4649,7 @@ declare const EntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                     sharedSectionCount?: number | null | undefined;
                 };
             }[] | null | undefined;
-        }, import("../person/detail.ts").PersonDetailSchemaInput>>>>;
+        }, import("../person/detail.ts").PersonDetailSchemaInput>>>;
         profileStatus: z.ZodOptional<z.ZodObject<{
             headline: z.ZodUnion<readonly [z.ZodEnum<{
                 Acquired: "Acquired";
@@ -6141,7 +6141,7 @@ declare const EntityInvestorParticipationSchemaDefinition: z.ZodObject<{
             updatedAt: string;
             venue?: string | null | undefined;
         }, import("../unique/id.ts").UniqueIdSchemaInput>>>;
-    }, z.core.$strip>>;
+    }, z.core.$strip>;
     investorAttribution: z.ZodArray<z.ZodObject<{
         amountInvested: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         attributionType: z.ZodUnion<readonly [z.ZodEnum<{

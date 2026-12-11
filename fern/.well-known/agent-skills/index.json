@@ -37,6 +37,13 @@
       "digest": "sha256:4083b6ab8d923ce247cb62b0663309be061c952eb46834c4e5dd32224164c5bd"
     },
     {
+      "name": "comparables-and-valuation",
+      "type": "archive",
+      "description": "Builds an investment-banking-grade comparables and valuation analysis for a private or public company: product/buyer/GTM decomposition, parallel 3-lane discovery of private peers, public comps, and 3-to-5-year exits, 4-factor fitness scoring, harmonic/arithmetic/median multiples, and a 4-rung valuation waterfall with ChatGPT surface output.",
+      "url": "/.well-known/agent-skills/comparables-and-valuation.tgz",
+      "digest": "sha256:82896bbcfc471f1d95f9e8474ec10659b36a6d439abd6cbf97a5350e7230fe54"
+    },
+    {
       "name": "competitive-landscape",
       "type": "skill-md",
       "description": "Use only when asked for a competitive landscape report on a company, product, or investment firm: the field within a stated boundary, player classes, the axes buyers trade off, a sourced player table, recent funding and M&A, unmet needs, and the subject's position.",
@@ -105,6 +112,13 @@
       "description": "Use only when asked to size the market a company or product sells into: TAM, SAM, and SOM, current spend versus addressable potential, penetration, implied share, and growth, built bottom-up from counted buyers and prices, checked top-down against published totals and a rival-revenue floor, with every input cited or flagged. For the full market report (segments, buyers, pricing, regulation, position), use market-research, which loads this skill for its sizing.",
       "url": "/.well-known/agent-skills/market-sizing.tgz",
       "digest": "sha256:20fee060d21d534ed40ed000de8741ea120b20cdb0dfa767641fc70e6d681c35"
+    },
+    {
+      "name": "onboarding",
+      "type": "skill-md",
+      "description": "First-run onboarding skill for the aVenture ChatGPT Plugin (extensions.com.openai.onboardingSkill): captures investor lens, default currency, public-comp and 3-to-5-year exit toggles, and stage-dilution fallback preferences in one structured turn.",
+      "url": "/.well-known/agent-skills/onboarding/SKILL.md",
+      "digest": "sha256:bcdd1d01431bca040827309d266e1d3590514ac23d3c4a91b71bd71df662fb48"
     },
     {
       "name": "person-investment-dossier",

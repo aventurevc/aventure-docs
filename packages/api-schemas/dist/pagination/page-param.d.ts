@@ -26,7 +26,7 @@ export type SortParam = z.infer<typeof SortParamSchema>;
  *
  * This is the canonical owner for pagination request params.
  * Response-side pagination metadata lives in `pageable/object.ts` (PageableObject)
- * and `pagination/schemas.ts` (Page<T> envelopes).
+ * and per-domain `page-*.ts` (and `pagination/page-string.ts`) modules (Page<T> envelopes).
  *
  * @shared composition:used as building block for other schemas pagination.page-param; not direct because Spring Pageable flows into OpenAPI as operation parameters, not component schemas
  * @usedByEndpoint none:external-root contract consumed by downstream repos

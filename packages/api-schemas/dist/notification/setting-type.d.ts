@@ -15,6 +15,7 @@ export declare const NotificationSettingTypeSchema: z.ZodUnion<readonly [z.ZodEn
     RESEARCH_NEW_COMPANY: "RESEARCH_NEW_COMPANY";
     RESEARCH_NEW_FUND: "RESEARCH_NEW_FUND";
     RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+    SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
 }>, z.ZodString]> & {
     enum: {
         LOGIN_EVERY: "LOGIN_EVERY";
@@ -25,6 +26,7 @@ export declare const NotificationSettingTypeSchema: z.ZodUnion<readonly [z.ZodEn
         RESEARCH_NEW_COMPANY: "RESEARCH_NEW_COMPANY";
         RESEARCH_NEW_FUND: "RESEARCH_NEW_FUND";
         RESEARCH_UPDATE_FINISHED: "RESEARCH_UPDATE_FINISHED";
+        SAVED_VIEW_CHANGE: "SAVED_VIEW_CHANGE";
     };
 };
 export type NotificationSettingType = z.infer<typeof NotificationSettingTypeSchema>;

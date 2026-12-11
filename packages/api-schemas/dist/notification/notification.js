@@ -2,6 +2,7 @@
 import { z } from "zod/v4";
 import { NewsSchema } from "../news/news.js";
 import { NotificationRunStateSchema } from "./run-state.js";
+import { NotificationSavedViewSchema } from "./saved-view.js";
 import { NotificationSettingCategorySchema } from "./setting-category.js";
 import { NotificationSettingTypeSchema } from "./setting-type.js";
 import { NotificationSubjectSchema } from "./subject.js";
@@ -29,6 +30,8 @@ const NotificationSchemaDefinition = z.object({
     runId: z.uuid().nullish(),
     /** State of the reported harness run as it reads now; absent when the notification reports no run */
     runState: NotificationRunStateSchema.nullish(),
+    /** Saved view this notification reports, as it reads now; absent for other notifications and when the saved view no longer exists */
+    savedView: NotificationSavedViewSchema.nullish(),
     /** Notification setting that produced this notification; absent from older servers. The event type remains available independently. */
     setting: NotificationSettingTypeSchema.optional(),
     /** Research record this notification is about, as it reads now; absent for account notices and for records no longer publicly visible */

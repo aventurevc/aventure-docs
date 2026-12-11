@@ -165,7 +165,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
         }, z.core.$strip>>>;
         transactionId: z.ZodUUID;
     }, z.core.$strip>>;
-    person: z.ZodLazy<z.ZodType<{
+    person: z.ZodType<{
         articleCount?: number | null | undefined;
         association: {
             associationId: number;
@@ -2773,7 +2773,7 @@ declare const PersonInvestorParticipationSchemaDefinition: z.ZodObject<{
                 sharedSectionCount?: number | null | undefined;
             };
         }[] | null | undefined;
-    }, import("./detail.ts").PersonDetailSchemaInput>>>;
+    }, import("./detail.ts").PersonDetailSchemaInput>>;
     round: z.ZodArray<z.ZodObject<{
         round: z.ZodUnion<readonly [z.ZodEnum<{
             Accelerator: "Accelerator";

@@ -1337,7 +1337,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
         size: number;
         totalElements: number;
         totalPages: number;
-    }, import("../pagination/schemas.ts").PageResultPersonSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("./page-result.ts").PageResultPersonSchemaInput, z.core.$ZodTypeInternals<{
         content: {
             createdAt?: string | null | undefined;
             gender?: string | null | undefined;
@@ -1406,7 +1406,7 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
         size: number;
         totalElements: number;
         totalPages: number;
-    }, import("../pagination/schemas.ts").PageResultPersonSchemaInput>>;
+    }, import("./page-result.ts").PageResultPersonSchemaInput>>;
     searchRequestId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
 }, z.core.$strip>;
 type PersonNaturalSearchResultDefinition = z.infer<typeof PersonNaturalSearchResultSchemaDefinition>;

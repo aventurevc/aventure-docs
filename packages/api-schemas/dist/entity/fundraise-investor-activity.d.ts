@@ -14,7 +14,7 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
     currentPortfolioCount: z.ZodInt;
     largestAmountInvestedUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     operatingRecipientCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
-    portfolio: z.ZodOptional<z.ZodNullable<z.ZodLazy<z.ZodObject<{
+    portfolio: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         ambiguousSectorCount: z.ZodInt;
         classifiedRecipientCount: z.ZodInt;
         observedAt: z.ZodISODateTime;
@@ -34,7 +34,7 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
             };
         };
         rankableRecipientCount: z.ZodInt;
-        recipient: z.ZodLazy<z.ZodType<{
+        recipient: z.ZodType<{
             content?: {
                 entity: {
                     defaultCurrency?: string | null | undefined;
@@ -136,7 +136,7 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
             } | undefined;
             totalElements?: number | undefined;
             totalPages?: number | undefined;
-        }, import("../pagination/schemas.ts").PageInvestorPortfolioRecipientSchemaInput, z.core.$ZodTypeInternals<{
+        }, import("../investor/page-portfolio-recipient.ts").PageInvestorPortfolioRecipientSchemaInput, z.core.$ZodTypeInternals<{
             content?: {
                 entity: {
                     defaultCurrency?: string | null | undefined;
@@ -238,9 +238,9 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
             } | undefined;
             totalElements?: number | undefined;
             totalPages?: number | undefined;
-        }, import("../pagination/schemas.ts").PageInvestorPortfolioRecipientSchemaInput>>>;
+        }, import("../investor/page-portfolio-recipient.ts").PageInvestorPortfolioRecipientSchemaInput>>;
         recipientCount: z.ZodInt;
-        sector: z.ZodLazy<z.ZodType<{
+        sector: z.ZodType<{
             content?: {
                 industry: {
                     isCurrent?: boolean | null | undefined;
@@ -286,7 +286,7 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
             } | undefined;
             totalElements?: number | undefined;
             totalPages?: number | undefined;
-        }, import("../pagination/schemas.ts").PageInvestorPortfolioSectorSchemaInput, z.core.$ZodTypeInternals<{
+        }, import("../investor/page-portfolio-sector.ts").PageInvestorPortfolioSectorSchemaInput, z.core.$ZodTypeInternals<{
             content?: {
                 industry: {
                     isCurrent?: boolean | null | undefined;
@@ -332,9 +332,9 @@ export declare const EntityFundraiseInvestorActivitySchema: z.ZodObject<{
             } | undefined;
             totalElements?: number | undefined;
             totalPages?: number | undefined;
-        }, import("../pagination/schemas.ts").PageInvestorPortfolioSectorSchemaInput>>>;
+        }, import("../investor/page-portfolio-sector.ts").PageInvestorPortfolioSectorSchemaInput>>;
         unknownSectorCount: z.ZodInt;
-    }, z.core.$strip>>>>;
+    }, z.core.$strip>>>;
     portfolioCompanyCount: z.ZodInt;
     publicRecipientCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     recentInvestmentCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;

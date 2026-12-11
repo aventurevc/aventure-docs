@@ -1,5 +1,12 @@
 import { z } from "zod/v4";
-declare const HarnessTaskSchemaDefinition: z.ZodObject<{
+/**
+ * One typed task input, required unless explicitly marked optional.
+ *
+ * @openapiSchema HarnessTaskInput
+ * @contractShape harness.task
+ * @contractRole canonical
+ */
+export declare const HarnessTaskSchema: z.ZodObject<{
     allowedValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     description: z.ZodString;
     key: z.ZodString;
@@ -20,16 +27,6 @@ declare const HarnessTaskSchemaDefinition: z.ZodObject<{
         };
     };
 }, z.core.$strip>;
-type HarnessTaskDefinition = z.infer<typeof HarnessTaskSchemaDefinition>;
-export interface HarnessTaskSchemaInput extends z.input<typeof HarnessTaskSchemaDefinition> {
+export interface HarnessTaskSchemaInput extends z.input<typeof HarnessTaskSchema> {
 }
-/**
- * One typed task input, required unless explicitly marked optional.
- *
- * @openapiSchema HarnessTaskInput
- * @contractShape harness.task
- * @contractRole canonical
- */
-export declare const HarnessTaskSchema: z.ZodType<HarnessTaskDefinition, HarnessTaskSchemaInput>;
 export type HarnessTask = z.infer<typeof HarnessTaskSchema>;
-export {};

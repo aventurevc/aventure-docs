@@ -11,6 +11,8 @@ export const PERSON_LOOKUP_BATCH_ENDPOINT = "/v1/people/lookup-batch";
  * @contractRole canonical
  */
 export const PersonLookupBatchParamSchema = z.object({
+    /** Return slimmed directory-browse payloads for people directory cards and tables. */
+    directoryBrowse: z.boolean().optional(),
     /** Zero-based page index (0..N); omit page and size for the full batch. */
     page: z.int().optional(),
     /** The size of the page to be returned; omit page and size for the full batch. */

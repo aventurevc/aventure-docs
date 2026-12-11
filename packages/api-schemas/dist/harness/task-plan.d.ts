@@ -10,19 +10,27 @@ export declare const HarnessTaskPlanSchema: z.ZodObject<{
     catalogRevision: z.ZodOptional<z.ZodInt>;
     findingQuoteMinLength: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     gateId: z.ZodOptional<z.ZodArray<z.ZodString>>;
-    input: z.ZodArray<z.ZodType<{
-        allowedValue?: string | null | undefined;
-        description: string;
-        key: string;
-        required?: boolean | undefined;
-        type: string;
-    }, import("./task.ts").HarnessTaskSchemaInput, z.core.$ZodTypeInternals<{
-        allowedValue?: string | null | undefined;
-        description: string;
-        key: string;
-        required?: boolean | undefined;
-        type: string;
-    }, import("./task.ts").HarnessTaskSchemaInput>>>;
+    input: z.ZodArray<z.ZodObject<{
+        allowedValue: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        description: z.ZodString;
+        key: z.ZodString;
+        required: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+        type: z.ZodUnion<readonly [z.ZodEnum<{
+            ENTITY: "ENTITY";
+            FACT: "FACT";
+            NEWS: "NEWS";
+            TEXT: "TEXT";
+            WRITER_BRIEF: "WRITER_BRIEF";
+        }>, z.ZodString]> & {
+            enum: {
+                ENTITY: "ENTITY";
+                FACT: "FACT";
+                NEWS: "NEWS";
+                TEXT: "TEXT";
+                WRITER_BRIEF: "WRITER_BRIEF";
+            };
+        };
+    }, z.core.$strip>>;
     noWriteCompletion: z.ZodOptional<z.ZodBoolean>;
     noWriteOutcome: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
         ALREADY_PRESENT: "ALREADY_PRESENT";

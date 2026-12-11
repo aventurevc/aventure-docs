@@ -26,7 +26,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
         };
     };
     rankableRecipientCount: z.ZodInt;
-    recipient: z.ZodLazy<z.ZodType<{
+    recipient: z.ZodType<{
         content?: {
             entity: {
                 defaultCurrency?: string | null | undefined;
@@ -128,7 +128,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
         } | undefined;
         totalElements?: number | undefined;
         totalPages?: number | undefined;
-    }, import("../pagination/schemas.ts").PageInvestorPortfolioRecipientSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("./page-portfolio-recipient.ts").PageInvestorPortfolioRecipientSchemaInput, z.core.$ZodTypeInternals<{
         content?: {
             entity: {
                 defaultCurrency?: string | null | undefined;
@@ -230,9 +230,9 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
         } | undefined;
         totalElements?: number | undefined;
         totalPages?: number | undefined;
-    }, import("../pagination/schemas.ts").PageInvestorPortfolioRecipientSchemaInput>>>;
+    }, import("./page-portfolio-recipient.ts").PageInvestorPortfolioRecipientSchemaInput>>;
     recipientCount: z.ZodInt;
-    sector: z.ZodLazy<z.ZodType<{
+    sector: z.ZodType<{
         content?: {
             industry: {
                 isCurrent?: boolean | null | undefined;
@@ -278,7 +278,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
         } | undefined;
         totalElements?: number | undefined;
         totalPages?: number | undefined;
-    }, import("../pagination/schemas.ts").PageInvestorPortfolioSectorSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("./page-portfolio-sector.ts").PageInvestorPortfolioSectorSchemaInput, z.core.$ZodTypeInternals<{
         content?: {
             industry: {
                 isCurrent?: boolean | null | undefined;
@@ -324,7 +324,7 @@ export declare const InvestorPortfolioSchema: z.ZodObject<{
         } | undefined;
         totalElements?: number | undefined;
         totalPages?: number | undefined;
-    }, import("../pagination/schemas.ts").PageInvestorPortfolioSectorSchemaInput>>>;
+    }, import("./page-portfolio-sector.ts").PageInvestorPortfolioSectorSchemaInput>>;
     unknownSectorCount: z.ZodInt;
 }, z.core.$strip>;
 export interface InvestorPortfolioSchemaInput extends z.input<typeof InvestorPortfolioSchema> {

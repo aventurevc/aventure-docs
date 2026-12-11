@@ -5,6 +5,7 @@ const NotificationSettingCategorySchemaKnownMembers = z.enum([
     "RESEARCH",
     "NEWS",
     "LOOKUP",
+    "SAVED_VIEW",
 ]);
 /**
  * Settings section and inbox filter kind of a notification setting

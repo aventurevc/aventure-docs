@@ -5,7 +5,7 @@ import { FederatedSearchProvenanceSchema } from "./search-provenance.js";
 import { FederatedSearchSectionSchema } from "./search-section.js";
 import { NaturalSearchResultSchema } from "../natural/search-result.js";
 import { NewsEntityMentionSchema } from "../news/entity-mention.js";
-import { PageResultNewsSchema } from "../pagination/schemas.js";
+import { PageResultNewsSchema } from "../news/page-result.js";
 import { PersonDetailSchema } from "../person/detail.js";
 import { PersonNaturalSearchResultSchema } from "../person/natural-search-result.js";
 import { SearchNarrowingSchema } from "../search/narrowing.js";

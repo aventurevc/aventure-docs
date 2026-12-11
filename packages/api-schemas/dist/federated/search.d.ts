@@ -8706,7 +8706,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             }, import("../news/title-mention.ts").NewsTitleMentionSchemaInput>>>>;
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         }, z.core.$strip>>;
-        person: z.ZodArray<z.ZodLazy<z.ZodType<{
+        person: z.ZodArray<z.ZodType<{
             articleCount?: number | null | undefined;
             association: {
                 associationId: number;
@@ -11314,7 +11314,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     sharedSectionCount?: number | null | undefined;
                 };
             }[] | null | undefined;
-        }, import("../person/detail.ts").PersonDetailSchemaInput>>>>;
+        }, import("../person/detail.ts").PersonDetailSchemaInput>>>;
         profileStatus: z.ZodOptional<z.ZodObject<{
             headline: z.ZodUnion<readonly [z.ZodEnum<{
                 Acquired: "Acquired";
@@ -13178,7 +13178,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
         size: number;
         totalElements: number;
         totalPages: number;
-    }, import("../pagination/schemas.ts").PageResultNewsSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../news/page-result.ts").PageResultNewsSchemaInput, z.core.$ZodTypeInternals<{
         content: {
             author?: string | null | undefined;
             category?: string | null | undefined;
@@ -13222,7 +13222,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
         size: number;
         totalElements: number;
         totalPages: number;
-    }, import("../pagination/schemas.ts").PageResultNewsSchemaInput>>;
+    }, import("../news/page-result.ts").PageResultNewsSchemaInput>>;
     newsEntityMention: z.ZodArray<z.ZodType<{
         entity: {
             createdAt: string;
