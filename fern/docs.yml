@@ -187,6 +187,7 @@ navigation:
               - auth
               - billing
               - app
+              - alerts
           - section: Agents and System
             skip-slug: true
             contents:
