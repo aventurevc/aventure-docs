@@ -5,6 +5,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "harness_suppression_unverified",
     /** No verified tax owner for this EIN: retain it; a retry cannot verify it. */
     "ein_tax_owner_unverified",
+    /** SEC filing names no office street or ZIP; source the address elsewhere. */
+    "sec_headquarters_not_specific",
     /** Owner holds this type's one identifier; retain the new value for review. */
     "unique_id_owner_limit",
     /** A concurrent writer changed the planned record; nothing written, replan. */

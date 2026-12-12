@@ -13,6 +13,8 @@ const VaultFileRequestSubmissionSchemaDefinition = z.object({
     reviewStatus: z.enum(["PENDING", "ACCEPTED", "REJECTED"]),
     submittedAt: z.iso.datetime({ offset: true }),
     submitterEmail: z.string(),
+    /** Set when attributed to a verified email; null is a typed claim. */
+    submitterEmailVerifiedAt: z.iso.datetime({ offset: true }).nullish(),
     submitterName: z.string().nullish(),
     vaultId: z.uuid(),
 });

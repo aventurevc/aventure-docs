@@ -4,6 +4,7 @@ import { SearchAccountingReceiptSchema } from "../search/accounting-receipt.js";
 import { SearchAiOverviewSchema } from "../search/ai-overview.js";
 import { SearchAnswerBoxSchema } from "../search/answer-box.js";
 import { SearchHitSchema } from "../search/hit.js";
+import { SearchInlineImageSchema } from "../search/inline-image.js";
 import { SearchKnowledgeGraphSchema } from "../search/knowledge-graph.js";
 import { SearchRelatedQuestionSchema } from "../search/related-question.js";
 import { SearchSchema } from "../search/search.js";
@@ -18,6 +19,8 @@ const WebSearchSchemaDefinition = z.object({
     answerBox: SearchAnswerBoxSchema.nullish(),
     /** Stored record, metadata only, of the page this web search fetched */
     document: SourceDocumentListSchema,
+    /** Images Google shows with their source pages; null when none are shown */
+    inlineImage: z.array(SearchInlineImageSchema).nullish(),
     /** Google's knowledge panel; null when the page shows none */
     knowledgeGraph: SearchKnowledgeGraphSchema.nullish(),
     /** Google's "People also ask" questions; null when the page shows none */
@@ -28,6 +31,10 @@ const WebSearchSchemaDefinition = z.object({
     result: z.array(SearchHitSchema),
     /** Web search request represented by this result */
     search: SearchSchema,
+    /** The different query Google searched, when it rewrites the request */
+    showingResultsFor: z.string().nullish(),
+    /** Google's spelling correction, when supplied */
+    spellingFix: z.string().nullish(),
     /** Google's game spotlight; null when the page shows none */
     sportsResult: SearchSportsResultSchema.nullish(),
 });

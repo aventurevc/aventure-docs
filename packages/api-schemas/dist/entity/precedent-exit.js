@@ -11,7 +11,7 @@ const EntityPrecedentExitSchemaDefinition = z.object({
     currency: z.string().nullish(),
     /** Canonical UUID of the entity that was acquired or went public. */
     entityId: z.uuid(),
-    /** UTC day of the completed acquisition, or the IPO's completion day. An IPO with no complete completion day uses its announcement day when the record says the IPO completed or closed, or when the record has no status and the company is public today. */
+    /** UTC day of the completed acquisition or IPO listing. A Completed or Closed IPO uses its complete funding day, or its complete announcement day if the funding day is unavailable. An IPO report with no status qualifies only for a company public today and uses its complete announcement day, even when a funding day is present. */
     exitDate: z.iso.date(),
     /** Stable event id: the fundraise transaction id, or relationship:<id> for an acquisition no transaction links. */
     exitId: z.string(),

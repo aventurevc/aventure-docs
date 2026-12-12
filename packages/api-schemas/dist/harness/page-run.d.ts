@@ -119,12 +119,14 @@ declare const PageHarnessRunSchemaDefinition: z.ZodObject<{
             lockedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             noWriteOutcome: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
                 ALREADY_PRESENT: "ALREADY_PRESENT";
+                DISTINCT_PERSON_PAIR: "DISTINCT_PERSON_PAIR";
                 NO_LEADS: "NO_LEADS";
                 STILL_OPERATING: "STILL_OPERATING";
                 UNRESOLVED: "UNRESOLVED";
             }>, z.ZodString]> & {
                 enum: {
                     ALREADY_PRESENT: "ALREADY_PRESENT";
+                    DISTINCT_PERSON_PAIR: "DISTINCT_PERSON_PAIR";
                     NO_LEADS: "NO_LEADS";
                     STILL_OPERATING: "STILL_OPERATING";
                     UNRESOLVED: "UNRESOLVED";

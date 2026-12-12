@@ -24,6 +24,8 @@ const BillingCatalogPlanSchemaDefinition = z.object({
     /** Optional variant-specific marketing feature bullets overriding tier copy. */
     marketingFeature: z.array(z.string()).nullish(),
     plan: BillingPlanTypeSchema,
+    /** Retired plan codes whose buyers now get this plan; an old link naming one resolves here. */
+    replacedPlan: z.array(BillingPlanTypeSchema).optional(),
     /** Display ordering within a surface. */
     sortOrder: z.int().optional(),
     /** Product interfaces where this plan variant is displayed. */

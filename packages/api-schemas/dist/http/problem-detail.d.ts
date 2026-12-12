@@ -131,6 +131,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         search_sign_in_required: "search_sign_in_required";
         search_still_running: "search_still_running";
         sec_edgar_fetch_failed: "sec_edgar_fetch_failed";
+        sec_headquarters_not_specific: "sec_headquarters_not_specific";
         source_document_body_unavailable: "source_document_body_unavailable";
         source_document_capture_limit_exceeded: "source_document_capture_limit_exceeded";
         source_document_fetch_busy: "source_document_fetch_busy";
@@ -250,6 +251,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             search_sign_in_required: "search_sign_in_required";
             search_still_running: "search_still_running";
             sec_edgar_fetch_failed: "sec_edgar_fetch_failed";
+            sec_headquarters_not_specific: "sec_headquarters_not_specific";
             source_document_body_unavailable: "source_document_body_unavailable";
             source_document_capture_limit_exceeded: "source_document_capture_limit_exceeded";
             source_document_fetch_busy: "source_document_fetch_busy";

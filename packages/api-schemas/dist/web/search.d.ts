@@ -62,6 +62,15 @@ declare const WebSearchSchemaDefinition: z.ZodObject<{
         upstreamContentEncoding?: string | null | undefined;
         url?: string | null | undefined;
     }, import("../source/document-list.ts").SourceDocumentListSchemaInput>>;
+    inlineImage: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        imageUrl: string;
+        pageUrl: string;
+        sourceName?: string | null | undefined;
+    }, import("../search/inline-image.ts").SearchInlineImageSchemaInput, z.core.$ZodTypeInternals<{
+        imageUrl: string;
+        pageUrl: string;
+        sourceName?: string | null | undefined;
+    }, import("../search/inline-image.ts").SearchInlineImageSchemaInput>>>>>;
     knowledgeGraph: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         attribute: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
             name: string;
@@ -147,6 +156,8 @@ declare const WebSearchSchemaDefinition: z.ZodObject<{
         search: string;
         source?: string | null | undefined;
     }, import("../search/search.ts").SearchSchemaInput>>;
+    showingResultsFor: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    spellingFix: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     sportsResult: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         league: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         stage: z.ZodOptional<z.ZodNullable<z.ZodString>>;

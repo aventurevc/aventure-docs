@@ -15,6 +15,7 @@ declare const VaultFileRequestSubmissionSchemaDefinition: z.ZodObject<{
     }>;
     submittedAt: z.ZodISODateTime;
     submitterEmail: z.ZodString;
+    submitterEmailVerifiedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     submitterName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     vaultId: z.ZodUUID;
 }, z.core.$strip>;

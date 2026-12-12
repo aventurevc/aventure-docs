@@ -34,14 +34,14 @@
       "type": "archive",
       "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, diligence write-up, or investment memo on a company, startup, public issuer, or small business. For a person use person-investment-dossier; for a sector or theme use sector-research-report.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:157ea1bbda98a2414d2632f1d6c4ca28ce9283c11ec4c7f2686cf70f26344657"
+      "digest": "sha256:411e2fa0ce9242327afefe5593cc9c7ef25ba3372b927d127b83e782feb6385f"
     },
     {
       "name": "comparables-and-valuation",
       "type": "archive",
       "description": "Builds comparable-company and precedent-exit valuation analysis for private or public companies, distinguishing enterprise value, equity observations, and financing terms.",
       "url": "/.well-known/agent-skills/comparables-and-valuation.tgz",
-      "digest": "sha256:60f121ffa361075da9992a1189e34f94d93d288c5296edba72c6acc11ff2f54b"
+      "digest": "sha256:9b4a0dc0eab6f0e1c3a9837669774b4c18262ecd8b2ab0b96c867f8d6c805425"
     },
     {
       "name": "competitive-landscape",
@@ -104,7 +104,7 @@
       "type": "skill-md",
       "description": "Use only when asked for a market research report on the market a company or product sells into: market boundary, size with shown arithmetic, growth, segments, buyers, pricing, regulation, and the subject's position.",
       "url": "/.well-known/agent-skills/market-research/SKILL.md",
-      "digest": "sha256:c02eeeecb16be98ebbd470564676a8c7bb30f2adc50b1a689356ed1f76be4a71"
+      "digest": "sha256:4e8f203523c7bb544dbaf99cb1af74364744d63788d59fb5340f7da098174e7e"
     },
     {
       "name": "market-sizing",

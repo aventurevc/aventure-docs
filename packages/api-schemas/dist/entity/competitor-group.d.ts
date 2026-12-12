@@ -396,6 +396,13 @@ declare const EntityCompetitorGroupSchemaDefinition: z.ZodObject<{
         }>;
         updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     }, z.core.$strip>>;
+    offeringMatch: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        competitorProductId: string;
+        offeringId: string;
+    }, import("./competitor-match.ts").EntityCompetitorMatchSchemaInput, z.core.$ZodTypeInternals<{
+        competitorProductId: string;
+        offeringId: string;
+    }, import("./competitor-match.ts").EntityCompetitorMatchSchemaInput>>>>>;
     provider: z.ZodObject<{
         defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         foundedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;

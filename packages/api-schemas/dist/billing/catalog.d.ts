@@ -70,6 +70,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         isDefault?: boolean | undefined;
         marketingFeature?: string[] | null | undefined;
         plan: string;
+        replacedPlan?: string[] | undefined;
         sortOrder?: number | undefined;
         surface?: string[] | undefined;
         tier: string;
@@ -86,6 +87,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         isDefault?: boolean | undefined;
         marketingFeature?: string[] | null | undefined;
         plan: string;
+        replacedPlan?: string[] | undefined;
         sortOrder?: number | undefined;
         surface?: string[] | undefined;
         tier: string;

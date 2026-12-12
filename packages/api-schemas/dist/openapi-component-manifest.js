@@ -526,6 +526,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "entity/competitor-landscape",
         schemaName: "EntityCompetitorLandscapeSchema",
     },
+    EntityCompetitorMatch: {
+        modulePath: "entity/competitor-match",
+        schemaName: "EntityCompetitorMatchSchema",
+    },
     EntityCounterpartEvidence: {
         modulePath: "entity/counterpart-evidence",
         schemaName: "EntityCounterpartEvidenceSchema",
@@ -1653,6 +1657,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     SearchFreshness: { modulePath: "search/freshness", schemaName: "SearchFreshnessSchema" },
     SearchHit: { modulePath: "search/hit", schemaName: "SearchHitSchema" },
+    SearchInlineImage: { modulePath: "search/inline-image", schemaName: "SearchInlineImageSchema" },
     SearchIntent: { modulePath: "search/intent", schemaName: "SearchIntentSchema" },
     SearchInterpretation: {
         modulePath: "search/interpretation",

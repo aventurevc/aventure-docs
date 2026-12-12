@@ -200,6 +200,10 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
             typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
             updatedAt?: string | null | undefined;
         }[];
+        offeringMatch?: {
+            competitorProductId: string;
+            offeringId: string;
+        }[] | null | undefined;
         provider: {
             defaultCurrency?: string | null | undefined;
             foundedYear?: number | null | undefined;
@@ -446,6 +450,10 @@ declare const EntityCompetitorLandscapeSchemaDefinition: z.ZodObject<{
             typeRecord: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service";
             updatedAt?: string | null | undefined;
         }[];
+        offeringMatch?: {
+            competitorProductId: string;
+            offeringId: string;
+        }[] | null | undefined;
         provider: {
             defaultCurrency?: string | null | undefined;
             foundedYear?: number | null | undefined;

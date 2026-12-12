@@ -29,6 +29,25 @@ declare const BillingCatalogPlanSchemaDefinition: z.ZodObject<{
             UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
         };
     };
+    replacedPlan: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
+        PLUS_MONTHLY: "PLUS_MONTHLY";
+        PLUS_YEARLY: "PLUS_YEARLY";
+        PRO_MONTHLY: "PRO_MONTHLY";
+        PRO_YEARLY: "PRO_YEARLY";
+        PRO_YEARLY_PROMOTION: "PRO_YEARLY_PROMOTION";
+        STARTUPS_MONTHLY: "STARTUPS_MONTHLY";
+        UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
+    }>, z.ZodString]> & {
+        enum: {
+            PLUS_MONTHLY: "PLUS_MONTHLY";
+            PLUS_YEARLY: "PLUS_YEARLY";
+            PRO_MONTHLY: "PRO_MONTHLY";
+            PRO_YEARLY: "PRO_YEARLY";
+            PRO_YEARLY_PROMOTION: "PRO_YEARLY_PROMOTION";
+            STARTUPS_MONTHLY: "STARTUPS_MONTHLY";
+            UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
+        };
+    }>>;
     sortOrder: z.ZodOptional<z.ZodInt>;
     surface: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
         APPLE_APP: "APPLE_APP";
