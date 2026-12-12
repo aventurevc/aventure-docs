@@ -41,24 +41,21 @@ credit balance.
 ## Included Usage by Plan
 
 Read the current plans, prices, and allowances from `GET /v1/billing/plans`,
-which needs no authentication. The tables show its recurring prices and
-allowances. It also lists the introductory price, which is an amount, not a
-promise. Whether your account can receive that price is a separate answer: read
-`introductoryOfferEligible` from `GET /v1/billing/subscription/payment-profile`
-while signed in, and budget for the recurring price when it is `false`.
+which needs no authentication; the [pricing page](https://aventure.vc/pricing)
+shows the same plans. Plans and allowances change, so this page does not list
+them. The response includes each plan's recurring price, its allowances per
+month and per day for each of these meters, and the introductory price, which
+is an amount, not a promise. Whether your account can receive that price is a
+separate answer: read `introductoryOfferEligible` from
+`GET /v1/billing/subscription/payment-profile` while signed in, and budget for
+the recurring price when it is `false`.
 
-| | Free | AI Plus | AI Pro |
-|---|---|---|---|
-| Recurring price | \$0 | \$49/mo or \$490/yr | \$199/mo or \$1,999/yr |
-| Company research requests / mo | 0 | 25 | 250 |
-| Person research requests / mo | 0 | 25 | 250 |
-| Company profile views / mo | 15, shared with person views | 500 | 5,000 |
-| Person profile views / mo | 15, shared with company views | 500 | 5,000 |
-| Company brand lookups / mo | 250 | 5,000 | 50,000 |
-| Web searches / mo | 25 | 200 | 1,000 |
-| Researchly messages / mo | 0 | 100 | 500 |
-| Name lookups / day | 5 | No daily limit | No daily limit |
-| Plain-English searches / day | 5 | No daily limit | No daily limit |
+- Company and person research requests
+- Company and person profile views
+- Company brand lookups
+- Web searches
+- Researchly messages
+- Name lookups and plain-English searches, which are daily on the Free plan
 
 Monthly allowances reset at the start of each calendar month (UTC). Daily
 allowances reset at the start of each UTC day.
@@ -73,16 +70,10 @@ reports, a CRM integration, and a dedicated analyst;
 ## Pay as You Go Prices
 
 Usage past an included monthly allowance is priced per unit in US dollars.
-`GET /v1/billing/plans` returns the same prices in cents as `additionalUsage`.
-
-| Usage | Price per unit |
-|---|---|
-| Company research request | \$2.50 |
-| Person research request | \$0.65 |
-| Company or person profile view | \$0.025 |
-| Web search | \$0.025 |
-| Company brand lookup | \$0.001 |
-| Researchly message past the plan's monthly limit | \$0.35 |
+`GET /v1/billing/plans` returns the current price of each unit in cents as
+`additionalUsage`, for company research requests, person research requests,
+profile views, web searches, company brand lookups, and Researchly messages
+past a plan's monthly limit.
 
 A Free account can spend prepaid credit on every row except Researchly
 messages: the Free plan includes none, so the Researchly price applies only to a
@@ -96,10 +87,10 @@ Included units are used first. Credit pays only for units past the allowance
 of the same meter.
 
 - **Research requests** count one company or person research per new run. The
-  Free plan includes none, so with credit each Free-plan request is paid at the
-  price above. Zero included requests does not mean a request cannot be bought.
+  Free plan includes none, so with credit each Free-plan request is paid at its
+  `additionalUsage` price. Zero included requests does not mean a request cannot be bought.
 - **Profile views** count one view per record, per calendar month (UTC).
-  Reading the same record again that month is free. The Free plan's 15 views
+  Reading the same record again that month is free. The Free plan's profile views
   are one pool for company and person records together; each paid plan counts
   company and person views separately.
 - **Company brand lookups** count one brand view per company, per calendar
