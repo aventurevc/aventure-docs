@@ -29,6 +29,7 @@ export declare const HTTP_METHOD_NOT_ALLOWED: 405;
 export declare const HTTP_REQUEST_TIMEOUT: 408;
 export declare const HTTP_CONFLICT: 409;
 export declare const HTTP_GONE: 410;
+export declare const HTTP_PRECONDITION_FAILED: 412;
 export declare const HTTP_CONTENT_TOO_LARGE: 413;
 export declare const HTTP_UNSUPPORTED_MEDIA_TYPE: 415;
 export declare const HTTP_UNPROCESSABLE_ENTITY: 422;

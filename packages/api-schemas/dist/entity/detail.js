@@ -49,6 +49,8 @@ export const EntityDetailSchema = z.object({
     publicUrl: z.string().nullish(),
     /** Entity relationships. */
     relationship: z.array(EntityRelationshipSchema),
+    /** True when at least one more relationship this caller can read exists beyond the rows in relationship; false when relationship is complete. Always-listed provider and ancestor rows never count toward it, and rows hidden from the caller never set it. Absent when the relationship section was not loaded. Page through GET /v1/entities/{entityId}/relationships for the rest. */
+    relationshipTruncated: z.boolean().nullish(),
     /** Research findings: structured research details, written research snippets, and accelerator participation. */
     research: EntityResearchSchema,
     /** Which of the entity's profile pages exist and are listed in the sitemap. */

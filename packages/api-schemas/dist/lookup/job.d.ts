@@ -2787,6 +2787,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             kind?: "ENTITY" | "PERSON" | null | undefined;
             location?: string | null | undefined;
             name?: string | null | undefined;
+            nameLegal?: string | null | undefined;
             productServiceProviderId?: string | null | undefined;
             providerId?: string | null | undefined;
             role?: "INVESTOR" | null | undefined;
@@ -2854,6 +2855,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             kind?: "ENTITY" | "PERSON" | null | undefined;
             location?: string | null | undefined;
             name?: string | null | undefined;
+            nameLegal?: string | null | undefined;
             productServiceProviderId?: string | null | undefined;
             providerId?: string | null | undefined;
             role?: "INVESTOR" | null | undefined;

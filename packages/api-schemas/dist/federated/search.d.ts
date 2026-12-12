@@ -12302,6 +12302,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             targetEntityId?: string | null | undefined;
             updatedAt?: string | null | undefined;
         }, import("../entity/relationship.ts").EntityRelationshipSchemaInput>>>;
+        relationshipTruncated: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
         research: z.ZodType<{
             acceleratorParticipation: {
                 accelerator: {

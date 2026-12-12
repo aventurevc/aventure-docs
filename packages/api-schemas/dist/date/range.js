@@ -8,8 +8,8 @@ import { z } from "zod/v4";
  * @contractRole canonical
  */
 export const DateRangeSchema = z.object({
-    /** Inclusive latest timestamp. */
+    /** Inclusive latest timestamp as an ISO-8601 date-time with offset, such as 2026-10-14T23:59:59Z. */
     max: z.iso.datetime({ offset: true }).nullish(),
-    /** Inclusive earliest timestamp. */
+    /** Inclusive earliest timestamp as an ISO-8601 date-time with offset, such as 2026-10-14T00:00:00Z. */
     min: z.iso.datetime({ offset: true }).nullish(),
 });

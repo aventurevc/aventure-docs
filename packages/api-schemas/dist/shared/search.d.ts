@@ -5842,6 +5842,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 targetEntityId?: string | null | undefined;
                 updatedAt?: string | null | undefined;
             }[];
+            relationshipTruncated?: boolean | null | undefined;
             research: {
                 acceleratorParticipation: {
                     accelerator: {
@@ -14215,6 +14216,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 targetEntityId?: string | null | undefined;
                 updatedAt?: string | null | undefined;
             }[];
+            relationshipTruncated?: boolean | null | undefined;
             research: {
                 acceleratorParticipation: {
                     accelerator: {

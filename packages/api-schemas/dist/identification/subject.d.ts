@@ -63,6 +63,7 @@ export declare const IdentificationSubjectSchema: z.ZodObject<{
     }>>>;
     location: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     productServiceProviderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     providerId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     role: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
