@@ -34,14 +34,14 @@
       "type": "archive",
       "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, diligence write-up, or investment memo on a company, startup, public issuer, or small business. For a person use person-investment-dossier; for a sector or theme use sector-research-report.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:f6c51d07e2f64f6660bc5b518f60aab56dd19b1afdc5fece4154d75e766fc4d2"
+      "digest": "sha256:157ea1bbda98a2414d2632f1d6c4ca28ce9283c11ec4c7f2686cf70f26344657"
     },
     {
       "name": "comparables-and-valuation",
       "type": "archive",
       "description": "Builds comparable-company and precedent-exit valuation analysis for private or public companies, distinguishing enterprise value, equity observations, and financing terms.",
       "url": "/.well-known/agent-skills/comparables-and-valuation.tgz",
-      "digest": "sha256:95e6524585d284a2d9413d97b867f36adf4f86ee7a9f78cfab1343dac94c2b32"
+      "digest": "sha256:60f121ffa361075da9992a1189e34f94d93d288c5296edba72c6acc11ff2f54b"
     },
     {
       "name": "competitive-landscape",

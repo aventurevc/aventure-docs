@@ -12,6 +12,7 @@ import { NewsSchema } from "../news/news.js";
 import { PersonDetailSchema } from "../person/detail.js";
 import { PublicationSchema } from "../publication/publication.js";
 import { SearchAnswerSchema } from "../search/answer.js";
+import { SourceRefreshSchema } from "../source/refresh.js";
 import { UniqueIdSchema } from "../unique/id.js";
 /**
  * Full entity detail: core fields, additional data, research, relationships, external identifiers, fundraising, news, people, and which profile pages exist. Identity and name fields are under core.
@@ -55,6 +56,8 @@ export const EntityDetailSchema = z.object({
     research: EntityResearchSchema,
     /** Which of the entity's profile pages exist and are listed in the sitemap. */
     sitemap: EntitySitemapSchema,
+    /** The queued or running ingest run refreshing this record's filing-backed values from its public registry; null when none. Values it writes appear on later reads. */
+    sourceRefresh: SourceRefreshSchema.nullish(),
     /** External registry identifiers associated with this entity. */
     uniqueId: z.array(UniqueIdSchema),
 });

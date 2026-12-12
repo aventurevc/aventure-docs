@@ -342,6 +342,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "cursor/slice-shared-search-list",
         schemaName: "CursorSliceSharedSearchListSchema",
     },
+    DataEngineeringJobKey: {
+        modulePath: "data/engineering-job-key",
+        schemaName: "DataEngineeringJobKeySchema",
+    },
+    DataEngineeringJobRunStatus: {
+        modulePath: "data/engineering-job-run-status",
+        schemaName: "DataEngineeringJobRunStatusSchema",
+    },
     DatasourceSourceMetadata: {
         modulePath: "datasource/source-metadata",
         schemaName: "DatasourceSourceMetadataSchema",
@@ -1764,6 +1772,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "source/document-list",
         schemaName: "SourceDocumentListSchema",
     },
+    SourceRefresh: { modulePath: "source/refresh", schemaName: "SourceRefreshSchema" },
     StageFrequency: { modulePath: "stage/frequency", schemaName: "StageFrequencySchema" },
     StandardizedClassification: {
         modulePath: "standardized/classification",

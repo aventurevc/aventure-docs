@@ -2748,6 +2748,11 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 hasNews: boolean;
                 productServiceSlug: string[];
             };
+            sourceRefresh?: {
+                jobKey: string;
+                runId: string;
+                status: string;
+            } | null | undefined;
             uniqueId: {
                 createdAt: string;
                 effectiveFrom?: string | null | undefined;
@@ -5532,6 +5537,11 @@ declare const PageEntityInvestorParticipationSchemaDefinition: z.ZodObject<{
                 hasNews: boolean;
                 productServiceSlug: string[];
             };
+            sourceRefresh?: {
+                jobKey: string;
+                runId: string;
+                status: string;
+            } | null | undefined;
             uniqueId: {
                 createdAt: string;
                 effectiveFrom?: string | null | undefined;

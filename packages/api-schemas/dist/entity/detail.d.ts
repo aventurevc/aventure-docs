@@ -6135,6 +6135,71 @@ export declare const EntityDetailSchema: z.ZodObject<{
         hasNews: z.ZodBoolean;
         productServiceSlug: z.ZodArray<z.ZodString>;
     }, z.core.$strip>;
+    sourceRefresh: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        jobKey: z.ZodUnion<readonly [z.ZodEnum<{
+            "accelerator-portfolio-ingest": "accelerator-portfolio-ingest";
+            "agent-suggestions-refresh": "agent-suggestions-refresh";
+            "email-action-inbox": "email-action-inbox";
+            "estimate-revenue-headcount": "estimate-revenue-headcount";
+            "fdic-bank-ingest": "fdic-bank-ingest";
+            "federal-award-ingest": "federal-award-ingest";
+            "identity-ingest": "identity-ingest";
+            "insurer-ingest": "insurer-ingest";
+            "integrity-acquisition-repair": "integrity-acquisition-repair";
+            "multiples-ingest": "multiples-ingest";
+            "ncua-credit-union-ingest": "ncua-credit-union-ingest";
+            "news-intake-review-replay": "news-intake-review-replay";
+            "public-market-ingest": "public-market-ingest";
+            "rss-upsert": "rss-upsert";
+            "sec-ingest": "sec-ingest";
+            "signal-crawl-sweep": "signal-crawl-sweep";
+            "signal-linkedin-voi": "signal-linkedin-voi";
+            "signal-priors-refresh": "signal-priors-refresh";
+            "signal-secondary-sweep": "signal-secondary-sweep";
+            "x-signal": "x-signal";
+        }>, z.ZodString]> & {
+            enum: {
+                "accelerator-portfolio-ingest": "accelerator-portfolio-ingest";
+                "agent-suggestions-refresh": "agent-suggestions-refresh";
+                "email-action-inbox": "email-action-inbox";
+                "estimate-revenue-headcount": "estimate-revenue-headcount";
+                "fdic-bank-ingest": "fdic-bank-ingest";
+                "federal-award-ingest": "federal-award-ingest";
+                "identity-ingest": "identity-ingest";
+                "insurer-ingest": "insurer-ingest";
+                "integrity-acquisition-repair": "integrity-acquisition-repair";
+                "multiples-ingest": "multiples-ingest";
+                "ncua-credit-union-ingest": "ncua-credit-union-ingest";
+                "news-intake-review-replay": "news-intake-review-replay";
+                "public-market-ingest": "public-market-ingest";
+                "rss-upsert": "rss-upsert";
+                "sec-ingest": "sec-ingest";
+                "signal-crawl-sweep": "signal-crawl-sweep";
+                "signal-linkedin-voi": "signal-linkedin-voi";
+                "signal-priors-refresh": "signal-priors-refresh";
+                "signal-secondary-sweep": "signal-secondary-sweep";
+                "x-signal": "x-signal";
+            };
+        };
+        runId: z.ZodUUID;
+        status: z.ZodUnion<readonly [z.ZodEnum<{
+            cancelled: "cancelled";
+            failed: "failed";
+            requested: "requested";
+            running: "running";
+            stopped: "stopped";
+            succeeded: "succeeded";
+        }>, z.ZodString]> & {
+            enum: {
+                cancelled: "cancelled";
+                failed: "failed";
+                requested: "requested";
+                running: "running";
+                stopped: "stopped";
+                succeeded: "succeeded";
+            };
+        };
+    }, z.core.$strip>>>;
     uniqueId: z.ZodArray<z.ZodType<{
         createdAt: string;
         effectiveFrom?: string | null | undefined;
