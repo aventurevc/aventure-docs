@@ -108,8 +108,8 @@ its balance.
 
 ## Add Credit and Confirm It Arrived
 
-Buy one credit pack (`USD_25`, `USD_50`, `USD_100`, or `USD_250`) or any amount
-from \$5 to \$1,000. On the website, use
+Buy one of the credit packs that `GET /v1/billing/plans` lists in `creditPack`
+(for example `USD_25`) or any amount from \$5 to \$1,000. On the website, use
 [billing settings](https://aventure.vc/settings/subscription). Through the API,
 call `POST /v1/billing/credit-purchases` with:
 
@@ -216,7 +216,8 @@ Change the settings with `PATCH /v1/billing/additional-usage`:
 
 - `funding` is `PREPAID_CREDIT`, which spends purchased credit and stops when
   it runs out, or `USAGE_INVOICE`, which bills an invoice each time unbilled
-  usage reaches `invoiceIncrementCents` (\$25, \$50, \$100, or \$250). An
+  usage reaches the `invoiceIncrementCents` amount you chose from the values
+  `GET /v1/billing/plans` returns. An
   invoice can exceed that amount by the usage recorded while it was created.
   Invoice funding needs an eligible paid Stripe plan.
 - `spendCapCents` is an optional monthly cap on usage spend for either funding
