@@ -13,6 +13,7 @@ declare const HarnessTaskStepSchemaDefinition: z.ZodObject<{
     publishesAnalysis: z.ZodOptional<z.ZodBoolean>;
     requiresStepKey: z.ZodOptional<z.ZodArray<z.ZodString>>;
     stepKey: z.ZodOptional<z.ZodString>;
+    structuralRoleVerdictRequired: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type HarnessTaskStepDefinition = z.infer<typeof HarnessTaskStepSchemaDefinition>;

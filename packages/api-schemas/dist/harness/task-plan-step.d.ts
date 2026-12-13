@@ -12,6 +12,7 @@ declare const HarnessTaskPlanStepSchemaDefinition: z.ZodObject<{
         publishesAnalysis?: boolean | undefined;
         requiresStepKey?: string[] | undefined;
         stepKey?: string | undefined;
+        structuralRoleVerdictRequired?: boolean | null | undefined;
         title?: string | null | undefined;
     }, import("./task-step.ts").HarnessTaskStepSchemaInput, z.core.$ZodTypeInternals<{
         childOrder?: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE" | null | undefined;
@@ -23,6 +24,7 @@ declare const HarnessTaskPlanStepSchemaDefinition: z.ZodObject<{
         publishesAnalysis?: boolean | undefined;
         requiresStepKey?: string[] | undefined;
         stepKey?: string | undefined;
+        structuralRoleVerdictRequired?: boolean | null | undefined;
         title?: string | null | undefined;
     }, import("./task-step.ts").HarnessTaskStepSchemaInput>>;
     title: z.ZodOptional<z.ZodNullable<z.ZodString>>;

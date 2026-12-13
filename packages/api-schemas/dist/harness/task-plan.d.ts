@@ -95,6 +95,7 @@ export declare const HarnessTaskPlanSchema: z.ZodObject<{
             publishesAnalysis?: boolean | undefined;
             requiresStepKey?: string[] | undefined;
             stepKey?: string | undefined;
+            structuralRoleVerdictRequired?: boolean | null | undefined;
             title?: string | null | undefined;
         };
         title?: string | null | undefined;
@@ -119,6 +120,7 @@ export declare const HarnessTaskPlanSchema: z.ZodObject<{
             publishesAnalysis?: boolean | undefined;
             requiresStepKey?: string[] | undefined;
             stepKey?: string | undefined;
+            structuralRoleVerdictRequired?: boolean | null | undefined;
             title?: string | null | undefined;
         };
         title?: string | null | undefined;

@@ -48,6 +48,9 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     fundraise_evidence_unsupported: "fundraise_evidence_unsupported";
     geocode_provider_error: "geocode_provider_error";
     github_fetch_failed: "github_fetch_failed";
+    harness_structural_role_record_gone: "harness_structural_role_record_gone";
+    harness_structural_role_type_mismatch: "harness_structural_role_type_mismatch";
+    harness_structural_role_verdict_missing: "harness_structural_role_verdict_missing";
     harness_suppression_unverified: "harness_suppression_unverified";
     identification_web_query_too_long: "identification_web_query_too_long";
     image_blocklist_match: "image_blocklist_match";
@@ -168,6 +171,9 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         fundraise_evidence_unsupported: "fundraise_evidence_unsupported";
         geocode_provider_error: "geocode_provider_error";
         github_fetch_failed: "github_fetch_failed";
+        harness_structural_role_record_gone: "harness_structural_role_record_gone";
+        harness_structural_role_type_mismatch: "harness_structural_role_type_mismatch";
+        harness_structural_role_verdict_missing: "harness_structural_role_verdict_missing";
         harness_suppression_unverified: "harness_suppression_unverified";
         identification_web_query_too_long: "identification_web_query_too_long";
         image_blocklist_match: "image_blocklist_match";

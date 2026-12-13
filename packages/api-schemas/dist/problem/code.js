@@ -1,8 +1,14 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 const ProblemCodeSchemaKnownMembers = z.enum([
-    /** The run's suppression of its accepted full-run entity is unverified. Retain the original failure outcome and terminal evidence. */
+    /** Accepted entity's suppression is unverified; keep the original failure. */
     "harness_suppression_unverified",
+    /** No supported structural-role verdict yet: file the decision, then retry. */
+    "harness_structural_role_verdict_missing",
+    /** The verdict names another type than the record holds: update the type. */
+    "harness_structural_role_type_mismatch",
+    /** The run's record is deleted or merged away, so no role can be assessed. */
+    "harness_structural_role_record_gone",
     /** No verified tax owner for this EIN: retain it; a retry cannot verify it. */
     "ein_tax_owner_unverified",
     /** SEC filing names no office street or ZIP; source the address elsewhere. */
