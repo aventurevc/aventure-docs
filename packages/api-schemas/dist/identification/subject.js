@@ -26,6 +26,8 @@ export const IdentificationSubjectSchema = z.object({
     location: z.string().max(2000).nullish(),
     /** Name exactly as the source writes it, such as Acme AI or Jane Doe. Send name, url, or both; a name that is an absolute http(s) URL is read as url. */
     name: z.string().max(200).nullish(),
+    /** The company's previous name; a match under it is evidence of a rename and is reviewed unless the website corroborates it. */
+    nameFormer: z.string().max(200).nullish(),
     /** Registered legal name when it differs from name, such as a regulator's record of Wellpoint Texas, Inc. beside the brand Wellpoint. Web evidence searches it alongside name. */
     nameLegal: z.string().max(200).nullish(),
     /** Provider entity id for a Product or Service lookup. Omit it when the provider is unknown. With no typeRecord, searches both Product and Service. Invalid for a company type or a person lookup. */
