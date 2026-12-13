@@ -169,6 +169,42 @@ declare const EnrichmentSchemaDefinition: z.ZodObject<{
             }>;
             suppressionEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
             suppressionProvenanceEventId: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            verifiedRepair: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                acquisitionBuyer: z.ZodType<{
+                    finding: {
+                        end?: number | null | undefined;
+                        evidenceView?: string | null | undefined;
+                        gateId?: string | null | undefined;
+                        quote?: string | undefined;
+                        sourceDocumentId?: string | null | undefined;
+                        sourceUrl: string;
+                        start?: number | null | undefined;
+                        statement?: string | undefined;
+                        writerSurface?: string | null | undefined;
+                    };
+                    proposedBuyerEntityId: string;
+                    relationshipId: number;
+                    storedBuyerEntityId: string;
+                }, import("../harness/acquisition-buyer-discrepancy.ts").HarnessAcquisitionBuyerDiscrepancySchemaInput, z.core.$ZodTypeInternals<{
+                    finding: {
+                        end?: number | null | undefined;
+                        evidenceView?: string | null | undefined;
+                        gateId?: string | null | undefined;
+                        quote?: string | undefined;
+                        sourceDocumentId?: string | null | undefined;
+                        sourceUrl: string;
+                        start?: number | null | undefined;
+                        statement?: string | undefined;
+                        writerSurface?: string | null | undefined;
+                    };
+                    proposedBuyerEntityId: string;
+                    relationshipId: number;
+                    storedBuyerEntityId: string;
+                }, import("../harness/acquisition-buyer-discrepancy.ts").HarnessAcquisitionBuyerDiscrepancySchemaInput>>;
+                catalogRevision: z.ZodInt;
+                entityId: z.ZodUUID;
+                taskKey: z.ZodString;
+            }, z.core.$strip>>>;
         }, z.core.$strip>>>;
         type: z.ZodEnum<{
             ENRICHMENT: "ENRICHMENT";

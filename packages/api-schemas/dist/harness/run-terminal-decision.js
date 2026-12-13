@@ -1,6 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 import { HarnessRunStatusSchema } from "./run-status.js";
+import { HarnessRunVerifiedRepairSchema } from "./run-verified-repair.js";
 import { HarnessTaskNoWriteOutcomeSchema } from "./task-no-write-outcome.js";
 /**
  * Server admission for one terminal transition
@@ -32,4 +33,6 @@ export const HarnessRunTerminalDecisionSchema = z.object({
     suppressionEntityId: z.uuid().nullish(),
     /** Canonical provenance event that admitted suppression */
     suppressionProvenanceEventId: z.number().int().nullish(),
+    /** Receipt that an analysis run proved a stored fact wrong, null otherwise */
+    verifiedRepair: HarnessRunVerifiedRepairSchema.nullish(),
 });

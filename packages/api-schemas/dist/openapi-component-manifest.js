@@ -910,6 +910,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "FundraiseTransactionStatusSchema",
     },
     GithubRepo: { modulePath: "github/repo", schemaName: "GithubRepoSchema" },
+    HarnessAcquisitionBuyerDiscrepancy: {
+        modulePath: "harness/acquisition-buyer-discrepancy",
+        schemaName: "HarnessAcquisitionBuyerDiscrepancySchema",
+    },
     HarnessChassis: { modulePath: "harness/chassis", schemaName: "HarnessChassisSchema" },
     HarnessLlmApi: { modulePath: "harness/llm-api", schemaName: "HarnessLlmApiSchema" },
     HarnessResearchOutcome: {
@@ -964,6 +968,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     HarnessRunTurn: { modulePath: "harness/run-turn", schemaName: "HarnessRunTurnSchema" },
     HarnessRunType: { modulePath: "harness/run-type", schemaName: "HarnessRunTypeSchema" },
+    HarnessRunVerifiedRepair: {
+        modulePath: "harness/run-verified-repair",
+        schemaName: "HarnessRunVerifiedRepairSchema",
+    },
     HarnessTaskFact: { modulePath: "harness/task-fact", schemaName: "HarnessTaskFactSchema" },
     HarnessTaskInput: { modulePath: "harness/task", schemaName: "HarnessTaskSchema" },
     HarnessTaskInputBinding: {
@@ -979,6 +987,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "HarnessTaskNoWriteOutcomeSchema",
     },
     HarnessTaskPlan: { modulePath: "harness/task-plan", schemaName: "HarnessTaskPlanSchema" },
+    HarnessTaskPlanAction: {
+        modulePath: "harness/task-plan-action",
+        schemaName: "HarnessTaskPlanActionSchema",
+    },
+    HarnessTaskPlanLayer: {
+        modulePath: "harness/task-plan-layer",
+        schemaName: "HarnessTaskPlanLayerSchema",
+    },
     HarnessTaskPlanStep: {
         modulePath: "harness/task-plan-step",
         schemaName: "HarnessTaskPlanStepSchema",

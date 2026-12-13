@@ -31,6 +31,41 @@ export declare const HarnessTaskPlanSchema: z.ZodObject<{
             };
         };
     }, z.core.$strip>>;
+    layer: z.ZodOptional<z.ZodArray<z.ZodType<{
+        action: {
+            cliCommand: string;
+            condition?: string | null | undefined;
+            intent: string;
+            label: string;
+            mcpTool?: string | null | undefined;
+            required?: boolean | undefined;
+            stepKey: string;
+        }[];
+        alternateOutcome?: string[] | undefined;
+        depth: number;
+        gateId?: string[] | undefined;
+        layerKey: string;
+        mode: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE";
+        requiresLayerKey?: string[] | undefined;
+        title: string;
+    }, import("./task-plan-layer.ts").HarnessTaskPlanLayerSchemaInput, z.core.$ZodTypeInternals<{
+        action: {
+            cliCommand: string;
+            condition?: string | null | undefined;
+            intent: string;
+            label: string;
+            mcpTool?: string | null | undefined;
+            required?: boolean | undefined;
+            stepKey: string;
+        }[];
+        alternateOutcome?: string[] | undefined;
+        depth: number;
+        gateId?: string[] | undefined;
+        layerKey: string;
+        mode: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE";
+        requiresLayerKey?: string[] | undefined;
+        title: string;
+    }, import("./task-plan-layer.ts").HarnessTaskPlanLayerSchemaInput>>>>;
     noWriteCompletion: z.ZodOptional<z.ZodBoolean>;
     noWriteOutcome: z.ZodOptional<z.ZodArray<z.ZodUnion<readonly [z.ZodEnum<{
         ALREADY_PRESENT: "ALREADY_PRESENT";
