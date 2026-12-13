@@ -1,11 +1,11 @@
 import { z } from "zod/v4";
 declare const TeamRequestCreateSchemaDefinition: z.ZodObject<{
-    allowedExtension: z.ZodArray<z.ZodString>;
+    allowedExtension: z.ZodOptional<z.ZodArray<z.ZodString>>;
     dueAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     expiresAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     folderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
-    includeAllActive: z.ZodBoolean;
-    inlineRecipient: z.ZodArray<z.ZodType<{
+    includeAllActive: z.ZodOptional<z.ZodBoolean>;
+    inlineRecipient: z.ZodOptional<z.ZodArray<z.ZodType<{
         contactEmail?: string | null | undefined;
         contactName?: string | null | undefined;
         contactRoleTitle?: string | null | undefined;
@@ -25,7 +25,7 @@ declare const TeamRequestCreateSchemaDefinition: z.ZodObject<{
         relationshipType?: string[] | null | undefined;
         targetType: string;
         website?: string | null | undefined;
-    }, import("./request-inline-recipient.ts").TeamRequestInlineRecipientSchemaInput>>>;
+    }, import("./request-inline-recipient.ts").TeamRequestInlineRecipientSchemaInput>>>>;
     instructions: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     maxFileBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     maxSubmissions: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
@@ -41,14 +41,14 @@ declare const TeamRequestCreateSchemaDefinition: z.ZodObject<{
     overdueReminderIntervalDay: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     periodEnd: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
     periodStart: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
-    relationshipId: z.ZodArray<z.ZodUUID>;
+    relationshipId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
     reminderOffsetDay: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     replyToEmail: z.ZodOptional<z.ZodNullable<z.ZodEmail>>;
-    requiresEmailOtp: z.ZodBoolean;
+    requiresEmailOtp: z.ZodOptional<z.ZodBoolean>;
     roomId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     senderName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     senderTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    slot: z.ZodArray<z.ZodType<{
+    slot: z.ZodOptional<z.ZodArray<z.ZodType<{
         description?: string | null | undefined;
         label?: string | null | undefined;
         linkedDocumentId?: string | null | undefined;
@@ -66,7 +66,7 @@ declare const TeamRequestCreateSchemaDefinition: z.ZodObject<{
         slotKey?: string | null | undefined;
         slotType?: string | null | undefined;
         status?: "APPROVED" | "OPEN" | "REJECTED" | "SUBMITTED" | null | undefined;
-    }, import("./request-slot-mutation.ts").TeamRequestSlotMutationSchemaInput>>>;
+    }, import("./request-slot-mutation.ts").TeamRequestSlotMutationSchemaInput>>>>;
     tableId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     title: z.ZodString;
 }, z.core.$strip>;
