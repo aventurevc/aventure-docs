@@ -136,6 +136,13 @@ declare const EnrichmentSchemaDefinition: z.ZodObject<{
         }>;
         subagentModel: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         subagentModelRouted: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+        subjectPerson: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            employerName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            id: z.ZodUUID;
+            nameDisplay: z.ZodString;
+            roleTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+            slug: z.ZodString;
+        }, z.core.$strip>>>;
         taskPresetKey: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
         terminalDecision: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             engineId: z.ZodOptional<z.ZodNullable<z.ZodString>>;

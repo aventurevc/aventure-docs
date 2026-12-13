@@ -962,6 +962,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "HarnessRunRequestOutcomeStatusSchema",
     },
     HarnessRunStatus: { modulePath: "harness/run-status", schemaName: "HarnessRunStatusSchema" },
+    HarnessRunSubjectPerson: {
+        modulePath: "harness/run-subject-person",
+        schemaName: "HarnessRunSubjectPersonSchema",
+    },
     HarnessRunTerminalDecision: {
         modulePath: "harness/run-terminal-decision",
         schemaName: "HarnessRunTerminalDecisionSchema",

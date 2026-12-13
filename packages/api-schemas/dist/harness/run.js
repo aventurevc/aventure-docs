@@ -9,6 +9,7 @@ import { HarnessRunExecutionSchema } from "./run-execution.js";
 import { HarnessRunFollowUpAdmissionSchema } from "./run-follow-up-admission.js";
 import { HarnessRunLaneSchema } from "./run-lane.js";
 import { HarnessRunStatusSchema } from "./run-status.js";
+import { HarnessRunSubjectPersonSchema } from "./run-subject-person.js";
 import { HarnessRunTerminalDecisionSchema } from "./run-terminal-decision.js";
 import { HarnessRunTypeSchema } from "./run-type.js";
 import { ResearchAllowanceTypeSchema } from "../research/allowance-type.js";
@@ -84,6 +85,8 @@ export const HarnessRunSchema = z.object({
     subagentModel: z.string().nullish(),
     /** True when the requester left `subagentModel` to the auto router, which picks it again each time the run leaves the queue; null when not reported */
     subagentModelRouted: z.boolean().nullish(),
+    /** The person a research run list read names for a run filed against a person page; absent on every other read and when the caller may not read that person */
+    subjectPerson: HarnessRunSubjectPersonSchema.nullish(),
     /** Research presets filed with the run */
     taskPresetKey: z.array(z.string()).nullish(),
     /** Newest server terminal decision; mutable progress cannot replace it */

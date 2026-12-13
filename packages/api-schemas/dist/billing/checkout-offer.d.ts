@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 /**
- * ONBOARDING_TRIAL is the 14-day trial offered once during web onboarding.
+ * ONBOARDING_TRIAL is the trial offered once during web onboarding; the billing catalog sets its length.
  *
  * @openapiSchema BillingCheckoutOffer
  * @contractShape billing.checkout-offer

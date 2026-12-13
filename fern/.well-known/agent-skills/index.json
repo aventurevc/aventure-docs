@@ -41,7 +41,7 @@
       "type": "archive",
       "description": "Builds comparable-company and precedent-exit valuation analysis for private or public companies, distinguishing enterprise value, equity observations, and financing terms.",
       "url": "/.well-known/agent-skills/comparables-and-valuation.tgz",
-      "digest": "sha256:9b4a0dc0eab6f0e1c3a9837669774b4c18262ecd8b2ab0b96c867f8d6c805425"
+      "digest": "sha256:05daea1758aef19fae5f09c63115ccb023981454a3598944767f4b96eed197cb"
     },
     {
       "name": "competitive-landscape",
