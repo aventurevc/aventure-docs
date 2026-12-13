@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 declare const HarnessRunCreateSchemaDefinition: z.ZodObject<{
+    allowVerifiedRepair: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     finding: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
         end?: number | null | undefined;
         evidenceView?: string | null | undefined;
