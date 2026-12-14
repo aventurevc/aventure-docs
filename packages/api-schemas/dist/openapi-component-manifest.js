@@ -1079,6 +1079,33 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     JobEnqueue: { modulePath: "job/enqueue", schemaName: "JobEnqueueSchema" },
     JobState: { modulePath: "job/state", schemaName: "JobStateSchema" },
     JsonValue: { modulePath: "http/json-value", schemaName: "JsonValueSchema" },
+    LandingPageCatalogDetail: {
+        modulePath: "landing/page-catalog-detail",
+        schemaName: "LandingPageCatalogDetailSchema",
+    },
+    LandingPageConversion: {
+        modulePath: "landing/page-conversion",
+        schemaName: "LandingPageConversionSchema",
+    },
+    LandingPageCtaMode: {
+        modulePath: "landing/page-cta-mode",
+        schemaName: "LandingPageCtaModeSchema",
+    },
+    LandingPageEntry: { modulePath: "landing/page-entry", schemaName: "LandingPageEntrySchema" },
+    LandingPageFaq: { modulePath: "landing/page-faq", schemaName: "LandingPageFaqSchema" },
+    LandingPageHero: { modulePath: "landing/page-hero", schemaName: "LandingPageHeroSchema" },
+    LandingPageHeroLayout: {
+        modulePath: "landing/page-hero-layout",
+        schemaName: "LandingPageHeroLayoutSchema",
+    },
+    LandingPageSection: {
+        modulePath: "landing/page-section",
+        schemaName: "LandingPageSectionSchema",
+    },
+    LandingPageVariant: {
+        modulePath: "landing/page-variant",
+        schemaName: "LandingPageVariantSchema",
+    },
     LinkSearch: { modulePath: "link/search", schemaName: "LinkSearchSchema" },
     LogoAccuracy: { modulePath: "logo/accuracy", schemaName: "LogoAccuracySchema" },
     LogoAccuracyMethod: {
