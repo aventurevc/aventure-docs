@@ -6,11 +6,13 @@ declare const PageHarnessRunSchemaDefinition: z.ZodObject<{
         chassis: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
             "claude-agent-sdk": "claude-agent-sdk";
             "mistral-vibe": "mistral-vibe";
+            "muse-code": "muse-code";
             "pi-agent-sdk": "pi-agent-sdk";
         }>, z.ZodString]> & {
             enum: {
                 "claude-agent-sdk": "claude-agent-sdk";
                 "mistral-vibe": "mistral-vibe";
+                "muse-code": "muse-code";
                 "pi-agent-sdk": "pi-agent-sdk";
             };
         }>>;
