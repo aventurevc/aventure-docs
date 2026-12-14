@@ -41,7 +41,7 @@
       "type": "archive",
       "description": "Builds comparable-company and precedent-exit valuation analysis for private or public companies, distinguishing enterprise value, equity observations, and financing terms.",
       "url": "/.well-known/agent-skills/comparables-and-valuation.tgz",
-      "digest": "sha256:7642605a07c02928bc5c04d55a492d676f1343d97e2dd7a82619a11fe055be76"
+      "digest": "sha256:3ab2c957e41d22dd0e62220a9be026b02aface8a1797be30885c3fb7d5123ac9"
     },
     {
       "name": "competitive-landscape",
@@ -118,7 +118,7 @@
       "type": "skill-md",
       "description": "First-run onboarding skill for the aVenture ChatGPT Plugin (extensions.com.openai.onboardingSkill): captures investor lens, default currency, public-comp and 3-to-5-year exit toggles, and stage-dilution fallback preferences in one structured turn.",
       "url": "/.well-known/agent-skills/onboarding/SKILL.md",
-      "digest": "sha256:6f73feda97e47362f60d7d730fc6788efd798e41405727fee43a1e740edb5ab8"
+      "digest": "sha256:e785b639779bf604df62ce2aec284b2f4a7b8f243b0bf1e21679e79ad2f44286"
     },
     {
       "name": "person-investment-dossier",

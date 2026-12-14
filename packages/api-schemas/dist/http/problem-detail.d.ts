@@ -51,6 +51,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         JOBRUNR_STORAGE_UNAVAILABLE: "JOBRUNR_STORAGE_UNAVAILABLE";
         account_exists: "account_exists";
         account_revoked: "account_revoked";
+        account_verification_required: "account_verification_required";
         async_lookup_sign_in_required: "async_lookup_sign_in_required";
         billing_additional_usage_cap_reached: "billing_additional_usage_cap_reached";
         billing_additional_usage_terms_changed: "billing_additional_usage_terms_changed";
@@ -175,6 +176,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             JOBRUNR_STORAGE_UNAVAILABLE: "JOBRUNR_STORAGE_UNAVAILABLE";
             account_exists: "account_exists";
             account_revoked: "account_revoked";
+            account_verification_required: "account_verification_required";
             async_lookup_sign_in_required: "async_lookup_sign_in_required";
             billing_additional_usage_cap_reached: "billing_additional_usage_cap_reached";
             billing_additional_usage_terms_changed: "billing_additional_usage_terms_changed";

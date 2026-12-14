@@ -48,6 +48,8 @@ const BillingSubscriptionSchemaDefinition = z.object({
         "UNPAID",
         "PAUSED",
     ]),
+    /** Opaque revision of the continuing subscription returned by GET /v1/billing/subscription. Send on PATCH /v1/billing/subscription so an action for an outdated plan, cycle, or cancellation state answers 409 Conflict. Absent without a continuing subscription. */
+    subscriptionRevision: z.string().nullish(),
     /** Tier whose monthly allowances apply now */
     tier: BillingTierTypeSchema,
 });

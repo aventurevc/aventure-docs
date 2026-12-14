@@ -3,6 +3,7 @@ declare const BillingSubscriptionMutationSchemaDefinition: z.ZodObject<{
     cancelAtPeriodEnd: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     cancelNow: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     paused: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    subscriptionRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type BillingSubscriptionMutationDefinition = z.infer<typeof BillingSubscriptionMutationSchemaDefinition>;
 export interface BillingSubscriptionMutationSchemaInput extends z.input<typeof BillingSubscriptionMutationSchemaDefinition> {

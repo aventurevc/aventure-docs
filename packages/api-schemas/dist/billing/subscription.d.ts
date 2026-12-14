@@ -256,6 +256,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         TRIALING: "TRIALING";
         UNPAID: "UNPAID";
     }>;
+    subscriptionRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     tier: z.ZodUnion<readonly [z.ZodEnum<{
         ESSENTIAL: "ESSENTIAL";
         PLUS: "PLUS";

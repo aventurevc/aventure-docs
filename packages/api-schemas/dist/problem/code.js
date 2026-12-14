@@ -245,6 +245,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "vault_last_admin_cannot_leave",
     /** Account was deleted or revoked. Sign in again with an active account. */
     "account_revoked",
+    /** Accounts using free email services require both a verified email address and a verified phone number before search, lookup, help, or CLI access can proceed. Verify your email and phone number in Account Settings or upgrade to a paid plan. */
+    "account_verification_required",
 ]);
 /**
  * Secondary ProblemDetail.code for branching when HTTP status is insufficient; surface server-side codes and stop.

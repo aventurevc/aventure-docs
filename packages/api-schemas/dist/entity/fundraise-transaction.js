@@ -48,7 +48,7 @@ export const EntityFundraiseTransactionSchema = z.object({
     rawInvestorCount: z.int().nullish(),
     /** Stored round label, before display derivation. */
     rawRoundLabel: FundraiseRoundLabelSchema.nullish(),
-    /** Display round label: the stored round label, else the calculated stage. */
+    /** Display round label: the stored round label, else the calculated stage; absent when the stored label is only a placeholder (Series Unknown, Undisclosed) and no stage is calculated. */
     round: FundraiseRoundLabelSchema.nullish(),
     /** Source-reported classification persisted for this round (e.g. IPO for a SPAC merger); it is not derived from the round label. */
     roundType: FundraiseRoundLabelSchema.nullish(),
