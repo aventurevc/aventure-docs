@@ -9,6 +9,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "harness_structural_role_type_mismatch",
     /** The run's record is deleted or merged away, so no role can be assessed. */
     "harness_structural_role_record_gone",
+    /** The run ends on a record other than its bound one: finish on that record. */
+    "harness_structural_role_subject_mismatch",
     /** No verified tax owner for this EIN: retain it; a retry cannot verify it. */
     "ein_tax_owner_unverified",
     /** SEC filing names no office street or ZIP; source the address elsewhere. */
@@ -221,9 +223,9 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "INFERENCE_PROFILES_MISSING",
     /** Language-model configuration is missing; wait until aVenture restores it. */
     "inference_profiles_missing",
-    /** Language-model credentials are missing; wait until aVenture restores them. */
+    /** Model credentials are missing; wait until aVenture restores them. */
     "INFERENCE_PROFILE_API_KEY_MISSING",
-    /** Language-model credentials are missing; wait until aVenture restores them. */
+    /** Model credentials are missing; wait until aVenture restores them. */
     "inference_profile_api_key_missing",
     /** No virus scanner is configured; uploads are refused. Do not retry. */
     "vault_scanner_not_configured",
