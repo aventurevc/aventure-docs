@@ -5,7 +5,7 @@ import { HarnessTaskInputBindingSchema } from "./task-input-binding.js";
 import { ResearchFindingSchema } from "../research/finding.js";
 import { ResearchRunSearchContextSchema } from "../research/run-search-context.js";
 const HarnessRunCreateSchemaDefinition = z.object({
-    /** The signed-in filer's opt-in, at original filing only, to repair a wrong buyer on one acquisition of the analyzed company, verified from a party page; refused for now */
+    /** Signed-in filer's opt-in, at filing, to repair one wrong acquisition buyer */
     allowVerifiedRepair: z.boolean().nullish(),
     /** Facts you read verbatim on an external source page for an entity, each citing the page and exact text. Omit taskPresetKey to default to apply-cited-findings, or send a preset from GET /v1/research/runs/presets; the run checks each quote against its page and writes only confirmed facts. For a detail from an indexed news article or an unread page, send userPrompt. */
     finding: z.array(ResearchFindingSchema).nullish(),
