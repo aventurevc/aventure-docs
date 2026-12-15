@@ -42,6 +42,12 @@ declare const LandingPageCatalogDetailSchemaDefinition: z.ZodObject<{
                 slotKey: string;
                 subtext?: string | null | undefined;
             }[];
+            trafficWeight?: number | null | undefined;
+            utmMatch?: {
+                utmCampaign?: string | null | undefined;
+                utmContent?: string | null | undefined;
+                utmTerm?: string | null | undefined;
+            } | null | undefined;
         }[];
     }, import("./page-entry.ts").LandingPageEntrySchemaInput, z.core.$ZodTypeInternals<{
         defaultVariantKey: string;
@@ -84,6 +90,12 @@ declare const LandingPageCatalogDetailSchemaDefinition: z.ZodObject<{
                 slotKey: string;
                 subtext?: string | null | undefined;
             }[];
+            trafficWeight?: number | null | undefined;
+            utmMatch?: {
+                utmCampaign?: string | null | undefined;
+                utmContent?: string | null | undefined;
+                utmTerm?: string | null | undefined;
+            } | null | undefined;
         }[];
     }, import("./page-entry.ts").LandingPageEntrySchemaInput>>>;
 }, z.core.$strip>;

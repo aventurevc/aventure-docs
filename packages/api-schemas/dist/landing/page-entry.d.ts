@@ -40,6 +40,12 @@ declare const LandingPageEntrySchemaDefinition: z.ZodObject<{
             slotKey: string;
             subtext?: string | null | undefined;
         }[];
+        trafficWeight?: number | null | undefined;
+        utmMatch?: {
+            utmCampaign?: string | null | undefined;
+            utmContent?: string | null | undefined;
+            utmTerm?: string | null | undefined;
+        } | null | undefined;
     }, import("./page-variant.ts").LandingPageVariantSchemaInput, z.core.$ZodTypeInternals<{
         conversion?: {
             destination: string;
@@ -78,6 +84,12 @@ declare const LandingPageEntrySchemaDefinition: z.ZodObject<{
             slotKey: string;
             subtext?: string | null | undefined;
         }[];
+        trafficWeight?: number | null | undefined;
+        utmMatch?: {
+            utmCampaign?: string | null | undefined;
+            utmContent?: string | null | undefined;
+            utmTerm?: string | null | undefined;
+        } | null | undefined;
     }, import("./page-variant.ts").LandingPageVariantSchemaInput>>>;
 }, z.core.$strip>;
 type LandingPageEntryDefinition = z.infer<typeof LandingPageEntrySchemaDefinition>;

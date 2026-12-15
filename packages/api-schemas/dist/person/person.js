@@ -18,11 +18,14 @@ const PersonSchemaDefinition = z.object({
     nameAlias: z.array(EntityNameAliasPersonAliasTypeSchema),
     /** Name to display: nameFull with the nickname in parentheses after the given name (`William (Bill) Alan Callahan`). Equals nameFull when the person has no nickname or nameFull already shows it; match and search on nameFull, never on this. */
     nameDisplay: z.string(),
+    /** First name as stored after name normalization */
     nameFirst: z.string().nullish(),
     nameFull: z.string(),
+    /** Last name as stored after name normalization */
     nameLast: z.string().nullish(),
     /** Middle name as stored after name normalization */
     nameMiddle: z.string().nullish(),
+    /** Nickname as stored after name normalization */
     nickname: z.string().nullish(),
     /** Stable, immutable public handle (e.g. `pV1StGXR8Z5ab`). Never changes once assigned, unlike the slug. Null on responses that do not include it and on older records not yet given a handle. */
     publicId: z
@@ -36,6 +39,7 @@ const PersonSchemaDefinition = z.object({
         .string()
         .regex(/^[a-z0-9_-]+$/)
         .max(255),
+    /** Name suffix as stored after name normalization */
     suffix: z.string().nullish(),
     /** Always empty: people carry no biography text. */
     text: EntityTextBundleSchema,

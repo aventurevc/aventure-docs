@@ -8,6 +8,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "accelerator/participation-filter",
         schemaName: "AcceleratorParticipationFilterSchema",
     },
+    AcquisitionAttribution: {
+        modulePath: "acquisition/attribution",
+        schemaName: "AcquisitionAttributionSchema",
+    },
     Address: { modulePath: "address/address", schemaName: "AddressSchema" },
     AddressAssociation: {
         modulePath: "address/association",
@@ -1101,6 +1105,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     LandingPageSection: {
         modulePath: "landing/page-section",
         schemaName: "LandingPageSectionSchema",
+    },
+    LandingPageUtmMatch: {
+        modulePath: "landing/page-utm-match",
+        schemaName: "LandingPageUtmMatchSchema",
     },
     LandingPageVariant: {
         modulePath: "landing/page-variant",

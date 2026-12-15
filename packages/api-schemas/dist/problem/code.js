@@ -11,6 +11,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "harness_structural_role_record_gone",
     /** The run ends on a record other than its bound one: finish on that record. */
     "harness_structural_role_subject_mismatch",
+    /** Type update committed but record held; resend after a lease readback. */
+    "harness_completion_retype_committed_lock_held",
     /** No verified tax owner for this EIN: retain it; a retry cannot verify it. */
     "ein_tax_owner_unverified",
     /** SEC filing names no office street or ZIP; source the address elsewhere. */

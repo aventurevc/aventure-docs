@@ -71,6 +71,12 @@ declare const LandingPageVariantSchemaDefinition: z.ZodObject<{
         slotKey: string;
         subtext?: string | null | undefined;
     }, import("./page-section.ts").LandingPageSectionSchemaInput>>>;
+    trafficWeight: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    utmMatch: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        utmCampaign: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        utmContent: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        utmTerm: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 type LandingPageVariantDefinition = z.infer<typeof LandingPageVariantSchemaDefinition>;
 export interface LandingPageVariantSchemaInput extends z.input<typeof LandingPageVariantSchemaDefinition> {

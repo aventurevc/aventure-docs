@@ -5,6 +5,7 @@ import { LandingPageFaqSchema } from "./page-faq.js";
 import { LandingPageHeroLayoutSchema } from "./page-hero-layout.js";
 import { LandingPageHeroSchema } from "./page-hero.js";
 import { LandingPageSectionSchema } from "./page-section.js";
+import { LandingPageUtmMatchSchema } from "./page-utm-match.js";
 const LandingPageVariantSchemaDefinition = z.object({
     /** Optional below-the-fold conversion module copy. */
     conversion: LandingPageConversionSchema.nullish(),
@@ -28,6 +29,10 @@ const LandingPageVariantSchemaDefinition = z.object({
     painPointQuery: z.string().nullish(),
     /** Editable section copy keyed by slotKey. */
     section: z.array(LandingPageSectionSchema),
+    /** Optional percentage traffic split weight (0 to 100) for weighted variant assignment. */
+    trafficWeight: z.int().nullish(),
+    /** Optional UTM parameter matching rules that route matching ad traffic to this variant. */
+    utmMatch: LandingPageUtmMatchSchema.nullish(),
 });
 /**
  * Complete editable copy, layout, and CTA configuration for one page variant.
