@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 const VaultLinkTargetTypeSchemaKnownMembers = z.enum([
     "document",
     "room",
+    "folder",
     "request",
     "request_recipient",
 ]);

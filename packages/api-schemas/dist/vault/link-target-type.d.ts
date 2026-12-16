@@ -8,12 +8,14 @@ import { z } from "zod/v4";
  */
 export declare const VaultLinkTargetTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     document: "document";
+    folder: "folder";
     request: "request";
     request_recipient: "request_recipient";
     room: "room";
 }>, z.ZodString]> & {
     enum: {
         document: "document";
+        folder: "folder";
         request: "request";
         request_recipient: "request_recipient";
         room: "room";

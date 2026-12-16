@@ -43,11 +43,13 @@ declare const VaultLinkMutationSchemaDefinition: z.ZodObject<{
     feedbackEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     fileRequestId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     fileRequestRecipientId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    folderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     metaDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     metaTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     notificationEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     passcode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    publiclyListed: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     questionEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     roomId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     screenshotProtection: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
@@ -55,12 +57,14 @@ declare const VaultLinkMutationSchemaDefinition: z.ZodObject<{
     slug: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     targetType: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         document: "document";
+        folder: "folder";
         request: "request";
         request_recipient: "request_recipient";
         room: "room";
     }>, z.ZodString]> & {
         enum: {
             document: "document";
+            folder: "folder";
             request: "request";
             request_recipient: "request_recipient";
             room: "room";

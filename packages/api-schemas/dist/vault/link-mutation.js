@@ -26,19 +26,23 @@ const VaultLinkMutationSchemaDefinition = z.object({
     fileRequestId: z.uuid().nullish(),
     /** Recipient UUID linked for a tracked campaign recipient link. */
     fileRequestRecipientId: z.uuid().nullish(),
+    /** Folder UUID required for folder links. Supply its roomId only if it belongs to a room. */
+    folderId: z.uuid().nullish(),
     metaDescription: z.string().max(1000).nullish(),
     metaTitle: z.string().max(255).nullish(),
     name: z.string().max(255).nullish(),
     notificationEnabled: z.boolean().nullish(),
     /** Optional link passcode; send null in PATCH to remove an existing passcode. */
     passcode: z.string().max(128).nullish(),
+    /** Publish or unpublish this link. Defaults to false on create; omit to preserve on update. */
+    publiclyListed: z.boolean().nullish(),
     questionEnabled: z.boolean().nullish(),
     /** Data room UUID targeted when creating a room share link. */
     roomId: z.uuid().nullish(),
     screenshotProtection: z.boolean().nullish(),
     showBanner: z.boolean().nullish(),
     slug: z.string().max(120).nullish(),
-    /** Target asset kind (document, room, request, or request_recipient). */
+    /** Target asset kind; folder links must explicitly declare folder. */
     targetType: VaultLinkTargetTypeSchema.nullish(),
     /** Visitor group UUIDs associated with this link. */
     visitorGroupId: z.array(z.uuid()).max(50).nullish(),

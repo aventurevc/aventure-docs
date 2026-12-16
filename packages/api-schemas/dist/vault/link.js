@@ -25,6 +25,8 @@ const VaultLinkSchemaDefinition = z.object({
     feedbackEnabled: z.boolean(),
     fileRequestId: z.uuid().nullish(),
     fileRequestRecipientId: z.uuid().nullish(),
+    /** Folder UUID for a folder share link, in the library or its room. */
+    folderId: z.uuid().nullish(),
     /** Whether opening the link requires a shared passcode. */
     hasPasscode: z.boolean(),
     id: z.uuid(),
@@ -32,6 +34,8 @@ const VaultLinkSchemaDefinition = z.object({
     metaTitle: z.string().nullish(),
     name: z.string().nullish(),
     notificationEnabled: z.boolean(),
+    /** Public listing UUID, present only while the link is published. */
+    publicId: z.uuid().nullish(),
     questionEnabled: z.boolean(),
     recipientName: z.string().nullish(),
     requestTitle: z.string().nullish(),

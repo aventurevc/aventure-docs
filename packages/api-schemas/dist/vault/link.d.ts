@@ -47,12 +47,14 @@ declare const VaultLinkSchemaDefinition: z.ZodObject<{
     feedbackEnabled: z.ZodBoolean;
     fileRequestId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     fileRequestRecipientId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    folderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     hasPasscode: z.ZodBoolean;
     id: z.ZodUUID;
     metaDescription: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     metaTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     notificationEnabled: z.ZodBoolean;
+    publicId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     questionEnabled: z.ZodBoolean;
     recipientName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     requestTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -65,12 +67,14 @@ declare const VaultLinkSchemaDefinition: z.ZodObject<{
     slug: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     targetType: z.ZodUnion<readonly [z.ZodEnum<{
         document: "document";
+        folder: "folder";
         request: "request";
         request_recipient: "request_recipient";
         room: "room";
     }>, z.ZodString]> & {
         enum: {
             document: "document";
+            folder: "folder";
             request: "request";
             request_recipient: "request_recipient";
             room: "room";
