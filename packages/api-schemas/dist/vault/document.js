@@ -7,6 +7,8 @@ const VaultDocumentSchemaDefinition = z.object({
     downloadOnly: z.boolean().optional(),
     /** AI indexing state of the active published version; returned only by the single-document read. */
     embeddingStatus: VaultDocumentEmbeddingStatusSchema.nullish(),
+    /** External HTTP(S) URL for a web-link library item; absent for uploaded file documents. */
+    externalUrl: z.string().nullish(),
     /** Library folder that holds the document; absent at the library root */
     folderId: z.uuid().nullish(),
     /** Whether the document is hidden from the main library listing */

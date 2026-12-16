@@ -13,6 +13,7 @@ declare const BillingCatalogTierSchemaDefinition: z.ZodObject<{
     displayName: z.ZodString;
     lookupDailyLimit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     marketingFeature: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    permitsHideAventureMark: z.ZodOptional<z.ZodBoolean>;
     searchDailyLimit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     tier: z.ZodUnion<readonly [z.ZodEnum<{
         ESSENTIAL: "ESSENTIAL";

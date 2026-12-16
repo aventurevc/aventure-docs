@@ -15,6 +15,8 @@ const BillingCatalogTierSchemaDefinition = z.object({
     lookupDailyLimit: z.int().nullish(),
     /** Marketing feature bullets shown on pricing cards and native paywalls. */
     marketingFeature: z.array(z.string()).optional(),
+    /** Whether this tier permits hiding the aVenture mark on visitor pages unless overridden on the plan. */
+    permitsHideAventureMark: z.boolean().optional(),
     /** Searches per UTC day without a paid plan: one per request to POST /v1/search/natural/entities, POST /v1/search/natural/people, or POST /v1/search; link search always needs a paid plan. Past it a search answers 402 subscription_required until the next UTC day. Absent on a paid tier, which has no daily search gate. */
     searchDailyLimit: z.int().nullish(),
     tier: BillingTierTypeSchema,

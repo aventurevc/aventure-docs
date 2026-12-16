@@ -69,6 +69,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         introductoryAmount?: number | null | undefined;
         isDefault?: boolean | undefined;
         marketingFeature?: string[] | null | undefined;
+        permitsHideAventureMark?: boolean | undefined;
         plan: string;
         replacedPlan?: string[] | undefined;
         sortOrder?: number | undefined;
@@ -86,6 +87,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         introductoryAmount?: number | null | undefined;
         isDefault?: boolean | undefined;
         marketingFeature?: string[] | null | undefined;
+        permitsHideAventureMark?: boolean | undefined;
         plan: string;
         replacedPlan?: string[] | undefined;
         sortOrder?: number | undefined;
@@ -125,6 +127,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         displayName: string;
         lookupDailyLimit?: number | null | undefined;
         marketingFeature?: string[] | undefined;
+        permitsHideAventureMark?: boolean | undefined;
         searchDailyLimit?: number | null | undefined;
         tier: string;
     }, import("./catalog-tier.ts").BillingCatalogTierSchemaInput, z.core.$ZodTypeInternals<{
@@ -138,6 +141,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         displayName: string;
         lookupDailyLimit?: number | null | undefined;
         marketingFeature?: string[] | undefined;
+        permitsHideAventureMark?: boolean | undefined;
         searchDailyLimit?: number | null | undefined;
         tier: string;
     }, import("./catalog-tier.ts").BillingCatalogTierSchemaInput>>>;

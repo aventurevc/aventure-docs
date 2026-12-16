@@ -1,6 +1,8 @@
 import { z } from "zod/v4";
 declare const VaultLinkViewSchemaDefinition: z.ZodObject<{
     archived: z.ZodBoolean;
+    clientIp: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    countryCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     customFieldAnswer: z.ZodArray<z.ZodType<{
         identifier: string;
         label?: string | null | undefined;
@@ -18,7 +20,10 @@ declare const VaultLinkViewSchemaDefinition: z.ZodObject<{
     id: z.ZodUUID;
     linkId: z.ZodUUID;
     linkName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    region: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    regionCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     roomId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    timeZone: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     vaultId: z.ZodUUID;
     verified: z.ZodBoolean;
     viewedAt: z.ZodISODateTime;

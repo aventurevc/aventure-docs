@@ -41,6 +41,7 @@ const VaultLinkMutationSchemaDefinition = z.object({
     roomId: z.uuid().nullish(),
     screenshotProtection: z.boolean().nullish(),
     showBanner: z.boolean().nullish(),
+    /** Optional workspace-unique internal reference code for team organization; never alters the share URL (lnk_...) or Data Room URL. */
     slug: z.string().max(120).nullish(),
     /** Target asset kind; folder links must explicitly declare folder. */
     targetType: VaultLinkTargetTypeSchema.nullish(),

@@ -47,6 +47,7 @@ const VaultLinkSchemaDefinition = z.object({
     /** Retrievable bearer share token returned on link creation, reads, updates, and rotation; the field is omitted until a legacy hashed link is rotated. */
     shareToken: z.string().nullish(),
     showBanner: z.boolean(),
+    /** Optional workspace-unique internal reference code for team organization; never alters the share URL (lnk_...) or Data Room URL. */
     slug: z.string().nullish(),
     targetType: VaultLinkTargetTypeSchema,
     updatedAt: z.iso.datetime({ offset: true }),

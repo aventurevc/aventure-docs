@@ -10,6 +10,7 @@ declare const BillingCatalogPlanSchemaDefinition: z.ZodObject<{
     introductoryAmount: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     isDefault: z.ZodOptional<z.ZodBoolean>;
     marketingFeature: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodString>>>;
+    permitsHideAventureMark: z.ZodOptional<z.ZodBoolean>;
     plan: z.ZodUnion<readonly [z.ZodEnum<{
         PLUS_MONTHLY: "PLUS_MONTHLY";
         PLUS_YEARLY: "PLUS_YEARLY";

@@ -5,6 +5,7 @@ declare const VaultDataRoomEntrySchemaDefinition: z.ZodObject<{
     documentHidden: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     documentId: z.ZodUUID;
     documentName: z.ZodString;
+    externalUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     folderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     hidden: z.ZodBoolean;
     id: z.ZodUUID;

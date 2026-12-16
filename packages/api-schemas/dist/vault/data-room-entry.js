@@ -7,6 +7,8 @@ const VaultDataRoomEntrySchemaDefinition = z.object({
     documentHidden: z.boolean().nullish(),
     documentId: z.uuid(),
     documentName: z.string(),
+    /** External HTTP(S) URL when the source document is a web-link item; absent for uploaded files. */
+    externalUrl: z.string().nullish(),
     folderId: z.uuid().nullish(),
     hidden: z.boolean(),
     id: z.uuid(),

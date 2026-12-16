@@ -17,6 +17,7 @@ declare const VaultDocumentSchemaDefinition: z.ZodObject<{
             UNKNOWN: "UNKNOWN";
         };
     }>>;
+    externalUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     folderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     hidden: z.ZodOptional<z.ZodBoolean>;
     id: z.ZodUUID;

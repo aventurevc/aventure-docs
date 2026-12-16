@@ -19,6 +19,7 @@ const VaultDataRoomSchemaDefinition = z.object({
     indexNumberingMode: VaultRoomIndexNumberingModeSchema,
     isTemplate: z.boolean(),
     name: z.string(),
+    /** Optional workspace-unique internal reference code for team organization; never alters the share URL (lnk_...) or Data Room URL. */
     slug: z.string().nullish(),
     status: VaultDataRoomStatusSchema,
     templateSourceRoomId: z.uuid().nullish(),

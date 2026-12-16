@@ -23,6 +23,8 @@ const BillingCatalogPlanSchemaDefinition = z.object({
     isDefault: z.boolean().optional(),
     /** Optional variant-specific marketing feature bullets overriding tier copy. */
     marketingFeature: z.array(z.string()).nullish(),
+    /** Whether workspaces on this plan are permitted to hide the aVenture mark on visitor pages. */
+    permitsHideAventureMark: z.boolean().optional(),
     plan: BillingPlanTypeSchema,
     /** Retired plan codes whose buyers now get this plan; an old link naming one resolves here. */
     replacedPlan: z.array(BillingPlanTypeSchema).optional(),
