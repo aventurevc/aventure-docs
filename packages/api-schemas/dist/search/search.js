@@ -21,7 +21,7 @@ const SearchSchemaDefinition = z.object({
     deep: z.boolean().default(false).optional(),
     /** Wait in-request for Google's AI Overview when Google defers it to a follow-up request, as it does for most company and person lookups: one extra SerpAPI search per overview not already stored. An explicit `true` also reruns a stored search older than SerpAPI's one-hour cache to get a fresh token (its one-minute overview token expired and the cache would return it unchanged). Without it, no deferred overview is fetched; one an earlier fetch stored still comes back at no extra cost. A fetch that returns no overview is not retried for six hours. An overview Google returns inline always comes back in `aiOverview` at no extra cost. Exa results never carry one. */
     deferredAiOverview: z.boolean().default(false).optional(),
-    /** auto refreshes date-sensitive queries before cache admission; cached permits ordinary cache reuse. Explicit cacheMode bypass/refresh or bypassCache wins. */
+    /** auto enforces bounded freshness cutoffs for time-sensitive queries and recent calendar dates before cache reuse; cached permits normal cache reuse without that cutoff. Explicit cacheMode bypass/refresh or bypassCache wins. */
     freshness: SearchFreshnessSchema.default("auto").optional(),
     /** Search language code */
     language: z.string().nullish(),

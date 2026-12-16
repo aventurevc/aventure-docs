@@ -9,7 +9,7 @@ const NaturalSearchSchemaDefinition = z.object({
     answerModel: z.string().nullish(),
     /** Cache policy. use reuses earlier search work; refresh computes fresh results and replaces cached entries for signed-in accounts; bypass skips caches without replacing them and is honored only for accounts with private-data access. */
     cacheMode: SearchCacheModeSchema.default("use").optional(),
-    /** auto refreshes date-sensitive queries before cache admission; cached permits ordinary cache reuse. Explicit admitted bypass or refresh wins. */
+    /** auto enforces bounded freshness cutoffs for time-sensitive queries before cache reuse; cached permits ordinary cache reuse without that cutoff. Explicit admitted bypass or refresh wins. */
     freshness: SearchFreshnessSchema.default("auto").optional(),
     /** Search strategy to run. Defaults to `auto`: the fast name layer runs first (a single-token query as keyword search, a multiword query as an exact normalized name) and the language-model planner runs only on a miss, so name lookups never pay for planning. Any other value forces exactly that strategy: `exact` and `keyword` skip planner model resolution and its rate limit. Entity and person natural-search take every value but `hybrid`; news and federated search accept only `auto` and `keyword`; content search accepts `auto`, `keyword`, `semantic`, and `hybrid` (`semantic` and `hybrid` only for one entity's or person's content). */
     mode: SearchModeSchema.default("auto").optional(),
