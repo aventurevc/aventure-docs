@@ -22,6 +22,7 @@ export declare const AcquisitionAttributionSchema: z.ZodObject<{
     landingCatalogRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     landingRoute: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     landingVariant: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    rdtCid: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     referrerUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     utmCampaign: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     utmContent: z.ZodOptional<z.ZodNullable<z.ZodString>>;

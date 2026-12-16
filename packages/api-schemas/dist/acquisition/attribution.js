@@ -8,7 +8,7 @@ import { z } from "zod/v4";
  * @contractRole canonical
  */
 export const AcquisitionAttributionSchema = z.object({
-    /** True when the visitor exercised US CCPA ad opt-out (for example Global Privacy Control); suppresses Meta CAPI and Google Ads dispatch while retaining internal first-party attribution. */
+    /** True when the visitor exercised US CCPA ad opt-out (for example Global Privacy Control); suppresses Meta CAPI, Google Ads, and Reddit Conversions API dispatch while retaining internal first-party attribution. */
     adOptOut: z.boolean().nullish(),
     /** Client-generated event identifier used to deduplicate pixel and server events. */
     clientEventId: z.string().max(128).nullish(),
@@ -38,6 +38,8 @@ export const AcquisitionAttributionSchema = z.object({
     landingRoute: z.string().max(256).nullish(),
     /** Active landing page catalog variant key served on the landing route. */
     landingVariant: z.string().max(128).nullish(),
+    /** Reddit Ads click identifier (rdt_cid). */
+    rdtCid: z.string().max(256).nullish(),
     /** Sanitized HTTP referrer URL from the landing visit. */
     referrerUrl: z.string().max(512).nullish(),
     /** Last-touch utm_campaign identifier. */
