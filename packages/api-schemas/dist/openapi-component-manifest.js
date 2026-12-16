@@ -1967,6 +1967,32 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     UrlMatchMode: { modulePath: "url/match-mode", schemaName: "UrlMatchModeSchema" },
     UrlTypeAlias: { modulePath: "url/type-alias", schemaName: "UrlTypeAliasSchema" },
     ValuationType: { modulePath: "valuation/type", schemaName: "ValuationTypeSchema" },
+    VaultDataRoom: { modulePath: "vault/data-room", schemaName: "VaultDataRoomSchema" },
+    VaultDataRoomEntry: {
+        modulePath: "vault/data-room-entry",
+        schemaName: "VaultDataRoomEntrySchema",
+    },
+    VaultDataRoomItemMutation: {
+        modulePath: "vault/data-room-item-mutation",
+        schemaName: "VaultDataRoomItemMutationSchema",
+    },
+    VaultDataRoomStatus: {
+        modulePath: "vault/data-room-status",
+        schemaName: "VaultDataRoomStatusSchema",
+    },
+    VaultDocument: { modulePath: "vault/document", schemaName: "VaultDocumentSchema" },
+    VaultDocumentEmbeddingStatus: {
+        modulePath: "vault/document-embedding-status",
+        schemaName: "VaultDocumentEmbeddingStatusSchema",
+    },
+    VaultDocumentProcessing: {
+        modulePath: "vault/document-processing",
+        schemaName: "VaultDocumentProcessingSchema",
+    },
+    VaultDocumentVersion: {
+        modulePath: "vault/document-version",
+        schemaName: "VaultDocumentVersionSchema",
+    },
     VaultFileRequestStatus: {
         modulePath: "vault/file-request-status",
         schemaName: "VaultFileRequestStatusSchema",
@@ -2039,6 +2065,39 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "vault/link-watermark",
         schemaName: "VaultLinkWatermarkSchema",
     },
+    VaultRoomGranteeType: {
+        modulePath: "vault/room-grantee-type",
+        schemaName: "VaultRoomGranteeTypeSchema",
+    },
+    VaultRoomIndexNumberingMode: {
+        modulePath: "vault/room-index-numbering-mode",
+        schemaName: "VaultRoomIndexNumberingModeSchema",
+    },
+    VaultRoomMemberGrant: {
+        modulePath: "vault/room-member-grant",
+        schemaName: "VaultRoomMemberGrantSchema",
+    },
+    VaultRoomMemberGrantMutation: {
+        modulePath: "vault/room-member-grant-mutation",
+        schemaName: "VaultRoomMemberGrantMutationSchema",
+    },
+    VaultRoomPermissionMatrixMutation: {
+        modulePath: "vault/room-permission-matrix-mutation",
+        schemaName: "VaultRoomPermissionMatrixMutationSchema",
+    },
+    VaultRoomPermissionRule: {
+        modulePath: "vault/room-permission-rule",
+        schemaName: "VaultRoomPermissionRuleSchema",
+    },
+    VaultRoomPermissionTargetType: {
+        modulePath: "vault/room-permission-target-type",
+        schemaName: "VaultRoomPermissionTargetTypeSchema",
+    },
+    VaultRoomRole: { modulePath: "vault/room-role", schemaName: "VaultRoomRoleSchema" },
+    VaultRoomVisitorGroupPermission: {
+        modulePath: "vault/room-visitor-group-permission",
+        schemaName: "VaultRoomVisitorGroupPermissionSchema",
+    },
     VaultTable: { modulePath: "vault/table", schemaName: "VaultTableSchema" },
     VaultTableCellValue: {
         modulePath: "vault/table-cell-value",
@@ -2070,6 +2129,12 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     VaultTableSpecialOption: {
         modulePath: "vault/table-special-option",
         schemaName: "VaultTableSpecialOptionSchema",
+    },
+    VaultUpload: { modulePath: "vault/upload", schemaName: "VaultUploadSchema" },
+    VaultUploadIntent: { modulePath: "vault/upload-intent", schemaName: "VaultUploadIntentSchema" },
+    VaultUploadTransfer: {
+        modulePath: "vault/upload-transfer",
+        schemaName: "VaultUploadTransferSchema",
     },
     WebSearch: { modulePath: "web/search", schemaName: "WebSearchSchema" },
     WebSearchCacheSource: {
