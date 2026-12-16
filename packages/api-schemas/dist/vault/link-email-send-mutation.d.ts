@@ -12,6 +12,7 @@ declare const VaultLinkEmailSendMutationSchemaDefinition: z.ZodObject<{
             SHARE: "SHARE";
         };
     };
+    previewRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     recipient: z.ZodArray<z.ZodType<{
         email: string;
         name?: string | null | undefined;

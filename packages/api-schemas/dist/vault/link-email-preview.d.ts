@@ -3,6 +3,7 @@ declare const VaultLinkEmailPreviewSchemaDefinition: z.ZodObject<{
     bodyPreview: z.ZodString;
     deliverableCount: z.ZodInt;
     linkId: z.ZodUUID;
+    previewRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     shareUrl: z.ZodString;
     skippedCount: z.ZodInt;
     subject: z.ZodString;

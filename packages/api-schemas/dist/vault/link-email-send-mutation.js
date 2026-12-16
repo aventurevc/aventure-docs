@@ -5,6 +5,8 @@ import { VaultLinkEmailTypeSchema } from "./link-email-type.js";
 const VaultLinkEmailSendMutationSchemaDefinition = z.object({
     customMessage: z.string().max(2000).nullish(),
     emailType: VaultLinkEmailTypeSchema,
+    /** Return the preview revision on send to reject a changed invitation URL or share policy. */
+    previewRevision: z.string().nullish(),
     /** Target recipients to address with this share link email. */
     recipient: z.array(VaultLinkEmailRecipientSchema).min(1).max(50),
     subject: z.string().max(255).nullish(),

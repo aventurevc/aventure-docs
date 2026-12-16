@@ -5,6 +5,8 @@ const VaultLinkEmailPreviewSchemaDefinition = z.object({
     bodyPreview: z.string(),
     deliverableCount: z.int(),
     linkId: z.uuid(),
+    /** Opaque invitation revision for confirmation. If absent, the sender cannot confirm a preview-bound send. */
+    previewRevision: z.string().nullish(),
     shareUrl: z.string(),
     skippedCount: z.int(),
     subject: z.string(),
