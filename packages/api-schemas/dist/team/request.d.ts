@@ -70,6 +70,7 @@ declare const TeamRequestSchemaDefinition: z.ZodObject<{
     senderName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     senderTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     shareToken: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    shareUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     slot: z.ZodArray<z.ZodType<{
         createdAt: string;
         description?: string | null | undefined;

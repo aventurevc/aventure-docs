@@ -1,13 +1,13 @@
 import { z } from "zod/v4";
 declare const VaultTableColumnInputSchemaDefinition: z.ZodObject<{
-    archived: z.ZodBoolean;
+    archived: z.ZodOptional<z.ZodBoolean>;
     columnKey: z.ZodString;
     currencyCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     helpText: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     label: z.ZodString;
-    required: z.ZodBoolean;
+    required: z.ZodOptional<z.ZodBoolean>;
     sectionLabel: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    selectOption: z.ZodArray<z.ZodString>;
+    selectOption: z.ZodOptional<z.ZodArray<z.ZodString>>;
     specialOption: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         clearsNumeric: z.ZodBoolean;
         key: z.ZodString;

@@ -27,6 +27,8 @@ const RequestInboxDetailSchemaDefinition = z.object({
     requesterLogoPath: z.string().nullish(),
     requesterName: z.string(),
     requestId: z.uuid(),
+    /** Personal browser URL where the recipient can upload files or complete this task. */
+    responseUrl: z.string().nullish(),
     reviewNote: z.string().nullish(),
     revision: z.int(),
     senderName: z.string().nullish(),

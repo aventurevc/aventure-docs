@@ -13,13 +13,13 @@ declare const IncomingUpdateDraftMutationSchemaDefinition: z.ZodObject<{
         url: string;
     }, import("../portfolio/update-link-attachment.ts").PortfolioUpdateLinkAttachmentSchemaInput>>>>>;
     reportingCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    value: z.ZodRecord<z.ZodString, z.ZodType<{
+    value: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<{
         specialOption?: string | null | undefined;
         value?: string | null | undefined;
     }, import("../vault/table-cell-value.ts").VaultTableCellValueSchemaInput, z.core.$ZodTypeInternals<{
         specialOption?: string | null | undefined;
         value?: string | null | undefined;
-    }, import("../vault/table-cell-value.ts").VaultTableCellValueSchemaInput>>>;
+    }, import("../vault/table-cell-value.ts").VaultTableCellValueSchemaInput>>>>;
 }, z.core.$strip>;
 type IncomingUpdateDraftMutationDefinition = z.infer<typeof IncomingUpdateDraftMutationSchemaDefinition>;
 export interface IncomingUpdateDraftMutationSchemaInput extends z.input<typeof IncomingUpdateDraftMutationSchemaDefinition> {

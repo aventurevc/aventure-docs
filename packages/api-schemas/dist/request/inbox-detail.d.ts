@@ -117,6 +117,7 @@ declare const RequestInboxDetailSchemaDefinition: z.ZodObject<{
     requesterLogoPath: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     requesterName: z.ZodString;
     requestId: z.ZodUUID;
+    responseUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     reviewNote: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     revision: z.ZodInt;
     senderName: z.ZodOptional<z.ZodNullable<z.ZodString>>;

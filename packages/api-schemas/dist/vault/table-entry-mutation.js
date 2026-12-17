@@ -12,7 +12,7 @@ const VaultTableEntryMutationSchemaDefinition = z.object({
         .string()
         .regex(/^[A-Z]{3}$/)
         .nullish(),
-    sourceType: VaultTableEntrySourceSchema,
+    sourceType: VaultTableEntrySourceSchema.optional(),
     value: z.record(z.string(), VaultTableCellValueSchema),
 });
 /**

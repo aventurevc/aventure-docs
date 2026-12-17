@@ -1,14 +1,14 @@
 import { z } from "zod/v4";
 declare const VaultTableMutationSchemaDefinition: z.ZodObject<{
     column: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
-        archived: boolean;
+        archived?: boolean | undefined;
         columnKey: string;
         currencyCode?: string | null | undefined;
         helpText?: string | null | undefined;
         label: string;
-        required: boolean;
+        required?: boolean | undefined;
         sectionLabel?: string | null | undefined;
-        selectOption: string[];
+        selectOption?: string[] | undefined;
         specialOption?: {
             clearsNumeric: boolean;
             key: string;
@@ -17,14 +17,14 @@ declare const VaultTableMutationSchemaDefinition: z.ZodObject<{
         unitLabel?: string | null | undefined;
         valueType: string;
     }, import("./table-column-input.ts").VaultTableColumnInputSchemaInput, z.core.$ZodTypeInternals<{
-        archived: boolean;
+        archived?: boolean | undefined;
         columnKey: string;
         currencyCode?: string | null | undefined;
         helpText?: string | null | undefined;
         label: string;
-        required: boolean;
+        required?: boolean | undefined;
         sectionLabel?: string | null | undefined;
-        selectOption: string[];
+        selectOption?: string[] | undefined;
         specialOption?: {
             clearsNumeric: boolean;
             key: string;

@@ -9,7 +9,8 @@ const IncomingUpdateDraftMutationSchemaDefinition = z.object({
         .string()
         .regex(/^[A-Z]{3}$/)
         .nullish(),
-    value: z.record(z.string(), VaultTableCellValueSchema),
+    /** Structured form cell answers keyed by columnKey. Defaults to empty. */
+    value: z.record(z.string(), VaultTableCellValueSchema).optional(),
 });
 /**
  * @openapiSchema IncomingUpdateDraftMutation

@@ -17,6 +17,7 @@ declare const RequestInboxSchemaDefinition: z.ZodObject<{
     requesterLogoPath: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     requesterName: z.ZodString;
     requestId: z.ZodUUID;
+    responseUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     revision: z.ZodInt;
     status: z.ZodUnion<readonly [z.ZodEnum<{
         APPROVED: "APPROVED";

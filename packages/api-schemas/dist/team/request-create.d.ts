@@ -1,6 +1,40 @@
 import { z } from "zod/v4";
 declare const TeamRequestCreateSchemaDefinition: z.ZodObject<{
     allowedExtension: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    column: z.ZodOptional<z.ZodArray<z.ZodType<{
+        archived?: boolean | undefined;
+        columnKey: string;
+        currencyCode?: string | null | undefined;
+        helpText?: string | null | undefined;
+        label: string;
+        required?: boolean | undefined;
+        sectionLabel?: string | null | undefined;
+        selectOption?: string[] | undefined;
+        specialOption?: {
+            clearsNumeric: boolean;
+            key: string;
+            label: string;
+        } | null | undefined;
+        unitLabel?: string | null | undefined;
+        valueType: string;
+    }, import("../vault/table-column-input.ts").VaultTableColumnInputSchemaInput, z.core.$ZodTypeInternals<{
+        archived?: boolean | undefined;
+        columnKey: string;
+        currencyCode?: string | null | undefined;
+        helpText?: string | null | undefined;
+        label: string;
+        required?: boolean | undefined;
+        sectionLabel?: string | null | undefined;
+        selectOption?: string[] | undefined;
+        specialOption?: {
+            clearsNumeric: boolean;
+            key: string;
+            label: string;
+        } | null | undefined;
+        unitLabel?: string | null | undefined;
+        valueType: string;
+    }, import("../vault/table-column-input.ts").VaultTableColumnInputSchemaInput>>>>;
+    defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     dueAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     expiresAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     folderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
@@ -29,7 +63,7 @@ declare const TeamRequestCreateSchemaDefinition: z.ZodObject<{
     instructions: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     maxFileBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     maxSubmissions: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
-    mode: z.ZodUnion<readonly [z.ZodEnum<{
+    mode: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
         OPEN_LINK: "OPEN_LINK";
         RECIPIENT_CAMPAIGN: "RECIPIENT_CAMPAIGN";
     }>, z.ZodString]> & {
@@ -37,7 +71,7 @@ declare const TeamRequestCreateSchemaDefinition: z.ZodObject<{
             OPEN_LINK: "OPEN_LINK";
             RECIPIENT_CAMPAIGN: "RECIPIENT_CAMPAIGN";
         };
-    };
+    }>;
     overdueReminderIntervalDay: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     periodEnd: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
     periodStart: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;

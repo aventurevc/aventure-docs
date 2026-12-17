@@ -2,7 +2,8 @@
 import { z } from "zod/v4";
 import { VaultTableColumnInputSchema } from "./table-column-input.js";
 const VaultTableCreateSchemaDefinition = z.object({
-    column: z.array(VaultTableColumnInputSchema),
+    /** Ordered column definitions for the table. Defaults to empty. */
+    column: z.array(VaultTableColumnInputSchema).optional(),
     /** Stable UUID idempotency key for retry-safe creation */
     creationKey: z.uuid().nullish(),
     defaultCurrency: z

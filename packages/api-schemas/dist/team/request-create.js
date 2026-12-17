@@ -3,33 +3,42 @@ import { z } from "zod/v4";
 import { TeamRequestInlineRecipientSchema } from "./request-inline-recipient.js";
 import { TeamRequestModeSchema } from "./request-mode.js";
 import { TeamRequestSlotMutationSchema } from "./request-slot-mutation.js";
+import { VaultTableColumnInputSchema } from "../vault/table-column-input.js";
 const TeamRequestCreateSchemaDefinition = z.object({
-    /** Open links only: file extensions the link accepts. Defaults to empty, which accepts every supported type; campaigns refuse it. */
+    /** File extensions accepted for uploads. Defaults to empty, accepting every supported type. */
     allowedExtension: z.array(z.string()).max(50).optional(),
+    /** Inline structured form questions to create a backing table when tableId is omitted. */
+    column: z.array(VaultTableColumnInputSchema).optional(),
+    /** Optional default ISO-4217 currency code when creating inline form columns. */
+    defaultCurrency: z
+        .string()
+        .regex(/^[A-Z]{3}$/)
+        .nullish(),
     dueAt: z.iso.datetime({ offset: true }).nullish(),
     expiresAt: z.iso.datetime({ offset: true }).nullish(),
     folderId: z.uuid().nullish(),
-    /** Campaigns only: also invite every active team relationship. Defaults to false; open links refuse it. */
+    /** Also enroll every active team relationship. Defaults to false. */
     includeAllActive: z.boolean().optional(),
-    /** Campaigns only: recipients to add as new relationships and invite. Defaults to empty; open links refuse it. */
+    /** Inline recipients to enroll as relationships and request assignees. Defaults to empty. */
     inlineRecipient: z.array(TeamRequestInlineRecipientSchema).max(250).optional(),
     instructions: z.string().max(4000).nullish(),
     maxFileBytes: z.number().int().nullish(),
     maxSubmissions: z.int().nullish(),
-    mode: TeamRequestModeSchema,
+    /** Delivery modality (`OPEN_LINK` or `RECIPIENT_CAMPAIGN`). Defaults to `RECIPIENT_CAMPAIGN`. */
+    mode: TeamRequestModeSchema.optional(),
     overdueReminderIntervalDay: z.int().min(1).max(60).nullish(),
     periodEnd: z.iso.date().nullish(),
     periodStart: z.iso.date().nullish(),
-    /** Campaigns only: team relationships to invite. Defaults to empty; open links refuse it. */
+    /** Team relationships to enroll as request recipients. Defaults to empty. */
     relationshipId: z.array(z.uuid()).max(2000).optional(),
     reminderOffsetDay: z.int().min(1).max(60).nullish(),
     replyToEmail: z.email().max(320).nullish(),
-    /** Open links only: require an emailed one-time code before an upload. Defaults to false; campaigns refuse it. */
+    /** Require an emailed one-time code before external submission. Defaults to false. */
     requiresEmailOtp: z.boolean().optional(),
     roomId: z.uuid().nullish(),
     senderName: z.string().max(120).nullish(),
     senderTitle: z.string().max(120).nullish(),
-    /** Checklist slots the recipient fills in. Defaults to empty. */
+    /** Deliverable FILE or URL slots the recipient fulfills. Defaults to empty. */
     slot: z.array(TeamRequestSlotMutationSchema).max(100).optional(),
     tableId: z.uuid().nullish(),
     title: z.string().max(255),

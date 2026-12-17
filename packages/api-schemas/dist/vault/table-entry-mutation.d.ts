@@ -6,7 +6,7 @@ declare const VaultTableEntryMutationSchemaDefinition: z.ZodObject<{
     periodStart: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
     portfolioCompanyId: z.ZodUUID;
     reportingCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    sourceType: z.ZodUnion<readonly [z.ZodEnum<{
+    sourceType: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
         API: "API";
         IMPORT: "IMPORT";
         MANUAL: "MANUAL";
@@ -18,7 +18,7 @@ declare const VaultTableEntryMutationSchemaDefinition: z.ZodObject<{
             MANUAL: "MANUAL";
             PORTAL: "PORTAL";
         };
-    };
+    }>;
     value: z.ZodRecord<z.ZodString, z.ZodType<{
         specialOption?: string | null | undefined;
         value?: string | null | undefined;

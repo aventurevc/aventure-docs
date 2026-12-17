@@ -1944,6 +1944,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "team/request-slot-mutation",
         schemaName: "TeamRequestSlotMutationSchema",
     },
+    TeamTask: { modulePath: "team/task", schemaName: "TeamTaskSchema" },
+    TeamTaskAssignInput: { modulePath: "team/task-assign", schemaName: "TeamTaskAssignSchema" },
+    TeamTaskCreate: { modulePath: "team/task-create", schemaName: "TeamTaskCreateSchema" },
+    TeamTaskMutation: { modulePath: "team/task-mutation", schemaName: "TeamTaskMutationSchema" },
     TextTypeOption: { modulePath: "text/type-option", schemaName: "TextTypeOptionSchema" },
     UniqueId: { modulePath: "unique/id", schemaName: "UniqueIdSchema" },
     UniqueIdListingStanding: {
@@ -2131,6 +2135,23 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "vault/table-mutation",
         schemaName: "VaultTableMutationSchema",
     },
+    VaultTableParsedChunk: {
+        modulePath: "vault/table-parsed-chunk",
+        schemaName: "VaultTableParsedChunkSchema",
+    },
+    VaultTableParsedColumnMatch: {
+        modulePath: "vault/table-parsed-column-match",
+        schemaName: "VaultTableParsedColumnMatchSchema",
+    },
+    VaultTableParsedFile: {
+        modulePath: "vault/table-parsed-file",
+        schemaName: "VaultTableParsedFileSchema",
+    },
+    VaultTableParsedSheet: {
+        modulePath: "vault/table-parsed-sheet",
+        schemaName: "VaultTableParsedSheetSchema",
+    },
+    VaultTableParseInput: { modulePath: "vault/table-parse", schemaName: "VaultTableParseSchema" },
     VaultTableSpecialOption: {
         modulePath: "vault/table-special-option",
         schemaName: "VaultTableSpecialOptionSchema",

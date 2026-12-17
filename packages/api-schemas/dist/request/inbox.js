@@ -12,6 +12,8 @@ const RequestInboxSchemaDefinition = z.object({
     requesterLogoPath: z.string().nullish(),
     requesterName: z.string(),
     requestId: z.uuid(),
+    /** Personal browser URL where the recipient can upload files or complete this task. */
+    responseUrl: z.string().nullish(),
     revision: z.int(),
     status: PortfolioUpdateRecipientStatusSchema,
     submittedAt: z.iso.datetime({ offset: true }).nullish(),

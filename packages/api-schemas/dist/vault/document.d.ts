@@ -23,6 +23,7 @@ declare const VaultDocumentSchemaDefinition: z.ZodObject<{
     id: z.ZodUUID;
     name: z.ZodString;
     published: z.ZodOptional<z.ZodBoolean>;
+    requiredSigningId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
     vaultId: z.ZodUUID;
 }, z.core.$strip>;
 type VaultDocumentDefinition = z.infer<typeof VaultDocumentSchemaDefinition>;

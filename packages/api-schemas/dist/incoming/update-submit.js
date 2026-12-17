@@ -4,17 +4,20 @@ import { IncomingUpdateInlineFileSchema } from "./update-inline-file.js";
 import { PortfolioUpdateLinkAttachmentSchema } from "../portfolio/update-link-attachment.js";
 import { VaultTableCellValueSchema } from "../vault/table-cell-value.js";
 const IncomingUpdateSubmitSchemaDefinition = z.object({
-    existingDocumentId: z.array(z.uuid()),
+    /** Existing Vault document UUIDs attached to this response. Defaults to empty. */
+    existingDocumentId: z.array(z.uuid()).optional(),
     expectedRevision: z.int().nullish(),
     /** Small files carried inline as base64 for authenticated callers that cannot send multipart form data. At most 3 files of 2097152 bytes each; the request's own file limits and allowed types also apply. Guest invitation links refuse them. */
     inlineFile: z.array(IncomingUpdateInlineFileSchema).max(3).optional(),
-    linkAttachment: z.array(PortfolioUpdateLinkAttachmentSchema),
+    /** External URL link deliverables attached to this response. Defaults to empty. */
+    linkAttachment: z.array(PortfolioUpdateLinkAttachmentSchema).optional(),
     note: z.string().max(2000).nullish(),
     reportingCurrency: z
         .string()
         .regex(/^[A-Z]{3}$/)
         .nullish(),
-    value: z.record(z.string(), VaultTableCellValueSchema),
+    /** Structured form cell answers keyed by columnKey. Defaults to empty. */
+    value: z.record(z.string(), VaultTableCellValueSchema).optional(),
 });
 /**
  * @openapiSchema IncomingUpdateSubmit

@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 import { VaultTableColumnTypeSchema } from "./table-column-type.js";
 import { VaultTableSpecialOptionSchema } from "./table-special-option.js";
 const VaultTableColumnInputSchemaDefinition = z.object({
-    archived: z.boolean(),
+    archived: z.boolean().optional(),
     /** Stable snake_case identifier shared across campaigns */
     columnKey: z
         .string()
@@ -15,9 +15,10 @@ const VaultTableColumnInputSchemaDefinition = z.object({
         .nullish(),
     helpText: z.string().max(500).nullish(),
     label: z.string().max(240),
-    required: z.boolean(),
+    required: z.boolean().optional(),
     sectionLabel: z.string().max(120).nullish(),
-    selectOption: z.array(z.string().max(120)),
+    /** Allowed options when valueType is SELECT. Defaults to empty. */
+    selectOption: z.array(z.string().max(120)).optional(),
     specialOption: VaultTableSpecialOptionSchema.nullish(),
     unitLabel: z.string().max(40).nullish(),
     valueType: VaultTableColumnTypeSchema,

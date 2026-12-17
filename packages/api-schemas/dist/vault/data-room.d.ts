@@ -25,6 +25,7 @@ declare const VaultDataRoomSchemaDefinition: z.ZodObject<{
         HIDDEN: "HIDDEN";
         PLACED: "PLACED";
     }>>>;
+    formTemplateFolderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     frozenAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     id: z.ZodUUID;
     indexNumberingMode: z.ZodUnion<readonly [z.ZodEnum<{
@@ -40,6 +41,7 @@ declare const VaultDataRoomSchemaDefinition: z.ZodObject<{
     };
     isTemplate: z.ZodBoolean;
     name: z.ZodString;
+    signedFormFolderId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     slug: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     status: z.ZodUnion<readonly [z.ZodEnum<{
         ACTIVE: "ACTIVE";

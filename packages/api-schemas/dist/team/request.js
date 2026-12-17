@@ -32,6 +32,8 @@ const TeamRequestSchemaDefinition = z.object({
     senderName: z.string().nullish(),
     senderTitle: z.string().nullish(),
     shareToken: z.string().nullish(),
+    /** Shareable URL for this request when a self-onboarding or upload link is active. */
+    shareUrl: z.string().nullish(),
     slot: z.array(TeamRequestSlotSchema),
     status: VaultFileRequestStatusSchema,
     submissionCount: z.int(),

@@ -1,6 +1,11 @@
 import { z } from "zod/v4";
-declare const TeamRequestRecipientAdditionSchemaDefinition: z.ZodObject<{
-    inlineRecipient: z.ZodArray<z.ZodType<{
+/**
+ * @openapiSchema TeamRequestRecipientAddition
+ * @contractShape team.request-recipient-addition
+ * @contractRole canonical
+ */
+export declare const TeamRequestRecipientAdditionSchema: z.ZodObject<{
+    inlineRecipient: z.ZodOptional<z.ZodArray<z.ZodType<{
         contactEmail?: string | null | undefined;
         contactName?: string | null | undefined;
         contactRoleTitle?: string | null | undefined;
@@ -20,17 +25,9 @@ declare const TeamRequestRecipientAdditionSchemaDefinition: z.ZodObject<{
         relationshipType?: string[] | null | undefined;
         targetType: string;
         website?: string | null | undefined;
-    }, import("./request-inline-recipient.ts").TeamRequestInlineRecipientSchemaInput>>>;
-    relationshipId: z.ZodArray<z.ZodUUID>;
+    }, import("./request-inline-recipient.ts").TeamRequestInlineRecipientSchemaInput>>>>;
+    relationshipId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
 }, z.core.$strip>;
-type TeamRequestRecipientAdditionDefinition = z.infer<typeof TeamRequestRecipientAdditionSchemaDefinition>;
-export interface TeamRequestRecipientAdditionSchemaInput extends z.input<typeof TeamRequestRecipientAdditionSchemaDefinition> {
+export interface TeamRequestRecipientAdditionSchemaInput extends z.input<typeof TeamRequestRecipientAdditionSchema> {
 }
-/**
- * @openapiSchema TeamRequestRecipientAddition
- * @contractShape team.request-recipient-addition
- * @contractRole canonical
- */
-export declare const TeamRequestRecipientAdditionSchema: z.ZodType<TeamRequestRecipientAdditionDefinition, TeamRequestRecipientAdditionSchemaInput>;
 export type TeamRequestRecipientAddition = z.infer<typeof TeamRequestRecipientAdditionSchema>;
-export {};
