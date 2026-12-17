@@ -3,6 +3,7 @@ declare const PersonLookupBatchSchemaDefinition: z.ZodObject<{
     hasImageFirst: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
     includeAddress: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
     includeAssociation: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
+    includeInvestment: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
     includeUrl: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
     maxAssociations: z.ZodOptional<z.ZodDefault<z.ZodInt>>;
     permitMonogram: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;

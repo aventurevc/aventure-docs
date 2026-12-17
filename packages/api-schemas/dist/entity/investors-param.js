@@ -12,7 +12,7 @@ export const ENTITY_INVESTORS_ENDPOINT = "/v1/entities/{entityId}/investors";
  * @contractRole canonical
  */
 export const EntityInvestorsParamSchema = PageParamSchema.extend({
-    /** Set true to return each investor's own profile with its people, news, funding rounds, relationships, and research as empty lists, not absent fields; the profile's sitemap flags still show which of them exist. Responses are much smaller. */
+    /** Defaults to true, returning each investor's own profile with its people, news, funding rounds, relationships, and research as empty lists while sitemap flags still show which exist. Set false only when full attached investor profiles are required. */
     compact: z.boolean().optional(),
     /** Opaque URL-safe cursor token from X-Next-Cursor. Reuse the same filters and sort. */
     cursor: z.string().optional(),

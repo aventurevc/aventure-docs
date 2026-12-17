@@ -11,6 +11,8 @@ export const ENTITY_LOOKUP_BATCH_ENDPOINT = "/v1/entities/lookup-batch";
  * @contractRole canonical
  */
 export const EntityLookupBatchParamSchema = z.object({
+    /** Return entity details without research, news, people, or fundraising history. Core identity is unchanged. Omit or set false for full detail. */
+    compact: z.boolean().optional(),
     /** Zero-based page index (0..N); omit page and size for the full batch. */
     page: z.int().optional(),
     /** The size of the page to be returned; omit page and size for the full batch. */

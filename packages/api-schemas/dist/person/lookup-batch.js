@@ -8,6 +8,8 @@ const PersonLookupBatchSchemaDefinition = z
     includeAddress: z.boolean().default(true).optional(),
     /** Include association values */
     includeAssociation: z.boolean().default(true).optional(),
+    /** Include investment portfolio rows */
+    includeInvestment: z.boolean().default(true).optional(),
     /** Include URL links */
     includeUrl: z.boolean().default(true).optional(),
     /** Max association values per person */
