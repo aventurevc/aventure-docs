@@ -13,6 +13,7 @@ export declare const EntitySearchParamSchema: z.ZodObject<{
     page: z.ZodOptional<z.ZodInt>;
     size: z.ZodOptional<z.ZodInt>;
     sort: z.ZodOptional<z.ZodUnion<readonly [z.ZodString, z.ZodArray<z.ZodString>]>>;
+    cardResearch: z.ZodOptional<z.ZodBoolean>;
     countOnly: z.ZodOptional<z.ZodBoolean>;
     cursor: z.ZodOptional<z.ZodString>;
     directoryBrowse: z.ZodOptional<z.ZodBoolean>;

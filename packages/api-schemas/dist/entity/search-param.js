@@ -12,6 +12,8 @@ export const ENTITY_SEARCH_ENDPOINT = "/v1/entities/search";
  * @contractRole canonical
  */
 export const EntitySearchParamSchema = PageParamSchema.extend({
+    /** Set true on a public list search with at least one entityId to limit research to card metrics without changing other list fields. Ignored for private reads, semanticQuery, countOnly=true, or directoryBrowse=true. Unsupported with includeFullDetail=true. */
+    cardResearch: z.boolean().optional(),
     /** Return totalElements with empty content. With private visibility and backlog filters, without semanticQuery, 5001 means at least that many; lower totals are exact. The page empty flag describes content, not matches. Unsupported with cursor or includeFullDetail=true. */
     countOnly: z.boolean().optional(),
     /** Opaque entity cursor; reuse filters and sort. Cursor is unsupported with countOnly; semanticQuery depends on the endpoint. */
