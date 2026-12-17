@@ -66,6 +66,7 @@ declare const TeamSchemaDefinition: z.ZodObject<{
         upgradeTier?: string | null | undefined;
     }, import("./entitlement.ts").TeamEntitlementSchemaInput>>>>;
     id: z.ZodUUID;
+    ipGeolocationTrackingEnabled: z.ZodOptional<z.ZodBoolean>;
     isOwner: z.ZodBoolean;
     logoPath: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     maxSeats: z.ZodInt;

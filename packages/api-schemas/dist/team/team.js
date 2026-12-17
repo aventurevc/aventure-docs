@@ -24,6 +24,8 @@ const TeamSchemaDefinition = z.object({
     /** Plan-gated team options and whether the owner's current plan includes each */
     entitlement: z.array(TeamEntitlementSchema).optional(),
     id: z.uuid(),
+    /** When true, visitor share views, downloads, file requests, watermarks, NDAs, and guest audit events may record visitor IP addresses and approximate geolocation. */
+    ipGeolocationTrackingEnabled: z.boolean().optional(),
     /** Whether the authenticated caller is the team owner */
     isOwner: z.boolean(),
     /** Managed Cloudflare R2 image path of the logo the team shows (for example /logos/abc/xyz.png): its uploaded logo, else its company's square logo unless companyLogoHidden, else null */

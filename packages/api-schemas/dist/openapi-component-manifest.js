@@ -2136,6 +2136,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "vault/upload-transfer",
         schemaName: "VaultUploadTransferSchema",
     },
+    VaultVisitorDeviceType: {
+        modulePath: "vault/visitor-device-type",
+        schemaName: "VaultVisitorDeviceTypeSchema",
+    },
+    VaultVisitorNetworkType: {
+        modulePath: "vault/visitor-network-type",
+        schemaName: "VaultVisitorNetworkTypeSchema",
+    },
+    VaultVisitorTrafficType: {
+        modulePath: "vault/visitor-traffic-type",
+        schemaName: "VaultVisitorTrafficTypeSchema",
+    },
     WebSearch: { modulePath: "web/search", schemaName: "WebSearchSchema" },
     WebSearchCacheSource: {
         modulePath: "web/search-cache-source",
