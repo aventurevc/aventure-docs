@@ -6,175 +6,175 @@
       "type": "skill-md",
       "description": "Use for multi-step aVenture research: company briefs, funding and investors, portfolios, founder backgrounds, competitors, news monitoring, and resolving name lists.",
       "url": "/.well-known/agent-skills/aventure-cookbook/SKILL.md",
-      "digest": "sha256:9b2b98c7482ce69ddebcbb0a984aedcc5d7485f1d90dc53d076cb8f1d71f934b"
+      "digest": "sha256:58942a7e79942bc04e670fd0f90c1562509ef4d614cb13e262e796f9b41db7e0"
     },
     {
       "name": "aventure",
       "type": "skill-md",
       "description": "Use to read aVenture research data on private companies, founders, investors, funding rounds, and news through its API, CLI, or MCP server.",
       "url": "/.well-known/agent-skills/aventure/SKILL.md",
-      "digest": "sha256:fb0a9d6c66889cabfc71f996df21af06c46aa0eb7d5de9964b1d1bf333f1c680"
+      "digest": "sha256:2ecce248bfe7d7753d651a8d1c2dcb1d41e2dd0f16dc2af082778c697a4249da"
     },
     {
       "name": "business-cycle-analysis",
       "type": "skill-md",
       "description": "Use only when asked where a company's specific sub-sector sits in its business cycle: demand, capacity, pricing, capital, and regulation phases, dated evidence, and the implications for the company against named alternatives.",
       "url": "/.well-known/agent-skills/business-cycle-analysis/SKILL.md",
-      "digest": "sha256:c7c5407c073d65943d04bdb5c5cfcc1ce73892c54e915d5d4a2503679e48189a"
+      "digest": "sha256:62f97b9e45f002412f47b00d2b926fb03acddd06b469ef39a5e81dec84b1ee17"
     },
     {
       "name": "buyer-persona-analysis",
       "type": "skill-md",
       "description": "Use only when asked for buyer personas, buyer archetypes, buying committees, or who buys a company's products or services and how they decide: personas rolled up from roles observed at named accounts, each with the initiative that starts its purchase, the results it expects, the barriers that stop it, how it compares and eliminates options, and its decision criteria, drawn from buyers and from buyers who chose a rival or the status quo, with where each persona does not apply. For named accounts, segments, or an ideal customer profile, use customer-analysis.",
       "url": "/.well-known/agent-skills/buyer-persona-analysis/SKILL.md",
-      "digest": "sha256:fcb92b27a390926359b1c8627d3b8e0effcf72bfd1e8b78ba3c1d36780198a15"
+      "digest": "sha256:b7514976eb791b4d391c45b8f9b4d75f9a97570f438dd1cb2a87d57a0c2979c5"
     },
     {
       "name": "company-research-report",
       "type": "archive",
-      "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, diligence write-up, or investment memo on a company, startup, public issuer, or small business. For a person use person-investment-dossier; for a sector or theme use sector-research-report.",
+      "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, or diligence write-up on a company, startup, public issuer, or small business. For a falsifiable investment thesis memo use investment-memo; for a person use person-investment-dossier; for a sector or theme use sector-research-report.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:e1ce1d554029abe6bc86493c4ad1fd7873c0a9a90b5bf7bda4195898a13a9396"
+      "digest": "sha256:872f154da7096a263f40a908de4514a0433cb013459877450e2b47c33aee142b"
     },
     {
       "name": "comparables-and-valuation",
       "type": "archive",
       "description": "Builds comparable-company and precedent-exit valuation analysis for private or public companies, distinguishing enterprise value, equity observations, and financing terms.",
       "url": "/.well-known/agent-skills/comparables-and-valuation.tgz",
-      "digest": "sha256:3ab2c957e41d22dd0e62220a9be026b02aface8a1797be30885c3fb7d5123ac9"
+      "digest": "sha256:9582e519d73c6f6b4bc1b8b6587061ff978742064145a81f00bc615e81121af2"
     },
     {
       "name": "competitive-landscape",
       "type": "skill-md",
       "description": "Use only when asked for a competitive landscape report on a company, product, or investment firm: the field within a stated boundary, player classes, the axes buyers trade off, a sourced player table, recent funding and M&A, unmet needs, and the subject's position.",
       "url": "/.well-known/agent-skills/competitive-landscape/SKILL.md",
-      "digest": "sha256:71d6918703b174338591f6740deafa360390df9e22b72f2a96bc12b6de554faa"
+      "digest": "sha256:4568adb72878460516cd9aaa6b412a29d4b9ee37dc9c49946fab66ca457fde50"
     },
     {
       "name": "competitor-analysis",
       "type": "skill-md",
       "description": "Use only when asked for a competitor analysis of a company or product: head-to-head comparison with its closest rivals on product, total cost, customers, distribution, traction, economics, and team, with the subject's relative strength judged on evidence.",
       "url": "/.well-known/agent-skills/competitor-analysis/SKILL.md",
-      "digest": "sha256:9d5583568efbd619d29007addfd712f458f3f7203dd4d54e83146deb5d558ba6"
+      "digest": "sha256:caea44c4bca36f55c9be2a6bbbff33d615de7a7c19eeb8eabe4f0a48ed24d90b"
     },
     {
       "name": "customer-analysis",
       "type": "archive",
       "description": "Identifies a company's customers from public evidence. Use for who buys or uses a product, current adoption, named accounts, buying roles and motives, and evidence-backed purchase rankings. For full buyer persona profiles use buyer-persona-analysis; for a tiered inventory of what a product is used for, use-case-analysis; for what published testimonials and case studies prove, testimonial-case-study-analysis.",
       "url": "/.well-known/agent-skills/customer-analysis.tgz",
-      "digest": "sha256:645ddf1e03d693d4eafbaedc028ae9d1b86f7beb59d93e1b251521da9bbaf30d"
+      "digest": "sha256:c965414be675e6eb31f928c656c60243faacb05a64841fd2997c11941df3f0cd"
     },
     {
       "name": "dataroom-financial-diligence",
       "type": "archive",
       "description": "Builds an acquisition diligence report from a seller or broker data room: quality of earnings, bank-statement P&L reconstruction against the seller P&L, revenue rebuilt from membership or customer counts and list prices, the coach or staff schedule priced against payroll, owner add-backs and pro-forma cost cuts in an SDE bridge, and SBA and seller-note financing with DSCR and levered IRR sensitivity. Use when a user shares a data room (Google Drive folder, local directory, or virtual data room) and wants to know what a small or mid-size business really earns and what it can bear to pay. Produces a Markdown report file and a PDF.",
       "url": "/.well-known/agent-skills/dataroom-financial-diligence.tgz",
-      "digest": "sha256:284249339de711cda39302fd5adc08a4abaaa1c9f11b35231d439daa6a23e78e"
+      "digest": "sha256:7b9290d03f86e38cddbe4631409c6da44a0ae2402c84596d3dc9703c21e0ab44"
     },
     {
       "name": "fundraising-environment",
       "type": "skill-md",
       "description": "Use only when asked about the venture and growth capital environment for a company's specific sub-sector: round counts and sizes, valuation direction, active and retreating investors, exits, and implications for its next raise.",
       "url": "/.well-known/agent-skills/fundraising-environment/SKILL.md",
-      "digest": "sha256:92bb02c869d3d7774a323e36f18ef6ac341b5017684c93c9549f63ff8cb400e8"
+      "digest": "sha256:9bcf94e2ff4446b5c0ff9b08ea554ab6bbfa1de1817b0dbae45dba05ef96fa63"
     },
     {
       "name": "investment-memo",
       "type": "skill-md",
-      "description": "Institutional investment committee (IC) memo workflow for private or public companies: falsifiable thesis, proprietary aVenture data audit, valuation/return framing, bear-case red-team, key milestones, and decision-complete tables.",
+      "description": "Use only when asked for an investment memo: a falsifiable investment thesis on a private or public company, its data audit, valuation and return framing, a bear-case red-team, and decision-ready tables. For a general company research report, use company-research-report.",
       "url": "/.well-known/agent-skills/investment-memo/SKILL.md",
-      "digest": "sha256:0e53d393a4117567c7fcb985e1cec14c9e03356a1203059687542153fecd2e22"
+      "digest": "sha256:95947eeec9a92015048a1fbee7656823293ef95dadd44a66ee1a2c6610a20026"
     },
     {
       "name": "investor-portfolio-analysis",
       "type": "skill-md",
       "description": "Use only when asked for a portfolio analysis of an investment firm or individual investor: funds, observed deal activity by year, stage, sector, and geography, lead and follow-on behavior with coverage stated, verified outcomes, co-investors, stated versus revealed thesis, and recent activity.",
       "url": "/.well-known/agent-skills/investor-portfolio-analysis/SKILL.md",
-      "digest": "sha256:97d20bcd8d12d1f9ffbfd7e4a0e1948993aa0225eed34b883f57532fec368d8b"
+      "digest": "sha256:956c42e4b7ca664b4eb918a006f8fc68f6b6667d6424ca2351ddf86435bbaff6"
     },
     {
       "name": "leadership-track-record",
       "type": "skill-md",
-      "description": "Use only when asked for a track record of a founder, executive, or investor: a verified, dated role history, outcomes during each tenure with careful attribution, board seats and investments, public record matters, and unverified claims flagged. For a full single-person investment-banking diligence dossier, load person-investment-dossier.",
+      "description": "Use only when asked for a track record of a founder, executive, or investor: a verified, dated role history, outcomes during each tenure with careful attribution, board seats and investments, public record matters, and unverified claims flagged. For a full single-person diligence dossier, use `person-investment-dossier` instead.",
       "url": "/.well-known/agent-skills/leadership-track-record/SKILL.md",
-      "digest": "sha256:046c7d533525675aac0188d4240c21dae6f1a2fca8f1815178f7e3a1e9e946fd"
+      "digest": "sha256:bd927a8f878b5c2df8797a346c6d155d950ed709bdc9d53258a6bc8535cdd999"
     },
     {
       "name": "market-research",
       "type": "skill-md",
       "description": "Use only when asked for a market research report on the market a company or product sells into: market boundary, size with shown arithmetic, growth, segments, buyers, pricing, regulation, and the subject's position.",
       "url": "/.well-known/agent-skills/market-research/SKILL.md",
-      "digest": "sha256:4e8f203523c7bb544dbaf99cb1af74364744d63788d59fb5340f7da098174e7e"
+      "digest": "sha256:5482574eee867aeb1d785bc341de1c30a8f6bf2a2376fa2c5b41d6a8fac73baf"
     },
     {
       "name": "market-sizing",
       "type": "archive",
       "description": "Use only when asked to size the market a company or product sells into: TAM, SAM, and SOM, current spend versus addressable potential, penetration, implied share, and growth, built bottom-up from counted buyers and prices, checked top-down against published totals and a rival-revenue floor, with every input cited or flagged. For the full market report (segments, buyers, pricing, regulation, position), use market-research, which loads this skill for its sizing.",
       "url": "/.well-known/agent-skills/market-sizing.tgz",
-      "digest": "sha256:51df5031c197ef83d98fcd6894681d12089a6d7f46408f643b72d0a101340ad1"
+      "digest": "sha256:1f1f91ee36d6ff220b5ebb568a0e580074d35f1daf78ffe931754b5fc793b524"
     },
     {
       "name": "onboarding",
       "type": "skill-md",
-      "description": "First-run onboarding skill for the aVenture ChatGPT Plugin (extensions.com.openai.onboardingSkill): captures investor lens, default currency, public-comp and 3-to-5-year exit toggles, and stage-dilution fallback preferences in one structured turn.",
+      "description": "First-run onboarding skill for the aVenture ChatGPT Plugin (extensions.com.openai.onboardingSkill): captures the investor lens and default reporting currency in one structured turn.",
       "url": "/.well-known/agent-skills/onboarding/SKILL.md",
-      "digest": "sha256:e785b639779bf604df62ce2aec284b2f4a7b8f243b0bf1e21679e79ad2f44286"
+      "digest": "sha256:6cdc54857ac6fb47ba362ac23b6f441f53e7d9540c9ec674f0a87748347a6b57"
     },
     {
       "name": "person-investment-dossier",
       "type": "archive",
       "description": "Produces a diligence dossier on one person (founder, executive, operator, or investor) as one Markdown file that renders to a designed PDF: a verdict and key points, a verified career chronology with tenure attribution, the operating record against named peers, governance and capital alignment, the litigation and regulatory record with a negative-proof ledger, return or earnings sensitivity, and an off-list reference plan. Covers executives of public companies and founder-CEOs of private companies. Use for founder, executive, or investor diligence; use leadership-track-record for a compact track record.",
       "url": "/.well-known/agent-skills/person-investment-dossier.tgz",
-      "digest": "sha256:731ce7afd2f362e7f6f01c96c6da8ee60e7025de330fe797f0f8ba56161ac632"
+      "digest": "sha256:4290cd2744377e6c0319c27324d25a28fc450b98416dffe4afa07bafefce3ef1"
     },
     {
       "name": "porters-five-forces",
       "type": "skill-md",
       "description": "Use only when asked for a Porter's Five Forces analysis of the industry a company or product competes in: a defined industry boundary, each force rated from structural evidence, its direction, the profit implication, and the subject's position.",
       "url": "/.well-known/agent-skills/porters-five-forces/SKILL.md",
-      "digest": "sha256:0773525c19dad13c0f586b1c510fa03cc4abb45ef91e5d6836a6557fbb88ef47"
+      "digest": "sha256:c7d7abd484af0f3f76c6530580c0e3952a9e2526ce3a3ebadf5b32c6f2d1ced4"
     },
     {
       "name": "risk-and-growth-analysis",
       "type": "skill-md",
-      "description": "Joint diligence framework for company risk factors, downside exposure, operating mitigants, and durable growth drivers with quantitative causal chains and falsification signals.",
+      "description": "Use only when asked for a joint risk and growth assessment of a company: company-specific risk factors with downside exposure and operating mitigants, and durable growth drivers, each traced through a causal chain with a sourced magnitude, time horizon, and the signal that would confirm or falsify it.",
       "url": "/.well-known/agent-skills/risk-and-growth-analysis/SKILL.md",
-      "digest": "sha256:bfc67a8592dad41cdc68a908cc6bd6d79a9bda77162ebfe96496e94d9f8a40e6"
+      "digest": "sha256:435e6c552dff524fdf5c678c9ee354845d2e51878b6835e2ddda66751a4159b7"
     },
     {
       "name": "sector-research-report",
       "type": "archive",
       "description": "Produces a sector, market, or theme research report as one Markdown file that renders to a designed PDF: a verdict and key points, a stated company set built from aVenture with its inclusion rule, capital flows by year and stage, who leads and who funds them, demand and sizing with measured spend kept apart from forecasts, economics and bottlenecks, risks with observable triggers, and a gaps register. Use for a sector map, market landscape, or thematic report; for one company use company-research-report, for one founder or executive use person-investment-dossier.",
       "url": "/.well-known/agent-skills/sector-research-report.tgz",
-      "digest": "sha256:c2af706f08ffc5c883a55039a44d0b165c62d47eb4aa284a1bde48afbbee0a42"
+      "digest": "sha256:4a4bcbfb290792e9cdef72c97088cfade3ec0b95eab1ab8eb4f6567fc9c8b507"
     },
     {
       "name": "swot-analysis",
       "type": "skill-md",
       "description": "Use only when asked for a SWOT analysis of a company, product, or investment firm: internal strengths and weaknesses, external opportunities and threats, each specific and sourced, ranked for the reader's decision, and crossed into feasible actions.",
       "url": "/.well-known/agent-skills/swot-analysis/SKILL.md",
-      "digest": "sha256:9753a41b41a381c01e5cc3e354a677adc0cd40a819fcc2c6da716696b4f712bb"
+      "digest": "sha256:08770888ce67002be83a145323fe18405170a1c5ada7e9876634eb317e933c2e"
     },
     {
       "name": "testimonial-case-study-analysis",
       "type": "skill-md",
       "description": "Use only when asked to analyze, verify, or summarize a company's customer testimonials, case studies, customer stories, outcome or ROI claims, or review-site profiles: every story coded for its problem, prior alternative, deployment scope, and outcome with baseline, period, and measurer; each claim graded by who made it and how it was measured; the claims worth repeating checked against the customer's own later statements; and the outcomes that recur across independent named customers, counted against the stories the company chose to publish. For who the customers are, use customer-analysis.",
       "url": "/.well-known/agent-skills/testimonial-case-study-analysis/SKILL.md",
-      "digest": "sha256:b6037036375cef8ff893a97f7d4dc2091b245a061ab8d7ec92ea809f782cbd26"
+      "digest": "sha256:98d28ed33c86983657312403e7819a759862f4769a0525ce96bb345febc63087"
     },
     {
       "name": "unit-economics-and-pricing",
       "type": "skill-md",
-      "description": "Deep company unit-economics and pricing strategy diligence: revenue unit, gross margin structure, cost incidence, capital intensity, pricing architecture against named rivals, and sensitivity levers.",
+      "description": "Use only when asked for a company's unit economics or pricing strategy: the revenue unit, gross margin structure, cost incidence, capital intensity, pricing architecture against named rivals, and sensitivity levers.",
       "url": "/.well-known/agent-skills/unit-economics-and-pricing/SKILL.md",
-      "digest": "sha256:4cee596e1fb3c7f65322ebcbfe9931d945e455d389bb2a4f70943a441a888966"
+      "digest": "sha256:8f51d8a1bd5a2fb8e8f8fce16a44ab9bbcbb2d6da014d41c3f83c9df25879986"
     },
     {
       "name": "use-case-analysis",
       "type": "skill-md",
       "description": "Use only when asked what a company's products or services are used for, its use cases, the jobs to be done it serves, or which marketed use cases are real: each job written as a solution-free statement with the person who does it and the circumstance, evidenced from named customers, documentation, required integrations, pricing, and buyers' own words, and tiered proven, partly evidenced, marketed only, or not served. For named customer accounts, use customer-analysis.",
       "url": "/.well-known/agent-skills/use-case-analysis/SKILL.md",
-      "digest": "sha256:b8224d08d0830ec55e1189920f0a7fc869ea06773e7092cd049b4c0ac24d5ab5"
+      "digest": "sha256:8477e8103e275f9dc72b86a75b31f4fa828c729707d1a3951caacf6d0c1e1511"
     }
   ]
 }

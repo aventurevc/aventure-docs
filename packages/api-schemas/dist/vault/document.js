@@ -16,6 +16,8 @@ const VaultDocumentSchemaDefinition = z.object({
     id: z.uuid(),
     /** Document name shown in the workspace library */
     name: z.string(),
+    /** Whether the document has an active publication, regardless of AI indexing state. */
+    published: z.boolean().optional(),
     /** Workspace that holds the document */
     vaultId: z.uuid(),
 });
