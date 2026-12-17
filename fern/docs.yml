@@ -147,6 +147,7 @@ navigation:
               - vaults
               - relationships
               - requests
+              - teamTasks
               - incomingRequests
               - shareLinks
               - portfolio
