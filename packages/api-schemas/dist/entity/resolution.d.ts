@@ -499,7 +499,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -800,7 +799,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -2152,7 +2150,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -2226,7 +2223,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -2318,7 +2314,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -2381,7 +2376,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3213,7 +3207,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -3287,7 +3280,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -3357,7 +3349,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -3457,7 +3448,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3531,7 +3521,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3623,7 +3612,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3686,7 +3674,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -4518,7 +4505,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -4592,7 +4578,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -4662,7 +4647,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -6254,7 +6238,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                 personId?: string | null | undefined;
             };
             shareClass?: string | null | undefined;
-            source?: string | null | undefined;
             standingAsOf?: string | null | undefined;
             updatedAt: string;
             venue?: string | null | undefined;
@@ -6271,7 +6254,6 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                 personId?: string | null | undefined;
             };
             shareClass?: string | null | undefined;
-            source?: string | null | undefined;
             standingAsOf?: string | null | undefined;
             updatedAt: string;
             venue?: string | null | undefined;

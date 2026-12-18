@@ -130,7 +130,6 @@ declare const UniqueIdSchemaDefinition: z.ZodObject<{
         personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     }, z.core.$strip>;
     shareClass: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    source: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     standingAsOf: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     updatedAt: z.ZodISODateTime;
     venue: z.ZodOptional<z.ZodNullable<z.ZodString>>;

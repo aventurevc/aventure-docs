@@ -1,12 +1,5 @@
 import { z } from "zod/v4";
 declare const FundraiseInvestmentEvidenceSchemaDefinition: z.ZodObject<{
-    fundManagerRelationshipSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        changedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
-        dataSourceUpdatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
-        pendingApproval: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
-        sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    }, z.core.$strip>>>;
     fundraiseTransaction: z.ZodObject<{
         amountRaised: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         createdAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
@@ -1160,20 +1153,6 @@ declare const FundraiseInvestmentEvidenceSchemaDefinition: z.ZodObject<{
         valuationPostMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         valuationPreMoney: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>;
-    fundraiseTransactionSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        changedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
-        dataSourceUpdatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
-        pendingApproval: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
-        sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    }, z.core.$strip>>>;
-    investorJoinSource: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        changedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
-        dataSourceUpdatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
-        pendingApproval: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
-        sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-        status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    }, z.core.$strip>>>;
 }, z.core.$strip>;
 type FundraiseInvestmentEvidenceDefinition = z.infer<typeof FundraiseInvestmentEvidenceSchemaDefinition>;
 export interface FundraiseInvestmentEvidenceSchemaInput extends z.input<typeof FundraiseInvestmentEvidenceSchemaDefinition> {

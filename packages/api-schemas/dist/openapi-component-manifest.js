@@ -403,10 +403,6 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "data/engineering-job-run-status",
         schemaName: "DataEngineeringJobRunStatusSchema",
     },
-    DatasourceSourceMetadata: {
-        modulePath: "datasource/source-metadata",
-        schemaName: "DatasourceSourceMetadataSchema",
-    },
     DateRange: { modulePath: "date/range", schemaName: "DateRangeSchema" },
     DecimalRange: { modulePath: "decimal/range", schemaName: "DecimalRangeSchema" },
     DirectoryExport: { modulePath: "directory/export", schemaName: "DirectoryExportSchema" },

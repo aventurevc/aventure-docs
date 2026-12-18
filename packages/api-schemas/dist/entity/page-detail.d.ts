@@ -491,7 +491,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -792,7 +791,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -2144,7 +2142,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -2218,7 +2215,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -2310,7 +2306,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -2373,7 +2368,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3205,7 +3199,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -3279,7 +3272,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -3349,7 +3341,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -3449,7 +3440,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3523,7 +3513,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3615,7 +3604,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -3678,7 +3666,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -4510,7 +4497,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -4584,7 +4570,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -4654,7 +4639,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -6246,7 +6230,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 personId?: string | null | undefined;
             };
             shareClass?: string | null | undefined;
-            source?: string | null | undefined;
             standingAsOf?: string | null | undefined;
             updatedAt: string;
             venue?: string | null | undefined;
@@ -6263,7 +6246,6 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
                 personId?: string | null | undefined;
             };
             shareClass?: string | null | undefined;
-            source?: string | null | undefined;
             standingAsOf?: string | null | undefined;
             updatedAt: string;
             venue?: string | null | undefined;

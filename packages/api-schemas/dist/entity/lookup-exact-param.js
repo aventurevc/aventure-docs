@@ -23,7 +23,7 @@ export const EntityLookupExactParamSchema = z.object({
     financialPeriod: z.string().max(6).optional(),
     /** Select stored financial facts for this exact year together with financialPeriod. Omit both for ordinary detail reads; ignored on HEAD and SSE. */
     financialYear: z.int().optional(),
-    /** Send false for the public view, which leaves out hidden and off-sitemap records. Omit it for your account's default view, which includes them when your account has private-visibility authority. Sending true answers 403 without that authority. */
+    /** Defaults to false (public view, leaving out hidden and off-sitemap records). Send true to include them when your account has private-visibility authority; sending true answers 403 without that authority. */
     includePrivate: z.boolean().optional(),
     /** Location candidate: city, state, or country. */
     location: z.string().optional(),

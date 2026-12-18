@@ -24,7 +24,6 @@ export const EntityUrlLinkSchema = z.object({
     isPrimary: z.boolean().nullish(),
     /** Owning record, nested ids only: owner.entityId or owner.personId — exactly one is set, and no name fields. Writes are scoped by the owning entity/person route; owner is never a write field. */
     owner: EntityPersonOwnerSchema.nullish(),
-    sourceId: z.string().nullish(),
     /** Latest URL status observation; a later probe may replace the submitted status. */
     status: z.string().nullish(),
     /** Time of the latest URL status observation. */

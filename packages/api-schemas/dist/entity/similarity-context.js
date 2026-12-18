@@ -13,8 +13,6 @@ const EntitySimilarityContextSchemaDefinition = z.object({
         .nullish(),
     /** Curated relationship type when origin=curated */
     curatedRelationshipType: z.string().nullish(),
-    /** Curated source URL/note when origin=curated */
-    curatedSource: z.string().nullish(),
     /** Curated peer id that produced this row when origin=derived */
     derivedFromEntityId: z.uuid().nullish(),
     /** Total normalized source-section weight matched when origin=precomputed */

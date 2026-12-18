@@ -388,7 +388,6 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -1199,7 +1198,6 @@ declare const PageResultEntityListSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;

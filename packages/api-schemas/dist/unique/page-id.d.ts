@@ -13,7 +13,6 @@ declare const PageUniqueIdSchemaDefinition: z.ZodObject<{
             personId?: string | null | undefined;
         };
         shareClass?: string | null | undefined;
-        source?: string | null | undefined;
         standingAsOf?: string | null | undefined;
         updatedAt: string;
         venue?: string | null | undefined;
@@ -30,7 +29,6 @@ declare const PageUniqueIdSchemaDefinition: z.ZodObject<{
             personId?: string | null | undefined;
         };
         shareClass?: string | null | undefined;
-        source?: string | null | undefined;
         standingAsOf?: string | null | undefined;
         updatedAt: string;
         venue?: string | null | undefined;

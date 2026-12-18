@@ -132,7 +132,6 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
                 entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
                 personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
             }, z.core.$strip>>>;
-            sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             statusChecked: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
@@ -242,7 +241,6 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
                 entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
                 personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
             }, z.core.$strip>>>;
-            sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             statusChecked: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
@@ -645,7 +643,6 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -1456,7 +1453,6 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -2199,7 +2195,6 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
                 entityId?: string | null | undefined;
                 personId?: string | null | undefined;
             } | null | undefined;
-            sourceId?: string | null | undefined;
             status?: string | null | undefined;
             statusChecked?: string | null | undefined;
             updatedAt?: string | null | undefined;
@@ -2262,7 +2257,6 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
                 entityId?: string | null | undefined;
                 personId?: string | null | undefined;
             } | null | undefined;
-            sourceId?: string | null | undefined;
             status?: string | null | undefined;
             statusChecked?: string | null | undefined;
             updatedAt?: string | null | undefined;

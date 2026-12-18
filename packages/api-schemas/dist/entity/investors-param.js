@@ -16,7 +16,7 @@ export const EntityInvestorsParamSchema = PageParamSchema.extend({
     compact: z.boolean().optional(),
     /** Opaque URL-safe cursor token from X-Next-Cursor. Reuse the same filters and sort. */
     cursor: z.string().optional(),
-    /** Send false for the public view, which leaves out hidden and off-sitemap records. Omit it for your account's default view, which includes them when your account has private-visibility authority. Sending true answers 403 without that authority. */
+    /** Defaults to false (public view, leaving out hidden and off-sitemap records). Send true to include them when your account has private-visibility authority; sending true answers 403 without that authority. */
     includePrivate: z.boolean().optional(),
     /** Permit generated monogram fallback */
     permitMonogram: z.boolean().optional(),

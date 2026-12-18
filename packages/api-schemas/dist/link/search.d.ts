@@ -581,13 +581,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
             };
             investment: {
                 evidence: {
-                    fundManagerRelationshipSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                     fundraiseTransaction: {
                         amountRaised?: number | null | undefined;
                         createdAt?: string | null | undefined;
@@ -783,20 +776,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     };
-                    fundraiseTransactionSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
-                    investorJoinSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                 };
                 investor: {
                     entityId?: string | null | undefined;
@@ -1264,7 +1243,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -1693,7 +1671,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     cosineScore?: number | null | undefined;
                     curatedAsOf?: string | null | undefined;
                     curatedRelationshipType?: string | null | undefined;
-                    curatedSource?: string | null | undefined;
                     derivedFromEntityId?: string | null | undefined;
                     matchedSectionWeight?: number | null | undefined;
                     origin: string;
@@ -2092,7 +2069,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -2910,7 +2886,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -3750,7 +3725,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -4099,7 +4073,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -4173,7 +4146,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -4265,7 +4237,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -4328,7 +4299,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -5160,7 +5130,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -5234,7 +5203,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -5304,7 +5272,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -6107,7 +6074,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     personId?: string | null | undefined;
                 };
                 shareClass?: string | null | undefined;
-                source?: string | null | undefined;
                 standingAsOf?: string | null | undefined;
                 updatedAt: string;
                 venue?: string | null | undefined;
@@ -6730,13 +6696,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
             };
             investment: {
                 evidence: {
-                    fundManagerRelationshipSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                     fundraiseTransaction: {
                         amountRaised?: number | null | undefined;
                         createdAt?: string | null | undefined;
@@ -6932,20 +6891,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     };
-                    fundraiseTransactionSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
-                    investorJoinSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                 };
                 investor: {
                     entityId?: string | null | undefined;
@@ -7032,7 +6977,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -7130,7 +7074,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -7204,7 +7147,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -7296,7 +7238,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -7359,7 +7300,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -8191,7 +8131,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -8265,7 +8204,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -8335,7 +8273,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -8967,13 +8904,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
             };
             investment: {
                 evidence: {
-                    fundManagerRelationshipSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                     fundraiseTransaction: {
                         amountRaised?: number | null | undefined;
                         createdAt?: string | null | undefined;
@@ -9169,20 +9099,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     };
-                    fundraiseTransactionSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
-                    investorJoinSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                 };
                 investor: {
                     entityId?: string | null | undefined;
@@ -9650,7 +9566,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -10079,7 +9994,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     cosineScore?: number | null | undefined;
                     curatedAsOf?: string | null | undefined;
                     curatedRelationshipType?: string | null | undefined;
-                    curatedSource?: string | null | undefined;
                     derivedFromEntityId?: string | null | undefined;
                     matchedSectionWeight?: number | null | undefined;
                     origin: string;
@@ -10478,7 +10392,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -11296,7 +11209,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -12136,7 +12048,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -12485,7 +12396,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -12559,7 +12469,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -12651,7 +12560,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -12714,7 +12622,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -13546,7 +13453,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -13620,7 +13526,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -13690,7 +13595,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                                 entityId?: string | null | undefined;
                                 personId?: string | null | undefined;
                             } | null | undefined;
-                            sourceId?: string | null | undefined;
                             status?: string | null | undefined;
                             statusChecked?: string | null | undefined;
                             updatedAt?: string | null | undefined;
@@ -14493,7 +14397,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     personId?: string | null | undefined;
                 };
                 shareClass?: string | null | undefined;
-                source?: string | null | undefined;
                 standingAsOf?: string | null | undefined;
                 updatedAt: string;
                 venue?: string | null | undefined;
@@ -15116,13 +15019,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
             };
             investment: {
                 evidence: {
-                    fundManagerRelationshipSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                     fundraiseTransaction: {
                         amountRaised?: number | null | undefined;
                         createdAt?: string | null | undefined;
@@ -15318,20 +15214,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         valuationPostMoney?: number | null | undefined;
                         valuationPreMoney?: number | null | undefined;
                     };
-                    fundraiseTransactionSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
-                    investorJoinSource?: {
-                        changedAt?: string | null | undefined;
-                        dataSourceUpdatedAt?: string | null | undefined;
-                        pendingApproval?: number | null | undefined;
-                        sourceId?: string | null | undefined;
-                        status?: string | null | undefined;
-                    } | null | undefined;
                 };
                 investor: {
                     entityId?: string | null | undefined;
@@ -15418,7 +15300,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -15516,7 +15397,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -15590,7 +15470,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -15682,7 +15561,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -15745,7 +15623,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                         entityId?: string | null | undefined;
                         personId?: string | null | undefined;
                     } | null | undefined;
-                    sourceId?: string | null | undefined;
                     status?: string | null | undefined;
                     statusChecked?: string | null | undefined;
                     updatedAt?: string | null | undefined;
@@ -16577,7 +16454,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -16651,7 +16527,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;
@@ -16721,7 +16596,6 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                             entityId?: string | null | undefined;
                             personId?: string | null | undefined;
                         } | null | undefined;
-                        sourceId?: string | null | undefined;
                         status?: string | null | undefined;
                         statusChecked?: string | null | undefined;
                         updatedAt?: string | null | undefined;

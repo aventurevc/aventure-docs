@@ -388,7 +388,6 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -1199,7 +1198,6 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -1628,7 +1626,6 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
         cosineScore?: number | null | undefined;
         curatedAsOf?: string | null | undefined;
         curatedRelationshipType?: string | null | undefined;
-        curatedSource?: string | null | undefined;
         derivedFromEntityId?: string | null | undefined;
         matchedSectionWeight?: number | null | undefined;
         origin: string;
@@ -1639,7 +1636,6 @@ declare const EntitySimilarityResultSchemaDefinition: z.ZodObject<{
         cosineScore?: number | null | undefined;
         curatedAsOf?: string | null | undefined;
         curatedRelationshipType?: string | null | undefined;
-        curatedSource?: string | null | undefined;
         derivedFromEntityId?: string | null | undefined;
         matchedSectionWeight?: number | null | undefined;
         origin: string;

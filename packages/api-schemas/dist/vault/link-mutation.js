@@ -38,7 +38,7 @@ const VaultLinkMutationSchemaDefinition = z.object({
     /** Publish or unpublish this link. Defaults to false on create; omit to preserve on update. */
     publiclyListed: z.boolean().nullish(),
     questionEnabled: z.boolean().nullish(),
-    /** Ordered parties this link was made for. Omit to keep the stored list; send a list to replace it and an empty list to clear it. Attribution only: never grants or denies access. */
+    /** Ordered parties this link was made for. Omit to keep the stored list; send a list to replace it and an empty list to clear it. Recipients whose record is not shown are kept by a save and are not part of the list sent or returned; the limit of 100 counts them. Attribution only: never grants or denies access. */
     recipient: z.array(VaultLinkRecipientSchema).max(100).nullish(),
     /** Data room UUID targeted when creating a room share link. */
     roomId: z.uuid().nullish(),

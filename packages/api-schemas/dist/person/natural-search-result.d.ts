@@ -779,13 +779,6 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
     }, import("./search-interpretation.ts").PersonSearchInterpretationSchemaInput>>;
     investment: z.ZodArray<z.ZodType<{
         evidence: {
-            fundManagerRelationshipSource?: {
-                changedAt?: string | null | undefined;
-                dataSourceUpdatedAt?: string | null | undefined;
-                pendingApproval?: number | null | undefined;
-                sourceId?: string | null | undefined;
-                status?: string | null | undefined;
-            } | null | undefined;
             fundraiseTransaction: {
                 amountRaised?: number | null | undefined;
                 createdAt?: string | null | undefined;
@@ -981,20 +974,6 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             };
-            fundraiseTransactionSource?: {
-                changedAt?: string | null | undefined;
-                dataSourceUpdatedAt?: string | null | undefined;
-                pendingApproval?: number | null | undefined;
-                sourceId?: string | null | undefined;
-                status?: string | null | undefined;
-            } | null | undefined;
-            investorJoinSource?: {
-                changedAt?: string | null | undefined;
-                dataSourceUpdatedAt?: string | null | undefined;
-                pendingApproval?: number | null | undefined;
-                sourceId?: string | null | undefined;
-                status?: string | null | undefined;
-            } | null | undefined;
         };
         investor: {
             entityId?: string | null | undefined;
@@ -1012,13 +991,6 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
         } | null | undefined;
     }, import("../search/investment.ts").SearchInvestmentSchemaInput, z.core.$ZodTypeInternals<{
         evidence: {
-            fundManagerRelationshipSource?: {
-                changedAt?: string | null | undefined;
-                dataSourceUpdatedAt?: string | null | undefined;
-                pendingApproval?: number | null | undefined;
-                sourceId?: string | null | undefined;
-                status?: string | null | undefined;
-            } | null | undefined;
             fundraiseTransaction: {
                 amountRaised?: number | null | undefined;
                 createdAt?: string | null | undefined;
@@ -1214,20 +1186,6 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                 valuationPostMoney?: number | null | undefined;
                 valuationPreMoney?: number | null | undefined;
             };
-            fundraiseTransactionSource?: {
-                changedAt?: string | null | undefined;
-                dataSourceUpdatedAt?: string | null | undefined;
-                pendingApproval?: number | null | undefined;
-                sourceId?: string | null | undefined;
-                status?: string | null | undefined;
-            } | null | undefined;
-            investorJoinSource?: {
-                changedAt?: string | null | undefined;
-                dataSourceUpdatedAt?: string | null | undefined;
-                pendingApproval?: number | null | undefined;
-                sourceId?: string | null | undefined;
-                status?: string | null | undefined;
-            } | null | undefined;
         };
         investor: {
             entityId?: string | null | undefined;
@@ -1325,7 +1283,6 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;
@@ -1394,7 +1351,6 @@ declare const PersonNaturalSearchResultSchemaDefinition: z.ZodObject<{
                     entityId?: string | null | undefined;
                     personId?: string | null | undefined;
                 } | null | undefined;
-                sourceId?: string | null | undefined;
                 status?: string | null | undefined;
                 statusChecked?: string | null | undefined;
                 updatedAt?: string | null | undefined;

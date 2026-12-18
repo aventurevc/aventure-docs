@@ -209,7 +209,6 @@ declare const EntitySimilaritySummarySchemaDefinition: z.ZodObject<{
         cosineScore?: number | null | undefined;
         curatedAsOf?: string | null | undefined;
         curatedRelationshipType?: string | null | undefined;
-        curatedSource?: string | null | undefined;
         derivedFromEntityId?: string | null | undefined;
         matchedSectionWeight?: number | null | undefined;
         origin: string;
@@ -220,7 +219,6 @@ declare const EntitySimilaritySummarySchemaDefinition: z.ZodObject<{
         cosineScore?: number | null | undefined;
         curatedAsOf?: string | null | undefined;
         curatedRelationshipType?: string | null | undefined;
-        curatedSource?: string | null | undefined;
         derivedFromEntityId?: string | null | undefined;
         matchedSectionWeight?: number | null | undefined;
         origin: string;
@@ -263,7 +261,6 @@ declare const EntitySimilaritySummarySchemaDefinition: z.ZodObject<{
             entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
             personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         }, z.core.$strip>>>;
-        sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         statusChecked: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;

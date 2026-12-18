@@ -138,7 +138,6 @@ export declare const EntityPersonAssociationSchema: z.ZodObject<{
             entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
             personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         }, z.core.$strip>>>;
-        sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         statusChecked: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
@@ -248,7 +247,6 @@ export declare const EntityPersonAssociationSchema: z.ZodObject<{
             entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
             personId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
         }, z.core.$strip>>>;
-        sourceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         status: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         statusChecked: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
         updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;

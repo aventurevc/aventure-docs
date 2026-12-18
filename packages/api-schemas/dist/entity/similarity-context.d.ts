@@ -4,7 +4,6 @@ declare const EntitySimilarityContextSchemaDefinition: z.ZodObject<{
     cosineScore: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     curatedAsOf: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     curatedRelationshipType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    curatedSource: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     derivedFromEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     matchedSectionWeight: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     origin: z.ZodUnion<readonly [z.ZodEnum<{

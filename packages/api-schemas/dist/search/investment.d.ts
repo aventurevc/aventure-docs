@@ -1,13 +1,6 @@
 import { z } from "zod/v4";
 declare const SearchInvestmentSchemaDefinition: z.ZodObject<{
     evidence: z.ZodType<{
-        fundManagerRelationshipSource?: {
-            changedAt?: string | null | undefined;
-            dataSourceUpdatedAt?: string | null | undefined;
-            pendingApproval?: number | null | undefined;
-            sourceId?: string | null | undefined;
-            status?: string | null | undefined;
-        } | null | undefined;
         fundraiseTransaction: {
             amountRaised?: number | null | undefined;
             createdAt?: string | null | undefined;
@@ -203,28 +196,7 @@ declare const SearchInvestmentSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         };
-        fundraiseTransactionSource?: {
-            changedAt?: string | null | undefined;
-            dataSourceUpdatedAt?: string | null | undefined;
-            pendingApproval?: number | null | undefined;
-            sourceId?: string | null | undefined;
-            status?: string | null | undefined;
-        } | null | undefined;
-        investorJoinSource?: {
-            changedAt?: string | null | undefined;
-            dataSourceUpdatedAt?: string | null | undefined;
-            pendingApproval?: number | null | undefined;
-            sourceId?: string | null | undefined;
-            status?: string | null | undefined;
-        } | null | undefined;
     }, import("../fundraise/investment-evidence.ts").FundraiseInvestmentEvidenceSchemaInput, z.core.$ZodTypeInternals<{
-        fundManagerRelationshipSource?: {
-            changedAt?: string | null | undefined;
-            dataSourceUpdatedAt?: string | null | undefined;
-            pendingApproval?: number | null | undefined;
-            sourceId?: string | null | undefined;
-            status?: string | null | undefined;
-        } | null | undefined;
         fundraiseTransaction: {
             amountRaised?: number | null | undefined;
             createdAt?: string | null | undefined;
@@ -420,20 +392,6 @@ declare const SearchInvestmentSchemaDefinition: z.ZodObject<{
             valuationPostMoney?: number | null | undefined;
             valuationPreMoney?: number | null | undefined;
         };
-        fundraiseTransactionSource?: {
-            changedAt?: string | null | undefined;
-            dataSourceUpdatedAt?: string | null | undefined;
-            pendingApproval?: number | null | undefined;
-            sourceId?: string | null | undefined;
-            status?: string | null | undefined;
-        } | null | undefined;
-        investorJoinSource?: {
-            changedAt?: string | null | undefined;
-            dataSourceUpdatedAt?: string | null | undefined;
-            pendingApproval?: number | null | undefined;
-            sourceId?: string | null | undefined;
-            status?: string | null | undefined;
-        } | null | undefined;
     }, import("../fundraise/investment-evidence.ts").FundraiseInvestmentEvidenceSchemaInput>>;
     investor: z.ZodObject<{
         entityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;

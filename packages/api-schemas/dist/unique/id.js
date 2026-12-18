@@ -28,8 +28,6 @@ const UniqueIdSchemaDefinition = z.object({
     owner: EntityPersonOwnerSchema,
     /** Source-stated ticker share class; unknown absent. */
     shareClass: z.string().nullish(),
-    /** Attribution source label for the mapping, when recorded. */
-    source: z.string().nullish(),
     /** Date from which the source says this listing standing applies, at the precision supplied. */
     standingAsOf: z
         .string()
