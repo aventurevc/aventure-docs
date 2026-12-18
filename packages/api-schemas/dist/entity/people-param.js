@@ -16,6 +16,8 @@ export const EntityPeopleParamSchema = PageParamSchema.extend({
     countOnly: z.boolean().optional(),
     /** Include person address records */
     includeAddress: z.boolean().optional(),
+    /** Send false for the public view, which leaves out hidden and off-sitemap records. Omit it for your account's default view, which includes them when your account has private-visibility authority. Sending true answers 403 without that authority. */
+    includePrivate: z.boolean().optional(),
     /** Include person URL records */
     includeUrl: z.boolean().optional(),
     /** Current association filter */

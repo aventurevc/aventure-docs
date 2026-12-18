@@ -18,6 +18,7 @@ export declare const EntitySearchParamSchema: z.ZodObject<{
     cursor: z.ZodOptional<z.ZodString>;
     directoryBrowse: z.ZodOptional<z.ZodBoolean>;
     includeFullDetail: z.ZodOptional<z.ZodBoolean>;
+    includePrivate: z.ZodOptional<z.ZodBoolean>;
     permitMonogram: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
 export type EntitySearchParam = z.infer<typeof EntitySearchParamSchema>;

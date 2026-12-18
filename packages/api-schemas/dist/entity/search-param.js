@@ -22,6 +22,8 @@ export const EntitySearchParamSchema = PageParamSchema.extend({
     directoryBrowse: z.boolean().optional(),
     /** Set true to return each match as a company detail search record instead of the list row: the headquarters address, the first 5 people (most recently updated association first), and the first 5 news articles (newest first). Full lists: GET /v1/entities/{entityId}/addresses, GET /v1/entities/{entityId}/people, and GET /v1/news?owner.entityId=. */
     includeFullDetail: z.boolean().optional(),
+    /** Send false for the public view, which leaves out hidden and off-sitemap records. Omit it for your account's default view, which includes them when your account has private-visibility authority. Sending true answers 403 without that authority. */
+    includePrivate: z.boolean().optional(),
     /** Allow generated monogram logos in results. */
     permitMonogram: z.boolean().optional(),
 });

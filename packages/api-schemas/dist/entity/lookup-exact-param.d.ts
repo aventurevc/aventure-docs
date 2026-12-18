@@ -14,6 +14,7 @@ export declare const EntityLookupExactParamSchema: z.ZodObject<{
     comparisonEntityId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
     financialPeriod: z.ZodOptional<z.ZodString>;
     financialYear: z.ZodOptional<z.ZodInt>;
+    includePrivate: z.ZodOptional<z.ZodBoolean>;
     location: z.ZodOptional<z.ZodString>;
     name: z.ZodOptional<z.ZodString>;
     nameBrand: z.ZodOptional<z.ZodString>;
