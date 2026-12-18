@@ -61,7 +61,7 @@ const EntityComparablesEntrySchemaDefinition = z.object({
     operatingStatus: z.string().nullish(),
     /** Revenue growth rate estimate in percentage points. */
     revenueGrowthEstimate: z.number().nullish(),
-    /** Total disclosed fundraise round count. */
+    /** Deduplicated rounds that count toward totalRaisedUsd, including rounds with no recorded amount; secondary share sales, acquisitions and bankruptcies are not counted. */
     roundCount: z.int().nullish(),
     /** Rule of 40 score in percentage points. */
     ruleOf40: z.number().nullish(),
@@ -69,7 +69,7 @@ const EntityComparablesEntrySchemaDefinition = z.object({
     slug: z.string(),
     /** Public listing ticker symbol when available. */
     ticker: z.string().nullish(),
-    /** Cumulative USD capital raised across disclosed rounds. */
+    /** Cumulative USD capital the company itself raised across disclosed rounds; secondary share sales, acquisitions and bankruptcies are not counted. */
     totalRaisedUsd: z.number().nullish(),
     /** Current ownership classifications such as Public Company or Private Owned. */
     typeOwnership: z.array(z.string()),

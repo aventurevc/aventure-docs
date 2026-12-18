@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 declare const SearchSuggestionCatalogSchemaDefinition: z.ZodObject<{
+    homepageQuestion: z.ZodOptional<z.ZodArray<z.ZodString>>;
     query: z.ZodArray<z.ZodString>;
     suggestion: z.ZodOptional<z.ZodArray<z.ZodType<{
         entityListFilter?: {

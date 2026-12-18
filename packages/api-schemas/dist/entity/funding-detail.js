@@ -21,7 +21,7 @@ export const EntityFundingDetailSchema = z.object({
     disclosedStage: z.string().nullish(),
     /** Transaction retaining disclosedStage; read its history/source, not a current listing assertion. */
     disclosedStageTransactionId: z.uuid().nullish(),
-    /** Recorded round count, including rounds with no recorded amount. */
+    /** Recorded round count, including rounds with no recorded amount and secondary share sales. */
     fundingRoundCount: z.int(),
     investorCount: z.int(),
     /** Legacy latest-transaction valuation; not a current observation or USD value. Use currentValuation. */
@@ -29,13 +29,13 @@ export const EntityFundingDetailSchema = z.object({
     mostRecentAmount: z.number().nullish(),
     mostRecentDate: z.iso.date().nullish(),
     stage: FundingStageSchema.nullish(),
-    /** Sum of recorded round amounts in their original currencies, excluding rounds with no amount; not a complete lifetime total when amounts are missing. Use totalRaisedUsd for a USD aggregate; totalRaised has no single currency when currency is null. Legacy numeric projection: zero also represents unknown or inapplicable financing; read applicability before displaying it. This field remains numeric until all supported readers accept nullable totals. */
+    /** Sum of recorded round amounts in their original currencies, excluding rounds with no amount and money paid to selling shareholders in secondary share sales; not a complete lifetime total when amounts are missing. Use totalRaisedUsd for a USD aggregate; totalRaised has no single currency when currency is null. Legacy numeric projection: zero also represents unknown or inapplicable financing; read applicability before displaying it. This field remains numeric until all supported readers accept nullable totals. */
     totalRaised: z.number(),
     /** Eligible totalRaisedUsd rounds with a recorded amount, including an explicit zero. Subtract from totalRaisedRoundCount for undisclosed amounts. Null means unknown coverage. */
     totalRaisedAmountRoundCount: z.int().nullish(),
-    /** Deduplicated rounds eligible for totalRaisedUsd, including undisclosed amounts. Uses exactly that total's acquisition/bankruptcy exclusions; unlike fundingRoundCount, this is the coverage denominator. Null until coverage is available. */
+    /** Deduplicated rounds eligible for totalRaisedUsd, including undisclosed amounts. Uses exactly that total's acquisition, bankruptcy and secondary-share-sale exclusions; unlike fundingRoundCount, this is the coverage denominator. Null until coverage is available. */
     totalRaisedRoundCount: z.int().nullish(),
-    /** USD aggregate at enrichment.fundingDetail.totalRaisedUsd: sums only recorded round amounts with an announcement-date ECB/World Bank rate. Excludes rounds with no amount or no rate, so do not report it as a complete lifetime total when either is missing. Null when no eligible amount converts or coverage is not available; a converted recorded zero remains zero. Use totalRaisedRoundCount, totalRaisedAmountRoundCount and totalRaisedUsdRoundCount for coverage of this same deduplicated eligible set, never fundingRoundCount as its denominator. */
+    /** USD aggregate at enrichment.fundingDetail.totalRaisedUsd: sums only recorded round amounts with an announcement-date ECB/World Bank rate. Excludes rounds with no amount or no rate, secondary share sales, acquisitions and bankruptcies, so do not report it as a complete lifetime total when either is missing. Null when no eligible amount converts or coverage is not available; a converted recorded zero remains zero. Use totalRaisedRoundCount, totalRaisedAmountRoundCount and totalRaisedUsdRoundCount for coverage of this same deduplicated eligible set, never fundingRoundCount as its denominator. */
     totalRaisedUsd: z.number().nullish(),
     /** Eligible totalRaisedUsd rounds whose recorded amount has a USD conversion, including converted zero. Subtract from totalRaisedAmountRoundCount for missing FX. Null means unknown coverage; zero means no converted amount is known. */
     totalRaisedUsdRoundCount: z.int().nullish(),

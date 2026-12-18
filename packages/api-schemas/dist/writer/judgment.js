@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 const WriterJudgmentSchemaDefinition = z.object({
     /** Evidence claim numbers supporting the judgment. */
     claim: z.array(z.int()),
-    /** The judgment in plain words. */
+    /** The judgment in plain words. An answer or section judgment may rate, compare, or deduce, but adds no name, figure, date, event, cost, or cause its cited claims' quotes lack. */
     statement: z.string(),
 });
 /**

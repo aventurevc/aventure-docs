@@ -320,6 +320,51 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     CompetitorDegree: { modulePath: "competitor/degree", schemaName: "CompetitorDegreeSchema" },
     Confidence: { modulePath: "confidence/confidence", schemaName: "ConfidenceSchema" },
     ContactDetail: { modulePath: "contact/detail", schemaName: "ContactDetailSchema" },
+    ContactEmailAddresses: {
+        modulePath: "contact/email-addresses",
+        schemaName: "ContactEmailAddressesSchema",
+    },
+    ContactEmailTemplate: {
+        modulePath: "contact/email-template",
+        schemaName: "ContactEmailTemplateSchema",
+    },
+    ContactEmailTemplateDetail: {
+        modulePath: "contact/email-template-detail",
+        schemaName: "ContactEmailTemplateDetailSchema",
+    },
+    ContactEmailTemplateList: {
+        modulePath: "contact/email-template-list",
+        schemaName: "ContactEmailTemplateListSchema",
+    },
+    ContactEmailTemplateMutation: {
+        modulePath: "contact/email-template-mutation",
+        schemaName: "ContactEmailTemplateMutationSchema",
+    },
+    ContactOutreach: { modulePath: "contact/outreach", schemaName: "ContactOutreachSchema" },
+    ContactOutreachEntity: {
+        modulePath: "contact/outreach-entity",
+        schemaName: "ContactOutreachEntitySchema",
+    },
+    ContactOutreachMutation: {
+        modulePath: "contact/outreach-mutation",
+        schemaName: "ContactOutreachMutationSchema",
+    },
+    ContactOutreachPerson: {
+        modulePath: "contact/outreach-person",
+        schemaName: "ContactOutreachPersonSchema",
+    },
+    ContactOutreachReceipt: {
+        modulePath: "contact/outreach-receipt",
+        schemaName: "ContactOutreachReceiptSchema",
+    },
+    ContactOutreachSent: {
+        modulePath: "contact/outreach-sent",
+        schemaName: "ContactOutreachSentSchema",
+    },
+    ContactOutreachWindow: {
+        modulePath: "contact/outreach-window",
+        schemaName: "ContactOutreachWindowSchema",
+    },
     ContentCompliance: { modulePath: "content/compliance", schemaName: "ContentComplianceSchema" },
     ContentEmbeddingMatch: {
         modulePath: "content/embedding-match",

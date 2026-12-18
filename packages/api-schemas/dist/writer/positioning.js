@@ -6,7 +6,7 @@ const WriterPositioningSchemaDefinition = z.object({
     claim: z.array(z.int()),
     /** Positioning element decided by research. */
     element: WriterPositioningElementSchema,
-    /** Position in plain words. */
+    /** Position in plain words, adding no name, figure, date, or capability its cited claims' quotes lack. */
     statement: z.string(),
 });
 /**
