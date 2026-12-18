@@ -19,7 +19,7 @@ const BillingAdditionalUsageMutationSchemaDefinition = z.object({
     /** The termsRevision the user reviewed, sent with expectedPriceRevision; sending only one is rejected. When either is no longer current, nothing is saved and the request fails with 409 billing_additional_usage_terms_changed. Omitting both skips the check. */
     expectedTermsRevision: z.string().nullish(),
     funding: BillingAdditionalUsageFundingTypeSchema.nullish(),
-    /** Unbilled cents that trigger a USAGE_INVOICE invoice; one of the plan catalog's invoiceIncrementCents. */
+    /** Unbilled cents that trigger a USAGE_INVOICE invoice; defaults to 1000 ($10). */
     invoiceIncrementCents: z.number().int().nullish(),
     /** Optional monthly usage spend cap in cents; null clears it for either funding type. */
     spendCapCents: z.number().int().nullish(),

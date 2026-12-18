@@ -17,6 +17,8 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
     availableCreditCents: z.number(),
     /** True while a failed threshold invoice blocks Pay as You Go Usage; paying it in Billing Portal clears the block. */
     blocked: z.boolean(),
+    /** Whether this account may choose a custom invoiceIncrementCents value beyond the default. */
+    customInvoiceIncrementAllowed: z.boolean().optional(),
     /** Whether usage past the monthly caps is recorded and billed. */
     enabled: z.boolean(),
     funding: BillingAdditionalUsageFundingTypeSchema.nullish(),

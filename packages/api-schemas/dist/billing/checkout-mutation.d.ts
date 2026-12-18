@@ -27,6 +27,7 @@ declare const BillingCheckoutMutationSchemaDefinition: z.ZodObject<{
     }, z.core.$strip>>>;
     offer: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         ONBOARDING_TRIAL: "ONBOARDING_TRIAL";
+        THREE_MONTH_INTRO: "THREE_MONTH_INTRO";
     }>>>;
     offerVariantKey: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     plan: z.ZodUnion<readonly [z.ZodEnum<{
@@ -48,6 +49,7 @@ declare const BillingCheckoutMutationSchemaDefinition: z.ZodObject<{
             UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
         };
     };
+    seatCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     uiMode: z.ZodOptional<z.ZodEnum<{
         ELEMENTS: "ELEMENTS";
         HOSTED_PAGE: "HOSTED_PAGE";

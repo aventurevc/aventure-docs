@@ -27,6 +27,7 @@ declare const BillingAdditionalUsageSchemaDefinition: z.ZodObject<{
     autoTopUpThresholdCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     availableCreditCents: z.ZodNumber;
     blocked: z.ZodBoolean;
+    customInvoiceIncrementAllowed: z.ZodOptional<z.ZodBoolean>;
     enabled: z.ZodBoolean;
     funding: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         PREPAID_CREDIT: "PREPAID_CREDIT";

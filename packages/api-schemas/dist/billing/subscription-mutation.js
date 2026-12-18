@@ -7,11 +7,13 @@ const BillingSubscriptionMutationSchemaDefinition = z.object({
     cancelNow: z.boolean().nullish(),
     /** false resumes a subscription Stripe paused because its trial ended without a payment method; add one with POST /v1/billing/portal-sessions first. The resumption starts a new billing period now and charges the plan to that card; a declined or authentication-held charge answers 409. true, or another action in the same request, is refused. Omit to change nothing. */
     paused: z.boolean().nullish(),
+    /** Update the licensed seat count on an active Stripe subscription (1 to 500). Mutually exclusive with cancelAtPeriodEnd, cancelNow, and paused. Omit to change nothing. */
+    seatCount: z.int().min(1).max(500).nullish(),
     /** Opaque revision last read from GET /v1/billing/subscription. When sent, PATCH /v1/billing/subscription answers 409 Conflict if the continuing subscription changed since that read. */
     subscriptionRevision: z.string().nullish(),
 });
 /**
- * Merge patch of a continuing AI Plus or AI Pro subscription: cancel it at the period end, cancel it immediately with proration, or resume it, including one Stripe paused.
+ * Merge patch of a continuing paid subscription: cancel it at the period end, cancel it immediately with proration, resume it (including one Stripe paused), or update its licensed seat count.
  *
  * @openapiSchema BillingSubscriptionMutation
  * @contractShape billing.subscription-mutation

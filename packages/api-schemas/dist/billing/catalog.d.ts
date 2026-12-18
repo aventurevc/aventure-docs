@@ -9,6 +9,29 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
     }, import("./catalog-additional-usage.ts").BillingCatalogAdditionalUsageSchemaInput>>>;
     additionalUsagePriceRevision: z.ZodOptional<z.ZodString>;
     catalogRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    checkoutIntroOffer: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        durationMonths: z.ZodInt;
+        plan: z.ZodUnion<readonly [z.ZodEnum<{
+            PLUS_MONTHLY: "PLUS_MONTHLY";
+            PLUS_YEARLY: "PLUS_YEARLY";
+            PRO_MONTHLY: "PRO_MONTHLY";
+            PRO_YEARLY: "PRO_YEARLY";
+            PRO_YEARLY_PROMOTION: "PRO_YEARLY_PROMOTION";
+            STARTUPS_MONTHLY: "STARTUPS_MONTHLY";
+            UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
+        }>, z.ZodString]> & {
+            enum: {
+                PLUS_MONTHLY: "PLUS_MONTHLY";
+                PLUS_YEARLY: "PLUS_YEARLY";
+                PRO_MONTHLY: "PRO_MONTHLY";
+                PRO_YEARLY: "PRO_YEARLY";
+                PRO_YEARLY_PROMOTION: "PRO_YEARLY_PROMOTION";
+                STARTUPS_MONTHLY: "STARTUPS_MONTHLY";
+                UNLIMITED_MONTHLY: "UNLIMITED_MONTHLY";
+            };
+        };
+        unitAmount: z.ZodNumber;
+    }, z.core.$strip>>>;
     creditPack: z.ZodArray<z.ZodType<{
         amountCents: number;
         appStoreProductId?: string | null | undefined;

@@ -11,8 +11,10 @@ const BillingCheckoutMutationSchemaDefinition = z.object({
     offer: BillingCheckoutOfferSchema.nullish(),
     /** Optional BillingPlanCatalog routeOffer variant key paired with the landing page where Checkout started. */
     offerVariantKey: z.string().max(64).nullish(),
-    /** AI Plus or AI Pro plan to start through Checkout */
+    /** Paid plan to start through Checkout */
     plan: BillingPlanTypeSchema,
+    /** Number of licensed seats for this subscription (1 to 500); defaults to 1. */
+    seatCount: z.int().min(1).max(500).nullish(),
     /** How the caller presents Checkout; HOSTED_PAGE when omitted */
     uiMode: BillingCheckoutUiModeSchema.optional(),
 });

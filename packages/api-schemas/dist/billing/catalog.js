@@ -4,6 +4,7 @@ import { BillingCatalogAdditionalUsageSchema } from "./catalog-additional-usage.
 import { BillingCatalogCreditPackSchema } from "./catalog-credit-pack.js";
 import { BillingCatalogPlanSchema } from "./catalog-plan.js";
 import { BillingCatalogTierSchema } from "./catalog-tier.js";
+import { BillingCheckoutIntroCatalogSchema } from "./checkout-intro-catalog.js";
 import { BillingOnboardingTrialCatalogSchema } from "./onboarding-trial-catalog.js";
 import { BillingRouteOfferSchema } from "./route-offer.js";
 const BillingCatalogSchemaDefinition = z.object({
@@ -12,6 +13,8 @@ const BillingCatalogSchemaDefinition = z.object({
     additionalUsagePriceRevision: z.string().optional(),
     /** Active revision of app.billing_catalog that produced this public catalog. */
     catalogRevision: z.int().nullish(),
+    /** Optional checkout-only multi-month introductory offer alternative. */
+    checkoutIntroOffer: BillingCheckoutIntroCatalogSchema.nullish(),
     creditPack: z.array(BillingCatalogCreditPackSchema),
     /** Invoice increments a USAGE_INVOICE subscriber may choose, in cents. */
     invoiceIncrementCents: z.array(z.number().int()),

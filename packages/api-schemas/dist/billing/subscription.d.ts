@@ -8,6 +8,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         autoTopUpThresholdCents?: number | null | undefined;
         availableCreditCents: number;
         blocked: boolean;
+        customInvoiceIncrementAllowed?: boolean | undefined;
         enabled: boolean;
         funding?: "PREPAID_CREDIT" | "USAGE_INVOICE" | null | undefined;
         invoiceIncrementCents?: number | null | undefined;
@@ -30,6 +31,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         autoTopUpThresholdCents?: number | null | undefined;
         availableCreditCents: number;
         blocked: boolean;
+        customInvoiceIncrementAllowed?: boolean | undefined;
         enabled: boolean;
         funding?: "PREPAID_CREDIT" | "USAGE_INVOICE" | null | undefined;
         invoiceIncrementCents?: number | null | undefined;
@@ -245,6 +247,7 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         currency: z.ZodString;
         unitAmount: z.ZodNumber;
     }, z.core.$strip>>>;
+    seatCount: z.ZodOptional<z.ZodInt>;
     status: z.ZodEnum<{
         ACTIVE: "ACTIVE";
         CANCELED: "CANCELED";
@@ -277,7 +280,7 @@ type BillingSubscriptionDefinition = z.infer<typeof BillingSubscriptionSchemaDef
 export interface BillingSubscriptionSchemaInput extends z.input<typeof BillingSubscriptionSchemaDefinition> {
 }
 /**
- * Current plan (Free, Startups, AI Plus, AI Pro, or Unlimited), subscription status, and monthly usage.
+ * Current plan (Free, Startups, AI Plus, Pro, or Unlimited), subscription status, and monthly usage.
  *
  * @openapiSchema BillingSubscription
  * @contractShape billing.subscription

@@ -37,6 +37,8 @@ const BillingSubscriptionSchemaDefinition = z.object({
     provider: z.enum(["STRIPE", "APP_STORE"]).nullish(),
     /** Subscribed renewal price before discounts; absent without a known paid Price */
     recurringPrice: BillingRecurringPriceSchema.nullish(),
+    /** Licensed seats on the continuing paid subscription; defaults to 1. */
+    seatCount: z.int().optional(),
     status: z.enum([
         "NONE",
         "INCOMPLETE",
@@ -54,7 +56,7 @@ const BillingSubscriptionSchemaDefinition = z.object({
     tier: BillingTierTypeSchema,
 });
 /**
- * Current plan (Free, Startups, AI Plus, AI Pro, or Unlimited), subscription status, and monthly usage.
+ * Current plan (Free, Startups, AI Plus, Pro, or Unlimited), subscription status, and monthly usage.
  *
  * @openapiSchema BillingSubscription
  * @contractShape billing.subscription
