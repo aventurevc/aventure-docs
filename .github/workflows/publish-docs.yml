@@ -30,7 +30,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -57,7 +57,7 @@ jobs:
         run: |
           set -eo pipefail
           # Raw DEBUG includes token fragments; retain only bounded publication metadata.
-          fern generate --docs --log-level debug 2>&1 | python3 -u -c '
+          cat <<'PY' > "$RUNNER_TEMP/fern-log-filter.py"
           import re, sys
           ansi = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
           ledger = re.compile(
@@ -65,6 +65,15 @@ jobs:
               r"Upload complete in [0-9]+ms — [0-9]+ uploaded, [0-9]+ already in store|"
               r"Finished in [0-9]+ms — deploymentId=[A-Za-z0-9_-]+, reused=(?:true|false)|"
               r"All content already in CAS — no uploads needed)$")
+          legacy = re.compile(
+              r"(?:Received production registration ID: [A-Za-z0-9_-]+|"
+              r"Skipped [0-9]+ unchanged files? \(already uploaded\)|"
+              r"Uploading [0-9]+ files\.\.\.|"
+              r"No files to upload \(all up to date\)|"
+              r"Resolved docs definition in [0-9]+ms: [0-9]+ pages(?:, [0-9]+ API workspaces)?|"
+              r"Publishing docs to FDR\.\.\.|"
+              r"Docs published to FDR in [0-9]+ms|"
+              r"Published docs to https://(?:docs\.aventure\.vc|aventurevc\.docs\.buildwithfern\.com))$")
           key = r"(?:deploymentId|siteId|deploymentHash|reusedDeployment|additionalSiteIds|translationsProcessed|missingContent|defined|code|status|message|data)"
           keys = rf"(?:none|{key}(?:,{key})*)"
           code = r"(?:absent|other|BAD_REQUEST|UNAUTHORIZED|FORBIDDEN|NOT_FOUND|METHOD_NOT_SUPPORTED|NOT_ACCEPTABLE|TIMEOUT|CONFLICT|PRECONDITION_FAILED|PAYLOAD_TOO_LARGE|UNSUPPORTED_MEDIA_TYPE|UNPROCESSABLE_CONTENT|TOO_MANY_REQUESTS|CLIENT_CLOSED_REQUEST|INTERNAL_SERVER_ERROR|NOT_IMPLEMENTED|BAD_GATEWAY|SERVICE_UNAVAILABLE|GATEWAY_TIMEOUT)"
@@ -95,19 +104,45 @@ jobs:
                   print(f"[skills] collected={skills.group(1)}", flush=True)
               elif line.endswith("Docs deploy mode: ledger"):
                   print("Docs deploy mode: ledger", flush=True)
+              elif line.endswith("Docs deploy mode: legacy"):
+                  print("Docs deploy mode: legacy", flush=True)
+              elif (legacy_match := legacy.search(line)):
+                  print(legacy_match.group(0), flush=True)
               elif "Failed to locate API section" in line:
                   print("Failed to locate API section", flush=True)
-          ' | tee "$RUNNER_TEMP/fern-publish.log"
+          PY
+          fern generate --docs --log-level debug 2>&1 | python3 -u "$RUNNER_TEMP/fern-log-filter.py" | tee "$RUNNER_TEMP/fern-publish.log"
           # A layout key that no longer matches a spec tag is only a warning to Fern.
           if grep -q 'Failed to locate API section' "$RUNNER_TEMP/fern-publish.log"; then exit 1; fi
 
       - name: Verify the live site against the checked-in OpenAPI input
         # Bounded retry: the edge can serve the previous llms.txt for a short
-        # time after publication.
+        # time after publication. If the ledger publish finished without
+        # updating the served static bundle, republish once through the FDR V2
+        # legacy deploy path before continuing retries.
+        env:
+          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+          NODE_OPTIONS: --import=${{ github.workspace }}/scripts/fern-ledger-response.mjs
         run: |
-          for attempt in 1 2 3 4 5; do
-            scripts/check-docs-site.sh https://docs.aventure.vc && exit 0
-            [ "$attempt" -lt 5 ] && { echo "attempt $attempt failed; retrying in 60s"; sleep 60; }
+          set -eo pipefail
+          legacy_fallback_ran=0
+          for attempt in 1 2 3 4 5 6; do
+            if scripts/check-docs-site.sh https://docs.aventure.vc; then
+              exit 0
+            fi
+            if [ "$legacy_fallback_ran" -eq 0 ]; then
+              legacy_fallback_ran=1
+              echo "attempt $attempt failed after ledger publish; retrying publication with FERN_DOCS_DEPLOY_MODE=legacy"
+              FERN_DOCS_DEPLOY_MODE=legacy fern generate --docs --log-level debug 2>&1 \
+                | python3 -u "$RUNNER_TEMP/fern-log-filter.py" \
+                | tee "$RUNNER_TEMP/fern-publish-legacy.log"
+              if grep -q 'Failed to locate API section' "$RUNNER_TEMP/fern-publish-legacy.log"; then
+                exit 1
+              fi
+              sleep 15
+              continue
+            fi
+            [ "$attempt" -lt 6 ] && { echo "attempt $attempt failed; retrying in 60s"; sleep 60; }
           done
           exit 1
 
