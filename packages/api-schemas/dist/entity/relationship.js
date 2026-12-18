@@ -7,6 +7,7 @@ import { EntityPeerValuationSnapshotSchema } from "./peer-valuation-snapshot.js"
 import { EntityProfileStatusSchema } from "./profile-status.js";
 import { EntityResearchPublicSourceSchema } from "./research-public-source.js";
 import { EntitySummarySignalsSchema } from "./summary-signals.js";
+import { ImageVariantSchema } from "../image/variant.js";
 const EntityRelationshipSchemaDefinition = z.object({
     /** Source-stated effective date, preserving stored precision */
     asOf: z
@@ -51,6 +52,10 @@ const EntityRelationshipSchemaDefinition = z.object({
     },
     /** Canonical relationship type, one of: acceleratorParticipant, acquirer, affinity, calculated, comparablePeer, competingProductService, competitor, customer, franchisee, fundManagerFirm, parent, productService, serviceProvider, similarCompany, spinOffFrom, successor. Similarity endpoint rows use the stored relationship type when one exists and calculated when the row comes from similarity alone. */
     relationshipType: z.string(),
+    /** CDN URL of the newest stored screenshot of the joined Product or Service; present on the rows of a transitive competitor comparison only, absent until a capture is stored. */
+    screenshotUrl: z.string().nullish(),
+    /** Verified variants of screenshotUrl's exact master path; null means unknown, an empty array means known-empty. Use the master when absent or empty. */
+    screenshotVariant: z.array(ImageVariantSchema).nullish(),
     /** Canonical source entity UUID stored on the relationship row. Compare with the requested entity id and `/v1/entities/relationships/types` sourceRole/targetRole to orient directional relationships such as parent. */
     sourceEntityId: z.uuid().nullish(),
     /** Canonical target entity UUID stored on the relationship row. Compare with the requested entity id and `/v1/entities/relationships/types` sourceRole/targetRole to orient directional relationships such as parent. */

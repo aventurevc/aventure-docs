@@ -5251,6 +5251,13 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             relationship: /*elided*/ any[];
             relationshipType: string;
+            screenshotUrl?: string | null | undefined;
+            screenshotVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
             sourceEntityId?: string | null | undefined;
             targetEntityId?: string | null | undefined;
             updatedAt?: string | null | undefined;
@@ -5633,6 +5640,13 @@ declare const PageEntityDetailSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             relationship: any[];
             relationshipType: string;
+            screenshotUrl?: string | null | undefined;
+            screenshotVariant?: {
+                contentType: string;
+                height: number;
+                path: string;
+                width: number;
+            }[] | null | undefined;
             sourceEntityId?: string | null | undefined;
             targetEntityId?: string | null | undefined;
             updatedAt?: string | null | undefined;

@@ -666,6 +666,18 @@ declare const EntityRelationshipSchemaDefinition: z.ZodObject<{
     }, z.core.$strip>>>;
     relationship: z.ZodArray<z.ZodObject</*elided*/ any, z.core.$strip>>;
     relationshipType: z.ZodString;
+    screenshotUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    screenshotVariant: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        contentType: string;
+        height: number;
+        path: string;
+        width: number;
+    }, import("../image/variant.ts").ImageVariantSchemaInput, z.core.$ZodTypeInternals<{
+        contentType: string;
+        height: number;
+        path: string;
+        width: number;
+    }, import("../image/variant.ts").ImageVariantSchemaInput>>>>>;
     sourceEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     targetEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
