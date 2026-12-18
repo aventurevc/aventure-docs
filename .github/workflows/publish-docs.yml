@@ -30,7 +30,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -103,20 +103,11 @@ jobs:
 
       - name: Verify the live site against the checked-in OpenAPI input
         # Bounded retry: the edge can serve the previous llms.txt for a short
-        # time after publication, and ledger finish can return before the static
-        # renderer promotes the new bundle.
-        env:
-          FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
+        # time after publication.
         run: |
-          static_build_ensured=0
-          for attempt in 1 2 3 4 5 6; do
+          for attempt in 1 2 3 4 5; do
             scripts/check-docs-site.sh https://docs.aventure.vc && exit 0
-            if [ "$static_build_ensured" -eq 0 ]; then
-              static_build_ensured=1
-              node scripts/fern-ensure-static-build.mjs "$RUNNER_TEMP/fern-publish.log" fern/docs.yml || true
-              continue
-            fi
-            [ "$attempt" -lt 6 ] && { echo "attempt $attempt failed; retrying in 60s"; sleep 60; }
+            [ "$attempt" -lt 5 ] && { echo "attempt $attempt failed; retrying in 60s"; sleep 60; }
           done
           exit 1
 
