@@ -104,10 +104,15 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
             nameAlias: z.ZodArray<z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
                 name: z.ZodString;
-                type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                type: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
                     alternativeDba: "alternativeDba";
                     relatedLegal: "relatedLegal";
-                }>>>;
+                }>, z.ZodString]> & {
+                    enum: {
+                        alternativeDba: "alternativeDba";
+                        relatedLegal: "relatedLegal";
+                    };
+                }>>;
             }, z.core.$strip>>;
             nameBrand: z.ZodString;
             nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -173,10 +178,15 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
             nameAlias: z.ZodArray<z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
                 name: z.ZodString;
-                type: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                type: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
                     alternativeDba: "alternativeDba";
                     relatedLegal: "relatedLegal";
-                }>>>;
+                }>, z.ZodString]> & {
+                    enum: {
+                        alternativeDba: "alternativeDba";
+                        relatedLegal: "relatedLegal";
+                    };
+                }>>;
             }, z.core.$strip>>;
             nameBrand: z.ZodString;
             nameLegal: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -475,7 +485,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;
@@ -521,7 +531,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;
@@ -615,7 +625,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;
@@ -661,7 +671,7 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;

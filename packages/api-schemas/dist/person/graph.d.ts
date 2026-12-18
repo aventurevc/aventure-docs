@@ -72,7 +72,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;
@@ -118,7 +118,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;
@@ -276,7 +276,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameBrand: string;
                     nameLegal?: string | null | undefined;
@@ -322,7 +322,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameBrand: string;
                     nameLegal?: string | null | undefined;
@@ -453,7 +453,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;
@@ -499,7 +499,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                 nameAlias: {
                     displayable?: boolean | null | undefined;
                     name: string;
-                    type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                    type?: string | null | undefined;
                 }[];
                 nameBrand: string;
                 nameLegal?: string | null | undefined;
@@ -657,7 +657,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameBrand: string;
                     nameLegal?: string | null | undefined;
@@ -703,7 +703,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
                     nameAlias: {
                         displayable?: boolean | null | undefined;
                         name: string;
-                        type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                        type?: string | null | undefined;
                     }[];
                     nameBrand: string;
                     nameLegal?: string | null | undefined;
@@ -817,7 +817,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameBrand: string;
             nameLegal?: string | null | undefined;
@@ -884,7 +884,7 @@ export declare const PersonGraphSchema: z.ZodObject<{
             nameAlias: {
                 displayable?: boolean | null | undefined;
                 name: string;
-                type?: "alternativeDba" | "relatedLegal" | null | undefined;
+                type?: string | null | undefined;
             }[];
             nameBrand: string;
             nameLegal?: string | null | undefined;
