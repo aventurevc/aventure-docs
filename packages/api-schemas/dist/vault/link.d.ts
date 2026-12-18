@@ -56,6 +56,21 @@ declare const VaultLinkSchemaDefinition: z.ZodObject<{
     notificationEnabled: z.ZodBoolean;
     publicId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     questionEnabled: z.ZodBoolean;
+    recipient: z.ZodOptional<z.ZodArray<z.ZodType<{
+        domain?: string | null | undefined;
+        email?: string | null | undefined;
+        entityId?: string | null | undefined;
+        name?: string | null | undefined;
+        recipientType: string;
+        visitorGroupId?: string | null | undefined;
+    }, import("./link-recipient.ts").VaultLinkRecipientSchemaInput, z.core.$ZodTypeInternals<{
+        domain?: string | null | undefined;
+        email?: string | null | undefined;
+        entityId?: string | null | undefined;
+        name?: string | null | undefined;
+        recipientType: string;
+        visitorGroupId?: string | null | undefined;
+    }, import("./link-recipient.ts").VaultLinkRecipientSchemaInput>>>>;
     recipientName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     requestTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     revokedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;

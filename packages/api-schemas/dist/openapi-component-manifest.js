@@ -2114,6 +2114,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "VaultLinkEmailTypeSchema",
     },
     VaultLinkMutation: { modulePath: "vault/link-mutation", schemaName: "VaultLinkMutationSchema" },
+    VaultLinkRecipient: {
+        modulePath: "vault/link-recipient",
+        schemaName: "VaultLinkRecipientSchema",
+    },
+    VaultLinkRecipientType: {
+        modulePath: "vault/link-recipient-type",
+        schemaName: "VaultLinkRecipientTypeSchema",
+    },
     VaultLinkTargetType: {
         modulePath: "vault/link-target-type",
         schemaName: "VaultLinkTargetTypeSchema",

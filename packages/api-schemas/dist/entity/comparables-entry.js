@@ -51,9 +51,9 @@ const EntityComparablesEntrySchemaDefinition = z.object({
     marketCapitalizationUsd: z.number().nullish(),
     /** Dated public-market valuation with its quote date, quote source, and fundamentals; absent for entities without a listed security. */
     marketValuation: EntityPeerValuationSnapshotSchema.nullish(),
-    /** Amount raised in the most recent disclosed round when in USD. */
+    /** Amount raised in the most recent disclosed round that is not a secondary share sale or a take-private, when in USD. */
     mostRecentRoundAmountUsd: z.number().int().nullish(),
-    /** Timestamp of the most recent disclosed fundraise round. */
+    /** Timestamp of the most recent disclosed round that is not a secondary share sale or a take-private. */
     mostRecentRoundDate: z.iso.datetime({ offset: true }).nullish(),
     /** Display brand name of the entity. */
     nameBrand: z.string().nullish(),
@@ -61,7 +61,7 @@ const EntityComparablesEntrySchemaDefinition = z.object({
     operatingStatus: z.string().nullish(),
     /** Revenue growth rate estimate in percentage points. */
     revenueGrowthEstimate: z.number().nullish(),
-    /** Deduplicated rounds that count toward totalRaisedUsd, including rounds with no recorded amount; secondary share sales, acquisitions and bankruptcies are not counted. */
+    /** Deduplicated rounds that count toward totalRaisedUsd, including rounds with no recorded amount; secondary share sales, take-privates, acquisitions and bankruptcies are not counted. */
     roundCount: z.int().nullish(),
     /** Rule of 40 score in percentage points. */
     ruleOf40: z.number().nullish(),
@@ -69,7 +69,7 @@ const EntityComparablesEntrySchemaDefinition = z.object({
     slug: z.string(),
     /** Public listing ticker symbol when available. */
     ticker: z.string().nullish(),
-    /** Cumulative USD capital the company itself raised across disclosed rounds; secondary share sales, acquisitions and bankruptcies are not counted. */
+    /** Cumulative USD capital the company itself raised across disclosed rounds; secondary share sales, take-privates, acquisitions and bankruptcies are not counted. */
     totalRaisedUsd: z.number().nullish(),
     /** Current ownership classifications such as Public Company or Private Owned. */
     typeOwnership: z.array(z.string()),

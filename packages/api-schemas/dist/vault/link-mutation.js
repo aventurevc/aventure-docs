@@ -2,6 +2,7 @@
 import { z } from "zod/v4";
 import { VaultLinkAudienceTypeSchema } from "./link-audience-type.js";
 import { VaultLinkCustomFieldMutationSchema } from "./link-custom-field-mutation.js";
+import { VaultLinkRecipientSchema } from "./link-recipient.js";
 import { VaultLinkTargetTypeSchema } from "./link-target-type.js";
 import { VaultLinkWatermarkSchema } from "./link-watermark.js";
 const VaultLinkMutationSchemaDefinition = z.object({
@@ -37,6 +38,8 @@ const VaultLinkMutationSchemaDefinition = z.object({
     /** Publish or unpublish this link. Defaults to false on create; omit to preserve on update. */
     publiclyListed: z.boolean().nullish(),
     questionEnabled: z.boolean().nullish(),
+    /** Ordered parties this link was made for. Omit to keep the stored list; send a list to replace it and an empty list to clear it. Attribution only: never grants or denies access. */
+    recipient: z.array(VaultLinkRecipientSchema).max(100).nullish(),
     /** Data room UUID targeted when creating a room share link. */
     roomId: z.uuid().nullish(),
     screenshotProtection: z.boolean().nullish(),

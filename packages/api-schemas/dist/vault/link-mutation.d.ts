@@ -51,6 +51,21 @@ declare const VaultLinkMutationSchemaDefinition: z.ZodObject<{
     passcode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     publiclyListed: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     questionEnabled: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    recipient: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        domain?: string | null | undefined;
+        email?: string | null | undefined;
+        entityId?: string | null | undefined;
+        name?: string | null | undefined;
+        recipientType: string;
+        visitorGroupId?: string | null | undefined;
+    }, import("./link-recipient.ts").VaultLinkRecipientSchemaInput, z.core.$ZodTypeInternals<{
+        domain?: string | null | undefined;
+        email?: string | null | undefined;
+        entityId?: string | null | undefined;
+        name?: string | null | undefined;
+        recipientType: string;
+        visitorGroupId?: string | null | undefined;
+    }, import("./link-recipient.ts").VaultLinkRecipientSchemaInput>>>>>;
     roomId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     screenshotProtection: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     showBanner: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;

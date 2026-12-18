@@ -2,6 +2,7 @@
 import { z } from "zod/v4";
 import { VaultLinkAudienceTypeSchema } from "./link-audience-type.js";
 import { VaultLinkCustomFieldSchema } from "./link-custom-field.js";
+import { VaultLinkRecipientSchema } from "./link-recipient.js";
 import { VaultLinkTargetTypeSchema } from "./link-target-type.js";
 import { VaultLinkWatermarkSchema } from "./link-watermark.js";
 const VaultLinkSchemaDefinition = z.object({
@@ -37,6 +38,8 @@ const VaultLinkSchemaDefinition = z.object({
     /** Public listing UUID, present only while the link is published. */
     publicId: z.uuid().nullish(),
     questionEnabled: z.boolean(),
+    /** Ordered parties this link was made for, as the share dialog lists them. Attribution only: access stays with the audience type, allow and deny entries, and visitor groups. */
+    recipient: z.array(VaultLinkRecipientSchema).optional(),
     recipientName: z.string().nullish(),
     requestTitle: z.string().nullish(),
     revokedAt: z.iso.datetime({ offset: true }).nullish(),
