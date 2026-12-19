@@ -826,6 +826,7 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
             rawInvestorCount?: number | null | undefined;
             rawRoundLabel?: string | null | undefined;
             round?: string | null | undefined;
+            roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;
@@ -1636,6 +1637,7 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
             rawInvestorCount?: number | null | undefined;
             rawRoundLabel?: string | null | undefined;
             round?: string | null | undefined;
+            roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
             roundType?: string | null | undefined;
             sourceAttribution: {
                 amountInvested?: number | null | undefined;

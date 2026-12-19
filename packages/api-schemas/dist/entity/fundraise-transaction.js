@@ -7,6 +7,7 @@ import { FundraiseDataConfidenceSchema } from "../fundraise/data-confidence.js";
 import { FundraiseFinancialInstrumentTypeSchema } from "../fundraise/financial-instrument-type.js";
 import { FundraiseInvestmentAttributionSchema } from "../fundraise/investment-attribution.js";
 import { FundraiseRoundFieldSchema } from "../fundraise/round-field.js";
+import { FundraiseRoundKindSchema } from "../fundraise/round-kind.js";
 import { FundraiseRoundLabelSchema } from "../fundraise/round-label.js";
 /**
  * One funding round. ONE row per discrete round. An entity that raised pre-seed, seed, and Series A is THREE rows. Combined or rolled-up totals are never modeled here — total raised is a sum across rows.
@@ -50,6 +51,8 @@ export const EntityFundraiseTransactionSchema = z.object({
     rawRoundLabel: FundraiseRoundLabelSchema.nullish(),
     /** Display round label: the stored round label, else the calculated stage; absent when the stored label is only a placeholder (Series Unknown, Undisclosed) and no stage is calculated. */
     round: FundraiseRoundLabelSchema.nullish(),
+    /** What this round is to the company: an issuer financing, a secondary sale, a take-private, or canceled. A company's latest financing is its newest listed round of kind Issuer Financing, the same choice the stored funding rollup makes. */
+    roundKind: FundraiseRoundKindSchema.nullish(),
     /** Source-reported classification persisted for this round (e.g. IPO for a SPAC merger); it is not derived from the round label. */
     roundType: FundraiseRoundLabelSchema.nullish(),
     sourceAttribution: z.array(FundraiseInvestmentAttributionSchema),

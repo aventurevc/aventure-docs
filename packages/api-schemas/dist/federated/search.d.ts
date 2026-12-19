@@ -755,6 +755,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;
@@ -1424,6 +1425,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;
@@ -2250,6 +2252,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;
@@ -3067,6 +3070,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 rawInvestorCount?: number | null | undefined;
                 rawRoundLabel?: string | null | undefined;
                 round?: string | null | undefined;
+                roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
@@ -4062,6 +4066,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;
@@ -4731,6 +4736,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;
@@ -5557,6 +5563,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;
@@ -6374,6 +6381,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 rawInvestorCount?: number | null | undefined;
                 rawRoundLabel?: string | null | undefined;
                 round?: string | null | undefined;
+                roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                 roundType?: string | null | undefined;
                 sourceAttribution: {
                     amountInvested?: number | null | undefined;
@@ -8268,6 +8276,12 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     Undisclosed: "Undisclosed";
                 };
             }>>;
+            roundKind: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                Canceled: "Canceled";
+                "Issuer Financing": "Issuer Financing";
+                "Secondary Sale": "Secondary Sale";
+                "Take Private": "Take Private";
+            }>>>;
             roundType: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
                 Accelerator: "Accelerator";
                 Acquisition: "Acquisition";
@@ -13877,6 +13891,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;
@@ -14563,6 +14578,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                     rawInvestorCount?: number | null | undefined;
                     rawRoundLabel?: string | null | undefined;
                     round?: string | null | undefined;
+                    roundKind?: "Canceled" | "Issuer Financing" | "Secondary Sale" | "Take Private" | null | undefined;
                     roundType?: string | null | undefined;
                     sourceAttribution: {
                         amountInvested?: number | null | undefined;

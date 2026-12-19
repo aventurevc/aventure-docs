@@ -1661,6 +1661,12 @@ export declare const EntityResolutionSchema: z.ZodObject<{
                     Undisclosed: "Undisclosed";
                 };
             }>>;
+            roundKind: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                Canceled: "Canceled";
+                "Issuer Financing": "Issuer Financing";
+                "Secondary Sale": "Secondary Sale";
+                "Take Private": "Take Private";
+            }>>>;
             roundType: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
                 Accelerator: "Accelerator";
                 Acquisition: "Acquisition";

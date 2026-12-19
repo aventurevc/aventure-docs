@@ -950,6 +950,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "fundraise/round-field",
         schemaName: "FundraiseRoundFieldSchema",
     },
+    FundraiseRoundKind: {
+        modulePath: "fundraise/round-kind",
+        schemaName: "FundraiseRoundKindSchema",
+    },
     FundraiseRoundLabel: {
         modulePath: "fundraise/round-label",
         schemaName: "FundraiseRoundLabelSchema",
