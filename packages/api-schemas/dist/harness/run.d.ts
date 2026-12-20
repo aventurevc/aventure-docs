@@ -118,6 +118,13 @@ export declare const HarnessRunSchema: z.ZodObject<{
     }>;
     subagentModel: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     subagentModelRouted: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    subjectEntity: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        id: z.ZodUUID;
+        logoSquare: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        nameBrand: z.ZodString;
+        publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        slug: z.ZodString;
+    }, z.core.$strip>>>;
     subjectPerson: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         employerName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         id: z.ZodUUID;

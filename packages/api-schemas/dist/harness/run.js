@@ -9,6 +9,7 @@ import { HarnessRunExecutionSchema } from "./run-execution.js";
 import { HarnessRunFollowUpAdmissionSchema } from "./run-follow-up-admission.js";
 import { HarnessRunLaneSchema } from "./run-lane.js";
 import { HarnessRunStatusSchema } from "./run-status.js";
+import { HarnessRunSubjectEntitySchema } from "./run-subject-entity.js";
 import { HarnessRunSubjectPersonSchema } from "./run-subject-person.js";
 import { HarnessRunTerminalDecisionSchema } from "./run-terminal-decision.js";
 import { HarnessRunTypeSchema } from "./run-type.js";
@@ -85,6 +86,8 @@ export const HarnessRunSchema = z.object({
     subagentModel: z.string().nullish(),
     /** True when the requester left `subagentModel` to the auto router, which picks it again each time the run leaves the queue; null when not reported */
     subagentModelRouted: z.boolean().nullish(),
+    /** The company, investor, Product, or Service profile a research run list read names for a run filed against a profile page; absent on every other read. Only a profile the public detail read admits is named, except that a caller with private-visibility authority who does not ask for scope=OWN also gets hidden and unpublished profiles, with no publicUrl */
+    subjectEntity: HarnessRunSubjectEntitySchema.nullish(),
     /** The person a research run list read names for a run filed against a person page; absent on every other read and when the caller may not read that person */
     subjectPerson: HarnessRunSubjectPersonSchema.nullish(),
     /** Research presets filed with the run */
