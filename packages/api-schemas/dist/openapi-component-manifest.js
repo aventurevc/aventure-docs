@@ -1235,6 +1235,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     McpRemote: { modulePath: "mcp/remote", schemaName: "McpRemoteSchema" },
     McpServer: { modulePath: "mcp/server", schemaName: "McpServerSchema" },
+    McpServerAuthorization: {
+        modulePath: "mcp/server-authorization",
+        schemaName: "McpServerAuthorizationSchema",
+    },
+    McpServerAuthorizationCompletionMutation: {
+        modulePath: "mcp/server-authorization-completion-mutation",
+        schemaName: "McpServerAuthorizationCompletionMutationSchema",
+    },
+    McpServerAuthorizationMutation: {
+        modulePath: "mcp/server-authorization-mutation",
+        schemaName: "McpServerAuthorizationMutationSchema",
+    },
     McpServerAuthType: {
         modulePath: "mcp/server-auth-type",
         schemaName: "McpServerAuthTypeSchema",
@@ -1242,6 +1254,11 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     McpServerConnectionState: {
         modulePath: "mcp/server-connection-state",
         schemaName: "McpServerConnectionStateSchema",
+    },
+    McpServerMutation: { modulePath: "mcp/server-mutation", schemaName: "McpServerMutationSchema" },
+    McpServerOAuthClient: {
+        modulePath: "mcp/server-oauth-client",
+        schemaName: "McpServerOAuthClientSchema",
     },
     McpServerPreset: { modulePath: "mcp/server-preset", schemaName: "McpServerPresetSchema" },
     McpServerPresetDetail: {
