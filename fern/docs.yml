@@ -197,6 +197,7 @@ navigation:
               - agents
               - mcpServers
               - remoteMcp
+              - mcpServerAuthorization
               - researchRuns
               - system
 
