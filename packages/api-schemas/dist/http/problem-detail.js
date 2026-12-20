@@ -18,7 +18,7 @@ import { ResearchAllowanceTypeSchema } from "../research/allowance-type.js";
  * @contractRole canonical
  */
 export const ProblemDetailSchema = z.object({
-    /** Which monthly allowance a BILLING_ALLOWANCE refusal exhausted. */
+    /** Which allowance a BILLING_ALLOWANCE refusal exhausted. */
     allowanceType: ResearchAllowanceTypeSchema.nullish(),
     /** True when a prose write was refused by checks that run before the paid prose writer, so no draft was written or billed for it. Absent when the writer ran or the stage is unknown. */
     beforeProseWriter: z.boolean().nullish(),
@@ -68,7 +68,7 @@ export const ProblemDetailSchema = z.object({
             "AGENT_HELP",
             /** Too many natural-language searches; retry after retryAfterSeconds. */
             "NATURAL_SEARCH",
-            /** The plan's monthly research allowance is used up. It refills at resetAt, often weeks away: stop rather than retry. */
+            /** An included allowance is used up. It refills at resetAt; wait until then before retrying. */
             "BILLING_ALLOWANCE",
             /** The Pay as You Go Usage spend cap or prepaid credit is used up, counted in cents: stop rather than retry until the cap is raised or credit is added. */
             "BILLING_ADDITIONAL_USAGE",
@@ -91,7 +91,7 @@ export const ProblemDetailSchema = z.object({
     /** When the limitType meter refills and the request can succeed again. */
     resetAt: z.iso.datetime({ offset: true }).nullish(),
     resolution: ProblemResolutionSchema.nullish(),
-    /** Seconds to wait before the same request can succeed. A BILLING_ALLOWANCE meter resets at the UTC month boundary, so this reaches weeks: read limitType before treating it as a burst backoff. */
+    /** Seconds to wait before the same request can succeed. A BILLING_ALLOWANCE meter resets at its resetAt time, on a UTC day or month boundary; read limitType before treating it as a burst backoff. */
     retryAfterSeconds: z.number().int().nullish(),
     spanId: z.string().nullish(),
     status: z.int().optional(),

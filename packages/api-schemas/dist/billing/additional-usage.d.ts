@@ -54,7 +54,7 @@ type BillingAdditionalUsageDefinition = z.infer<typeof BillingAdditionalUsageSch
 export interface BillingAdditionalUsageSchemaInput extends z.input<typeof BillingAdditionalUsageSchemaDefinition> {
 }
 /**
- * Opt-in metered usage past the monthly allowance: settings, spend this UTC month, prepaid credit, and unbilled usage.
+ * Settings for paying for eligible usage beyond included allowances, plus spending this UTC month, prepaid credit, and unbilled usage.
  *
  * @openapiSchema BillingAdditionalUsage
  * @contractShape billing.additional-usage

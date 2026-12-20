@@ -1,6 +1,10 @@
 import { z } from "zod/v4";
 declare const BillingCatalogAllowanceSchemaDefinition: z.ZodObject<{
     limit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    period: z.ZodOptional<z.ZodEnum<{
+        DAY: "DAY";
+        MONTH: "MONTH";
+    }>>;
     type: z.ZodUnion<readonly [z.ZodEnum<{
         COMPANY: "COMPANY";
         ENTITY_BRAND: "ENTITY_BRAND";
@@ -23,7 +27,7 @@ type BillingCatalogAllowanceDefinition = z.infer<typeof BillingCatalogAllowanceS
 export interface BillingCatalogAllowanceSchemaInput extends z.input<typeof BillingCatalogAllowanceSchemaDefinition> {
 }
 /**
- * A tier's monthly cap for one allowance.
+ * A tier's cap for one metered allowance.
  *
  * @openapiSchema BillingCatalogAllowance
  * @contractShape billing.catalog-allowance

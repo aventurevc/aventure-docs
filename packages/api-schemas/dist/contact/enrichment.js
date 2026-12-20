@@ -10,6 +10,8 @@ const ContactEnrichmentSchemaDefinition = z.object({
     source: z.array(ContactEnrichmentSourceSchema),
     /** Current contact-enrichment eligibility state for this person and caller */
     state: ContactEnrichmentStateSchema,
+    /** True when an offered Treg source cannot verify this person without a LinkedIn person profile or current employer website; omitted otherwise. */
+    tregConfirmationRequired: z.boolean().nullish(),
 });
 /**
  * Whether the signed-in caller can enrich contact info for this person and which built-in or user-connected providers are available. Opted-out people return only OPTED_OUT.

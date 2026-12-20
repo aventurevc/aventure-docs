@@ -25,7 +25,7 @@ type BillingCatalogAdditionalUsageDefinition = z.infer<typeof BillingCatalogAddi
 export interface BillingCatalogAdditionalUsageSchemaInput extends z.input<typeof BillingCatalogAdditionalUsageSchemaDefinition> {
 }
 /**
- * Price of one unit of usage past a paid tier's monthly cap.
+ * Price of one eligible unit beyond the included allowance.
  *
  * @openapiSchema BillingCatalogAdditionalUsage
  * @contractShape billing.catalog-additional-usage

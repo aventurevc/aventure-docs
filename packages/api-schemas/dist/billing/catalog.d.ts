@@ -143,6 +143,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         aiCreditLimit?: number | null | undefined;
         allowance: {
             limit?: number | null | undefined;
+            period?: "DAY" | "MONTH" | undefined;
             type: string;
         }[];
         ctaLabel?: string | null | undefined;
@@ -157,6 +158,7 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         aiCreditLimit?: number | null | undefined;
         allowance: {
             limit?: number | null | undefined;
+            period?: "DAY" | "MONTH" | undefined;
             type: string;
         }[];
         ctaLabel?: string | null | undefined;
@@ -173,7 +175,7 @@ type BillingCatalogDefinition = z.infer<typeof BillingCatalogSchemaDefinition>;
 export interface BillingCatalogSchemaInput extends z.input<typeof BillingCatalogSchemaDefinition> {
 }
 /**
- * Every self-serve subscription tier with its monthly allowance caps and free daily allowances, every plan Checkout sells, onboarding trial metadata, route-to-plan bindings, and the prices of eligible usage past those caps. The operator-granted Startups and Unlimited tiers are not sold through Checkout and are omitted.
+ * Every self-serve tier with its included allowances and their periods, every plan Checkout sells, onboarding trial metadata, route-to-plan bindings, and the prices of eligible usage past those caps. The operator-granted Startups and Unlimited tiers are not sold through Checkout and are omitted.
  *
  * @openapiSchema BillingCatalog
  * @contractShape billing.catalog

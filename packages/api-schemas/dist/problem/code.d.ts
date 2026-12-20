@@ -121,6 +121,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     team_seat_limit_reached: "team_seat_limit_reached";
     text_send_limit_reached: "text_send_limit_reached";
     text_write_job_ended: "text_write_job_ended";
+    treg_confirmation_required: "treg_confirmation_required";
     unique_id_concurrent_change: "unique_id_concurrent_change";
     unique_id_owner_limit: "unique_id_owner_limit";
     url_surface_misclassification: "url_surface_misclassification";
@@ -247,6 +248,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         team_seat_limit_reached: "team_seat_limit_reached";
         text_send_limit_reached: "text_send_limit_reached";
         text_write_job_ended: "text_write_job_ended";
+        treg_confirmation_required: "treg_confirmation_required";
         unique_id_concurrent_change: "unique_id_concurrent_change";
         unique_id_owner_limit: "unique_id_owner_limit";
         url_surface_misclassification: "url_surface_misclassification";

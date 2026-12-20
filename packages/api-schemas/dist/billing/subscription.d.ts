@@ -97,6 +97,13 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
             resetAt: string;
             used: number;
         };
+        search?: {
+            access?: string | null | undefined;
+            limit?: number | null | undefined;
+            remaining?: number | null | undefined;
+            resetAt: string;
+            used: number;
+        } | null | undefined;
         update: {
             access?: string | null | undefined;
             limit?: number | null | undefined;
@@ -168,6 +175,13 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
             resetAt: string;
             used: number;
         };
+        search?: {
+            access?: string | null | undefined;
+            limit?: number | null | undefined;
+            remaining?: number | null | undefined;
+            resetAt: string;
+            used: number;
+        } | null | undefined;
         update: {
             access?: string | null | undefined;
             limit?: number | null | undefined;
@@ -280,7 +294,7 @@ type BillingSubscriptionDefinition = z.infer<typeof BillingSubscriptionSchemaDef
 export interface BillingSubscriptionSchemaInput extends z.input<typeof BillingSubscriptionSchemaDefinition> {
 }
 /**
- * Current plan (Free, Startups, AI Plus, Pro, or Unlimited), subscription status, and monthly usage.
+ * Current plan (Free, Startups, AI Plus, Pro, or Unlimited), subscription status, and allowance usage.
  *
  * @openapiSchema BillingSubscription
  * @contractShape billing.subscription

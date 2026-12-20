@@ -47,7 +47,7 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "billing_complimentary_term",
     /** The receipt's AI credit window has closed; read usage again and reserve. */
     "billing_ai_charge_window_closed",
-    /** The caller's monthly allowance is spent and the next Pay as You Go Usage unit would pass the monthly spend cap or the prepaid credit left. Agent action: stop and report ProblemDetail.allowanceType, limit, used, remaining, and resetAt, then follow ProblemDetail.resolution: when prepaid credit is used up, buy credit through POST /v1/billing/credit-purchases only with the user's exact quoted approval of the amount; when the monthly cap is reached, raise spendCapCents through /v1/billing/additional-usage or wait for resetAt. */
+    /** The included allowance is used up. The next charge would exceed the monthly spending cap or the remaining prepaid credit. Agent action: stop and report ProblemDetail.allowanceType, limit, used, remaining, and resetAt, then follow ProblemDetail.resolution: when prepaid credit is used up, buy credit through POST /v1/billing/credit-purchases only with the user's exact quoted approval of the amount; when the monthly cap is reached, raise spendCapCents through /v1/billing/additional-usage or wait for resetAt. */
     "billing_additional_usage_cap_reached",
     /** Reviewed Pay as You Go Usage terms are stale; reread and review again. */
     "billing_additional_usage_terms_changed",
@@ -245,6 +245,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "vault_owner_cannot_leave",
     /** The last active admin cannot leave until another admin exists. */
     "vault_last_admin_cannot_leave",
+    /** Treg needs a LinkedIn person profile or current employer website; do not retry unchanged. */
+    "treg_confirmation_required",
     /** Account was deleted or revoked. Sign in again with an active account. */
     "account_revoked",
     /** Accounts using free email services require both a verified email address and a verified phone number before search, lookup, help, or CLI access can proceed. Verify your email and phone number in Account Settings or upgrade to a paid plan. */

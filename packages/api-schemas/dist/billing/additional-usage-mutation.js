@@ -12,7 +12,7 @@ const BillingAdditionalUsageMutationSchemaDefinition = z.object({
     autoTopUpCardRevision: z.string().nullish(),
     /** Authorize automatic purchases only on the approved card. If the default card differs at the pre-charge check, top-up pauses. A later default change cannot stop an admitted charge. Null turns top-up off; omission keeps the current choice. */
     autoTopUpEnabled: z.boolean().nullish(),
-    /** Turn recording of usage past the monthly caps on or off. */
+    /** Allow or stop charges for eligible usage beyond included allowances. */
     enabled: z.boolean().nullish(),
     /** The plan catalog's additionalUsagePriceRevision from the prices the user reviewed, sent with expectedTermsRevision. */
     expectedPriceRevision: z.string().nullish(),

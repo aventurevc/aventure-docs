@@ -3,9 +3,11 @@ declare const BillingCatalogTierSchemaDefinition: z.ZodObject<{
     aiCreditLimit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     allowance: z.ZodArray<z.ZodType<{
         limit?: number | null | undefined;
+        period?: "DAY" | "MONTH" | undefined;
         type: string;
     }, import("./catalog-allowance.ts").BillingCatalogAllowanceSchemaInput, z.core.$ZodTypeInternals<{
         limit?: number | null | undefined;
+        period?: "DAY" | "MONTH" | undefined;
         type: string;
     }, import("./catalog-allowance.ts").BillingCatalogAllowanceSchemaInput>>>;
     ctaLabel: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -35,7 +37,7 @@ type BillingCatalogTierDefinition = z.infer<typeof BillingCatalogTierSchemaDefin
 export interface BillingCatalogTierSchemaInput extends z.input<typeof BillingCatalogTierSchemaDefinition> {
 }
 /**
- * One subscription tier, its monthly caps, and its free daily allowances.
+ * One self-serve tier and the limits and periods of its included allowances.
  *
  * @openapiSchema BillingCatalogTier
  * @contractShape billing.catalog-tier

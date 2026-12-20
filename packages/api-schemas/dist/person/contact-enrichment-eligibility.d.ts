@@ -16,6 +16,7 @@ declare const PersonContactEnrichmentEligibilitySchemaDefinition: z.ZodObject<{
             READY: "READY";
         };
     };
+    tregConfirmationRequired: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
 }, z.core.$strip>;
 type PersonContactEnrichmentEligibilityDefinition = z.infer<typeof PersonContactEnrichmentEligibilitySchemaDefinition>;
 export interface PersonContactEnrichmentEligibilitySchemaInput extends z.input<typeof PersonContactEnrichmentEligibilitySchemaDefinition> {

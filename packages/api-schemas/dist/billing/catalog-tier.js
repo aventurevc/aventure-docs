@@ -22,7 +22,7 @@ const BillingCatalogTierSchemaDefinition = z.object({
     tier: BillingTierTypeSchema,
 });
 /**
- * One subscription tier, its monthly caps, and its free daily allowances.
+ * One self-serve tier and the limits and periods of its included allowances.
  *
  * @openapiSchema BillingCatalogTier
  * @contractShape billing.catalog-tier

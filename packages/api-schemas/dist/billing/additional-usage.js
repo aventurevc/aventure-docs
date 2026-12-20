@@ -19,7 +19,7 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
     blocked: z.boolean(),
     /** Whether this account may choose a custom invoiceIncrementCents value beyond the default. */
     customInvoiceIncrementAllowed: z.boolean().optional(),
-    /** Whether usage past the monthly caps is recorded and billed. */
+    /** Whether eligible usage beyond included allowances can be charged. */
     enabled: z.boolean(),
     funding: BillingAdditionalUsageFundingTypeSchema.nullish(),
     /** USAGE_INVOICE bills an invoice once unbilled usage reaches this many cents; the invoice can exceed it by the usage recorded while it was being created. */
@@ -39,7 +39,7 @@ const BillingAdditionalUsageSchemaDefinition = z.object({
     unbilledCents: z.number(),
 });
 /**
- * Opt-in metered usage past the monthly allowance: settings, spend this UTC month, prepaid credit, and unbilled usage.
+ * Settings for paying for eligible usage beyond included allowances, plus spending this UTC month, prepaid credit, and unbilled usage.
  *
  * @openapiSchema BillingAdditionalUsage
  * @contractShape billing.additional-usage

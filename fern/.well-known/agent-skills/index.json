@@ -13,7 +13,7 @@
       "type": "skill-md",
       "description": "Use to read aVenture research data on private companies, founders, investors, funding rounds, and news through its API, CLI, or MCP server.",
       "url": "/.well-known/agent-skills/aventure/SKILL.md",
-      "digest": "sha256:2ecce248bfe7d7753d651a8d1c2dcb1d41e2dd0f16dc2af082778c697a4249da"
+      "digest": "sha256:341f4948c5b600d7f7fbc77702e9e167d4abc66b58268628f321178de3e6af35"
     },
     {
       "name": "business-cycle-analysis",

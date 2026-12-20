@@ -24,9 +24,11 @@ declare const ContactEnrichmentEligibilityBatchSchemaDefinition: z.ZodObject<{
     person: z.ZodArray<z.ZodType<{
         personId: string;
         state: string;
+        tregConfirmationRequired?: boolean | null | undefined;
     }, import("../person/contact-enrichment-eligibility.ts").PersonContactEnrichmentEligibilitySchemaInput, z.core.$ZodTypeInternals<{
         personId: string;
         state: string;
+        tregConfirmationRequired?: boolean | null | undefined;
     }, import("../person/contact-enrichment-eligibility.ts").PersonContactEnrichmentEligibilitySchemaInput>>>;
     source: z.ZodArray<z.ZodType<{
         displayName: string;

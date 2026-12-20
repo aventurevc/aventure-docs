@@ -49,6 +49,7 @@ declare const ContactEnrichmentSchemaDefinition: z.ZodObject<{
             READY: "READY";
         };
     };
+    tregConfirmationRequired: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
 }, z.core.$strip>;
 type ContactEnrichmentDefinition = z.infer<typeof ContactEnrichmentSchemaDefinition>;
 export interface ContactEnrichmentSchemaInput extends z.input<typeof ContactEnrichmentSchemaDefinition> {

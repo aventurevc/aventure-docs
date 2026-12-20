@@ -7,7 +7,7 @@ import { BillingTierTypeSchema } from "./tier-type.js";
 import { ResearchAllowanceUsageSchema } from "../research/allowance-usage.js";
 const BillingSubscriptionSchemaDefinition = z.object({
     additionalUsage: BillingAdditionalUsageSchema,
-    /** Used, cap, and reset time of each monthly allowance */
+    /** Usage, cap, and reset time of each included allowance */
     allowance: ResearchAllowanceUsageSchema,
     /** True when an entitled eligible paid plan may buy App Store consumable research credit, independent of who bills its plan. Absent on older servers; clients must require true before offering a purchase. */
     appStoreCreditPurchasable: z.boolean().nullish(),
@@ -52,11 +52,11 @@ const BillingSubscriptionSchemaDefinition = z.object({
     ]),
     /** Opaque revision of the continuing subscription returned by GET /v1/billing/subscription. Send on PATCH /v1/billing/subscription so an action for an outdated plan, cycle, or cancellation state answers 409 Conflict. Absent without a continuing subscription. */
     subscriptionRevision: z.string().nullish(),
-    /** Tier whose monthly allowances apply now */
+    /** Tier whose included allowances apply now */
     tier: BillingTierTypeSchema,
 });
 /**
- * Current plan (Free, Startups, AI Plus, Pro, or Unlimited), subscription status, and monthly usage.
+ * Current plan (Free, Startups, AI Plus, Pro, or Unlimited), subscription status, and allowance usage.
  *
  * @openapiSchema BillingSubscription
  * @contractShape billing.subscription
