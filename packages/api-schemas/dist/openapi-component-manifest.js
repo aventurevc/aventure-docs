@@ -72,7 +72,9 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "alert/triggered-event",
         schemaName: "AlertTriggeredEventSchema",
     },
+    Annotations: { modulePath: "annotations/annotation", schemaName: "AnnotationsSchema" },
     ApiKey: { modulePath: "api/key", schemaName: "ApiKeySchema" },
+    AudioContent: { modulePath: "audio/content", schemaName: "AudioContentSchema" },
     AuthClient: { modulePath: "auth/client", schemaName: "AuthClientSchema" },
     AuthOperation: { modulePath: "auth/operation", schemaName: "AuthOperationSchema" },
     AuthOperationAccess: {
@@ -257,12 +259,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "BillingSurfaceTypeSchema",
     },
     BillingTierType: { modulePath: "billing/tier-type", schemaName: "BillingTierTypeSchema" },
+    BlobResourceContents: {
+        modulePath: "blob/resource-contents",
+        schemaName: "BlobResourceContentsSchema",
+    },
     BlockedEmailDomainList: {
         modulePath: "blocked/email-domain-list",
         schemaName: "BlockedEmailDomainListSchema",
     },
     BlogPost: { modulePath: "blog/post", schemaName: "BlogPostSchema" },
     BlogPostType: { modulePath: "blog/post-type", schemaName: "BlogPostTypeSchema" },
+    CallToolRequest: { modulePath: "call/tool", schemaName: "CallToolSchema" },
+    CallToolResult: { modulePath: "call/tool-result", schemaName: "CallToolResultSchema" },
     ChartBucket: { modulePath: "chart/bucket", schemaName: "ChartBucketSchema" },
     Classification: {
         modulePath: "classification/classification",
@@ -344,6 +352,39 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "contact/email-template-mutation",
         schemaName: "ContactEmailTemplateMutationSchema",
     },
+    ContactEnrichment: { modulePath: "contact/enrichment", schemaName: "ContactEnrichmentSchema" },
+    ContactEnrichmentEligibilityBatch: {
+        modulePath: "contact/enrichment-eligibility-batch",
+        schemaName: "ContactEnrichmentEligibilityBatchSchema",
+    },
+    ContactEnrichmentLookup: {
+        modulePath: "contact/enrichment-lookup",
+        schemaName: "ContactEnrichmentLookupSchema",
+    },
+    ContactEnrichmentMutation: {
+        modulePath: "contact/enrichment-mutation",
+        schemaName: "ContactEnrichmentMutationSchema",
+    },
+    ContactEnrichmentOutcome: {
+        modulePath: "contact/enrichment-outcome",
+        schemaName: "ContactEnrichmentOutcomeSchema",
+    },
+    ContactEnrichmentPhone: {
+        modulePath: "contact/enrichment-phone",
+        schemaName: "ContactEnrichmentPhoneSchema",
+    },
+    ContactEnrichmentSource: {
+        modulePath: "contact/enrichment-source",
+        schemaName: "ContactEnrichmentSourceSchema",
+    },
+    ContactEnrichmentSourceType: {
+        modulePath: "contact/enrichment-source-type",
+        schemaName: "ContactEnrichmentSourceTypeSchema",
+    },
+    ContactEnrichmentState: {
+        modulePath: "contact/enrichment-state",
+        schemaName: "ContactEnrichmentStateSchema",
+    },
     ContactOutreach: { modulePath: "contact/outreach", schemaName: "ContactOutreachSchema" },
     ContactOutreachEntity: {
         modulePath: "contact/outreach-entity",
@@ -369,6 +410,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "contact/outreach-window",
         schemaName: "ContactOutreachWindowSchema",
     },
+    Content: { modulePath: "content/content", schemaName: "ContentSchema" },
     ContentCompliance: { modulePath: "content/compliance", schemaName: "ContentComplianceSchema" },
     ContentEmbeddingMatch: {
         modulePath: "content/embedding-match",
@@ -426,6 +468,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "duplicate/create-review",
         schemaName: "DuplicateCreateReviewSchema",
     },
+    EmbeddedResource: { modulePath: "embedded/resource", schemaName: "EmbeddedResourceSchema" },
     EmployeeCount: { modulePath: "employee/count", schemaName: "EmployeeCountSchema" },
     EmployeeCountMatchMode: {
         modulePath: "employee/count-match-mode",
@@ -1073,6 +1116,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     HelpScope: { modulePath: "help/scope", schemaName: "HelpScopeSchema" },
     HelpSourceType: { modulePath: "help/source-type", schemaName: "HelpSourceTypeSchema" },
+    Icon: { modulePath: "icon/icon", schemaName: "IconSchema" },
     Identification: {
         modulePath: "identification/identification",
         schemaName: "IdentificationSchema",
@@ -1089,6 +1133,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "identification/subject",
         schemaName: "IdentificationSubjectSchema",
     },
+    ImageContent: { modulePath: "image/content", schemaName: "ImageContentSchema" },
     ImageVariant: { modulePath: "image/variant", schemaName: "ImageVariantSchema" },
     IncomingUpdate: { modulePath: "incoming/update", schemaName: "IncomingUpdateSchema" },
     IncomingUpdateCollaboratorInput: {
@@ -1168,6 +1213,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "LandingPageVariantSchema",
     },
     LinkSearch: { modulePath: "link/search", schemaName: "LinkSearchSchema" },
+    ListToolsResult: { modulePath: "list/tools-result", schemaName: "ListToolsResultSchema" },
     LogoAccuracy: { modulePath: "logo/accuracy", schemaName: "LogoAccuracySchema" },
     LogoAccuracyMethod: {
         modulePath: "logo/accuracy-method",
@@ -1186,6 +1232,21 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     LookupSourceReadPhase: {
         modulePath: "lookup/source-read-phase",
         schemaName: "LookupSourceReadPhaseSchema",
+    },
+    McpRemote: { modulePath: "mcp/remote", schemaName: "McpRemoteSchema" },
+    McpServer: { modulePath: "mcp/server", schemaName: "McpServerSchema" },
+    McpServerAuthType: {
+        modulePath: "mcp/server-auth-type",
+        schemaName: "McpServerAuthTypeSchema",
+    },
+    McpServerConnectionState: {
+        modulePath: "mcp/server-connection-state",
+        schemaName: "McpServerConnectionStateSchema",
+    },
+    McpServerPreset: { modulePath: "mcp/server-preset", schemaName: "McpServerPresetSchema" },
+    McpServerPresetDetail: {
+        modulePath: "mcp/server-preset-detail",
+        schemaName: "McpServerPresetDetailSchema",
     },
     MediaObjectType: { modulePath: "media/object-type", schemaName: "MediaObjectTypeSchema" },
     MediaUpload: { modulePath: "media/upload", schemaName: "MediaUploadSchema" },
@@ -1412,6 +1473,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     PersonAssociationTenure: {
         modulePath: "person/association-tenure",
         schemaName: "PersonAssociationTenureSchema",
+    },
+    PersonContactEnrichmentEligibility: {
+        modulePath: "person/contact-enrichment-eligibility",
+        schemaName: "PersonContactEnrichmentEligibilitySchema",
     },
     PersonDetail: { modulePath: "person/detail", schemaName: "PersonDetailSchema" },
     PersonDetailInclude: {
@@ -1701,6 +1766,8 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "research/value-shape-type",
         schemaName: "ResearchValueShapeTypeSchema",
     },
+    ResourceContents: { modulePath: "http/json-value", schemaName: "JsonValueSchema" },
+    ResourceLink: { modulePath: "resource/link", schemaName: "ResourceLinkSchema" },
     RevenueDriverContribution: {
         modulePath: "revenue/driver-contribution",
         schemaName: "RevenueDriverContributionSchema",
@@ -1715,6 +1782,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     RoundLabel: { modulePath: "round/label", schemaName: "RoundLabelSchema" },
     SavedList: { modulePath: "saved/list", schemaName: "SavedListSchema" },
+    SavedListContactEnrichmentLookup: {
+        modulePath: "saved/list-contact-enrichment-lookup",
+        schemaName: "SavedListContactEnrichmentLookupSchema",
+    },
+    SavedListPersonContactEnrichment: {
+        modulePath: "saved/list-person-contact-enrichment",
+        schemaName: "SavedListPersonContactEnrichmentSchema",
+    },
     SavedResourceFrontmatter: {
         modulePath: "saved/resource-frontmatter",
         schemaName: "SavedResourceFrontmatterSchema",
@@ -2001,7 +2076,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     TeamTaskAssignInput: { modulePath: "team/task-assign", schemaName: "TeamTaskAssignSchema" },
     TeamTaskCreate: { modulePath: "team/task-create", schemaName: "TeamTaskCreateSchema" },
     TeamTaskMutation: { modulePath: "team/task-mutation", schemaName: "TeamTaskMutationSchema" },
+    TextContent: { modulePath: "text/content", schemaName: "TextContentSchema" },
+    TextResourceContents: {
+        modulePath: "text/resource-contents",
+        schemaName: "TextResourceContentsSchema",
+    },
     TextTypeOption: { modulePath: "text/type-option", schemaName: "TextTypeOptionSchema" },
+    Tool: { modulePath: "tool/tool", schemaName: "ToolSchema" },
+    ToolAnnotations: { modulePath: "tool/annotations", schemaName: "ToolAnnotationsSchema" },
     UniqueId: { modulePath: "unique/id", schemaName: "UniqueIdSchema" },
     UniqueIdListingStanding: {
         modulePath: "unique/id-listing-standing",

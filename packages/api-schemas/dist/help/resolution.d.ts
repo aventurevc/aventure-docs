@@ -112,6 +112,7 @@ export declare const HelpResolutionSchema: z.ZodObject<{
                 UNRESOLVED: "UNRESOLVED";
             };
         }>>;
+        requiredMutationOperation: z.ZodOptional<z.ZodArray<z.ZodString>>;
         step: z.ZodArray<z.ZodType<{
             cliCommand: string;
             mcpTool?: string | null | undefined;

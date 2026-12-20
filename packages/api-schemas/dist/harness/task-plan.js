@@ -26,6 +26,8 @@ export const HarnessTaskPlanSchema = z.object({
     noWriteCompletion: z.boolean().optional(),
     /** Outcome classes a run may report to complete with no committed required mutation; the harness checks the reported class against the run's tool stream and records it on the mutation receipt. Empty means this task accepts no such outcome. */
     noWriteOutcome: z.array(HarnessTaskNoWriteOutcomeSchema).optional(),
+    /** Operation ids this task must commit and read back before a run completes, in catalog order. Empty means the task requires no specific write operation. */
+    requiredMutationOperation: z.array(z.string()).optional(),
     /** Steps in run order; an empty list means this catalog task is unplanned. */
     step: z.array(HarnessTaskPlanStepSchema),
     /** Agent-task catalog key. */

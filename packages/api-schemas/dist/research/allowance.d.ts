@@ -1,5 +1,12 @@
 import { z } from "zod/v4";
-declare const ResearchAllowanceSchemaDefinition: z.ZodObject<{
+/**
+ * Usage allowance for one meter in its accounting period
+ *
+ * @openapiSchema ResearchAllowance
+ * @contractShape research.allowance
+ * @contractRole canonical
+ */
+export declare const ResearchAllowanceSchema: z.ZodObject<{
     access: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         ADDITIONAL_USAGE: "ADDITIONAL_USAGE";
         BILLING_BLOCKED: "BILLING_BLOCKED";
@@ -20,16 +27,6 @@ declare const ResearchAllowanceSchemaDefinition: z.ZodObject<{
     resetAt: z.ZodISODateTime;
     used: z.ZodInt;
 }, z.core.$strip>;
-type ResearchAllowanceDefinition = z.infer<typeof ResearchAllowanceSchemaDefinition>;
-export interface ResearchAllowanceSchemaInput extends z.input<typeof ResearchAllowanceSchemaDefinition> {
+export interface ResearchAllowanceSchemaInput extends z.input<typeof ResearchAllowanceSchema> {
 }
-/**
- * Usage allowance for one meter in its accounting period
- *
- * @openapiSchema ResearchAllowance
- * @contractShape research.allowance
- * @contractRole canonical
- */
-export declare const ResearchAllowanceSchema: z.ZodType<ResearchAllowanceDefinition, ResearchAllowanceSchemaInput>;
 export type ResearchAllowance = z.infer<typeof ResearchAllowanceSchema>;
-export {};
