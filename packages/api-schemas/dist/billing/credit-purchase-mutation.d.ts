@@ -2,7 +2,6 @@ import { z } from "zod/v4";
 declare const BillingCreditPurchaseMutationSchemaDefinition: z.ZodObject<{
     amountCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     authorizationQuote: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    autoTopUpCardRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     capDecision: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         KEEP_CAP: "KEEP_CAP";
         NO_CAP: "NO_CAP";
@@ -18,7 +17,6 @@ declare const BillingCreditPurchaseMutationSchemaDefinition: z.ZodObject<{
         ATTACHED_CARD: "ATTACHED_CARD";
         HOSTED_CHECKOUT: "HOSTED_CHECKOUT";
     }>>>;
-    savePaymentMethod: z.ZodOptional<z.ZodDefault<z.ZodBoolean>>;
     spendCapCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 }, z.core.$strip>;
 type BillingCreditPurchaseMutationDefinition = z.infer<typeof BillingCreditPurchaseMutationSchemaDefinition>;

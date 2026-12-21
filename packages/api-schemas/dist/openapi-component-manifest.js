@@ -195,6 +195,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "billing/checkout-offer",
         schemaName: "BillingCheckoutOfferSchema",
     },
+    BillingCheckoutSettlement: {
+        modulePath: "billing/checkout-settlement",
+        schemaName: "BillingCheckoutSettlementSchema",
+    },
     BillingCheckoutUiMode: {
         modulePath: "billing/checkout-ui-mode",
         schemaName: "BillingCheckoutUiModeSchema",
@@ -240,7 +244,19 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "BillingCreditPurchaseStatusSchema",
     },
     BillingDiscount: { modulePath: "billing/discount", schemaName: "BillingDiscountSchema" },
+    BillingIncentiveCredit: {
+        modulePath: "billing/incentive-credit",
+        schemaName: "BillingIncentiveCreditSchema",
+    },
     BillingNextCharge: { modulePath: "billing/next-charge", schemaName: "BillingNextChargeSchema" },
+    BillingOnboardingCredit: {
+        modulePath: "billing/onboarding-credit",
+        schemaName: "BillingOnboardingCreditSchema",
+    },
+    BillingOnboardingCreditStatus: {
+        modulePath: "billing/onboarding-credit-status",
+        schemaName: "BillingOnboardingCreditStatusSchema",
+    },
     BillingOnboardingTrialCatalog: {
         modulePath: "billing/onboarding-trial-catalog",
         schemaName: "BillingOnboardingTrialCatalogSchema",
@@ -267,6 +283,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     BillingPortalMutation: {
         modulePath: "billing/portal-mutation",
         schemaName: "BillingPortalMutationSchema",
+    },
+    BillingPromotionType: {
+        modulePath: "billing/promotion-type",
+        schemaName: "BillingPromotionTypeSchema",
     },
     BillingRecurringPrice: {
         modulePath: "billing/recurring-price",
@@ -360,6 +380,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "cli/authorization-terminal-reason",
         schemaName: "CliAuthorizationTerminalReasonSchema",
     },
+    CompanyCoverageRequest: { modulePath: "company/coverage", schemaName: "CompanyCoverageSchema" },
     CompetitorDegree: { modulePath: "competitor/degree", schemaName: "CompetitorDegreeSchema" },
     Confidence: { modulePath: "confidence/confidence", schemaName: "ConfidenceSchema" },
     Contact: { modulePath: "contact/contact", schemaName: "ContactSchema" },
@@ -1756,14 +1777,32 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     ProseProblem: { modulePath: "prose/problem", schemaName: "ProseProblemSchema" },
     ProseViolation: { modulePath: "prose/violation", schemaName: "ProseViolationSchema" },
     Publication: { modulePath: "publication/publication", schemaName: "PublicationSchema" },
+    PublicationCapture: {
+        modulePath: "publication/capture",
+        schemaName: "PublicationCaptureSchema",
+    },
     PublicationFacet: { modulePath: "publication/facet", schemaName: "PublicationFacetSchema" },
+    PublicationFilter: { modulePath: "publication/filter", schemaName: "PublicationFilterSchema" },
     PublicationRelation: {
         modulePath: "publication/relation",
         schemaName: "PublicationRelationSchema",
     },
+    PublicationSortField: {
+        modulePath: "publication/sort-field",
+        schemaName: "PublicationSortFieldSchema",
+    },
+    PublicationSortOrder: {
+        modulePath: "publication/sort-order",
+        schemaName: "PublicationSortOrderSchema",
+    },
     PublicationType: { modulePath: "publication/type", schemaName: "PublicationTypeSchema" },
     ReasoningEffort: { modulePath: "reasoning/effort", schemaName: "ReasoningEffortSchema" },
     RecentActivity: { modulePath: "recent/activity", schemaName: "RecentActivitySchema" },
+    RecordCorrection: { modulePath: "record/correction", schemaName: "RecordCorrectionSchema" },
+    RecordCorrectionKind: {
+        modulePath: "record/correction-kind",
+        schemaName: "RecordCorrectionKindSchema",
+    },
     RedirectSlugPath: {
         modulePath: "redirect/redirect-slug-path",
         schemaName: "RedirectSlugPathSchema",
@@ -2081,6 +2120,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "SystemGlobalMetricsSchema",
     },
     Team: { modulePath: "team/team", schemaName: "TeamSchema" },
+    TeamCompany: { modulePath: "team/company", schemaName: "TeamCompanySchema" },
+    TeamCompanyFilter: { modulePath: "team/company-filter", schemaName: "TeamCompanyFilterSchema" },
+    TeamContact: { modulePath: "team/contact", schemaName: "TeamContactSchema" },
+    TeamContactSourceType: {
+        modulePath: "team/contact-source-type",
+        schemaName: "TeamContactSourceTypeSchema",
+    },
+    TeamCreate: { modulePath: "team/create", schemaName: "TeamCreateSchema" },
     TeamEngagementProfile: {
         modulePath: "team/engagement-profile",
         schemaName: "TeamEngagementProfileSchema",
@@ -2094,7 +2141,41 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "team/entitlement-type",
         schemaName: "TeamEntitlementTypeSchema",
     },
+    TeamInvitationAcceptance: {
+        modulePath: "team/invitation-acceptance",
+        schemaName: "TeamInvitationAcceptanceSchema",
+    },
+    TeamInvitationDelivery: {
+        modulePath: "team/invitation-delivery",
+        schemaName: "TeamInvitationDeliverySchema",
+    },
+    TeamInvitationEmailAcceptance: {
+        modulePath: "team/invitation-email-acceptance",
+        schemaName: "TeamInvitationEmailAcceptanceSchema",
+    },
+    TeamInvitationInboxAcceptance: {
+        modulePath: "team/invitation-inbox-acceptance",
+        schemaName: "TeamInvitationInboxAcceptanceSchema",
+    },
+    TeamMember: { modulePath: "team/member", schemaName: "TeamMemberSchema" },
+    TeamMemberInvitation: {
+        modulePath: "team/member-invitation",
+        schemaName: "TeamMemberInvitationSchema",
+    },
+    TeamMemberInvitationCreate: {
+        modulePath: "team/member-invitation-create",
+        schemaName: "TeamMemberInvitationCreateSchema",
+    },
+    TeamMemberMutation: {
+        modulePath: "team/member-mutation",
+        schemaName: "TeamMemberMutationSchema",
+    },
     TeamMemberRole: { modulePath: "team/member-role", schemaName: "TeamMemberRoleSchema" },
+    TeamMutation: { modulePath: "team/mutation", schemaName: "TeamMutationSchema" },
+    TeamPendingInvitation: {
+        modulePath: "team/pending-invitation",
+        schemaName: "TeamPendingInvitationSchema",
+    },
     TeamRelationship: { modulePath: "team/relationship", schemaName: "TeamRelationshipSchema" },
     TeamRelationshipCreate: {
         modulePath: "team/relationship-create",
@@ -2204,13 +2285,25 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     UrlTypeAlias: { modulePath: "url/type-alias", schemaName: "UrlTypeAliasSchema" },
     ValuationType: { modulePath: "valuation/type", schemaName: "ValuationTypeSchema" },
     VaultDataRoom: { modulePath: "vault/data-room", schemaName: "VaultDataRoomSchema" },
+    VaultDataRoomDuplicateMutation: {
+        modulePath: "vault/data-room-duplicate-mutation",
+        schemaName: "VaultDataRoomDuplicateMutationSchema",
+    },
     VaultDataRoomEntry: {
         modulePath: "vault/data-room-entry",
         schemaName: "VaultDataRoomEntrySchema",
     },
+    VaultDataRoomItemBatchMutation: {
+        modulePath: "vault/data-room-item-batch-mutation",
+        schemaName: "VaultDataRoomItemBatchMutationSchema",
+    },
     VaultDataRoomItemMutation: {
         modulePath: "vault/data-room-item-mutation",
         schemaName: "VaultDataRoomItemMutationSchema",
+    },
+    VaultDataRoomMutation: {
+        modulePath: "vault/data-room-mutation",
+        schemaName: "VaultDataRoomMutationSchema",
     },
     VaultDataRoomStatus: {
         modulePath: "vault/data-room-status",
@@ -2240,6 +2333,11 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     VaultFileRequestSubmissionReviewMutation: {
         modulePath: "vault/file-request-submission-review-mutation",
         schemaName: "VaultFileRequestSubmissionReviewMutationSchema",
+    },
+    VaultFolder: { modulePath: "vault/folder", schemaName: "VaultFolderSchema" },
+    VaultFolderMutation: {
+        modulePath: "vault/folder-mutation",
+        schemaName: "VaultFolderMutationSchema",
     },
     VaultLink: { modulePath: "vault/link", schemaName: "VaultLinkSchema" },
     VaultLinkAudienceType: {
@@ -2309,13 +2407,50 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "vault/link-watermark",
         schemaName: "VaultLinkWatermarkSchema",
     },
+    VaultRoomEffectivePermission: {
+        modulePath: "vault/room-effective-permission",
+        schemaName: "VaultRoomEffectivePermissionSchema",
+    },
+    VaultRoomFolder: { modulePath: "vault/room-folder", schemaName: "VaultRoomFolderSchema" },
+    VaultRoomFolderReorderMutation: {
+        modulePath: "vault/room-folder-reorder-mutation",
+        schemaName: "VaultRoomFolderReorderMutationSchema",
+    },
+    VaultRoomFolderVisibilityMutation: {
+        modulePath: "vault/room-folder-visibility-mutation",
+        schemaName: "VaultRoomFolderVisibilityMutationSchema",
+    },
     VaultRoomGranteeType: {
         modulePath: "vault/room-grantee-type",
         schemaName: "VaultRoomGranteeTypeSchema",
     },
+    VaultRoomIndexEntry: {
+        modulePath: "vault/room-index-entry",
+        schemaName: "VaultRoomIndexEntrySchema",
+    },
+    VaultRoomIndexEntryType: {
+        modulePath: "vault/room-index-entry-type",
+        schemaName: "VaultRoomIndexEntryTypeSchema",
+    },
+    VaultRoomIndexExport: {
+        modulePath: "vault/room-index-export",
+        schemaName: "VaultRoomIndexExportSchema",
+    },
     VaultRoomIndexNumberingMode: {
         modulePath: "vault/room-index-numbering-mode",
         schemaName: "VaultRoomIndexNumberingModeSchema",
+    },
+    VaultRoomItemOrder: {
+        modulePath: "vault/room-item-order",
+        schemaName: "VaultRoomItemOrderSchema",
+    },
+    VaultRoomItemReorderMutation: {
+        modulePath: "vault/room-item-reorder-mutation",
+        schemaName: "VaultRoomItemReorderMutationSchema",
+    },
+    VaultRoomItemVisibilityMutation: {
+        modulePath: "vault/room-item-visibility-mutation",
+        schemaName: "VaultRoomItemVisibilityMutationSchema",
     },
     VaultRoomMemberGrant: {
         modulePath: "vault/room-member-grant",
@@ -2365,6 +2500,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     VaultTableEntrySource: {
         modulePath: "vault/table-entry-source",
         schemaName: "VaultTableEntrySourceSchema",
+    },
+    VaultTableExtractionConfidence: {
+        modulePath: "vault/table-extraction-confidence",
+        schemaName: "VaultTableExtractionConfidenceSchema",
+    },
+    VaultTableExtractionDraft: {
+        modulePath: "vault/table-extraction-draft",
+        schemaName: "VaultTableExtractionDraftSchema",
+    },
+    VaultTableExtractionField: {
+        modulePath: "vault/table-extraction-field",
+        schemaName: "VaultTableExtractionFieldSchema",
     },
     VaultTableMutation: {
         modulePath: "vault/table-mutation",

@@ -2,16 +2,8 @@
 import { z } from "zod/v4";
 import { BillingAdditionalUsageFundingTypeSchema } from "./additional-usage-funding-type.js";
 const BillingAdditionalUsageMutationSchemaDefinition = z.object({
-    /** Allow assistant billing changes. Only a verified first-party user session may set or clear this permission; null revokes it. Omission preserves it. */
-    assistantPurchaseEnabled: z.boolean().nullish(),
     /** Exact user quote authorizing this delegated settings change, including the funding and monthly cap decision (keep, set, or no cap). Required for delegated changes that enable usage or change funding, cap, or invoice increment. Ask the user first; send their words unchanged. This quote is retained verbatim, never returned as settings. */
     authorizationQuote: z.string().max(4000).nullish(),
-    /** Full amount of each automatic purchase, selected from the credit-pack catalog. No amount is preselected. */
-    autoTopUpAmountCents: z.number().int().nullish(),
-    /** The displayed default card's current revision. Send it when accepting or revising standing top-up terms; omission never renews consent. */
-    autoTopUpCardRevision: z.string().nullish(),
-    /** Authorize automatic purchases only on the approved card. If the default card differs at the pre-charge check, top-up pauses. A later default change cannot stop an admitted charge. Null turns top-up off; omission keeps the current choice. */
-    autoTopUpEnabled: z.boolean().nullish(),
     /** Allow or stop charges for eligible usage beyond included allowances. */
     enabled: z.boolean().nullish(),
     /** The plan catalog's additionalUsagePriceRevision from the prices the user reviewed, sent with expectedTermsRevision. */
