@@ -122,7 +122,6 @@ navigation:
               - entityRelationships
               - entityAcquisitions
               - entityClassifications
-              - entityAddresses
               - addresses
               - contactDetails
               - entityLogo
@@ -138,7 +137,6 @@ navigation:
                     slug: lookup-person-batch
               - personInvestments
               - personMetadata
-              - personAddresses
               - personPhoto
               - contactEnrichment
               - contactEmail
@@ -178,7 +176,7 @@ navigation:
                     slug: list-entity-trending-news
                     title: Get Trending News for an Entity by UUID
               - identifiers
-              - recordSlugs
+              - urlSlugRedirects
               - classificationTags
               - section: Resolve
                 slug: resolve
