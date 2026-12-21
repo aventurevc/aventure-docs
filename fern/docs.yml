@@ -141,6 +141,7 @@ navigation:
               - personAddresses
               - personPhoto
               - contactEnrichment
+              - contactEmail
           - section: Teams and Portfolio
             skip-slug: true
             contents:
