@@ -11,13 +11,13 @@ declare const TeamRelationshipCreateSchemaDefinition: z.ZodObject<{
         name: string;
         personEntityId?: string | null | undefined;
         roleTitle?: string | null | undefined;
-    }, import("../portfolio/contact-create.ts").PortfolioContactCreateSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("./relationship-contact-create.ts").TeamRelationshipContactCreateSchemaInput, z.core.$ZodTypeInternals<{
         email: string;
         isPrimary: boolean;
         name: string;
         personEntityId?: string | null | undefined;
         roleTitle?: string | null | undefined;
-    }, import("../portfolio/contact-create.ts").PortfolioContactCreateSchemaInput>>>;
+    }, import("./relationship-contact-create.ts").TeamRelationshipContactCreateSchemaInput>>>;
     personEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     relationshipStage: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         BOTH: "BOTH";

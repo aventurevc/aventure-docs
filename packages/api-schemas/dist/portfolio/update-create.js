@@ -1,6 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioUpdateSlotInputSchema } from "./update-slot-input.js";
+import { TeamRequestSlotSpecSchema } from "../team/request-slot-spec.js";
 const PortfolioUpdateCreateSchemaDefinition = z.object({
     dueAt: z.iso.datetime({ offset: true }).nullish(),
     includeAllActive: z.boolean(),
@@ -15,7 +15,7 @@ const PortfolioUpdateCreateSchemaDefinition = z.object({
     roomId: z.uuid().nullish(),
     senderName: z.string().max(120).nullish(),
     senderTitle: z.string().max(120).nullish(),
-    slot: z.array(PortfolioUpdateSlotInputSchema),
+    slot: z.array(TeamRequestSlotSpecSchema),
     tableId: z.uuid().nullish(),
     title: z.string().max(255),
 });

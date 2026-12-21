@@ -12,7 +12,7 @@ declare const PortfolioUpdateRecipientDetailSchemaDefinition: z.ZodObject<{
         submissionId?: string | null | undefined;
         urlLabel?: string | null | undefined;
         urlValue?: string | null | undefined;
-    }, import("./update-attachment.ts").PortfolioUpdateAttachmentSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-attachment.ts").TeamRequestAttachmentSchemaInput, z.core.$ZodTypeInternals<{
         attachmentType: string;
         createdAt: string;
         documentId?: string | null | undefined;
@@ -24,7 +24,7 @@ declare const PortfolioUpdateRecipientDetailSchemaDefinition: z.ZodObject<{
         submissionId?: string | null | undefined;
         urlLabel?: string | null | undefined;
         urlValue?: string | null | undefined;
-    }, import("./update-attachment.ts").PortfolioUpdateAttachmentSchemaInput>>>;
+    }, import("../team/request-attachment.ts").TeamRequestAttachmentSchemaInput>>>;
     column: z.ZodArray<z.ZodType<{
         archivedAt?: string | null | undefined;
         columnKey: string;
@@ -71,7 +71,7 @@ declare const PortfolioUpdateRecipientDetailSchemaDefinition: z.ZodObject<{
         revokedAt?: string | null | undefined;
         role: string;
         verifiedAt?: string | null | undefined;
-    }, import("./update-recipient-contact.ts").PortfolioUpdateRecipientContactSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-recipient-contact.ts").TeamRequestRecipientContactSchemaInput, z.core.$ZodTypeInternals<{
         email: string;
         id: string;
         invitedByType: string;
@@ -80,7 +80,7 @@ declare const PortfolioUpdateRecipientDetailSchemaDefinition: z.ZodObject<{
         revokedAt?: string | null | undefined;
         role: string;
         verifiedAt?: string | null | undefined;
-    }, import("./update-recipient-contact.ts").PortfolioUpdateRecipientContactSchemaInput>>>;
+    }, import("../team/request-recipient-contact.ts").TeamRequestRecipientContactSchemaInput>>>;
     defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     draftValue: z.ZodRecord<z.ZodString, z.ZodType<{
         specialOption?: string | null | undefined;
@@ -129,7 +129,7 @@ declare const PortfolioUpdateRecipientDetailSchemaDefinition: z.ZodObject<{
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("./update-slot.ts").PortfolioUpdateSlotSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-checklist-slot.ts").TeamRequestChecklistSlotSchemaInput, z.core.$ZodTypeInternals<{
         description?: string | null | undefined;
         id: string;
         label: string;
@@ -137,7 +137,7 @@ declare const PortfolioUpdateRecipientDetailSchemaDefinition: z.ZodObject<{
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("./update-slot.ts").PortfolioUpdateSlotSchemaInput>>>;
+    }, import("../team/request-checklist-slot.ts").TeamRequestChecklistSlotSchemaInput>>>;
     submittedValue: z.ZodRecord<z.ZodString, z.ZodType<{
         specialOption?: string | null | undefined;
         value?: string | null | undefined;

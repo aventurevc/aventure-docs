@@ -1,7 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 import { PortfolioUpdateProgressSummarySchema } from "./update-progress-summary.js";
-import { PortfolioUpdateSlotSchema } from "./update-slot.js";
+import { TeamRequestChecklistSlotSchema } from "../team/request-checklist-slot.js";
 import { VaultFileRequestStatusSchema } from "../vault/file-request-status.js";
 import { VaultTableColumnSchema } from "../vault/table-column.js";
 const PortfolioUpdateSchemaDefinition = z.object({
@@ -21,7 +21,7 @@ const PortfolioUpdateSchemaDefinition = z.object({
     roomId: z.uuid().nullish(),
     senderName: z.string().nullish(),
     senderTitle: z.string().nullish(),
-    slot: z.array(PortfolioUpdateSlotSchema),
+    slot: z.array(TeamRequestChecklistSlotSchema),
     status: VaultFileRequestStatusSchema,
     summary: PortfolioUpdateProgressSummarySchema,
     tableId: z.uuid().nullish(),

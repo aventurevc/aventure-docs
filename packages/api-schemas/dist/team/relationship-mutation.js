@@ -1,7 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioCompanyStatusSchema } from "../portfolio/company-status.js";
 import { TeamRelationshipStageSchema } from "./relationship-stage.js";
+import { TeamRelationshipStatusSchema } from "./relationship-status.js";
 import { TeamRelationshipTargetTypeSchema } from "./relationship-target-type.js";
 import { TeamRelationshipTypeSchema } from "./relationship-type.js";
 const TeamRelationshipMutationSchemaDefinition = z.object({
@@ -14,7 +14,7 @@ const TeamRelationshipMutationSchemaDefinition = z.object({
     relationshipStage: TeamRelationshipStageSchema.nullish(),
     relationshipType: z.array(TeamRelationshipTypeSchema).max(20).nullish(),
     stage: z.string().max(80).nullish(),
-    status: PortfolioCompanyStatusSchema.nullish(),
+    status: TeamRelationshipStatusSchema.nullish(),
     targetType: TeamRelationshipTargetTypeSchema.nullish(),
     website: z.string().max(2048).nullish(),
 });

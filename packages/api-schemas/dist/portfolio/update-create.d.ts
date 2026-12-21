@@ -18,13 +18,13 @@ declare const PortfolioUpdateCreateSchemaDefinition: z.ZodObject<{
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("./update-slot-input.ts").PortfolioUpdateSlotInputSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-slot-spec.ts").TeamRequestSlotSpecSchemaInput, z.core.$ZodTypeInternals<{
         description?: string | null | undefined;
         label: string;
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("./update-slot-input.ts").PortfolioUpdateSlotInputSchemaInput>>>;
+    }, import("../team/request-slot-spec.ts").TeamRequestSlotSpecSchemaInput>>>;
     tableId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     title: z.ZodString;
 }, z.core.$strip>;

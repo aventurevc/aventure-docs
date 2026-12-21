@@ -1,9 +1,9 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioUpdateRecipientStatusSchema } from "../portfolio/update-recipient-status.js";
 import { TeamRelationshipStageSchema } from "./relationship-stage.js";
 import { TeamRelationshipTargetTypeSchema } from "./relationship-target-type.js";
 import { TeamRelationshipTypeSchema } from "./relationship-type.js";
+import { TeamRequestRecipientStatusSchema } from "./request-recipient-status.js";
 const TeamRequestRecipientSchemaDefinition = z.object({
     firstViewedAt: z.iso.datetime({ offset: true }).nullish(),
     hasBouncedEmail: z.boolean(),
@@ -20,7 +20,7 @@ const TeamRequestRecipientSchemaDefinition = z.object({
     reviewedAt: z.iso.datetime({ offset: true }).nullish(),
     revision: z.int(),
     shareToken: z.string().nullish(),
-    status: PortfolioUpdateRecipientStatusSchema,
+    status: TeamRequestRecipientStatusSchema,
     submittedAt: z.iso.datetime({ offset: true }).nullish(),
     targetType: TeamRelationshipTargetTypeSchema,
     website: z.string().nullish(),

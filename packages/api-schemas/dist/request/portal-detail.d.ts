@@ -1,5 +1,5 @@
 import { z } from "zod/v4";
-declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
+declare const RequestPortalDetailSchemaDefinition: z.ZodObject<{
     attachment: z.ZodArray<z.ZodType<{
         attachmentType: string;
         createdAt: string;
@@ -12,7 +12,7 @@ declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
         submissionId?: string | null | undefined;
         urlLabel?: string | null | undefined;
         urlValue?: string | null | undefined;
-    }, import("../portfolio/update-attachment.ts").PortfolioUpdateAttachmentSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-attachment.ts").TeamRequestAttachmentSchemaInput, z.core.$ZodTypeInternals<{
         attachmentType: string;
         createdAt: string;
         documentId?: string | null | undefined;
@@ -24,7 +24,7 @@ declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
         submissionId?: string | null | undefined;
         urlLabel?: string | null | undefined;
         urlValue?: string | null | undefined;
-    }, import("../portfolio/update-attachment.ts").PortfolioUpdateAttachmentSchemaInput>>>;
+    }, import("../team/request-attachment.ts").TeamRequestAttachmentSchemaInput>>>;
     column: z.ZodArray<z.ZodType<{
         archivedAt?: string | null | undefined;
         columnKey: string;
@@ -73,7 +73,7 @@ declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
         revokedAt?: string | null | undefined;
         role: string;
         verifiedAt?: string | null | undefined;
-    }, import("../portfolio/update-recipient-contact.ts").PortfolioUpdateRecipientContactSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-recipient-contact.ts").TeamRequestRecipientContactSchemaInput, z.core.$ZodTypeInternals<{
         email: string;
         id: string;
         invitedByType: string;
@@ -82,7 +82,7 @@ declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
         revokedAt?: string | null | undefined;
         role: string;
         verifiedAt?: string | null | undefined;
-    }, import("../portfolio/update-recipient-contact.ts").PortfolioUpdateRecipientContactSchemaInput>>>;
+    }, import("../team/request-recipient-contact.ts").TeamRequestRecipientContactSchemaInput>>>;
     defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     draftValue: z.ZodRecord<z.ZodString, z.ZodType<{
         specialOption?: string | null | undefined;
@@ -119,7 +119,7 @@ declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("../portfolio/update-slot.ts").PortfolioUpdateSlotSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-checklist-slot.ts").TeamRequestChecklistSlotSchemaInput, z.core.$ZodTypeInternals<{
         description?: string | null | undefined;
         id: string;
         label: string;
@@ -127,7 +127,7 @@ declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("../portfolio/update-slot.ts").PortfolioUpdateSlotSchemaInput>>>;
+    }, import("../team/request-checklist-slot.ts").TeamRequestChecklistSlotSchemaInput>>>;
     status: z.ZodUnion<readonly [z.ZodEnum<{
         APPROVED: "APPROVED";
         IN_PROGRESS: "IN_PROGRESS";
@@ -154,14 +154,14 @@ declare const IncomingUpdateDetailSchemaDefinition: z.ZodObject<{
     title: z.ZodString;
     updateId: z.ZodUUID;
 }, z.core.$strip>;
-type IncomingUpdateDetailDefinition = z.infer<typeof IncomingUpdateDetailSchemaDefinition>;
-export interface IncomingUpdateDetailSchemaInput extends z.input<typeof IncomingUpdateDetailSchemaDefinition> {
+type RequestPortalDetailDefinition = z.infer<typeof RequestPortalDetailSchemaDefinition>;
+export interface RequestPortalDetailSchemaInput extends z.input<typeof RequestPortalDetailSchemaDefinition> {
 }
 /**
- * @openapiSchema IncomingUpdateDetail
- * @contractShape incoming.update-detail
+ * @openapiSchema RequestPortalDetail
+ * @contractShape request.portal-detail
  * @contractRole canonical
  */
-export declare const IncomingUpdateDetailSchema: z.ZodType<IncomingUpdateDetailDefinition, IncomingUpdateDetailSchemaInput>;
-export type IncomingUpdateDetail = z.infer<typeof IncomingUpdateDetailSchema>;
+export declare const RequestPortalDetailSchema: z.ZodType<RequestPortalDetailDefinition, RequestPortalDetailSchemaInput>;
+export type RequestPortalDetail = z.infer<typeof RequestPortalDetailSchema>;
 export {};

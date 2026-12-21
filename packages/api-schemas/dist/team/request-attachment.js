@@ -1,8 +1,8 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioUpdateSlotTypeSchema } from "./update-slot-type.js";
-const PortfolioUpdateAttachmentSchemaDefinition = z.object({
-    attachmentType: PortfolioUpdateSlotTypeSchema,
+import { TeamRequestSlotTypeSchema } from "./request-slot-type.js";
+const TeamRequestAttachmentSchemaDefinition = z.object({
+    attachmentType: TeamRequestSlotTypeSchema,
     createdAt: z.iso.datetime({ offset: true }),
     documentId: z.uuid().nullish(),
     filename: z.string().nullish(),
@@ -15,8 +15,15 @@ const PortfolioUpdateAttachmentSchemaDefinition = z.object({
     urlValue: z.string().nullish(),
 });
 /**
- * @openapiSchema PortfolioUpdateAttachment
- * @contractShape portfolio.update-attachment
+ * @openapiSchema TeamRequestAttachment
+ * @contractShape team.request-attachment
  * @contractRole canonical
  */
-export const PortfolioUpdateAttachmentSchema = PortfolioUpdateAttachmentSchemaDefinition;
+export const TeamRequestAttachmentSchema = TeamRequestAttachmentSchemaDefinition;
+/**
+ * @deprecated Use TeamRequestAttachmentSchema instead.
+ * @openapiSchema TeamRequestAttachment
+ * @contractShape team.request-attachment
+ * @contractRole projection
+ */
+export { TeamRequestAttachmentSchema as PortfolioUpdateAttachmentSchema, };

@@ -12,7 +12,7 @@ declare const TeamRequestRecipientDetailSchemaDefinition: z.ZodObject<{
         submissionId?: string | null | undefined;
         urlLabel?: string | null | undefined;
         urlValue?: string | null | undefined;
-    }, import("../portfolio/update-attachment.ts").PortfolioUpdateAttachmentSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("./request-attachment.ts").TeamRequestAttachmentSchemaInput, z.core.$ZodTypeInternals<{
         attachmentType: string;
         createdAt: string;
         documentId?: string | null | undefined;
@@ -24,7 +24,7 @@ declare const TeamRequestRecipientDetailSchemaDefinition: z.ZodObject<{
         submissionId?: string | null | undefined;
         urlLabel?: string | null | undefined;
         urlValue?: string | null | undefined;
-    }, import("../portfolio/update-attachment.ts").PortfolioUpdateAttachmentSchemaInput>>>;
+    }, import("./request-attachment.ts").TeamRequestAttachmentSchemaInput>>>;
     column: z.ZodArray<z.ZodType<{
         archivedAt?: string | null | undefined;
         columnKey: string;
@@ -71,7 +71,7 @@ declare const TeamRequestRecipientDetailSchemaDefinition: z.ZodObject<{
         revokedAt?: string | null | undefined;
         role: string;
         verifiedAt?: string | null | undefined;
-    }, import("../portfolio/update-recipient-contact.ts").PortfolioUpdateRecipientContactSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("./request-recipient-contact.ts").TeamRequestRecipientContactSchemaInput, z.core.$ZodTypeInternals<{
         email: string;
         id: string;
         invitedByType: string;
@@ -80,7 +80,7 @@ declare const TeamRequestRecipientDetailSchemaDefinition: z.ZodObject<{
         revokedAt?: string | null | undefined;
         role: string;
         verifiedAt?: string | null | undefined;
-    }, import("../portfolio/update-recipient-contact.ts").PortfolioUpdateRecipientContactSchemaInput>>>;
+    }, import("./request-recipient-contact.ts").TeamRequestRecipientContactSchemaInput>>>;
     defaultCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     draftValue: z.ZodRecord<z.ZodString, z.ZodType<{
         specialOption?: string | null | undefined;

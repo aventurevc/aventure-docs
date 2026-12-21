@@ -1,6 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioUpdateRecipientStatusSchema } from "./update-recipient-status.js";
+import { TeamRequestRecipientStatusSchema } from "../team/request-recipient-status.js";
 const PortfolioUpdateRecipientSchemaDefinition = z.object({
     companyName: z.string(),
     companyWebsite: z.string().nullish(),
@@ -14,7 +14,7 @@ const PortfolioUpdateRecipientSchemaDefinition = z.object({
     reportingCurrency: z.string().nullish(),
     reviewedAt: z.iso.datetime({ offset: true }).nullish(),
     revision: z.int(),
-    status: PortfolioUpdateRecipientStatusSchema,
+    status: TeamRequestRecipientStatusSchema,
     submittedAt: z.iso.datetime({ offset: true }).nullish(),
 });
 /**

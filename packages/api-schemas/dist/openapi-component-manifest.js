@@ -1208,10 +1208,6 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "incoming/update-collaborator",
         schemaName: "IncomingUpdateCollaboratorSchema",
     },
-    IncomingUpdateDetail: {
-        modulePath: "incoming/update-detail",
-        schemaName: "IncomingUpdateDetailSchema",
-    },
     IncomingUpdateDraftMutation: {
         modulePath: "incoming/update-draft-mutation",
         schemaName: "IncomingUpdateDraftMutationSchema",
@@ -1640,17 +1636,9 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "PersonSimilarityResultSchema",
     },
     PortfolioCompany: { modulePath: "portfolio/company", schemaName: "PortfolioCompanySchema" },
-    PortfolioCompanyBatchDisposition: {
-        modulePath: "portfolio/company-batch-disposition",
-        schemaName: "PortfolioCompanyBatchDispositionSchema",
-    },
     PortfolioCompanyBatchEntry: {
         modulePath: "portfolio/company-batch-entry",
         schemaName: "PortfolioCompanyBatchEntrySchema",
-    },
-    PortfolioCompanyBatchEntryOutcome: {
-        modulePath: "portfolio/company-batch-entry-outcome",
-        schemaName: "PortfolioCompanyBatchEntryOutcomeSchema",
     },
     PortfolioCompanyBatchImport: {
         modulePath: "portfolio/company-batch-import",
@@ -1668,24 +1656,12 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "portfolio/company-mutation",
         schemaName: "PortfolioCompanyMutationSchema",
     },
-    PortfolioCompanyStatus: {
-        modulePath: "portfolio/company-status",
-        schemaName: "PortfolioCompanyStatusSchema",
-    },
     PortfolioContact: { modulePath: "portfolio/contact", schemaName: "PortfolioContactSchema" },
-    PortfolioContactCreate: {
-        modulePath: "portfolio/contact-create",
-        schemaName: "PortfolioContactCreateSchema",
-    },
     PortfolioContactMutation: {
         modulePath: "portfolio/contact-mutation",
         schemaName: "PortfolioContactMutationSchema",
     },
     PortfolioUpdate: { modulePath: "portfolio/update", schemaName: "PortfolioUpdateSchema" },
-    PortfolioUpdateAttachment: {
-        modulePath: "portfolio/update-attachment",
-        schemaName: "PortfolioUpdateAttachmentSchema",
-    },
     PortfolioUpdateCreate: {
         modulePath: "portfolio/update-create",
         schemaName: "PortfolioUpdateCreateSchema",
@@ -1722,17 +1698,9 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "portfolio/update-recipient-addition",
         schemaName: "PortfolioUpdateRecipientAdditionSchema",
     },
-    PortfolioUpdateRecipientContact: {
-        modulePath: "portfolio/update-recipient-contact",
-        schemaName: "PortfolioUpdateRecipientContactSchema",
-    },
     PortfolioUpdateRecipientDetail: {
         modulePath: "portfolio/update-recipient-detail",
         schemaName: "PortfolioUpdateRecipientDetailSchema",
-    },
-    PortfolioUpdateRecipientStatus: {
-        modulePath: "portfolio/update-recipient-status",
-        schemaName: "PortfolioUpdateRecipientStatusSchema",
     },
     PortfolioUpdateRemindInput: {
         modulePath: "portfolio/update-remind",
@@ -1757,18 +1725,6 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     PortfolioUpdateSendPreviewTarget: {
         modulePath: "portfolio/update-send-preview-target",
         schemaName: "PortfolioUpdateSendPreviewTargetSchema",
-    },
-    PortfolioUpdateSlot: {
-        modulePath: "portfolio/update-slot",
-        schemaName: "PortfolioUpdateSlotSchema",
-    },
-    PortfolioUpdateSlotInput: {
-        modulePath: "portfolio/update-slot-input",
-        schemaName: "PortfolioUpdateSlotInputSchema",
-    },
-    PortfolioUpdateSlotType: {
-        modulePath: "portfolio/update-slot-type",
-        schemaName: "PortfolioUpdateSlotTypeSchema",
     },
     ProblemCode: { modulePath: "problem/code", schemaName: "ProblemCodeSchema" },
     ProblemDetail: { modulePath: "http/problem-detail", schemaName: "ProblemDetailSchema" },
@@ -1825,6 +1781,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     RequestInboxDetail: {
         modulePath: "request/inbox-detail",
         schemaName: "RequestInboxDetailSchema",
+    },
+    RequestPortalDetail: {
+        modulePath: "request/portal-detail",
+        schemaName: "RequestPortalDetailSchema",
     },
     ResearchAccessType: {
         modulePath: "research/access-type",
@@ -2177,6 +2137,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "TeamPendingInvitationSchema",
     },
     TeamRelationship: { modulePath: "team/relationship", schemaName: "TeamRelationshipSchema" },
+    TeamRelationshipContactCreate: {
+        modulePath: "team/relationship-contact-create",
+        schemaName: "TeamRelationshipContactCreateSchema",
+    },
     TeamRelationshipCreate: {
         modulePath: "team/relationship-create",
         schemaName: "TeamRelationshipCreateSchema",
@@ -2185,9 +2149,17 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "team/relationship-import",
         schemaName: "TeamRelationshipImportSchema",
     },
+    TeamRelationshipImportDisposition: {
+        modulePath: "team/relationship-import-disposition",
+        schemaName: "TeamRelationshipImportDispositionSchema",
+    },
     TeamRelationshipImportEntry: {
         modulePath: "team/relationship-import-entry",
         schemaName: "TeamRelationshipImportEntrySchema",
+    },
+    TeamRelationshipImportEntryOutcome: {
+        modulePath: "team/relationship-import-entry-outcome",
+        schemaName: "TeamRelationshipImportEntryOutcomeSchema",
     },
     TeamRelationshipImportOutcome: {
         modulePath: "team/relationship-import-outcome",
@@ -2205,6 +2177,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "team/relationship-stage",
         schemaName: "TeamRelationshipStageSchema",
     },
+    TeamRelationshipStatus: {
+        modulePath: "team/relationship-status",
+        schemaName: "TeamRelationshipStatusSchema",
+    },
     TeamRelationshipTargetType: {
         modulePath: "team/relationship-target-type",
         schemaName: "TeamRelationshipTargetTypeSchema",
@@ -2214,6 +2190,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "TeamRelationshipTypeSchema",
     },
     TeamRequest: { modulePath: "team/request", schemaName: "TeamRequestSchema" },
+    TeamRequestAttachment: {
+        modulePath: "team/request-attachment",
+        schemaName: "TeamRequestAttachmentSchema",
+    },
+    TeamRequestChecklistSlot: {
+        modulePath: "team/request-checklist-slot",
+        schemaName: "TeamRequestChecklistSlotSchema",
+    },
     TeamRequestCreate: { modulePath: "team/request-create", schemaName: "TeamRequestCreateSchema" },
     TeamRequestInlineRecipient: {
         modulePath: "team/request-inline-recipient",
@@ -2232,9 +2216,17 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "team/request-recipient-addition",
         schemaName: "TeamRequestRecipientAdditionSchema",
     },
+    TeamRequestRecipientContact: {
+        modulePath: "team/request-recipient-contact",
+        schemaName: "TeamRequestRecipientContactSchema",
+    },
     TeamRequestRecipientDetail: {
         modulePath: "team/request-recipient-detail",
         schemaName: "TeamRequestRecipientDetailSchema",
+    },
+    TeamRequestRecipientStatus: {
+        modulePath: "team/request-recipient-status",
+        schemaName: "TeamRequestRecipientStatusSchema",
     },
     TeamRequestSendOutcome: {
         modulePath: "team/request-send-outcome",
@@ -2244,6 +2236,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     TeamRequestSlotMutation: {
         modulePath: "team/request-slot-mutation",
         schemaName: "TeamRequestSlotMutationSchema",
+    },
+    TeamRequestSlotSpec: {
+        modulePath: "team/request-slot-spec",
+        schemaName: "TeamRequestSlotSpecSchema",
+    },
+    TeamRequestSlotType: {
+        modulePath: "team/request-slot-type",
+        schemaName: "TeamRequestSlotTypeSchema",
     },
     TeamTask: { modulePath: "team/task", schemaName: "TeamTaskSchema" },
     TeamTaskAssignInput: { modulePath: "team/task-assign", schemaName: "TeamTaskAssignSchema" },

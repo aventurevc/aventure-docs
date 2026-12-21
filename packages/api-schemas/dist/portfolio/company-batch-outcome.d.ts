@@ -10,7 +10,7 @@ declare const PortfolioCompanyBatchOutcomeSchemaDefinition: z.ZodObject<{
         name: string;
         normalizedDomain?: string | null | undefined;
         portfolioCompanyId?: string | null | undefined;
-    }, import("./company-batch-entry-outcome.ts").PortfolioCompanyBatchEntryOutcomeSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/relationship-import-entry-outcome.ts").TeamRelationshipImportEntryOutcomeSchemaInput, z.core.$ZodTypeInternals<{
         companyEntityId?: string | null | undefined;
         disposition: string;
         index: number;
@@ -18,7 +18,7 @@ declare const PortfolioCompanyBatchOutcomeSchemaDefinition: z.ZodObject<{
         name: string;
         normalizedDomain?: string | null | undefined;
         portfolioCompanyId?: string | null | undefined;
-    }, import("./company-batch-entry-outcome.ts").PortfolioCompanyBatchEntryOutcomeSchemaInput>>>;
+    }, import("../team/relationship-import-entry-outcome.ts").TeamRelationshipImportEntryOutcomeSchemaInput>>>;
     invalidCount: z.ZodInt;
     skippedCount: z.ZodInt;
     totalCount: z.ZodInt;

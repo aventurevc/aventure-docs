@@ -60,7 +60,7 @@ declare const PortfolioUpdateSchemaDefinition: z.ZodObject<{
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("./update-slot.ts").PortfolioUpdateSlotSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-checklist-slot.ts").TeamRequestChecklistSlotSchemaInput, z.core.$ZodTypeInternals<{
         description?: string | null | undefined;
         id: string;
         label: string;
@@ -68,7 +68,7 @@ declare const PortfolioUpdateSchemaDefinition: z.ZodObject<{
         required: boolean;
         slotKey?: string | null | undefined;
         slotType: string;
-    }, import("./update-slot.ts").PortfolioUpdateSlotSchemaInput>>>;
+    }, import("../team/request-checklist-slot.ts").TeamRequestChecklistSlotSchemaInput>>>;
     status: z.ZodUnion<readonly [z.ZodEnum<{
         ACTIVE: "ACTIVE";
         CLOSED: "CLOSED";

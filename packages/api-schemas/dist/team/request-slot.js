@@ -1,6 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioUpdateSlotTypeSchema } from "../portfolio/update-slot-type.js";
+import { TeamRequestSlotTypeSchema } from "./request-slot-type.js";
 const TeamRequestSlotSchemaDefinition = z.object({
     createdAt: z.iso.datetime({ offset: true }),
     description: z.string().max(2000).nullish(),
@@ -17,7 +17,7 @@ const TeamRequestSlotSchemaDefinition = z.object({
         .regex(/^[a-z][a-z0-9_]{0,63}$/)
         .max(64)
         .nullish(),
-    slotType: PortfolioUpdateSlotTypeSchema,
+    slotType: TeamRequestSlotTypeSchema,
     /** Fulfillment and review state of one due-diligence checklist item */
     status: z.enum(["OPEN", "SUBMITTED", "APPROVED", "REJECTED"]),
     updatedAt: z.iso.datetime({ offset: true }),

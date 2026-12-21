@@ -1,5 +1,7 @@
 import { z } from "zod/v4";
 /**
+ * Summary counts across recipients in one campaign.
+ *
  * @openapiSchema PortfolioUpdateProgressSummary
  * @contractShape portfolio.update-progress-summary
  * @contractRole canonical

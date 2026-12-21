@@ -1,18 +1,18 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioUpdateAttachmentSchema } from "../portfolio/update-attachment.js";
-import { PortfolioUpdateRecipientContactSchema } from "../portfolio/update-recipient-contact.js";
-import { PortfolioUpdateRecipientStatusSchema } from "../portfolio/update-recipient-status.js";
+import { TeamRequestAttachmentSchema } from "../team/request-attachment.js";
 import { TeamRequestModeSchema } from "../team/request-mode.js";
+import { TeamRequestRecipientContactSchema } from "../team/request-recipient-contact.js";
+import { TeamRequestRecipientStatusSchema } from "../team/request-recipient-status.js";
 import { TeamRequestSlotSchema } from "../team/request-slot.js";
 import { VaultTableCellValueSchema } from "../vault/table-cell-value.js";
 import { VaultTableColumnSchema } from "../vault/table-column.js";
 const RequestInboxDetailSchemaDefinition = z.object({
-    attachment: z.array(PortfolioUpdateAttachmentSchema),
+    attachment: z.array(TeamRequestAttachmentSchema),
     column: z.array(VaultTableColumnSchema),
     companyName: z.string(),
     companyWebsite: z.string().nullish(),
-    contact: z.array(PortfolioUpdateRecipientContactSchema),
+    contact: z.array(TeamRequestRecipientContactSchema),
     defaultCurrency: z.string().nullish(),
     draftValue: z.record(z.string(), VaultTableCellValueSchema),
     dueAt: z.iso.datetime({ offset: true }).nullish(),
@@ -34,7 +34,7 @@ const RequestInboxDetailSchemaDefinition = z.object({
     senderName: z.string().nullish(),
     senderTitle: z.string().nullish(),
     slot: z.array(TeamRequestSlotSchema),
-    status: PortfolioUpdateRecipientStatusSchema,
+    status: TeamRequestRecipientStatusSchema,
     submittedValue: z.record(z.string(), VaultTableCellValueSchema),
     tableId: z.uuid().nullish(),
     title: z.string(),

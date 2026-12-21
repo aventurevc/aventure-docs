@@ -1,5 +1,10 @@
 import { z } from "zod/v4";
-declare const TeamRequestSchemaDefinition: z.ZodObject<{
+/**
+ * @openapiSchema TeamRequest
+ * @contractShape team.request
+ * @contractRole canonical
+ */
+export declare const TeamRequestSchema: z.ZodObject<{
     allowedExtension: z.ZodArray<z.ZodString>;
     closedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     column: z.ZodArray<z.ZodType<{
@@ -128,14 +133,6 @@ declare const TeamRequestSchemaDefinition: z.ZodObject<{
     title: z.ZodString;
     updatedAt: z.ZodISODateTime;
 }, z.core.$strip>;
-type TeamRequestDefinition = z.infer<typeof TeamRequestSchemaDefinition>;
-export interface TeamRequestSchemaInput extends z.input<typeof TeamRequestSchemaDefinition> {
+export interface TeamRequestSchemaInput extends z.input<typeof TeamRequestSchema> {
 }
-/**
- * @openapiSchema TeamRequest
- * @contractShape team.request
- * @contractRole canonical
- */
-export declare const TeamRequestSchema: z.ZodType<TeamRequestDefinition, TeamRequestSchemaInput>;
 export type TeamRequest = z.infer<typeof TeamRequestSchema>;
-export {};

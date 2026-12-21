@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 declare const UrlDuplicateConflictSchemaDefinition: z.ZodObject<{
-    conflictType: z.ZodUnion<readonly [z.ZodEnum<{
+    conflictType: z.ZodIntersection<z.ZodUnion<readonly [z.ZodEnum<{
         CLASSIFICATION_INACTIVE_TAG: "CLASSIFICATION_INACTIVE_TAG";
         DUPLICATE_CREATE_REVIEW: "DUPLICATE_CREATE_REVIEW";
         NEWS_SOURCE_URL: "NEWS_SOURCE_URL";
@@ -14,7 +14,9 @@ declare const UrlDuplicateConflictSchemaDefinition: z.ZodObject<{
             STRICT_URL_LOOKUP: "STRICT_URL_LOOKUP";
             URL_DUPLICATE: "URL_DUPLICATE";
         };
-    };
+    }, z.ZodEnum<{
+        URL_DUPLICATE: "URL_DUPLICATE";
+    }>>;
     existingJoin: z.ZodArray<z.ZodType<{
         owner: {
             entityId?: string | null | undefined;

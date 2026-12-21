@@ -1,15 +1,15 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioUpdateAttachmentSchema } from "../portfolio/update-attachment.js";
-import { PortfolioUpdateRecipientContactSchema } from "../portfolio/update-recipient-contact.js";
+import { TeamRequestAttachmentSchema } from "./request-attachment.js";
+import { TeamRequestRecipientContactSchema } from "./request-recipient-contact.js";
 import { TeamRequestRecipientSchema } from "./request-recipient.js";
 import { TeamRequestSlotSchema } from "./request-slot.js";
 import { VaultTableCellValueSchema } from "../vault/table-cell-value.js";
 import { VaultTableColumnSchema } from "../vault/table-column.js";
 const TeamRequestRecipientDetailSchemaDefinition = z.object({
-    attachment: z.array(PortfolioUpdateAttachmentSchema),
+    attachment: z.array(TeamRequestAttachmentSchema),
     column: z.array(VaultTableColumnSchema),
-    contact: z.array(PortfolioUpdateRecipientContactSchema),
+    contact: z.array(TeamRequestRecipientContactSchema),
     defaultCurrency: z.string().nullish(),
     draftValue: z.record(z.string(), VaultTableCellValueSchema),
     recipient: TeamRequestRecipientSchema,

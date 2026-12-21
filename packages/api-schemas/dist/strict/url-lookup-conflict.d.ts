@@ -2,7 +2,7 @@ import { z } from "zod/v4";
 declare const StrictUrlLookupConflictSchemaDefinition: z.ZodObject<{
     candidateEntityId: z.ZodArray<z.ZodUUID>;
     candidatePersonId: z.ZodArray<z.ZodUUID>;
-    conflictType: z.ZodUnion<readonly [z.ZodEnum<{
+    conflictType: z.ZodIntersection<z.ZodUnion<readonly [z.ZodEnum<{
         CLASSIFICATION_INACTIVE_TAG: "CLASSIFICATION_INACTIVE_TAG";
         DUPLICATE_CREATE_REVIEW: "DUPLICATE_CREATE_REVIEW";
         NEWS_SOURCE_URL: "NEWS_SOURCE_URL";
@@ -16,7 +16,9 @@ declare const StrictUrlLookupConflictSchemaDefinition: z.ZodObject<{
             STRICT_URL_LOOKUP: "STRICT_URL_LOOKUP";
             URL_DUPLICATE: "URL_DUPLICATE";
         };
-    };
+    }, z.ZodEnum<{
+        STRICT_URL_LOOKUP: "STRICT_URL_LOOKUP";
+    }>>;
     hint: z.ZodString;
     normalizedUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     url: z.ZodString;

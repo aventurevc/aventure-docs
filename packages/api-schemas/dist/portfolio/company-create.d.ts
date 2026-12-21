@@ -7,13 +7,13 @@ declare const PortfolioCompanyCreateSchemaDefinition: z.ZodObject<{
         name: string;
         personEntityId?: string | null | undefined;
         roleTitle?: string | null | undefined;
-    }, import("./contact-create.ts").PortfolioContactCreateSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/relationship-contact-create.ts").TeamRelationshipContactCreateSchemaInput, z.core.$ZodTypeInternals<{
         email: string;
         isPrimary: boolean;
         name: string;
         personEntityId?: string | null | undefined;
         roleTitle?: string | null | undefined;
-    }, import("./contact-create.ts").PortfolioContactCreateSchemaInput>>>;
+    }, import("../team/relationship-contact-create.ts").TeamRelationshipContactCreateSchemaInput>>>;
     creationKey: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     name: z.ZodString;
     notes: z.ZodOptional<z.ZodNullable<z.ZodString>>;

@@ -1,10 +1,10 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-import { PortfolioCompanyBatchEntryOutcomeSchema } from "./company-batch-entry-outcome.js";
+import { TeamRelationshipImportEntryOutcomeSchema } from "../team/relationship-import-entry-outcome.js";
 const PortfolioCompanyBatchOutcomeSchemaDefinition = z.object({
     createdCount: z.int(),
     dryRun: z.boolean(),
-    entry: z.array(PortfolioCompanyBatchEntryOutcomeSchema),
+    entry: z.array(TeamRelationshipImportEntryOutcomeSchema),
     invalidCount: z.int(),
     skippedCount: z.int(),
     totalCount: z.int(),

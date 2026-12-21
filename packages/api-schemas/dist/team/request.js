@@ -5,7 +5,12 @@ import { TeamRequestModeSchema } from "./request-mode.js";
 import { TeamRequestSlotSchema } from "./request-slot.js";
 import { VaultFileRequestStatusSchema } from "../vault/file-request-status.js";
 import { VaultTableColumnSchema } from "../vault/table-column.js";
-const TeamRequestSchemaDefinition = z.object({
+/**
+ * @openapiSchema TeamRequest
+ * @contractShape team.request
+ * @contractRole canonical
+ */
+export const TeamRequestSchema = z.object({
     allowedExtension: z.array(z.string()),
     closedAt: z.iso.datetime({ offset: true }).nullish(),
     column: z.array(VaultTableColumnSchema),
@@ -43,9 +48,3 @@ const TeamRequestSchemaDefinition = z.object({
     title: z.string(),
     updatedAt: z.iso.datetime({ offset: true }),
 });
-/**
- * @openapiSchema TeamRequest
- * @contractShape team.request
- * @contractRole canonical
- */
-export const TeamRequestSchema = TeamRequestSchemaDefinition;

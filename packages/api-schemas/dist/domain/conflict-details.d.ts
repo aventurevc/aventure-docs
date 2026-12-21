@@ -8,7 +8,7 @@ import { z } from "zod/v4";
  * @contractRole canonical
  */
 export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType<{
-    conflictType: string;
+    conflictType: "URL_DUPLICATE";
     existingJoin: {
         owner: {
             entityId?: string | null | undefined;
@@ -26,7 +26,7 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
     url: string;
     urlType: string;
 }, import("../url/duplicate-conflict.ts").UrlDuplicateConflictSchemaInput, z.core.$ZodTypeInternals<{
-    conflictType: string;
+    conflictType: "URL_DUPLICATE";
     existingJoin: {
         owner: {
             entityId?: string | null | undefined;
@@ -46,7 +46,7 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
 }, import("../url/duplicate-conflict.ts").UrlDuplicateConflictSchemaInput>>, z.ZodType<{
     candidateEntityId: string[];
     candidatePersonId: string[];
-    conflictType: string;
+    conflictType: "STRICT_URL_LOOKUP";
     hint: string;
     normalizedUrl?: string | null | undefined;
     url: string;
@@ -54,7 +54,7 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
 }, import("../strict/url-lookup-conflict.ts").StrictUrlLookupConflictSchemaInput, z.core.$ZodTypeInternals<{
     candidateEntityId: string[];
     candidatePersonId: string[];
-    conflictType: string;
+    conflictType: "STRICT_URL_LOOKUP";
     hint: string;
     normalizedUrl?: string | null | undefined;
     url: string;
@@ -71,7 +71,7 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
         slug?: string | null | undefined;
         typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
     }[] | null | undefined;
-    conflictType: string;
+    conflictType: "DUPLICATE_CREATE_REVIEW";
     newsCandidate?: {
         externalId?: string | null | undefined;
         id: number;
@@ -94,7 +94,7 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
         slug?: string | null | undefined;
         typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
     }[] | null | undefined;
-    conflictType: string;
+    conflictType: "DUPLICATE_CREATE_REVIEW";
     newsCandidate?: {
         externalId?: string | null | undefined;
         id: number;
@@ -107,23 +107,23 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
     threshold: number;
 }, import("../duplicate/create-review.ts").DuplicateCreateReviewSchemaInput>>, z.ZodType<{
     availableOverrides: ("ATTACH_INACTIVE" | "REACTIVATE")[];
-    conflictType: string;
+    conflictType: "CLASSIFICATION_INACTIVE_TAG";
     slug: string;
     tagId: number;
 }, import("../classification/inactive-tag-details.ts").ClassificationInactiveTagDetailsSchemaInput, z.core.$ZodTypeInternals<{
     availableOverrides: ("ATTACH_INACTIVE" | "REACTIVATE")[];
-    conflictType: string;
+    conflictType: "CLASSIFICATION_INACTIVE_TAG";
     slug: string;
     tagId: number;
 }, import("../classification/inactive-tag-details.ts").ClassificationInactiveTagDetailsSchemaInput>>, z.ZodType<{
     conflictingArticleId: number;
     conflictingArticleSlug: string;
     conflictingArticleTitle: string;
-    conflictType: string;
+    conflictType: "NEWS_SOURCE_URL";
 }, import("../news/source-url-conflict.ts").NewsSourceUrlConflictSchemaInput, z.core.$ZodTypeInternals<{
     conflictingArticleId: number;
     conflictingArticleSlug: string;
     conflictingArticleTitle: string;
-    conflictType: string;
+    conflictType: "NEWS_SOURCE_URL";
 }, import("../news/source-url-conflict.ts").NewsSourceUrlConflictSchemaInput>>]>;
 export type DomainConflictDetails = z.infer<typeof DomainConflictDetailsSchema>;
