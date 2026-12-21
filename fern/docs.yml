@@ -190,8 +190,11 @@ navigation:
             contents:
               - auth
               - billing
+              - billingCheckoutSettlement
+              - billingOnboardingCredit
               - app
               - alerts
+              - contact
           - section: Agents and System
             skip-slug: true
             contents:
