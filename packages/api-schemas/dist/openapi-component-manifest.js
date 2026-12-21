@@ -8,6 +8,37 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "accelerator/participation-filter",
         schemaName: "AcceleratorParticipationFilterSchema",
     },
+    AccountCompany: { modulePath: "account/company", schemaName: "AccountCompanySchema" },
+    AccountCompanyMutation: {
+        modulePath: "account/company-mutation",
+        schemaName: "AccountCompanyMutationSchema",
+    },
+    AccountCompanySuggestion: {
+        modulePath: "account/company-suggestion",
+        schemaName: "AccountCompanySuggestionSchema",
+    },
+    AccountOnboarding: { modulePath: "account/onboarding", schemaName: "AccountOnboardingSchema" },
+    AccountOnboardingAction: {
+        modulePath: "account/onboarding-action",
+        schemaName: "AccountOnboardingActionSchema",
+    },
+    AccountOnboardingConnectOffer: {
+        modulePath: "account/onboarding-connect-offer",
+        schemaName: "AccountOnboardingConnectOfferSchema",
+    },
+    AccountOnboardingMutation: {
+        modulePath: "account/onboarding-mutation",
+        schemaName: "AccountOnboardingMutationSchema",
+    },
+    AccountOnboardingStep: {
+        modulePath: "account/onboarding-step",
+        schemaName: "AccountOnboardingStepSchema",
+    },
+    AccountOnboardingTrialOffer: {
+        modulePath: "account/onboarding-trial-offer",
+        schemaName: "AccountOnboardingTrialOfferSchema",
+    },
+    AccountPerson: { modulePath: "account/person", schemaName: "AccountPersonSchema" },
     AcquisitionAttribution: {
         modulePath: "acquisition/attribution",
         schemaName: "AcquisitionAttributionSchema",
@@ -331,10 +362,20 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     CompetitorDegree: { modulePath: "competitor/degree", schemaName: "CompetitorDegreeSchema" },
     Confidence: { modulePath: "confidence/confidence", schemaName: "ConfidenceSchema" },
+    Contact: { modulePath: "contact/contact", schemaName: "ContactSchema" },
     ContactDetail: { modulePath: "contact/detail", schemaName: "ContactDetailSchema" },
+    ContactEmail: { modulePath: "contact/email", schemaName: "ContactEmailSchema" },
     ContactEmailAddresses: {
         modulePath: "contact/email-addresses",
         schemaName: "ContactEmailAddressesSchema",
+    },
+    ContactEmailSender: {
+        modulePath: "contact/email-sender",
+        schemaName: "ContactEmailSenderSchema",
+    },
+    ContactEmailSubmission: {
+        modulePath: "contact/email-submission",
+        schemaName: "ContactEmailSubmissionSchema",
     },
     ContactEmailTemplate: {
         modulePath: "contact/email-template",
@@ -409,6 +450,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     ContactOutreachWindow: {
         modulePath: "contact/outreach-window",
         schemaName: "ContactOutreachWindowSchema",
+    },
+    ContactSocialProfile: {
+        modulePath: "contact/social-profile",
+        schemaName: "ContactSocialProfileSchema",
     },
     Content: { modulePath: "content/content", schemaName: "ContentSchema" },
     ContentCompliance: { modulePath: "content/compliance", schemaName: "ContentComplianceSchema" },
@@ -490,6 +535,8 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "enrichment/refusal-type",
         schemaName: "EnrichmentRefusalTypeSchema",
     },
+    EnrichmentState: { modulePath: "enrichment/state", schemaName: "EnrichmentStateSchema" },
+    EnrichmentStatus: { modulePath: "enrichment/status", schemaName: "EnrichmentStatusSchema" },
     Entity: { modulePath: "entity/entity", schemaName: "EntitySchema" },
     EntityAcceleratorParticipation: {
         modulePath: "entity/accelerator-participation",
@@ -1360,6 +1407,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     NewsTitleMention: { modulePath: "news/title-mention", schemaName: "NewsTitleMentionSchema" },
     Notification: { modulePath: "notification/notification", schemaName: "NotificationSchema" },
+    NotificationMutation: {
+        modulePath: "notification/mutation",
+        schemaName: "NotificationMutationSchema",
+    },
     NotificationRunState: {
         modulePath: "notification/run-state",
         schemaName: "NotificationRunStateSchema",
@@ -1368,9 +1419,17 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "notification/saved-view",
         schemaName: "NotificationSavedViewSchema",
     },
+    NotificationSetting: {
+        modulePath: "notification/setting",
+        schemaName: "NotificationSettingSchema",
+    },
     NotificationSettingCategory: {
         modulePath: "notification/setting-category",
         schemaName: "NotificationSettingCategorySchema",
+    },
+    NotificationSettingMutation: {
+        modulePath: "notification/setting-mutation",
+        schemaName: "NotificationSettingMutationSchema",
     },
     NotificationSettingType: {
         modulePath: "notification/setting-type",
@@ -1704,6 +1763,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     PublicationType: { modulePath: "publication/type", schemaName: "PublicationTypeSchema" },
     ReasoningEffort: { modulePath: "reasoning/effort", schemaName: "ReasoningEffortSchema" },
+    RecentActivity: { modulePath: "recent/activity", schemaName: "RecentActivitySchema" },
     RedirectSlugPath: {
         modulePath: "redirect/redirect-slug-path",
         schemaName: "RedirectSlugPathSchema",
@@ -1803,9 +1863,22 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "saved/list-contact-enrichment-lookup",
         schemaName: "SavedListContactEnrichmentLookupSchema",
     },
+    SavedListMembership: {
+        modulePath: "saved/list-membership",
+        schemaName: "SavedListMembershipSchema",
+    },
+    SavedListMutation: { modulePath: "saved/list-mutation", schemaName: "SavedListMutationSchema" },
+    SavedListNewsMembership: {
+        modulePath: "saved/list-news-membership",
+        schemaName: "SavedListNewsMembershipSchema",
+    },
     SavedListPersonContactEnrichment: {
         modulePath: "saved/list-person-contact-enrichment",
         schemaName: "SavedListPersonContactEnrichmentSchema",
+    },
+    SavedListPersonMembership: {
+        modulePath: "saved/list-person-membership",
+        schemaName: "SavedListPersonMembershipSchema",
     },
     SavedResourceFrontmatter: {
         modulePath: "saved/resource-frontmatter",
@@ -1813,6 +1886,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     SavedView: { modulePath: "saved/view", schemaName: "SavedViewSchema" },
     SavedViewChange: { modulePath: "saved/view-change", schemaName: "SavedViewChangeSchema" },
+    SavedViewMutation: { modulePath: "saved/view-mutation", schemaName: "SavedViewMutationSchema" },
     SavedViewParam: { modulePath: "saved/view-param", schemaName: "SavedViewParamSchema" },
     SavedViewSortField: {
         modulePath: "saved/view-sort-field",
@@ -1920,6 +1994,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "SearchRelatedQuestionSchema",
     },
     SearchRelevance: { modulePath: "search/relevance", schemaName: "SearchRelevanceSchema" },
+    SearchSetting: { modulePath: "search/setting", schemaName: "SearchSettingSchema" },
     SearchSportsResult: {
         modulePath: "search/sports-result",
         schemaName: "SearchSportsResultSchema",

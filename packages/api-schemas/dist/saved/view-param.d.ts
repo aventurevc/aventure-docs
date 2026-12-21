@@ -1,5 +1,12 @@
 import { z } from "zod/v4";
-declare const SavedViewParamSchemaDefinition: z.ZodObject<{
+/**
+ * Saved filter and presentation state for a view Owns the persisted query-state object used by saved views without falling back to loose JSON bags
+ *
+ * @openapiSchema SavedViewParam
+ * @contractShape saved.view-param
+ * @contractRole canonical
+ */
+export declare const SavedViewParamSchema: z.ZodObject<{
     column: z.ZodArray<z.ZodString>;
     columnWidth: z.ZodArray<z.ZodInt>;
     direction: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -827,16 +834,6 @@ declare const SavedViewParamSchemaDefinition: z.ZodObject<{
     }, z.core.$strip>>>;
     size: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
 }, z.core.$strip>;
-type SavedViewParamDefinition = z.infer<typeof SavedViewParamSchemaDefinition>;
-export interface SavedViewParamSchemaInput extends z.input<typeof SavedViewParamSchemaDefinition> {
+export interface SavedViewParamSchemaInput extends z.input<typeof SavedViewParamSchema> {
 }
-/**
- * Saved filter and presentation state for a view Owns the persisted query-state object used by saved views without falling back to loose JSON bags
- *
- * @openapiSchema SavedViewParam
- * @contractShape saved.view-param
- * @contractRole canonical
- */
-export declare const SavedViewParamSchema: z.ZodType<SavedViewParamDefinition, SavedViewParamSchemaInput>;
 export type SavedViewParam = z.infer<typeof SavedViewParamSchema>;
-export {};
