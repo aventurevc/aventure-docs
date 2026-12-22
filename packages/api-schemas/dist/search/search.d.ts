@@ -21,14 +21,20 @@ declare const SearchSchemaDefinition: z.ZodObject<{
     language: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     provider: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         BRIGHT_DATA: "BRIGHT_DATA";
+        CLORO: "CLORO";
         EXA: "EXA";
         EXA_DEEP: "EXA_DEEP";
+        OXYLABS: "OXYLABS";
+        PARALLEL: "PARALLEL";
         SERPAPI: "SERPAPI";
     }>, z.ZodString]> & {
         enum: {
             BRIGHT_DATA: "BRIGHT_DATA";
+            CLORO: "CLORO";
             EXA: "EXA";
             EXA_DEEP: "EXA_DEEP";
+            OXYLABS: "OXYLABS";
+            PARALLEL: "PARALLEL";
             SERPAPI: "SERPAPI";
         };
     }>>;

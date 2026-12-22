@@ -36,11 +36,11 @@ export const HarnessRunSchema = z.object({
     entitySlug: z.string().nullish(),
     /** API environment */
     environment: HarnessRunEnvironmentSchema.optional(),
-    /** Why the run failed; null unless failed */
+    /** Why the run failed, stopped short or was last retried; null when no reason is recorded */
     error: z.string().nullish(),
     /** Executor of this research attempt; absent on older APIs */
     execution: HarnessRunExecutionSchema.nullish(),
-    /** Short machine-readable class of the failure, such as runtime_cap; null unless failed */
+    /** Short machine-readable class of the recorded failure or stop, such as runtime_cap; a retried run keeps its last class while queued or running, so a class does not mean the run ended; null when none is recorded */
     failureClass: z.string().nullish(),
     /** Run completion timestamp */
     finishedAt: z.iso.datetime({ offset: true }).nullish(),
