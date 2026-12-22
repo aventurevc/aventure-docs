@@ -49,6 +49,8 @@ const ProblemTypeSchemaKnownMembers = z.enum({
     CIRCUIT_BREAKER_OPEN: "https://api.aventure.vc/errors/circuit-breaker-open",
     BULKHEAD_FULL: "https://api.aventure.vc/errors/bulkhead-full",
     WRITE_LANE_BUSY: "https://api.aventure.vc/errors/write-lane-busy",
+    PERSON_COMPLETION_PROOF_LOCK_HELD: "https://api.aventure.vc/errors/person-completion-proof-lock-held",
+    PERSON_COMPLETION_WRITE_UNAVAILABLE: "https://api.aventure.vc/errors/person-completion-write-unavailable",
     DATABASE_UNAVAILABLE: "https://api.aventure.vc/errors/database-unavailable",
     DATABASE_ERROR: "https://api.aventure.vc/errors/database-error",
     FILE_TOO_LARGE: "https://api.aventure.vc/errors/file-too-large",
