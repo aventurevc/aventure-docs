@@ -1,6 +1,6 @@
 {
   "name": "@aventurevc/api-schemas",
-  "version": "0.8.659",
+  "version": "0.8.660",
   "private": false,
   "description": "Zod v4 schemas and TypeScript types for the aVenture API.",
   "license": "Apache-2.0",
@@ -21,14 +21,6 @@
       "default": "./dist/*.js"
     },
     "./package.json": "./package.json",
-    "./client/http/status-code": {
-      "types": "./dist/http/status-code.d.ts",
-      "default": "./dist/http/status-code.js"
-    },
-    "./client/pagination/page-param": {
-      "types": "./dist/pagination/page-param.d.ts",
-      "default": "./dist/pagination/page-param.js"
-    },
     "./portfolio/company-batch-disposition": {
       "types": "./dist/team/relationship-import-disposition.d.ts",
       "default": "./dist/team/relationship-import-disposition.js"
