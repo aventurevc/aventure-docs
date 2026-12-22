@@ -25,9 +25,9 @@ const SearchSchemaDefinition = z.object({
     freshness: SearchFreshnessSchema.default("auto").optional(),
     /** Search language code */
     language: z.string().nullish(),
-    /** Provider to search; omitted keeps the default, SerpAPI. EXA runs Exa's instant search with highlights. EXA_DEEP runs Exa's slower, broader deep search (higher recall for market and provider questions, about 3-6 s). Both name each result's own page, answer synchronously, and fall back to SerpAPI on an Exa failure; `document.provider` names the provider that answered, and a SerpAPI fallback can answer 202 under `Prefer: respond-async`. Exa results are stored apart from SerpAPI results and are charged like any search. */
+    /** Provider to search. Omitted uses the active tenant's search routing policy (runtimePolicy.policy.webRouting, weighted across PARALLEL, OXYLABS, CLORO, and EXA with ordered failover; legacy revisions without webRouting use web.internalProvider or web.externalProvider). Explicit PARALLEL, OXYLABS, CLORO, EXA, EXA_DEEP, and BRIGHT_DATA select that provider synchronously; EXA is instant search with highlights, EXA_DEEP is a slower, broader deep search (about 3-6 s), and neither has a SerpAPI fallback. SERPAPI is retired for live routing whenever the tenant's active policy does not select SERPAPI (routing to the tenant's configured providers instead, while compatible stored SerpAPI captures may still serve under cacheSource: ANY). document.provider names the provider whose capture served the response. */
     provider: WebSearchProviderSchema.nullish(),
-    /** Return only results dated within this window: Google's own result date for SERPAPI and BRIGHT_DATA, the page's publication date for EXA and EXA_DEEP. Omitted searches every date. */
+    /** Return only results dated within this window: Google's result date for CLORO, SERPAPI, and BRIGHT_DATA; the page's publication date for PARALLEL, EXA, and EXA_DEEP. OXYLABS does not support recency filtering (skipped during weighted routing and refused with 400 when requested explicitly). Omitted searches every date. */
     recency: WebSearchRecencySchema.nullish(),
     /** Search region code */
     region: z.string().nullish(),

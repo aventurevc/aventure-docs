@@ -6,7 +6,7 @@ const ResearchAllowanceUsageSchemaDefinition = z.object({
     company: ResearchAllowanceSchema,
     /** Company brand summary reads (names, logos, links, tags) */
     entityBrand: ResearchAllowanceSchema,
-    /** Company profile views; shares included usage with personView only while Free profile allowances reset monthly. */
+    /** Company profile views, counted independently of person views */
     entityView: ResearchAllowanceSchema,
     /** Deprecated: replaced by company, which it mirrors. */
     newCompany: ResearchAllowanceSchema,
@@ -14,7 +14,7 @@ const ResearchAllowanceUsageSchemaDefinition = z.object({
     newPerson: ResearchAllowanceSchema,
     /** Research runs on person-profile targets, new or existing */
     person: ResearchAllowanceSchema,
-    /** Person profile views; shares included usage with entityView only while Free profile allowances reset monthly. */
+    /** Person profile views, counted independently of company views */
     personView: ResearchAllowanceSchema,
     /** Today's included search usage; null when the account has no daily search gate. */
     search: ResearchAllowanceSchema.nullish(),

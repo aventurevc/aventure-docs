@@ -1,0 +1,305 @@
+import { z } from "zod/v4";
+declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
+    amountBasis: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        ANNOUNCED: "ANNOUNCED";
+        PRIMARY: "PRIMARY";
+    }>>>;
+    amountUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    date: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    datePrecision: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        DAY: "DAY";
+        MONTH: "MONTH";
+        YEAR: "YEAR";
+    }>>>;
+    estimate: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        p10: z.ZodNumber;
+        p25: z.ZodNumber;
+        p5: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        p50: z.ZodNumber;
+        p75: z.ZodNumber;
+        p90: z.ZodNumber;
+        p95: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        p99: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    }, z.core.$strip>>>;
+    estimateWithoutStated: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        p10: z.ZodNumber;
+        p25: z.ZodNumber;
+        p5: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        p50: z.ZodNumber;
+        p75: z.ZodNumber;
+        p90: z.ZodNumber;
+        p95: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        p99: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    }, z.core.$strip>>>;
+    evidence: z.ZodArray<z.ZodType<{
+        band: {
+            p1?: number | null | undefined;
+            p10: number;
+            p25: number;
+            p5?: number | null | undefined;
+            p50: number;
+            p75: number;
+            p90: number;
+            p95?: number | null | undefined;
+            p99?: number | null | undefined;
+        };
+        companyPath?: {
+            earlier?: {
+                date: string;
+                fundraiseTransactionId: string;
+                postMoneyUsd: number;
+            } | null | undefined;
+            later?: {
+                date: string;
+                fundraiseTransactionId: string;
+                postMoneyUsd: number;
+            } | null | undefined;
+        } | null | undefined;
+        dataset: {
+            description: string;
+            periodEnd: string;
+            periodStart: string;
+            sampleCount?: number | null | undefined;
+        };
+        kind: "COMPANY_PATH" | "STAKE_FOR_STAGE";
+        stakeForStage?: {
+            stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
+            stakeP10: number;
+            stakeP50: number;
+            stakeP90: number;
+        } | null | undefined;
+        tail: "CALCULATED" | "MEASURED";
+        weight: number;
+    }, import("./evidence.ts").ValuationEvidenceSchemaInput, z.core.$ZodTypeInternals<{
+        band: {
+            p1?: number | null | undefined;
+            p10: number;
+            p25: number;
+            p5?: number | null | undefined;
+            p50: number;
+            p75: number;
+            p90: number;
+            p95?: number | null | undefined;
+            p99?: number | null | undefined;
+        };
+        companyPath?: {
+            earlier?: {
+                date: string;
+                fundraiseTransactionId: string;
+                postMoneyUsd: number;
+            } | null | undefined;
+            later?: {
+                date: string;
+                fundraiseTransactionId: string;
+                postMoneyUsd: number;
+            } | null | undefined;
+        } | null | undefined;
+        dataset: {
+            description: string;
+            periodEnd: string;
+            periodStart: string;
+            sampleCount?: number | null | undefined;
+        };
+        kind: "COMPANY_PATH" | "STAKE_FOR_STAGE";
+        stakeForStage?: {
+            stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
+            stakeP10: number;
+            stakeP50: number;
+            stakeP90: number;
+        } | null | undefined;
+        tail: "CALCULATED" | "MEASURED";
+        weight: number;
+    }, import("./evidence.ts").ValuationEvidenceSchemaInput>>>;
+    fundraiseTransactionId: z.ZodUUID;
+    label: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        Accelerator: "Accelerator";
+        Acquisition: "Acquisition";
+        Angel: "Angel";
+        Bankruptcy: "Bankruptcy";
+        "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+        "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+        "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+        "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+        "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+        "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+        "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+        "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+        Bridge: "Bridge";
+        "Convertible Note": "Convertible Note";
+        "Corporate Round": "Corporate Round";
+        Debt: "Debt";
+        "Equity Crowdfunding": "Equity Crowdfunding";
+        "Fund Close": "Fund Close";
+        Grant: "Grant";
+        IPO: "IPO";
+        "Initial Coin Offering": "Initial Coin Offering";
+        "Late Stage Private": "Late Stage Private";
+        "Non-Equity Assistance": "Non-Equity Assistance";
+        "Post IPO": "Post IPO";
+        "Post IPO Debt": "Post IPO Debt";
+        "Post IPO Equity": "Post IPO Equity";
+        "Post IPO Secondary": "Post IPO Secondary";
+        "Pre-Seed": "Pre-Seed";
+        "Pre-Series A": "Pre-Series A";
+        "Pre-Series B": "Pre-Series B";
+        "Pre-Series C": "Pre-Series C";
+        "Pre-Series D": "Pre-Series D";
+        "Pre-Series E": "Pre-Series E";
+        "Private Equity": "Private Equity";
+        "Private Placement": "Private Placement";
+        "Product Crowdfunding": "Product Crowdfunding";
+        Public: "Public";
+        "Rights Issue": "Rights Issue";
+        SAFE: "SAFE";
+        "Secondary Market": "Secondary Market";
+        Seed: "Seed";
+        "Series A": "Series A";
+        "Series B": "Series B";
+        "Series C": "Series C";
+        "Series D": "Series D";
+        "Series E": "Series E";
+        "Series F": "Series F";
+        "Series G": "Series G";
+        "Series H": "Series H";
+        "Series I": "Series I";
+        "Series J": "Series J";
+        "Series K": "Series K";
+        "Series L": "Series L";
+        "Series M": "Series M";
+        "Series N": "Series N";
+        "Series O": "Series O";
+        "Series P": "Series P";
+        "Series Q": "Series Q";
+        "Series R": "Series R";
+        "Series S": "Series S";
+        "Series T": "Series T";
+        "Series U": "Series U";
+        "Series Unknown": "Series Unknown";
+        "Series V": "Series V";
+        "Series W": "Series W";
+        "Series X": "Series X";
+        "Series Y": "Series Y";
+        "Series Z": "Series Z";
+        "Take Private": "Take Private";
+        Undisclosed: "Undisclosed";
+    }>, z.ZodString]> & {
+        enum: {
+            Accelerator: "Accelerator";
+            Acquisition: "Acquisition";
+            Angel: "Angel";
+            Bankruptcy: "Bankruptcy";
+            "Bankruptcy (Administration)": "Bankruptcy (Administration)";
+            "Bankruptcy (CCAA)": "Bankruptcy (CCAA)";
+            "Bankruptcy (Chapter 11)": "Bankruptcy (Chapter 11)";
+            "Bankruptcy (Chapter 15)": "Bankruptcy (Chapter 15)";
+            "Bankruptcy (Chapter 7)": "Bankruptcy (Chapter 7)";
+            "Bankruptcy (Insolvency)": "Bankruptcy (Insolvency)";
+            "Bankruptcy (Liquidation)": "Bankruptcy (Liquidation)";
+            "Bankruptcy (Receivership)": "Bankruptcy (Receivership)";
+            Bridge: "Bridge";
+            "Convertible Note": "Convertible Note";
+            "Corporate Round": "Corporate Round";
+            Debt: "Debt";
+            "Equity Crowdfunding": "Equity Crowdfunding";
+            "Fund Close": "Fund Close";
+            Grant: "Grant";
+            IPO: "IPO";
+            "Initial Coin Offering": "Initial Coin Offering";
+            "Late Stage Private": "Late Stage Private";
+            "Non-Equity Assistance": "Non-Equity Assistance";
+            "Post IPO": "Post IPO";
+            "Post IPO Debt": "Post IPO Debt";
+            "Post IPO Equity": "Post IPO Equity";
+            "Post IPO Secondary": "Post IPO Secondary";
+            "Pre-Seed": "Pre-Seed";
+            "Pre-Series A": "Pre-Series A";
+            "Pre-Series B": "Pre-Series B";
+            "Pre-Series C": "Pre-Series C";
+            "Pre-Series D": "Pre-Series D";
+            "Pre-Series E": "Pre-Series E";
+            "Private Equity": "Private Equity";
+            "Private Placement": "Private Placement";
+            "Product Crowdfunding": "Product Crowdfunding";
+            Public: "Public";
+            "Rights Issue": "Rights Issue";
+            SAFE: "SAFE";
+            "Secondary Market": "Secondary Market";
+            Seed: "Seed";
+            "Series A": "Series A";
+            "Series B": "Series B";
+            "Series C": "Series C";
+            "Series D": "Series D";
+            "Series E": "Series E";
+            "Series F": "Series F";
+            "Series G": "Series G";
+            "Series H": "Series H";
+            "Series I": "Series I";
+            "Series J": "Series J";
+            "Series K": "Series K";
+            "Series L": "Series L";
+            "Series M": "Series M";
+            "Series N": "Series N";
+            "Series O": "Series O";
+            "Series P": "Series P";
+            "Series Q": "Series Q";
+            "Series R": "Series R";
+            "Series S": "Series S";
+            "Series T": "Series T";
+            "Series U": "Series U";
+            "Series Unknown": "Series Unknown";
+            "Series V": "Series V";
+            "Series W": "Series W";
+            "Series X": "Series X";
+            "Series Y": "Series Y";
+            "Series Z": "Series Z";
+            "Take Private": "Take Private";
+            Undisclosed: "Undisclosed";
+        };
+    }>>;
+    notEstimatedReason: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        FUTURE_DATE: "FUTURE_DATE";
+        MISSING_DATE: "MISSING_DATE";
+        NOT_A_PRICED_EQUITY_ROUND: "NOT_A_PRICED_EQUITY_ROUND";
+        NO_AMOUNT_OR_NEIGHBOR: "NO_AMOUNT_OR_NEIGHBOR";
+        NO_SUPPORTED_EVIDENCE: "NO_SUPPORTED_EVIDENCE";
+        RANGE_TOO_WIDE: "RANGE_TOO_WIDE";
+        UNSUPPORTED_CURRENCY: "UNSUPPORTED_CURRENCY";
+    }>>>;
+    outcome: z.ZodEnum<{
+        ESTIMATED: "ESTIMATED";
+        NOT_ESTIMATED: "NOT_ESTIMATED";
+        STATED: "STATED";
+    }>;
+    stated: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        amount: z.ZodNumber;
+        basis: z.ZodEnum<{
+            ASSUMED_POST_MONEY: "ASSUMED_POST_MONEY";
+            POST_MONEY: "POST_MONEY";
+            PRE_MONEY: "PRE_MONEY";
+        }>;
+        currency: z.ZodString;
+        postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        source: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            lastFetchedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            publishedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+            recordedAt: z.ZodISODateTime;
+            sourceDetail: z.ZodString;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>>>;
+    usesLaterInformation: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+}, z.core.$strip>;
+type ValuationMosaicRoundDefinition = z.infer<typeof ValuationMosaicRoundSchemaDefinition>;
+export interface ValuationMosaicRoundSchemaInput extends z.input<typeof ValuationMosaicRoundSchemaDefinition> {
+}
+/**
+ * A round's stated valuation, estimated range, or reason not to estimate it.
+ *
+ * @openapiSchema ValuationMosaicRound
+ * @contractShape valuation.mosaic-round
+ * @contractRole canonical
+ */
+export declare const ValuationMosaicRoundSchema: z.ZodType<ValuationMosaicRoundDefinition, ValuationMosaicRoundSchemaInput>;
+export type ValuationMosaicRound = z.infer<typeof ValuationMosaicRoundSchema>;
+export {};

@@ -981,6 +981,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "entity/valuation-derivation",
         schemaName: "EntityValuationDerivationSchema",
     },
+    EntityValuationMosaic: {
+        modulePath: "entity/valuation-mosaic",
+        schemaName: "EntityValuationMosaicSchema",
+    },
     EntityValuationSource: {
         modulePath: "entity/valuation-source",
         schemaName: "EntityValuationSourceSchema",
@@ -2287,6 +2291,45 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     UrlMatchMode: { modulePath: "url/match-mode", schemaName: "UrlMatchModeSchema" },
     UrlTypeAlias: { modulePath: "url/type-alias", schemaName: "UrlTypeAliasSchema" },
+    ValuationBand: { modulePath: "valuation/band", schemaName: "ValuationBandSchema" },
+    ValuationCompanyPath: {
+        modulePath: "valuation/company-path",
+        schemaName: "ValuationCompanyPathSchema",
+    },
+    ValuationComparisonRevenue: {
+        modulePath: "valuation/comparison-revenue",
+        schemaName: "ValuationComparisonRevenueSchema",
+    },
+    ValuationDataset: { modulePath: "valuation/dataset", schemaName: "ValuationDatasetSchema" },
+    ValuationEvidence: { modulePath: "valuation/evidence", schemaName: "ValuationEvidenceSchema" },
+    ValuationMosaicRound: {
+        modulePath: "valuation/mosaic-round",
+        schemaName: "ValuationMosaicRoundSchema",
+    },
+    ValuationMosaicStated: {
+        modulePath: "valuation/mosaic-stated",
+        schemaName: "ValuationMosaicStatedSchema",
+    },
+    ValuationPathAnchor: {
+        modulePath: "valuation/path-anchor",
+        schemaName: "ValuationPathAnchorSchema",
+    },
+    ValuationPublicComparison: {
+        modulePath: "valuation/public-comparison",
+        schemaName: "ValuationPublicComparisonSchema",
+    },
+    ValuationPublicEquivalent: {
+        modulePath: "valuation/public-equivalent",
+        schemaName: "ValuationPublicEquivalentSchema",
+    },
+    ValuationPublicPeer: {
+        modulePath: "valuation/public-peer",
+        schemaName: "ValuationPublicPeerSchema",
+    },
+    ValuationStakeEvidence: {
+        modulePath: "valuation/stake-evidence",
+        schemaName: "ValuationStakeEvidenceSchema",
+    },
     ValuationType: { modulePath: "valuation/type", schemaName: "ValuationTypeSchema" },
     VaultDataRoom: { modulePath: "vault/data-room", schemaName: "VaultDataRoomSchema" },
     VaultDataRoomDuplicateMutation: {
