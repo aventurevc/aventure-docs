@@ -8,12 +8,14 @@ import { z } from "zod/v4";
  */
 export declare const HarnessChassisSchema: z.ZodUnion<readonly [z.ZodEnum<{
     "claude-agent-sdk": "claude-agent-sdk";
+    "flat-pipeline": "flat-pipeline";
     "mistral-vibe": "mistral-vibe";
     "muse-code": "muse-code";
     "pi-agent-sdk": "pi-agent-sdk";
 }>, z.ZodString]> & {
     enum: {
         "claude-agent-sdk": "claude-agent-sdk";
+        "flat-pipeline": "flat-pipeline";
         "mistral-vibe": "mistral-vibe";
         "muse-code": "muse-code";
         "pi-agent-sdk": "pi-agent-sdk";

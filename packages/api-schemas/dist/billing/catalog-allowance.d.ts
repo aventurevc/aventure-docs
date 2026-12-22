@@ -1,6 +1,13 @@
 import { z } from "zod/v4";
 declare const BillingCatalogAllowanceSchemaDefinition: z.ZodObject<{
     limit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    localizedLabel: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        localeTag: string;
+        title: string;
+    }, import("./localized-allowance-label.ts").BillingLocalizedAllowanceLabelSchemaInput, z.core.$ZodTypeInternals<{
+        localeTag: string;
+        title: string;
+    }, import("./localized-allowance-label.ts").BillingLocalizedAllowanceLabelSchemaInput>>>>>;
     period: z.ZodOptional<z.ZodEnum<{
         DAY: "DAY";
         MONTH: "MONTH";

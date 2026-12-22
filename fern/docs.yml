@@ -124,10 +124,8 @@ navigation:
               - entityClassifications
               - addresses
               - contactDetails
-              - entityLogo
               - entityResearch
               - entitySimilar
-              - entityMaintenance
               - entityCompetitorsAndProducts
           - section: People
             skip-slug: true
@@ -137,7 +135,6 @@ navigation:
                     slug: lookup-person-batch
               - personInvestments
               - personMetadata
-              - personPhoto
               - contactEnrichment
               - contactEmail
           - section: Teams and Portfolio
@@ -158,7 +155,6 @@ navigation:
             skip-slug: true
             contents:
               - news
-              - newsThumbnail
               - publications
               - researchBlogPosts
               - texts
@@ -176,7 +172,7 @@ navigation:
                     slug: list-entity-trending-news
                     title: Get Trending News for an Entity by UUID
               - identifiers
-              - urlSlugRedirects
+              - recordUrlSlugs
               - classificationTags
               - section: Resolve
                 slug: resolve
@@ -188,7 +184,6 @@ navigation:
             contents:
               - auth
               - billing
-              - billingCheckoutSettlement
               - billingOnboardingCredit
               - app
               - alerts
@@ -283,6 +278,18 @@ agents:
 redirects:
   # The retired resolver's public URL now points to universal lookup; send
   # exact=true with the identifier in the JSON body's name field.
+  - source: /api-reference/url-slug-redirects/get-entity-slug
+    destination: /api-reference/record-url-slugs/get-entity-slug
+  - source: /api-reference/person-photo/get-person-photo
+    destination: /api-reference/people/get-person-photo
+  - source: /api-reference/news-thumbnail/get-news-thumbnail
+    destination: /api-reference/news/get-news-thumbnail
+  - source: /api-reference/entity-maintenance/list-entity-type-records
+    destination: /api-reference/entities/list-entity-type-records
+  - source: /api-reference/entity-logo/get-entity-logo
+    destination: /api-reference/entities/get-entity-logo
+  - source: /api-reference/billing-checkout-settlement/get-billing-checkout-settlement
+    destination: /api-reference/billing/get-billing-checkout-settlement
   - source: "/api-reference/resolve/resolve-identifier"
     destination: "/api-reference/search/lookup-record"
   # Stable address for the byte-exact released specification. The <Download> on
@@ -413,7 +420,7 @@ redirects:
   - source: "/api-reference/entity-fundraise/list-fundraise-investor-joins"
     destination: "/api-reference/entity-fundraise/list-entity-fundraise-investor-joins"
   - source: "/api-reference/entity-maintenance/entity-types"
-    destination: "/api-reference/entity-maintenance/list-entity-type-records"
+    destination: "/api-reference/entities/list-entity-type-records"
   - source: "/api-reference/entity-maintenance/get-type-record"
     destination: "/api-reference"
   - source: "/api-reference/entity-news/list-entity-news"
@@ -579,4 +586,4 @@ redirects:
   - source: "/api-reference/person-addresses/get-person-address"
     destination: "/api-reference/addresses/get-person-address"
   - source: "/api-reference/record-slugs/get-entity-slug"
-    destination: "/api-reference/url-slug-redirects/get-entity-slug"
+    destination: "/api-reference/record-url-slugs/get-entity-slug"

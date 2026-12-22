@@ -31,12 +31,14 @@ declare const EnrichmentSchemaDefinition: z.ZodObject<{
         callerCanFollowRun: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
         chassis: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
             "claude-agent-sdk": "claude-agent-sdk";
+            "flat-pipeline": "flat-pipeline";
             "mistral-vibe": "mistral-vibe";
             "muse-code": "muse-code";
             "pi-agent-sdk": "pi-agent-sdk";
         }>, z.ZodString]> & {
             enum: {
                 "claude-agent-sdk": "claude-agent-sdk";
+                "flat-pipeline": "flat-pipeline";
                 "mistral-vibe": "mistral-vibe";
                 "muse-code": "muse-code";
                 "pi-agent-sdk": "pi-agent-sdk";

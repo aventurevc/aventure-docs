@@ -248,6 +248,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "billing/incentive-credit",
         schemaName: "BillingIncentiveCreditSchema",
     },
+    BillingLocalizedAllowanceLabel: {
+        modulePath: "billing/localized-allowance-label",
+        schemaName: "BillingLocalizedAllowanceLabelSchema",
+    },
     BillingNextCharge: { modulePath: "billing/next-charge", schemaName: "BillingNextChargeSchema" },
     BillingOnboardingCredit: {
         modulePath: "billing/onboarding-credit",

@@ -18,6 +18,9 @@ export declare const NewsParamSchema: z.ZodObject<{
     newsId: z.ZodOptional<z.ZodArray<z.ZodInt>>;
     "owner.entityId": z.ZodOptional<z.ZodUUID>;
     "owner.personId": z.ZodOptional<z.ZodUUID>;
+    preset: z.ZodOptional<z.ZodEnum<{
+        recent: "recent";
+    }>>;
     publishedAfter: z.ZodOptional<z.ZodISODate>;
     publishedBefore: z.ZodOptional<z.ZodISODate>;
     search: z.ZodOptional<z.ZodString>;

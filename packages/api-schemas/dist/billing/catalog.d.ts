@@ -143,6 +143,10 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         aiCreditLimit?: number | null | undefined;
         allowance: {
             limit?: number | null | undefined;
+            localizedLabel?: {
+                localeTag: string;
+                title: string;
+            }[] | null | undefined;
             period?: "DAY" | "MONTH" | undefined;
             type: string;
         }[];
@@ -158,6 +162,10 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         aiCreditLimit?: number | null | undefined;
         allowance: {
             limit?: number | null | undefined;
+            localizedLabel?: {
+                localeTag: string;
+                title: string;
+            }[] | null | undefined;
             period?: "DAY" | "MONTH" | undefined;
             type: string;
         }[];

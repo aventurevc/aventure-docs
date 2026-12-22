@@ -66,6 +66,27 @@ export const OpenApiWriteReadbackSchema = z.strictObject({
 });
 /**
  * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI destructive-effect boundary metadata; not direct because consumers interpret source-owned extension values rather than endpoint payloads
+ * @contractShape http.openapi-destructive-effect
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export const OpenApiDestructiveEffectSchema = z
+    .strictObject({
+    recordKind: z.string().min(1),
+    removedBodyPointer: OpenApiJsonPointerSchema.refine((pointer) => pointer !== ""),
+    survivorBodyPointer: OpenApiJsonPointerSchema.refine((pointer) => pointer !== ""),
+})
+    .refine(({ removedBodyPointer, survivorBodyPointer }) => removedBodyPointer !== survivorBodyPointer);
+/** Keep JSON Pointer segments distinct until the request schema has authorized each segment. */
+export function destructiveEffectBodySegments(effect) {
+    return [effect.removedBodyPointer, effect.survivorBodyPointer].map((pointer) => pointer
+        .slice(1)
+        .split("/")
+        .map((key) => key.replaceAll("~1", "/").replaceAll("~0", "~")));
+}
+/**
+ * @usedByEndpoint none:external-root
  * @shared primitive:multi OpenAPI read postcondition metadata; not direct because consumers interpret source-owned extension values rather than endpoint payloads
  * @contractShape http.openapi-read-postcondition
  * @contractRole canonical

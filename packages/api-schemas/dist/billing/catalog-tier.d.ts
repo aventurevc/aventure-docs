@@ -3,10 +3,18 @@ declare const BillingCatalogTierSchemaDefinition: z.ZodObject<{
     aiCreditLimit: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     allowance: z.ZodArray<z.ZodType<{
         limit?: number | null | undefined;
+        localizedLabel?: {
+            localeTag: string;
+            title: string;
+        }[] | null | undefined;
         period?: "DAY" | "MONTH" | undefined;
         type: string;
     }, import("./catalog-allowance.ts").BillingCatalogAllowanceSchemaInput, z.core.$ZodTypeInternals<{
         limit?: number | null | undefined;
+        localizedLabel?: {
+            localeTag: string;
+            title: string;
+        }[] | null | undefined;
         period?: "DAY" | "MONTH" | undefined;
         type: string;
     }, import("./catalog-allowance.ts").BillingCatalogAllowanceSchemaInput>>>;

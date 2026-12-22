@@ -22,6 +22,8 @@ export const NewsParamSchema = PageParamSchema.extend({
     "owner.entityId": z.uuid().optional(),
     /** Owning person id; set only when entityId is absent. */
     "owner.personId": z.uuid().optional(),
+    /** Send preset=recent once, without brackets, for a diverse selection of the newest articles from followed publishers. Articles sharing a URL, company, or person may be omitted. Only category, excludeId, page, and size are supported; leave sort blank or omit it. Page size defaults to 12 and larger sizes are capped there. The feed can end before the reported total. */
+    preset: z.enum(["recent"]).optional(),
     /** Earliest publication date, inclusive. */
     publishedAfter: z.iso.date().optional(),
     /** Latest publication date, inclusive. */

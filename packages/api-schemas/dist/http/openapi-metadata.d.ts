@@ -63,6 +63,21 @@ export declare const OpenApiWriteReadbackSchema: z.ZodObject<{
 export type OpenApiWriteReadback = z.infer<typeof OpenApiWriteReadbackSchema>;
 /**
  * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI destructive-effect boundary metadata; not direct because consumers interpret source-owned extension values rather than endpoint payloads
+ * @contractShape http.openapi-destructive-effect
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export declare const OpenApiDestructiveEffectSchema: z.ZodObject<{
+    recordKind: z.ZodString;
+    removedBodyPointer: z.ZodUnion<readonly [z.ZodLiteral<"">, z.ZodString]>;
+    survivorBodyPointer: z.ZodUnion<readonly [z.ZodLiteral<"">, z.ZodString]>;
+}, z.core.$strict>;
+export type OpenApiDestructiveEffect = z.infer<typeof OpenApiDestructiveEffectSchema>;
+/** Keep JSON Pointer segments distinct until the request schema has authorized each segment. */
+export declare function destructiveEffectBodySegments(effect: OpenApiDestructiveEffect): readonly (readonly string[])[];
+/**
+ * @usedByEndpoint none:external-root
  * @shared primitive:multi OpenAPI read postcondition metadata; not direct because consumers interpret source-owned extension values rather than endpoint payloads
  * @contractShape http.openapi-read-postcondition
  * @contractRole canonical
