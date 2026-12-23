@@ -15,10 +15,3 @@ const TeamRequestRecipientStatusSchemaKnownMembers = z.enum([
  * @contractRole canonical
  */
 export const TeamRequestRecipientStatusSchema = Object.assign(z.union([TeamRequestRecipientStatusSchemaKnownMembers, z.string()]), { enum: TeamRequestRecipientStatusSchemaKnownMembers.enum });
-/**
- * @deprecated Use TeamRequestRecipientStatusSchema instead.
- * @openapiSchema TeamRequestRecipientStatus
- * @contractShape team.request-recipient-status
- * @contractRole projection
- */
-export { TeamRequestRecipientStatusSchema as PortfolioUpdateRecipientStatusSchema, };

@@ -26,10 +26,3 @@ export declare const TeamRelationshipImportDispositionSchema: z.ZodUnion<readonl
     };
 };
 export type TeamRelationshipImportDisposition = z.infer<typeof TeamRelationshipImportDispositionSchema>;
-/**
- * @deprecated Use TeamRelationshipImportDispositionSchema instead.
- * @openapiSchema TeamRelationshipImportDisposition
- * @contractShape team.relationship-import-disposition
- * @contractRole projection
- */
-export { TeamRelationshipImportDispositionSchema as PortfolioCompanyBatchDispositionSchema, type TeamRelationshipImportDisposition as PortfolioCompanyBatchDisposition, };

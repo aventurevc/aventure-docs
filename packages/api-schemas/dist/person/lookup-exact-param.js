@@ -21,7 +21,7 @@ export const PersonLookupExactParamSchema = z.object({
     includeUrl: z.boolean().optional(),
     /** Group C — candidate lookup signal: person location (city, state, country). Combine with other group-C signals for bounded search. Mutually exclusive with id and slug; may be combined with url for fallback. */
     location: z.string().optional(),
-    /** Maximum association values to return; the server caps it at its own association limit. Default: 40. */
+    /** maxAssociations defaults to 40 when omitted or nonpositive and is capped at 40. Set includeAssociation=false to omit all associations. */
     maxAssociations: z.int().optional(),
     /** Group C — candidate lookup signal: loose name match (any of given/family/full). A name alone never resolves; combine it with other group-C signals or url. Mutually exclusive with id and slug. */
     nameAny: z.string().optional(),

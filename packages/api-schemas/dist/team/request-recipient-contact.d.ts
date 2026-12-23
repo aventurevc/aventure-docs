@@ -19,10 +19,4 @@ export interface TeamRequestRecipientContactSchemaInput extends z.input<typeof T
  */
 export declare const TeamRequestRecipientContactSchema: z.ZodType<TeamRequestRecipientContactDefinition, TeamRequestRecipientContactSchemaInput>;
 export type TeamRequestRecipientContact = z.infer<typeof TeamRequestRecipientContactSchema>;
-/**
- * @deprecated Use TeamRequestRecipientContactSchema instead.
- * @openapiSchema TeamRequestRecipientContact
- * @contractShape team.request-recipient-contact
- * @contractRole projection
- */
-export { TeamRequestRecipientContactSchema as PortfolioUpdateRecipientContactSchema, type TeamRequestRecipientContact as PortfolioUpdateRecipientContact, type TeamRequestRecipientContactSchemaInput as PortfolioUpdateRecipientContactSchemaInput, };
+export {};

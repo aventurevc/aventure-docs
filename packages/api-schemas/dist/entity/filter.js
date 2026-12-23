@@ -114,7 +114,7 @@ export const EntityFilterSchema = z.strictObject({
     typeModel: z.array(z.string()).optional(),
     /** Ownership-model values. */
     typeOwnership: z.array(z.string()).optional(),
-    /** Entity type filter. Organization expands to Company, Investment Firm, Nonprofit, Government, and Business Line; omit to include every entity type. */
+    /** Entity type filter. Organization expands to Company, Investment Firm, Nonprofit, Government, and Business Line. Omit to include every entity type, except where the operation requires one. */
     typeRecord: z.array(EntityTypeSchema).optional(),
     /** Regulatory-classification values. */
     typeRegulatory: z.array(z.string()).optional(),

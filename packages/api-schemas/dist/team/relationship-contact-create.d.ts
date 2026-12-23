@@ -18,10 +18,4 @@ export interface TeamRelationshipContactCreateSchemaInput extends z.input<typeof
  */
 export declare const TeamRelationshipContactCreateSchema: z.ZodType<TeamRelationshipContactCreateDefinition, TeamRelationshipContactCreateSchemaInput>;
 export type TeamRelationshipContactCreate = z.infer<typeof TeamRelationshipContactCreateSchema>;
-/**
- * @deprecated Use TeamRelationshipContactCreateSchema instead.
- * @openapiSchema TeamRelationshipContactCreate
- * @contractShape team.relationship-contact-create
- * @contractRole projection
- */
-export { TeamRelationshipContactCreateSchema as PortfolioContactCreateSchema, type TeamRelationshipContactCreate as PortfolioContactCreate, type TeamRelationshipContactCreateSchemaInput as PortfolioContactCreateSchemaInput, };
+export {};

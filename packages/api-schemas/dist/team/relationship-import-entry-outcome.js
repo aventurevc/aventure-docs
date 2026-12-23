@@ -18,10 +18,3 @@ const TeamRelationshipImportEntryOutcomeSchemaDefinition = z.object({
  * @contractRole canonical
  */
 export const TeamRelationshipImportEntryOutcomeSchema = TeamRelationshipImportEntryOutcomeSchemaDefinition;
-/**
- * @deprecated Use TeamRelationshipImportEntryOutcomeSchema instead.
- * @openapiSchema TeamRelationshipImportEntryOutcome
- * @contractShape team.relationship-import-entry-outcome
- * @contractRole projection
- */
-export { TeamRelationshipImportEntryOutcomeSchema as PortfolioCompanyBatchEntryOutcomeSchema, };

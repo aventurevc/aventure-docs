@@ -20,10 +20,3 @@ const TeamRequestAttachmentSchemaDefinition = z.object({
  * @contractRole canonical
  */
 export const TeamRequestAttachmentSchema = TeamRequestAttachmentSchemaDefinition;
-/**
- * @deprecated Use TeamRequestAttachmentSchema instead.
- * @openapiSchema TeamRequestAttachment
- * @contractShape team.request-attachment
- * @contractRole projection
- */
-export { TeamRequestAttachmentSchema as PortfolioUpdateAttachmentSchema, };

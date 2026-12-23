@@ -17,10 +17,3 @@ const TeamRelationshipImportDispositionSchemaKnownMembers = z.enum([
  * @contractRole canonical
  */
 export const TeamRelationshipImportDispositionSchema = Object.assign(z.union([TeamRelationshipImportDispositionSchemaKnownMembers, z.string()]), { enum: TeamRelationshipImportDispositionSchemaKnownMembers.enum });
-/**
- * @deprecated Use TeamRelationshipImportDispositionSchema instead.
- * @openapiSchema TeamRelationshipImportDisposition
- * @contractShape team.relationship-import-disposition
- * @contractRole projection
- */
-export { TeamRelationshipImportDispositionSchema as PortfolioCompanyBatchDispositionSchema, };

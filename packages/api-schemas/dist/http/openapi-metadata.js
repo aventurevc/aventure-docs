@@ -30,6 +30,55 @@ export const OpenApiBodyFieldAnchorSchema = z.object({
     anchorPath: z.string().min(1),
     description: z.string().optional(),
 });
+const OpenApiPlanBodyStepSchema = z.strictObject({
+    stepKey: z.string().min(1),
+    fixedField: z
+        .array(z.strictObject({ path: z.string().min(1), value: z.string().min(1) }))
+        .readonly(),
+});
+/**
+ * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI plan-body declaration; not direct because it describes operation metadata rather than endpoint payloads
+ * @contractShape http.openapi-plan-body
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export const OpenApiPlanBodySchema = OpenApiPlanBodyStepSchema.extend({
+    anchorPath: z.string().min(1),
+});
+/**
+ * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI command body requiredness; not direct because it describes generated command requirements rather than endpoint payloads
+ * @contractShape http.openapi-required-body-when-present
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export const OpenApiRequiredBodyWhenPresentSchema = z.strictObject({
+    anchorPath: OpenApiPlanBodySchema.shape.anchorPath,
+    path: z.array(z.string().min(1)).min(1).readonly(),
+    step: OpenApiPlanBodyStepSchema.optional(),
+});
+/** The fixed operands must satisfy the ordinary requirements without assuming a row or a choice. */
+export function planBodyOperandMismatch(recipe, body) {
+    const fixedField = recipe.step?.fixedField ?? [];
+    const fixedPath = new Set(fixedField.map(({ path }) => path));
+    if (fixedPath.size !== fixedField.length)
+        return "duplicate fixed field";
+    for (const { path, value } of fixedField) {
+        const field = body.parameter.find(({ name }) => name === path);
+        if (field === undefined || path.includes("[]"))
+            return `nonaddressable fixed field '${path}'`;
+        if ((field.schemaType ?? "string") !== "string" || value.trim() === "")
+            return `fixed field '${path}' must supply a nonblank string`;
+        if (field.choices !== undefined && !field.choices.includes(value))
+            return `fixed field '${path}' supplies a value outside its generated choices`;
+    }
+    const missing = body.requiredPath.find((path) => !fixedPath.has(path));
+    if (missing !== undefined)
+        return `missing fixed field for required path '${missing}'`;
+    const missingLeaf = recipe.path.find((path) => !body.parameter.some(({ name }) => name === path));
+    return missingLeaf === undefined ? undefined : `nonaddressable required leaf '${missingLeaf}'`;
+}
 const OpenApiJsonPointerSchema = z.union([
     z.literal(""),
     z.string().regex(/^(?:\/(?:[^~/]|~[01])*)+$/),

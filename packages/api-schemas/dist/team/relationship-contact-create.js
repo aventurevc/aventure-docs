@@ -15,10 +15,3 @@ const TeamRelationshipContactCreateSchemaDefinition = z.object({
  * @contractRole canonical
  */
 export const TeamRelationshipContactCreateSchema = TeamRelationshipContactCreateSchemaDefinition;
-/**
- * @deprecated Use TeamRelationshipContactCreateSchema instead.
- * @openapiSchema TeamRelationshipContactCreate
- * @contractShape team.relationship-contact-create
- * @contractRole projection
- */
-export { TeamRelationshipContactCreateSchema as PortfolioContactCreateSchema, };

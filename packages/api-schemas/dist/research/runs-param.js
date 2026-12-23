@@ -12,7 +12,7 @@ export const RESEARCH_RUNS_ENDPOINT = "/v1/research/runs";
  * @contractRole canonical
  */
 export const ResearchRunsParamSchema = z.object({
-    /** Opaque URL-safe cursor token from X-Next-Cursor. Reuse the same filters and sort. */
+    /** Opaque URL-safe cursor token from X-Next-Cursor. Reuse the same filters and sort. Use a cursor from this caller's query. A change to the anchor run's lifecycle status does not invalidate it. */
     cursor: z.string().optional(),
     /** Entity slug the run targets; omit for all your runs. */
     entitySlug: z.string().optional(),

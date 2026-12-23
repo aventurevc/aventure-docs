@@ -38,6 +38,49 @@ export declare const OpenApiBodyFieldAnchorSchema: z.ZodObject<{
 export type OpenApiBodyFieldAnchor = z.infer<typeof OpenApiBodyFieldAnchorSchema>;
 /**
  * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI plan-body declaration; not direct because it describes operation metadata rather than endpoint payloads
+ * @contractShape http.openapi-plan-body
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export declare const OpenApiPlanBodySchema: z.ZodObject<{
+    stepKey: z.ZodString;
+    fixedField: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+        path: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strict>>>;
+    anchorPath: z.ZodString;
+}, z.core.$strict>;
+/**
+ * @usedByEndpoint none:external-root
+ * @shared primitive:multi OpenAPI command body requiredness; not direct because it describes generated command requirements rather than endpoint payloads
+ * @contractShape http.openapi-required-body-when-present
+ * @contractRole canonical
+ * @ownerModule http/openapi-metadata.ts
+ */
+export declare const OpenApiRequiredBodyWhenPresentSchema: z.ZodObject<{
+    anchorPath: z.ZodString;
+    path: z.ZodReadonly<z.ZodArray<z.ZodString>>;
+    step: z.ZodOptional<z.ZodObject<{
+        stepKey: z.ZodString;
+        fixedField: z.ZodReadonly<z.ZodArray<z.ZodObject<{
+            path: z.ZodString;
+            value: z.ZodString;
+        }, z.core.$strict>>>;
+    }, z.core.$strict>>;
+}, z.core.$strict>;
+export type OpenApiRequiredBodyWhenPresent = z.infer<typeof OpenApiRequiredBodyWhenPresentSchema>;
+/** The fixed operands must satisfy the ordinary requirements without assuming a row or a choice. */
+export declare function planBodyOperandMismatch(recipe: OpenApiRequiredBodyWhenPresent, body: {
+    readonly requiredPath: readonly string[];
+    readonly parameter: readonly {
+        readonly name: string;
+        readonly schemaType?: string | undefined;
+        readonly choices?: readonly string[] | undefined;
+    }[];
+}): string | undefined;
+/**
+ * @usedByEndpoint none:external-root
  * @shared primitive:multi OpenAPI readback boundary metadata; not direct because consumers interpret source-owned extension values rather than endpoint payloads
  * @contractShape http.openapi-mutation-readback
  * @contractRole canonical

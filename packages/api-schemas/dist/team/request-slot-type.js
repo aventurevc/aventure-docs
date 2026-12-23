@@ -9,10 +9,3 @@ const TeamRequestSlotTypeSchemaKnownMembers = z.enum(["FILE", "URL"]);
  * @contractRole canonical
  */
 export const TeamRequestSlotTypeSchema = Object.assign(z.union([TeamRequestSlotTypeSchemaKnownMembers, z.string()]), { enum: TeamRequestSlotTypeSchemaKnownMembers.enum });
-/**
- * @deprecated Use TeamRequestSlotTypeSchema instead.
- * @openapiSchema TeamRequestSlotType
- * @contractShape team.request-slot-type
- * @contractRole projection
- */
-export { TeamRequestSlotTypeSchema as PortfolioUpdateSlotTypeSchema, };

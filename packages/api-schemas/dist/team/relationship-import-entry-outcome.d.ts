@@ -38,10 +38,4 @@ export interface TeamRelationshipImportEntryOutcomeSchemaInput extends z.input<t
  */
 export declare const TeamRelationshipImportEntryOutcomeSchema: z.ZodType<TeamRelationshipImportEntryOutcomeDefinition, TeamRelationshipImportEntryOutcomeSchemaInput>;
 export type TeamRelationshipImportEntryOutcome = z.infer<typeof TeamRelationshipImportEntryOutcomeSchema>;
-/**
- * @deprecated Use TeamRelationshipImportEntryOutcomeSchema instead.
- * @openapiSchema TeamRelationshipImportEntryOutcome
- * @contractShape team.relationship-import-entry-outcome
- * @contractRole projection
- */
-export { TeamRelationshipImportEntryOutcomeSchema as PortfolioCompanyBatchEntryOutcomeSchema, type TeamRelationshipImportEntryOutcome as PortfolioCompanyBatchEntryOutcome, type TeamRelationshipImportEntryOutcomeSchemaInput as PortfolioCompanyBatchEntryOutcomeSchemaInput, };
+export {};

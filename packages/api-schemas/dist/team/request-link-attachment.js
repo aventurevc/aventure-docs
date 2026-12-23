@@ -1,14 +1,14 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
-const PortfolioUpdateLinkAttachmentSchemaDefinition = z.object({
+const TeamRequestLinkAttachmentSchemaDefinition = z.object({
     itemId: z.uuid().nullish(),
     label: z.string().max(200).nullish(),
     note: z.string().max(1000).nullish(),
     url: z.string().max(2048),
 });
 /**
- * @openapiSchema PortfolioUpdateLinkAttachmentInput
- * @contractShape portfolio.update-link-attachment
+ * @openapiSchema TeamRequestLinkAttachmentInput
+ * @contractShape team.request-link-attachment
  * @contractRole canonical
  */
-export const PortfolioUpdateLinkAttachmentSchema = PortfolioUpdateLinkAttachmentSchemaDefinition;
+export const TeamRequestLinkAttachmentSchema = TeamRequestLinkAttachmentSchemaDefinition;

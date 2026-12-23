@@ -30,10 +30,4 @@ export interface TeamRequestAttachmentSchemaInput extends z.input<typeof TeamReq
  */
 export declare const TeamRequestAttachmentSchema: z.ZodType<TeamRequestAttachmentDefinition, TeamRequestAttachmentSchemaInput>;
 export type TeamRequestAttachment = z.infer<typeof TeamRequestAttachmentSchema>;
-/**
- * @deprecated Use TeamRequestAttachmentSchema instead.
- * @openapiSchema TeamRequestAttachment
- * @contractShape team.request-attachment
- * @contractRole projection
- */
-export { TeamRequestAttachmentSchema as PortfolioUpdateAttachmentSchema, type TeamRequestAttachment as PortfolioUpdateAttachment, type TeamRequestAttachmentSchemaInput as PortfolioUpdateAttachmentSchemaInput, };
+export {};

@@ -16,10 +16,3 @@ const TeamRequestRecipientContactSchemaDefinition = z.object({
  * @contractRole canonical
  */
 export const TeamRequestRecipientContactSchema = TeamRequestRecipientContactSchemaDefinition;
-/**
- * @deprecated Use TeamRequestRecipientContactSchema instead.
- * @openapiSchema TeamRequestRecipientContact
- * @contractShape team.request-recipient-contact
- * @contractRole projection
- */
-export { TeamRequestRecipientContactSchema as PortfolioUpdateRecipientContactSchema, };

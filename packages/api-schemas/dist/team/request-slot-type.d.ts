@@ -16,10 +16,3 @@ export declare const TeamRequestSlotTypeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     };
 };
 export type TeamRequestSlotType = z.infer<typeof TeamRequestSlotTypeSchema>;
-/**
- * @deprecated Use TeamRequestSlotTypeSchema instead.
- * @openapiSchema TeamRequestSlotType
- * @contractShape team.request-slot-type
- * @contractRole projection
- */
-export { TeamRequestSlotTypeSchema as PortfolioUpdateSlotTypeSchema, type TeamRequestSlotType as PortfolioUpdateSlotType, };

@@ -114,6 +114,9 @@ navigation:
                     slug: lookup-entity-batch
                   - endpoint: POST /v1/entities/lookup-matches
                     slug: lookup-entity-matches
+                  - endpoint: GET /v1/entities/{entityId}/trending-news
+                    slug: list-entity-trending-news
+                    title: Get Trending News for an Entity by UUID
               - entityFilters:
                   - endpoint: GET /v1/entities/filters
                     slug: list-entity-filter-options
@@ -125,7 +128,6 @@ navigation:
               - addresses
               - contactDetails
               - entityResearch
-              - entitySimilar
               - entityCompetitorsAndProducts
           - section: People
             skip-slug: true
@@ -147,10 +149,7 @@ navigation:
               - teamTasks
               - incomingRequests
               - shareLinks
-              - portfolio
               - dataTables
-              - portfolioUpdates
-              - incomingUpdates
           - section: News and Content
             skip-slug: true
             contents:
@@ -167,10 +166,6 @@ navigation:
               - naturalSearch
               - webSearch
               - directory
-              - semanticSimilarity:
-                  - endpoint: GET /v1/entities/{entityId}/trending-news
-                    slug: list-entity-trending-news
-                    title: Get Trending News for an Entity by UUID
               - identifiers
               - recordUrlSlugs
               - classificationTags
@@ -278,6 +273,16 @@ agents:
 redirects:
   # The retired resolver's public URL now points to universal lookup; send
   # exact=true with the identifier in the JSON body's name field.
+  - source: /api-reference/semantic-similarity/list-person-similar-people
+    destination: /api-reference/people/list-person-similar-people
+  - source: /api-reference/semantic-similarity/list-news-related-entities
+    destination: /api-reference/news/list-news-related-entities
+  - source: /api-reference/semantic-similarity/list-entity-trending-news
+    destination: /api-reference/entities/list-entity-trending-news
+  - source: /api-reference/entity-similar/list-entity-similar-summaries
+    destination: /api-reference/entities/list-entity-similar-summaries
+  - source: /api-reference/entity-similar/list-entity-similar-entities
+    destination: /api-reference/entities/list-entity-similar-entities
   - source: /api-reference/url-slug-redirects/get-entity-slug
     destination: /api-reference/record-url-slugs/get-entity-slug
   - source: /api-reference/person-photo/get-person-photo
@@ -496,7 +501,7 @@ redirects:
   - source: "/api-reference/sec/preview-company"
     destination: "/api-reference/entity-research/lookup-sec-company"
   - source: "/api-reference/semantic-similarity/related-companies"
-    destination: "/api-reference/semantic-similarity/list-news-related-entities"
+    destination: "/api-reference/news/list-news-related-entities"
   - source: "/api-reference/sitemap/entity-boundaries"
     destination: "/api-reference"
   - source: "/api-reference/sitemap/entity-url-boundaries"

@@ -9,10 +9,3 @@ const TeamRelationshipStatusSchemaKnownMembers = z.enum(["ACTIVE", "EXITED", "AR
  * @contractRole canonical
  */
 export const TeamRelationshipStatusSchema = Object.assign(z.union([TeamRelationshipStatusSchemaKnownMembers, z.string()]), { enum: TeamRelationshipStatusSchemaKnownMembers.enum });
-/**
- * @deprecated Use TeamRelationshipStatusSchema instead.
- * @openapiSchema TeamRelationshipStatus
- * @contractShape team.relationship-status
- * @contractRole projection
- */
-export { TeamRelationshipStatusSchema as PortfolioCompanyStatusSchema, };

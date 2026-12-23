@@ -11,19 +11,19 @@ export const NEWS_LOOKUP_ENDPOINT = "/v1/news/lookup";
  * @contractRole canonical
  */
 export const NewsLookupParamSchema = z.object({
-    /** External ID or RSS GUID for ingestion-key lookup. Mutually exclusive with id, slug, url, and title. */
+    /** External ID or RSS GUID for ingestion-key lookup. Takes precedence over slug, URL, and title. */
     externalId: z.string().optional(),
     /** Publication qualifier (e.g., 'TechCrunch', 'Forbes'). Narrows a title candidate search. Not an identifier on its own. */
     publication: z.string().optional(),
-    /** Exact news article slug (URL-friendly identifier). Mutually exclusive with id, externalId, url, and title. */
+    /** Exact news article slug (URL-friendly identifier). Used when externalId is absent. */
     slug: z
         .string()
         .regex(/^[a-z0-9_-]+$/)
         .max(255)
         .optional(),
-    /** Candidate lookup signal: article title. Mutually exclusive with id, slug, and externalId. Combine with publication, urlDomain, or url for bounded candidate search. */
+    /** Candidate lookup signal: article title. Used when externalId and slug are absent. Combine with publication, urlDomain, or url for bounded candidate search. */
     title: z.string().optional(),
-    /** Original article URL to resolve via strict host+path or domain-only match. Mutually exclusive with id, slug, and externalId. May pair with title and publication to narrow candidate recovery after an exact URL miss. Pair with urlMatchMode to disambiguate. */
+    /** Original article URL to resolve via strict host+path or domain-only match. Used when externalId and slug are absent. May pair with title and publication to narrow candidate recovery after an exact URL miss. Pair with urlMatchMode to disambiguate. */
     url: z.string().optional(),
     /** Candidate lookup URL domain qualifier (host only, no path). Narrows a title candidate search. Not an identifier on its own. */
     urlDomain: z.string().optional(),

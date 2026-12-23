@@ -1,5 +1,5 @@
 import { z } from "zod/v4";
-declare const IncomingUpdateSubmitSchemaDefinition: z.ZodObject<{
+declare const RequestPortalSubmitSchemaDefinition: z.ZodObject<{
     existingDocumentId: z.ZodOptional<z.ZodArray<z.ZodUUID>>;
     expectedRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     inlineFile: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -12,12 +12,12 @@ declare const IncomingUpdateSubmitSchemaDefinition: z.ZodObject<{
         label?: string | null | undefined;
         note?: string | null | undefined;
         url: string;
-    }, import("../portfolio/update-link-attachment.ts").PortfolioUpdateLinkAttachmentSchemaInput, z.core.$ZodTypeInternals<{
+    }, import("../team/request-link-attachment.ts").TeamRequestLinkAttachmentSchemaInput, z.core.$ZodTypeInternals<{
         itemId?: string | null | undefined;
         label?: string | null | undefined;
         note?: string | null | undefined;
         url: string;
-    }, import("../portfolio/update-link-attachment.ts").PortfolioUpdateLinkAttachmentSchemaInput>>>>;
+    }, import("../team/request-link-attachment.ts").TeamRequestLinkAttachmentSchemaInput>>>>;
     note: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     reportingCurrency: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     value: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<{
@@ -28,14 +28,20 @@ declare const IncomingUpdateSubmitSchemaDefinition: z.ZodObject<{
         value?: string | null | undefined;
     }, import("../vault/table-cell-value.ts").VaultTableCellValueSchemaInput>>>>;
 }, z.core.$strip>;
-type IncomingUpdateSubmitDefinition = z.infer<typeof IncomingUpdateSubmitSchemaDefinition>;
-export interface IncomingUpdateSubmitSchemaInput extends z.input<typeof IncomingUpdateSubmitSchemaDefinition> {
+type RequestPortalSubmitDefinition = z.infer<typeof RequestPortalSubmitSchemaDefinition>;
+export interface RequestPortalSubmitSchemaInput extends z.input<typeof RequestPortalSubmitSchemaDefinition> {
 }
 /**
- * @openapiSchema IncomingUpdateSubmit
- * @contractShape incoming.update-submit
+ * @openapiSchema RequestPortalSubmit
+ * @contractShape request.portal-submit
  * @contractRole canonical
  */
-export declare const IncomingUpdateSubmitSchema: z.ZodType<IncomingUpdateSubmitDefinition, IncomingUpdateSubmitSchemaInput>;
-export type IncomingUpdateSubmit = z.infer<typeof IncomingUpdateSubmitSchema>;
-export {};
+export declare const RequestPortalSubmitSchema: z.ZodType<RequestPortalSubmitDefinition, RequestPortalSubmitSchemaInput>;
+export type RequestPortalSubmit = z.infer<typeof RequestPortalSubmitSchema>;
+/**
+ * @deprecated Use RequestPortalSubmitSchema instead.
+ * @openapiSchema RequestPortalSubmit
+ * @contractShape request.portal-submit
+ * @contractRole projection
+ */
+export { RequestPortalSubmitSchema as IncomingUpdateSubmitSchema, type RequestPortalSubmit as IncomingUpdateSubmit, type RequestPortalSubmitSchemaInput as IncomingUpdateSubmitSchemaInput, };

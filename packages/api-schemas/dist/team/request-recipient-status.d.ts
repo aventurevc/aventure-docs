@@ -22,10 +22,3 @@ export declare const TeamRequestRecipientStatusSchema: z.ZodUnion<readonly [z.Zo
     };
 };
 export type TeamRequestRecipientStatus = z.infer<typeof TeamRequestRecipientStatusSchema>;
-/**
- * @deprecated Use TeamRequestRecipientStatusSchema instead.
- * @openapiSchema TeamRequestRecipientStatus
- * @contractShape team.request-recipient-status
- * @contractRole projection
- */
-export { TeamRequestRecipientStatusSchema as PortfolioUpdateRecipientStatusSchema, type TeamRequestRecipientStatus as PortfolioUpdateRecipientStatus, };

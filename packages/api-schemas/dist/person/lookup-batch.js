@@ -2,7 +2,7 @@
 import { z } from "zod/v4";
 const PersonLookupBatchSchemaDefinition = z
     .strictObject({
-    /** Sort results by image presence */
+    /** This fixed-order lookup ignores hasImageFirst. Results follow the first occurrence of each matched person in the request. */
     hasImageFirst: z.boolean().default(false).optional(),
     /** Include address values */
     includeAddress: z.boolean().default(true).optional(),

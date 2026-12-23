@@ -1,6 +1,6 @@
 {
   "name": "@aventurevc/api-schemas",
-  "version": "0.8.661",
+  "version": "0.8.662",
   "private": false,
   "description": "Zod v4 schemas and TypeScript types for the aVenture API.",
   "license": "Apache-2.0",
@@ -21,45 +21,9 @@
       "default": "./dist/*.js"
     },
     "./package.json": "./package.json",
-    "./portfolio/company-batch-disposition": {
-      "types": "./dist/team/relationship-import-disposition.d.ts",
-      "default": "./dist/team/relationship-import-disposition.js"
-    },
-    "./portfolio/company-batch-entry-outcome": {
-      "types": "./dist/team/relationship-import-entry-outcome.d.ts",
-      "default": "./dist/team/relationship-import-entry-outcome.js"
-    },
-    "./portfolio/company-status": {
-      "types": "./dist/team/relationship-status.d.ts",
-      "default": "./dist/team/relationship-status.js"
-    },
-    "./portfolio/contact-create": {
-      "types": "./dist/team/relationship-contact-create.d.ts",
-      "default": "./dist/team/relationship-contact-create.js"
-    },
-    "./portfolio/update-attachment": {
-      "types": "./dist/team/request-attachment.d.ts",
-      "default": "./dist/team/request-attachment.js"
-    },
-    "./portfolio/update-recipient-contact": {
-      "types": "./dist/team/request-recipient-contact.d.ts",
-      "default": "./dist/team/request-recipient-contact.js"
-    },
-    "./portfolio/update-recipient-status": {
-      "types": "./dist/team/request-recipient-status.d.ts",
-      "default": "./dist/team/request-recipient-status.js"
-    },
-    "./portfolio/update-slot": {
-      "types": "./dist/team/request-checklist-slot.d.ts",
-      "default": "./dist/team/request-checklist-slot.js"
-    },
-    "./portfolio/update-slot-input": {
-      "types": "./dist/team/request-slot-spec.d.ts",
-      "default": "./dist/team/request-slot-spec.js"
-    },
-    "./portfolio/update-slot-type": {
-      "types": "./dist/team/request-slot-type.d.ts",
-      "default": "./dist/team/request-slot-type.js"
+    "./portfolio/update-progress-summary": {
+      "types": "./dist/team/request-progress-summary.d.ts",
+      "default": "./dist/team/request-progress-summary.js"
     }
   },
   "publishConfig": {

@@ -18,10 +18,3 @@ export declare const TeamRelationshipStatusSchema: z.ZodUnion<readonly [z.ZodEnu
     };
 };
 export type TeamRelationshipStatus = z.infer<typeof TeamRelationshipStatusSchema>;
-/**
- * @deprecated Use TeamRelationshipStatusSchema instead.
- * @openapiSchema TeamRelationshipStatus
- * @contractShape team.relationship-status
- * @contractRole projection
- */
-export { TeamRelationshipStatusSchema as PortfolioCompanyStatusSchema, type TeamRelationshipStatus as PortfolioCompanyStatus, };
