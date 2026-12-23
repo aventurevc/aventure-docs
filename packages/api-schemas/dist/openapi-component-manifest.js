@@ -1650,6 +1650,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "portfolio/update-email-type",
         schemaName: "PortfolioUpdateEmailTypeSchema",
     },
+    PortfolioUpdateProgressSummary: {
+        modulePath: "portfolio/update-progress-summary",
+        schemaName: "PortfolioUpdateProgressSummarySchema",
+    },
     PortfolioUpdateRemindInput: {
         modulePath: "portfolio/update-remind",
         schemaName: "PortfolioUpdateRemindSchema",
@@ -2155,10 +2159,6 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     TeamRequestMutation: {
         modulePath: "team/request-mutation",
         schemaName: "TeamRequestMutationSchema",
-    },
-    TeamRequestProgressSummary: {
-        modulePath: "team/request-progress-summary",
-        schemaName: "TeamRequestProgressSummarySchema",
     },
     TeamRequestRecipient: {
         modulePath: "team/request-recipient",

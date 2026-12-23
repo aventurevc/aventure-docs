@@ -3,11 +3,11 @@ import { z } from "zod/v4";
 /**
  * Summary counts across recipients in one request.
  *
- * @openapiSchema TeamRequestProgressSummary
- * @contractShape team.request-progress-summary
+ * @openapiSchema PortfolioUpdateProgressSummary
+ * @contractShape portfolio.update-progress-summary
  * @contractRole canonical
  */
-export const TeamRequestProgressSummarySchema = z.object({
+export const PortfolioUpdateProgressSummarySchema = z.object({
     approvedCount: z.int(),
     bouncedEmailCount: z.int(),
     inProgressCount: z.int(),
@@ -16,10 +16,3 @@ export const TeamRequestProgressSummarySchema = z.object({
     submittedCount: z.int(),
     totalCount: z.int(),
 });
-/**
- * @deprecated Use TeamRequestProgressSummarySchema instead.
- * @openapiSchema TeamRequestProgressSummary
- * @contractShape team.request-progress-summary
- * @contractRole projection
- */
-export { TeamRequestProgressSummarySchema as PortfolioUpdateProgressSummarySchema, };
