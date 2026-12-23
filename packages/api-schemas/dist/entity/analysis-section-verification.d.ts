@@ -32,6 +32,7 @@ declare const EntityAnalysisSectionVerificationSchemaDefinition: z.ZodObject<{
     prosePolicyVersion: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     proseProblem: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         analysis: "analysis";
+        britishSpelling: "britishSpelling";
         chained: "chained";
         contact: "contact";
         disclaimer: "disclaimer";
@@ -54,6 +55,7 @@ declare const EntityAnalysisSectionVerificationSchemaDefinition: z.ZodObject<{
     }>, z.ZodString]> & {
         enum: {
             analysis: "analysis";
+            britishSpelling: "britishSpelling";
             chained: "chained";
             contact: "contact";
             disclaimer: "disclaimer";

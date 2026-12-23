@@ -9,6 +9,7 @@ import { z } from "zod/v4";
  */
 export declare const ProseProblemSchema: z.ZodUnion<readonly [z.ZodEnum<{
     analysis: "analysis";
+    britishSpelling: "britishSpelling";
     chained: "chained";
     contact: "contact";
     disclaimer: "disclaimer";
@@ -31,6 +32,7 @@ export declare const ProseProblemSchema: z.ZodUnion<readonly [z.ZodEnum<{
 }>, z.ZodString]> & {
     enum: {
         analysis: "analysis";
+        britishSpelling: "britishSpelling";
         chained: "chained";
         contact: "contact";
         disclaimer: "disclaimer";

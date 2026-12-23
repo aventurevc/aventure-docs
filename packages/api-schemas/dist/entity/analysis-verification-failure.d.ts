@@ -13,6 +13,7 @@ declare const EntityAnalysisVerificationFailureSchemaDefinition: z.ZodObject<{
     }>;
     proseProblem: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         analysis: "analysis";
+        britishSpelling: "britishSpelling";
         chained: "chained";
         contact: "contact";
         disclaimer: "disclaimer";
@@ -35,6 +36,7 @@ declare const EntityAnalysisVerificationFailureSchemaDefinition: z.ZodObject<{
     }>, z.ZodString]> & {
         enum: {
             analysis: "analysis";
+            britishSpelling: "britishSpelling";
             chained: "chained";
             contact: "contact";
             disclaimer: "disclaimer";

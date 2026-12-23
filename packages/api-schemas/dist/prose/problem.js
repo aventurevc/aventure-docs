@@ -14,6 +14,7 @@ const ProseProblemSchemaKnownMembers = z.enum([
     "mojibake",
     "markup",
     "contact",
+    "britishSpelling",
     "unsupported",
     "legalSource",
     "textContract",

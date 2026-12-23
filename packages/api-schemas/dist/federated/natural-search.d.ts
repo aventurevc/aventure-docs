@@ -1,6 +1,7 @@
 import { z } from "zod/v4";
 declare const FederatedNaturalSearchSchemaDefinition: z.ZodObject<{
     answerModel: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    autoEnrich: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     cacheMode: z.ZodOptional<z.ZodDefault<z.ZodEnum<{
         bypass: "bypass";
         refresh: "refresh";

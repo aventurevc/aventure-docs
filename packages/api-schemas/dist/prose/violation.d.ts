@@ -7,6 +7,7 @@ declare const ProseViolationSchemaDefinition: z.ZodObject<{
     passage: z.ZodString;
     problem: z.ZodUnion<readonly [z.ZodEnum<{
         analysis: "analysis";
+        britishSpelling: "britishSpelling";
         chained: "chained";
         contact: "contact";
         disclaimer: "disclaimer";
@@ -29,6 +30,7 @@ declare const ProseViolationSchemaDefinition: z.ZodObject<{
     }>, z.ZodString]> & {
         enum: {
             analysis: "analysis";
+            britishSpelling: "britishSpelling";
             chained: "chained";
             contact: "contact";
             disclaimer: "disclaimer";
