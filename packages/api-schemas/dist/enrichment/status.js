@@ -2,7 +2,7 @@
 import { z } from "zod/v4";
 import { EnrichmentStateSchema } from "./state.js";
 const EnrichmentStatusSchemaDefinition = z.object({
-    /** Caller-facing sentence a request without userPrompt is refused with; null while open */
+    /** Caller-facing status; promises a notification only for the caller's own active run. Null while open */
     message: z.string().nullish(),
     /** When the record accepts a new request; null while it is open or while the covering run is still queued or running */
     resetAt: z.iso.datetime({ offset: true }).nullish(),
