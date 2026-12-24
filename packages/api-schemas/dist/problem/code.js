@@ -251,6 +251,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "research_notification_unavailable",
     /** Research update notifications are off. Turn the setting on, then retry. */
     "research_notification_disabled",
+    /** Personal email is not configured on this deployment. Do not retry. */
+    "email_not_configured",
     /** Email message changed elsewhere; nothing written. Read it, then save. */
     "email_message_changed",
     /** This email is being sent. Honor Retry-After, then read the message. */
@@ -265,6 +267,10 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "email_sender_reconnect_required",
     /** Another send is renewing this sender's access. Retry after Retry-After. */
     "email_sender_busy",
+    /** The sending address is not verified on this account. Choose one that is. */
+    "email_address_not_verified",
+    /** This sender cannot be used here. Connect or choose the one detail names. */
+    "email_sender_not_allowed",
     /** This share link cannot be emailed to this address. Choose another link. */
     "email_share_link_unavailable",
     /** The message lacks the address of what it shares. Add a share link. */

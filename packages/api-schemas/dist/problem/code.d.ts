@@ -41,6 +41,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     command_line_sign_in_unavailable: "command_line_sign_in_unavailable";
     cvc_inherited_headcount: "cvc_inherited_headcount";
     ein_tax_owner_unverified: "ein_tax_owner_unverified";
+    email_address_not_verified: "email_address_not_verified";
     email_already_submitted: "email_already_submitted";
     email_confirmation_account_held: "email_confirmation_account_held";
     email_confirmation_code_expired: "email_confirmation_code_expired";
@@ -50,9 +51,11 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     email_draft_exists: "email_draft_exists";
     email_draft_limit_reached: "email_draft_limit_reached";
     email_message_changed: "email_message_changed";
+    email_not_configured: "email_not_configured";
     email_recipient_not_proved: "email_recipient_not_proved";
     email_send_in_progress: "email_send_in_progress";
     email_sender_busy: "email_sender_busy";
+    email_sender_not_allowed: "email_sender_not_allowed";
     email_sender_reconnect_required: "email_sender_reconnect_required";
     email_share_link_required: "email_share_link_required";
     email_share_link_unavailable: "email_share_link_unavailable";
@@ -181,6 +184,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         command_line_sign_in_unavailable: "command_line_sign_in_unavailable";
         cvc_inherited_headcount: "cvc_inherited_headcount";
         ein_tax_owner_unverified: "ein_tax_owner_unverified";
+        email_address_not_verified: "email_address_not_verified";
         email_already_submitted: "email_already_submitted";
         email_confirmation_account_held: "email_confirmation_account_held";
         email_confirmation_code_expired: "email_confirmation_code_expired";
@@ -190,9 +194,11 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         email_draft_exists: "email_draft_exists";
         email_draft_limit_reached: "email_draft_limit_reached";
         email_message_changed: "email_message_changed";
+        email_not_configured: "email_not_configured";
         email_recipient_not_proved: "email_recipient_not_proved";
         email_send_in_progress: "email_send_in_progress";
         email_sender_busy: "email_sender_busy";
+        email_sender_not_allowed: "email_sender_not_allowed";
         email_sender_reconnect_required: "email_sender_reconnect_required";
         email_share_link_required: "email_share_link_required";
         email_share_link_unavailable: "email_share_link_unavailable";
