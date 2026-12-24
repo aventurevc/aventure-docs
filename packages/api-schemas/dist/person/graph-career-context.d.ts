@@ -105,11 +105,19 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
                 name: z.ZodString;
                 type: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                    abbreviation: "abbreviation";
                     alternativeDba: "alternativeDba";
+                    formerName: "formerName";
+                    productBrand: "productBrand";
+                    registeredOtherName: "registeredOtherName";
                     relatedLegal: "relatedLegal";
                 }>, z.ZodString]> & {
                     enum: {
+                        abbreviation: "abbreviation";
                         alternativeDba: "alternativeDba";
+                        formerName: "formerName";
+                        productBrand: "productBrand";
+                        registeredOtherName: "registeredOtherName";
                         relatedLegal: "relatedLegal";
                     };
                 }>>;
@@ -179,11 +187,19 @@ declare const PersonGraphCareerContextSchemaDefinition: z.ZodObject<{
                 displayable: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
                 name: z.ZodString;
                 type: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+                    abbreviation: "abbreviation";
                     alternativeDba: "alternativeDba";
+                    formerName: "formerName";
+                    productBrand: "productBrand";
+                    registeredOtherName: "registeredOtherName";
                     relatedLegal: "relatedLegal";
                 }>, z.ZodString]> & {
                     enum: {
+                        abbreviation: "abbreviation";
                         alternativeDba: "alternativeDba";
+                        formerName: "formerName";
+                        productBrand: "productBrand";
+                        registeredOtherName: "registeredOtherName";
                         relatedLegal: "relatedLegal";
                     };
                 }>>;
