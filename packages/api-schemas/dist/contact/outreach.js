@@ -7,7 +7,7 @@ import { ContactOutreachSentSchema } from "./outreach-sent.js";
 const ContactOutreachSchemaDefinition = z.object({
     /** Per-entity latest outreach timestamps across currently associated public contacts. */
     entity: z.array(ContactOutreachEntitySchema),
-    /** Opaque acceptedAt::intentId continuation token when another receipt page exists. */
+    /** Opaque marker for the next receipt page. Send it unchanged as cursor, with the same filters. */
     nextCursor: z.string().nullish(),
     /** Per-person manual contact and accepted-email timestamps. */
     person: z.array(ContactOutreachPersonSchema),

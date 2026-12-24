@@ -247,6 +247,10 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "vault_last_admin_cannot_leave",
     /** Treg needs a LinkedIn person profile or current employer website; do not retry unchanged. */
     "treg_confirmation_required",
+    /** No notification is available for this record's research now. Do not retry. */
+    "research_notification_unavailable",
+    /** Research update notifications are off. Turn the setting on, then retry. */
+    "research_notification_disabled",
     /** Account was deleted or revoked. Sign in again with an active account. */
     "account_revoked",
     /** Accounts using free email services require both a verified email address and a verified phone number before search, lookup, help, or CLI access can proceed. Verify your email and phone number in Account Settings or upgrade to a paid plan. */
