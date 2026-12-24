@@ -2232,6 +2232,11 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     UrlMatchMode: { modulePath: "url/match-mode", schemaName: "UrlMatchModeSchema" },
     UrlTypeAlias: { modulePath: "url/type-alias", schemaName: "UrlTypeAliasSchema" },
     ValuationBand: { modulePath: "valuation/band", schemaName: "ValuationBandSchema" },
+    ValuationChapter: { modulePath: "valuation/chapter", schemaName: "ValuationChapterSchema" },
+    ValuationChapterKind: {
+        modulePath: "valuation/chapter-kind",
+        schemaName: "ValuationChapterKindSchema",
+    },
     ValuationCompanyPath: {
         modulePath: "valuation/company-path",
         schemaName: "ValuationCompanyPathSchema",
@@ -2242,6 +2247,35 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     ValuationDataset: { modulePath: "valuation/dataset", schemaName: "ValuationDatasetSchema" },
     ValuationEvidence: { modulePath: "valuation/evidence", schemaName: "ValuationEvidenceSchema" },
+    ValuationHistory: { modulePath: "valuation/history", schemaName: "ValuationHistorySchema" },
+    ValuationHistoryLink: {
+        modulePath: "valuation/history-link",
+        schemaName: "ValuationHistoryLinkSchema",
+    },
+    ValuationHistoryLinkMethod: {
+        modulePath: "valuation/history-link-method",
+        schemaName: "ValuationHistoryLinkMethodSchema",
+    },
+    ValuationHistoryPoint: {
+        modulePath: "valuation/history-point",
+        schemaName: "ValuationHistoryPointSchema",
+    },
+    ValuationHistoryPointKind: {
+        modulePath: "valuation/history-point-kind",
+        schemaName: "ValuationHistoryPointKindSchema",
+    },
+    ValuationHistorySample: {
+        modulePath: "valuation/history-sample",
+        schemaName: "ValuationHistorySampleSchema",
+    },
+    ValuationMarketClose: {
+        modulePath: "valuation/market-close",
+        schemaName: "ValuationMarketCloseSchema",
+    },
+    ValuationMarketHistory: {
+        modulePath: "valuation/market-history",
+        schemaName: "ValuationMarketHistorySchema",
+    },
     ValuationMosaicRound: {
         modulePath: "valuation/mosaic-round",
         schemaName: "ValuationMosaicRoundSchema",

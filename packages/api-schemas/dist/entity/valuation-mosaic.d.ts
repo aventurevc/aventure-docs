@@ -2,6 +2,79 @@ import { z } from "zod/v4";
 declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
     computedAt: z.ZodISODateTime;
     entityId: z.ZodUUID;
+    history: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        chapter: z.ZodArray<z.ZodType<{
+            detail: string;
+            from: string;
+            headline: string;
+            kind: string;
+            title: string;
+            to: string;
+        }, import("../valuation/chapter.ts").ValuationChapterSchemaInput, z.core.$ZodTypeInternals<{
+            detail: string;
+            from: string;
+            headline: string;
+            kind: string;
+            title: string;
+            to: string;
+        }, import("../valuation/chapter.ts").ValuationChapterSchemaInput>>>;
+        link: z.ZodArray<z.ZodType<{
+            annualGrowthPct?: number | null | undefined;
+            method: string;
+            sample: {
+                date: string;
+                highUsd: number;
+                lowUsd: number;
+                valueUsd: number;
+            }[];
+        }, import("../valuation/history-link.ts").ValuationHistoryLinkSchemaInput, z.core.$ZodTypeInternals<{
+            annualGrowthPct?: number | null | undefined;
+            method: string;
+            sample: {
+                date: string;
+                highUsd: number;
+                lowUsd: number;
+                valueUsd: number;
+            }[];
+        }, import("../valuation/history-link.ts").ValuationHistoryLinkSchemaInput>>>;
+        market: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            close: z.ZodArray<z.ZodType<{
+                date: string;
+                priceUsd: number;
+                valueText: string;
+                valueUsd: number;
+            }, import("../valuation/market-close.ts").ValuationMarketCloseSchemaInput, z.core.$ZodTypeInternals<{
+                date: string;
+                priceUsd: number;
+                valueText: string;
+                valueUsd: number;
+            }, import("../valuation/market-close.ts").ValuationMarketCloseSchemaInput>>>;
+            listedOn: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
+            sharesAsOf: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
+            sharesOutstanding: z.ZodNumber;
+            ticker: z.ZodString;
+        }, z.core.$strip>>>;
+        note: z.ZodString;
+        point: z.ZodArray<z.ZodType<{
+            date: string;
+            fundraiseTransactionId?: string | null | undefined;
+            highUsd?: number | null | undefined;
+            kind: string;
+            lowUsd?: number | null | undefined;
+            plotDate: string;
+            valueText: string;
+            valueUsd: number;
+        }, import("../valuation/history-point.ts").ValuationHistoryPointSchemaInput, z.core.$ZodTypeInternals<{
+            date: string;
+            fundraiseTransactionId?: string | null | undefined;
+            highUsd?: number | null | undefined;
+            kind: string;
+            lowUsd?: number | null | undefined;
+            plotDate: string;
+            valueText: string;
+            valueUsd: number;
+        }, import("../valuation/history-point.ts").ValuationHistoryPointSchemaInput>>>;
+    }, z.core.$strip>>>;
     policyRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     publicEquivalent: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         cohort: z.ZodEnum<{
