@@ -94,6 +94,7 @@ declare const TeamRequestRecipientDetailSchemaDefinition: z.ZodObject<{
         hasBouncedEmail: boolean;
         id: string;
         lastReminderSentAt?: string | null | undefined;
+        lifecycle?: string | undefined;
         linkId?: string | null | undefined;
         name: string;
         relationshipId: string;
@@ -114,6 +115,7 @@ declare const TeamRequestRecipientDetailSchemaDefinition: z.ZodObject<{
         hasBouncedEmail: boolean;
         id: string;
         lastReminderSentAt?: string | null | undefined;
+        lifecycle?: string | undefined;
         linkId?: string | null | undefined;
         name: string;
         relationshipId: string;

@@ -4,6 +4,19 @@ declare const TeamRequestRecipientSchemaDefinition: z.ZodObject<{
     hasBouncedEmail: z.ZodBoolean;
     id: z.ZodUUID;
     lastReminderSentAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
+    lifecycle: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+        ARCHIVED: "ARCHIVED";
+        CURRENT: "CURRENT";
+        EXITED: "EXITED";
+        PROSPECTIVE: "PROSPECTIVE";
+    }>, z.ZodString]> & {
+        enum: {
+            ARCHIVED: "ARCHIVED";
+            CURRENT: "CURRENT";
+            EXITED: "EXITED";
+            PROSPECTIVE: "PROSPECTIVE";
+        };
+    }>;
     linkId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     name: z.ZodString;
     relationshipId: z.ZodUUID;

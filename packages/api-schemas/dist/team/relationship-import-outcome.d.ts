@@ -1,6 +1,19 @@
 import { z } from "zod/v4";
 declare const TeamRelationshipImportOutcomeSchemaDefinition: z.ZodObject<{
     createdCount: z.ZodInt;
+    defaultLifecycle: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+        ARCHIVED: "ARCHIVED";
+        CURRENT: "CURRENT";
+        EXITED: "EXITED";
+        PROSPECTIVE: "PROSPECTIVE";
+    }>, z.ZodString]> & {
+        enum: {
+            ARCHIVED: "ARCHIVED";
+            CURRENT: "CURRENT";
+            EXITED: "EXITED";
+            PROSPECTIVE: "PROSPECTIVE";
+        };
+    }>;
     defaultRelationshipStage: z.ZodUnion<readonly [z.ZodEnum<{
         BOTH: "BOTH";
         CURRENT: "CURRENT";

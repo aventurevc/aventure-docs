@@ -2,6 +2,19 @@ import { z } from "zod/v4";
 declare const TeamRelationshipMutationSchemaDefinition: z.ZodObject<{
     cohort: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     expectedRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    lifecycle: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        ARCHIVED: "ARCHIVED";
+        CURRENT: "CURRENT";
+        EXITED: "EXITED";
+        PROSPECTIVE: "PROSPECTIVE";
+    }>, z.ZodString]> & {
+        enum: {
+            ARCHIVED: "ARCHIVED";
+            CURRENT: "CURRENT";
+            EXITED: "EXITED";
+            PROSPECTIVE: "PROSPECTIVE";
+        };
+    }>>;
     name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     notes: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     ownerUserId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;

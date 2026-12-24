@@ -2117,6 +2117,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "team/relationship-import-outcome",
         schemaName: "TeamRelationshipImportOutcomeSchema",
     },
+    TeamRelationshipLifecycle: {
+        modulePath: "team/relationship-lifecycle",
+        schemaName: "TeamRelationshipLifecycleSchema",
+    },
     TeamRelationshipMutation: {
         modulePath: "team/relationship-mutation",
         schemaName: "TeamRelationshipMutationSchema",

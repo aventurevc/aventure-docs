@@ -15,6 +15,7 @@ declare const TeamRelationshipImportSchemaDefinition: z.ZodObject<{
         contactEmail?: string | null | undefined;
         contactName?: string | null | undefined;
         contactRoleTitle?: string | null | undefined;
+        lifecycle?: string | null | undefined;
         name: string;
         personEntityId?: string | null | undefined;
         relationshipStage?: string | null | undefined;
@@ -27,6 +28,7 @@ declare const TeamRelationshipImportSchemaDefinition: z.ZodObject<{
         contactEmail?: string | null | undefined;
         contactName?: string | null | undefined;
         contactRoleTitle?: string | null | undefined;
+        lifecycle?: string | null | undefined;
         name: string;
         personEntityId?: string | null | undefined;
         relationshipStage?: string | null | undefined;
@@ -35,6 +37,19 @@ declare const TeamRelationshipImportSchemaDefinition: z.ZodObject<{
         targetType?: string | null | undefined;
         website?: string | null | undefined;
     }, import("./relationship-import-entry.ts").TeamRelationshipImportEntrySchemaInput>>>;
+    lifecycle: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        ARCHIVED: "ARCHIVED";
+        CURRENT: "CURRENT";
+        EXITED: "EXITED";
+        PROSPECTIVE: "PROSPECTIVE";
+    }>, z.ZodString]> & {
+        enum: {
+            ARCHIVED: "ARCHIVED";
+            CURRENT: "CURRENT";
+            EXITED: "EXITED";
+            PROSPECTIVE: "PROSPECTIVE";
+        };
+    }>>;
     relationshipStage: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         BOTH: "BOTH";
         CURRENT: "CURRENT";

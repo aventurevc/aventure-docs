@@ -4,6 +4,19 @@ declare const TeamRelationshipImportEntrySchemaDefinition: z.ZodObject<{
     contactEmail: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     contactName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     contactRoleTitle: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    lifecycle: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        ARCHIVED: "ARCHIVED";
+        CURRENT: "CURRENT";
+        EXITED: "EXITED";
+        PROSPECTIVE: "PROSPECTIVE";
+    }>, z.ZodString]> & {
+        enum: {
+            ARCHIVED: "ARCHIVED";
+            CURRENT: "CURRENT";
+            EXITED: "EXITED";
+            PROSPECTIVE: "PROSPECTIVE";
+        };
+    }>>;
     name: z.ZodString;
     personEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     relationshipStage: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{

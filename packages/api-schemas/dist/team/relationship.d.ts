@@ -7,6 +7,19 @@ declare const TeamRelationshipSchemaDefinition: z.ZodObject<{
     entityPublicPath: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     hasBouncedContact: z.ZodBoolean;
     id: z.ZodUUID;
+    lifecycle: z.ZodOptional<z.ZodUnion<readonly [z.ZodEnum<{
+        ARCHIVED: "ARCHIVED";
+        CURRENT: "CURRENT";
+        EXITED: "EXITED";
+        PROSPECTIVE: "PROSPECTIVE";
+    }>, z.ZodString]> & {
+        enum: {
+            ARCHIVED: "ARCHIVED";
+            CURRENT: "CURRENT";
+            EXITED: "EXITED";
+            PROSPECTIVE: "PROSPECTIVE";
+        };
+    }>;
     name: z.ZodString;
     notes: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     ownerUserId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;

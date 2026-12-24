@@ -1,5 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
+import { TeamRelationshipLifecycleSchema } from "./relationship-lifecycle.js";
 import { TeamRelationshipStageSchema } from "./relationship-stage.js";
 import { TeamRelationshipTargetTypeSchema } from "./relationship-target-type.js";
 import { TeamRelationshipTypeSchema } from "./relationship-type.js";
@@ -9,6 +10,8 @@ const TeamRequestRecipientSchemaDefinition = z.object({
     hasBouncedEmail: z.boolean(),
     id: z.uuid(),
     lastReminderSentAt: z.iso.datetime({ offset: true }).nullish(),
+    /** Relationship lifecycle stage (PROSPECTIVE, CURRENT, EXITED, or ARCHIVED). Optional in responses while older production servers omit lifecycle. */
+    lifecycle: TeamRelationshipLifecycleSchema.optional(),
     linkId: z.uuid().nullish(),
     name: z.string(),
     relationshipId: z.uuid(),

@@ -2,6 +2,19 @@ import { z } from "zod/v4";
 declare const TeamRelationshipCreateSchemaDefinition: z.ZodObject<{
     cohort: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     creationKey: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    lifecycle: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        ARCHIVED: "ARCHIVED";
+        CURRENT: "CURRENT";
+        EXITED: "EXITED";
+        PROSPECTIVE: "PROSPECTIVE";
+    }>, z.ZodString]> & {
+        enum: {
+            ARCHIVED: "ARCHIVED";
+            CURRENT: "CURRENT";
+            EXITED: "EXITED";
+            PROSPECTIVE: "PROSPECTIVE";
+        };
+    }>>;
     name: z.ZodString;
     notes: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     ownerUserId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
@@ -44,7 +57,7 @@ declare const TeamRelationshipCreateSchemaDefinition: z.ZodObject<{
         };
     }>>>;
     stage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    status: z.ZodUnion<readonly [z.ZodEnum<{
+    status: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         ACTIVE: "ACTIVE";
         ARCHIVED: "ARCHIVED";
         EXITED: "EXITED";
@@ -54,7 +67,7 @@ declare const TeamRelationshipCreateSchemaDefinition: z.ZodObject<{
             ARCHIVED: "ARCHIVED";
             EXITED: "EXITED";
         };
-    };
+    }>>;
     targetType: z.ZodUnion<readonly [z.ZodEnum<{
         ENTITY: "ENTITY";
         PERSON: "PERSON";

@@ -9,6 +9,7 @@ export declare const TeamRequestRecipientAdditionSchema: z.ZodObject<{
         contactEmail?: string | null | undefined;
         contactName?: string | null | undefined;
         contactRoleTitle?: string | null | undefined;
+        lifecycle?: string | null | undefined;
         name: string;
         personEntityId?: string | null | undefined;
         relationshipStage?: string | null | undefined;
@@ -19,6 +20,7 @@ export declare const TeamRequestRecipientAdditionSchema: z.ZodObject<{
         contactEmail?: string | null | undefined;
         contactName?: string | null | undefined;
         contactRoleTitle?: string | null | undefined;
+        lifecycle?: string | null | undefined;
         name: string;
         personEntityId?: string | null | undefined;
         relationshipStage?: string | null | undefined;
