@@ -17,6 +17,7 @@ const VaultLinkEmailSchemaDefinition = z.object({
     recipientName: z.string().nullish(),
     sentAt: z.iso.datetime({ offset: true }).nullish(),
     sentByUserId: z.uuid().nullish(),
+    /** Subject line. A link a member sent from their own mailbox shows "Sent from a personal mailbox" here, because its subject and text stay private to that member. */
     subject: z.string(),
     vaultId: z.uuid(),
 });

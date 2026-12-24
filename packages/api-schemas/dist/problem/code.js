@@ -251,6 +251,28 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "research_notification_unavailable",
     /** Research update notifications are off. Turn the setting on, then retry. */
     "research_notification_disabled",
+    /** Email message changed elsewhere; nothing written. Read it, then save. */
+    "email_message_changed",
+    /** This email is being sent. Honor Retry-After, then read the message. */
+    "email_send_in_progress",
+    /** This email was already submitted. Read the message to see what was sent. */
+    "email_already_submitted",
+    /** Nothing links the caller to this address. Look up the person's contact. */
+    "email_recipient_not_proved",
+    /** This contact cannot be emailed. Keep the caller's text; do not retry. */
+    "email_contact_unavailable",
+    /** The connected sender lost access. Connect it again before sending. */
+    "email_sender_reconnect_required",
+    /** Another send is renewing this sender's access. Retry after Retry-After. */
+    "email_sender_busy",
+    /** This share link cannot be emailed to this address. Choose another link. */
+    "email_share_link_unavailable",
+    /** The message lacks the address of what it shares. Add a share link. */
+    "email_share_link_required",
+    /** An open draft already covers this person or reply. Finish or delete it. */
+    "email_draft_exists",
+    /** The account holds the most drafts it can. Send or delete one first. */
+    "email_draft_limit_reached",
     /** Account was deleted or revoked. Sign in again with an active account. */
     "account_revoked",
     /** Accounts using free email services require both a verified email address and a verified phone number before search, lookup, help, or CLI access can proceed. Verify your email and phone number in Account Settings or upgrade to a paid plan. */

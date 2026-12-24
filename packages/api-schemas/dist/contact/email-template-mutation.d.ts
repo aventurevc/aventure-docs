@@ -5,6 +5,7 @@ declare const ContactEmailTemplateMutationSchemaDefinition: z.ZodObject<{
     name: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     restoreRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     subject: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    templateId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
 }, z.core.$strip>;
 type ContactEmailTemplateMutationDefinition = z.infer<typeof ContactEmailTemplateMutationSchemaDefinition>;
 export interface ContactEmailTemplateMutationSchemaInput extends z.input<typeof ContactEmailTemplateMutationSchemaDefinition> {

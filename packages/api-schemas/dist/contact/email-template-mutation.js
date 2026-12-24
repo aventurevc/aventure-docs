@@ -11,6 +11,8 @@ const ContactEmailTemplateMutationSchemaDefinition = z.object({
     restoreRevision: z.int().nullish(),
     /** Plain-text email subject line (up to 200 characters). */
     subject: z.string().nullish(),
+    /** Client-chosen UUID for a new template. Creating again with the same UUID returns the stored template, so a create whose answer was lost can be repeated. */
+    templateId: z.uuid().nullish(),
 });
 /**
  * Create a personal outreach template, append an edited revision, or restore an earlier revision as the newest immutable revision. Updates require expectedRevision.
