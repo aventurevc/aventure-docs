@@ -145,6 +145,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "image_photographic",
     /** An outbound fetch from an external target site (robots.txt, sitemap, page, or logo or thumbnail image) failed after retries or with the breaker open. Agent action: the failure belongs to the target; crawl jobs may fall back to rendered extraction; do not retry immediately. */
     "web_crawl_fetch_failed",
+    /** aVenture cannot connect to the target website right now, and the website itself is not known to be down. Agent action: leave the page until retryAfterSeconds (also in the Retry-After header) has passed, or cite another source. */
+    "web_crawl_address_blocked",
     /** Stored profile URL names another profile; fix or retire it, never retry. */
     "web_profile_identity_mismatch",
     /** A request that must not wait found another request already fetching its source document. Agent action: retry after retryAfterSeconds (also in the Retry-After header); the existing fetch keeps running and this request did not start another. */

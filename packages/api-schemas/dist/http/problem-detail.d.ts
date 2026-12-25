@@ -180,6 +180,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         vault_scanner_not_configured: "vault_scanner_not_configured";
         vault_storage_not_configured: "vault_storage_not_configured";
         vault_writers_not_enabled: "vault_writers_not_enabled";
+        web_crawl_address_blocked: "web_crawl_address_blocked";
         web_crawl_fetch_failed: "web_crawl_fetch_failed";
         web_profile_identity_mismatch: "web_profile_identity_mismatch";
         website_not_own_live_site: "website_not_own_live_site";
@@ -324,6 +325,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             vault_scanner_not_configured: "vault_scanner_not_configured";
             vault_storage_not_configured: "vault_storage_not_configured";
             vault_writers_not_enabled: "vault_writers_not_enabled";
+            web_crawl_address_blocked: "web_crawl_address_blocked";
             web_crawl_fetch_failed: "web_crawl_fetch_failed";
             web_profile_identity_mismatch: "web_profile_identity_mismatch";
             website_not_own_live_site: "website_not_own_live_site";

@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 const VaultFileRequestSubmissionReviewMutationSchemaDefinition = z.object({
     /** Review action: ACCEPT or REJECT */
     decision: z.enum(["ACCEPT", "REJECT"]).nullish(),
-    /** Optional library or room folder UUID for accepted documents */
+    /** Optional library folder UUID for accepted documents */
     folderId: z.uuid().nullish(),
     /** Optional reviewer note stored with the decision */
     reviewNote: z.string().max(4000).nullish(),
