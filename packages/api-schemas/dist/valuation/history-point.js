@@ -15,6 +15,8 @@ const ValuationHistoryPointSchemaDefinition = z.object({
     lowUsd: z.number().nullish(),
     /** The day to draw: the middle of a recorded month or year. */
     plotDate: z.iso.date(),
+    /** True when the value was set by existing holders selling shares, so the company raised nothing. Absent otherwise. */
+    secondarySale: z.boolean().nullish(),
     /** The value or range as it should read, such as $45.6B or $1.3B–$5.6B. */
     valueText: z.string(),
     /** The stated value, or the middle of the estimated range. */

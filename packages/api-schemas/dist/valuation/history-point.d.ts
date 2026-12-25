@@ -18,6 +18,7 @@ declare const ValuationHistoryPointSchemaDefinition: z.ZodObject<{
     };
     lowUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     plotDate: z.ZodISODate;
+    secondarySale: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     valueText: z.ZodString;
     valueUsd: z.ZodNumber;
 }, z.core.$strip>;

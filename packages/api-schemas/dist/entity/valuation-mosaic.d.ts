@@ -62,6 +62,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             kind: string;
             lowUsd?: number | null | undefined;
             plotDate: string;
+            secondarySale?: boolean | null | undefined;
             valueText: string;
             valueUsd: number;
         }, import("../valuation/history-point.ts").ValuationHistoryPointSchemaInput, z.core.$ZodTypeInternals<{
@@ -71,6 +72,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             kind: string;
             lowUsd?: number | null | undefined;
             plotDate: string;
+            secondarySale?: boolean | null | undefined;
             valueText: string;
             valueUsd: number;
         }, import("../valuation/history-point.ts").ValuationHistoryPointSchemaInput>>>;
