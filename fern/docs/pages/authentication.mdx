@@ -39,23 +39,23 @@ A `200` confirms the key works and lists what it can reach.
 aventure auth login
 ```
 
-The command opens your browser for OAuth sign-in. For SSH, containers, or
-another device, use:
+The command opens your browser and waits while you approve. Over SSH, in a
+container, or on a machine without a browser, run this in an interactive
+terminal instead:
 
 ```bash
-aventure auth login --no-browser
+aventure auth login --key --no-browser
 ```
 
-When the issuer advertises OAuth device authorization, `--no-browser` uses
-that flow: open the returned URL on your device, approve the displayed code,
-and let the CLI finish verifying and storing its OAuth access. If device
-authorization is unavailable, follow the reported error rather than assuming
-a loopback callback will complete in a headless session.
+It prints a link and a comparison code, then waits. Open the link on any
+device, check that the code matches and the aVenture account is the one you
+want, then approve. To use another account, choose **Switch Account** first.
+The link expires after 10 minutes; run the command again for a new one.
 
-`aventure auth login --key --no-browser` is a separate API-key approval
-fallback. It is not required for OAuth device approval.
-[Developer Access settings](https://aventure.vc/settings/developer) lists past
-CLI sign-ins and revokes them. In CI, set `AUTH_TOKEN` to an API key instead.
+The sign-in lasts 90 days and uses one of your account's API keys.
+[Developer Access settings](https://aventure.vc/settings/developer) lists the
+machines you approved this way and lets you revoke each one. In CI, set
+`AUTH_TOKEN` to an API key instead.
 
 ## Connect an MCP Client
 
@@ -75,7 +75,7 @@ says how to sign in:
 | Where you work | Fix a `401` |
 |---|---|
 | MCP client | Reconnect the server so your client signs you in again; in Claude Code, run `/mcp` and select `aventure` |
-| CLI | Run `aventure auth login`; `aventure auth doctor` names any other failed setup check |
+| CLI | Run `aventure auth status` to see what failed, then [sign in again](#sign-in-from-the-cli) if it says to |
 | API | Send a current API key from [API Keys settings](https://aventure.vc/settings/api-keys) |
 
 A valid credential that lacks permission for an operation returns `403`; signing

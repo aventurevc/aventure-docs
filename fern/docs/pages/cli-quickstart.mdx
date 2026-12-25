@@ -21,7 +21,7 @@ Claude, ChatGPT, or another AI app, use the [MCP server](/mcp).
 npm install --global @aventurevc/aventure-cli
 ```
 
-The CLI requires Node.js 24.22.1 or later.
+The CLI requires Node.js 24.22.1 or a newer 24.x release.
 
 If a global install fails with `EACCES`, use a writable user prefix and add
 its executable directory to your shell's path:
@@ -42,11 +42,11 @@ aventure auth login
 ```
 
 The command opens your browser to sign in and waits while you approve. Over
-SSH or in a container, use `aventure auth login --no-browser`. When the issuer
-supports device authorization, it prints a sign-in URL and a one-time code
-to approve on another device. If device authorization is unavailable, follow
-the reported error and the [API-key approval fallback](/authentication#sign-in-from-the-cli).
-For CI, set `AUTH_TOKEN` to an [API key](/authentication#create-an-api-key) instead.
+SSH, in a container, or on a machine without a browser, run
+`aventure auth login --key --no-browser` in an interactive terminal instead,
+then open the link it prints on any device and
+[approve the sign-in](/authentication#sign-in-from-the-cli). For CI, set
+`AUTH_TOKEN` to an [API key](/authentication#create-an-api-key) instead.
 
 </Step>
 <Step title="Find a Company">
@@ -156,9 +156,8 @@ the JSON body for `POST /v1/lookup`.
 
 ## Check Your Setup
 
-- `aventure auth doctor` checks the CLI version, API connection, and sign-in,
-  and names the fix for each problem.
-- `aventure auth status` shows which credential is in use.
+- `aventure auth status` shows which credential is in use, checks the CLI
+  version, API connection, and sign-in, and names the fix for each problem.
 - `aventure auth logout` signs you out.
 
 ## Next Steps

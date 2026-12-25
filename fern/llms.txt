@@ -10,7 +10,7 @@ Search the text of aVenture's public pages, including these guides, without an a
 
 - [All Guides and Changelog](https://docs.aventure.vc/docs/llms.txt): Find the complete guides index, including setup for each MCP client and release notes.
 - [Connect aVenture to Your AI App](https://docs.aventure.vc/mcp): Set up Claude, ChatGPT, or another MCP client, then run a first lookup. Users complete browser sign-in themselves.
-- [CLI Quickstart](https://docs.aventure.vc/cli): Install `@aventurevc/aventure-cli` (Node.js 24.22.1 or later) with a copy-paste prompt, sign in, and find a company or person by name, website, or description; recommended for terminals and coding agents.
+- [CLI Quickstart](https://docs.aventure.vc/cli): Install `@aventurevc/aventure-cli` (Node.js 24.22.1 or a newer 24.x release) with a copy-paste prompt, sign in, and find a company or person by name, website, or description; recommended for terminals and coding agents.
 - [API Quickstart](https://docs.aventure.vc/quickstart): Create an API key, find a company or person by name, website, or description, and read its funding rounds.
 - [Answer a Real Question](https://docs.aventure.vc/first-answer): Filter companies, open one record, and read its funding rounds in API, CLI, and MCP form.
 - [Use Cases and Examples](https://docs.aventure.vc/use-cases): Copy-paste API, CLI, and MCP recipes: a company's brand kit (name, logo, tags) from its website, matching a list of websites to companies, target lists, funding histories, round investors, investor portfolios, founder backgrounds, competitors, and news monitoring.

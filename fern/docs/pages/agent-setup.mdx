@@ -55,12 +55,12 @@ If the app requires a new chat, as ChatGPT does, tell the user to open a new cha
 
 ### 3. Or Install the CLI
 
-Use this path if you can run terminal commands and cannot add an MCP server. Install `@aventurevc/aventure-cli` with npm (Node.js 24.22.1 or later). Choose the sign-in path for the terminal:
+Use this path if you can run terminal commands and cannot add an MCP server. Install `@aventurevc/aventure-cli` with npm (Node.js 24.22.1 or a newer 24.x release). Choose the sign-in path for the terminal:
 
 - On the user's own computer, run `aventure auth login` so the user can approve sign-in in their browser.
-- Over SSH, in a container, or anywhere the user's browser cannot reach this machine, run `aventure auth login --no-browser` in a background or interactive terminal whose output you can read while it runs. Relay the approval link and code to the user right away, with the CLI's warning that the page approves with the aVenture account already signed in there. Ask the user to confirm both the account and the code before approving, then wait for the command to report sign-in before going to step 4. If device authorization is unavailable, follow the reported error. The API-key fallback, `aventure auth login --key --no-browser`, prints its approval link only in an interactive terminal, so run it in one.
+- Over SSH, in a container, or on a machine without a browser, run `aventure auth login --key --no-browser` in an interactive terminal whose output you can read while it runs. Give the user the link and comparison code right away; the link expires after 10 minutes. Ask them to check the code and the account shown on the page before approving, then wait for the command to report sign-in before going to step 4. If you have no such terminal, ask the user to run the command on this machine and tell you when it reports sign-in.
 
-The [CLI quickstart sign-in instructions](/cli#set-up-by-hand) cover these paths and the API-key fallback.
+The [CLI quickstart sign-in instructions](/cli#set-up-by-hand) cover signing in with and without a browser.
 
 ### 4. Check the Connection
 
