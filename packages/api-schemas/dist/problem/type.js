@@ -61,6 +61,8 @@ const ProblemTypeSchemaKnownMembers = z.enum({
     INVALID_IMAGE: "https://api.aventure.vc/errors/invalid-image",
     UPSTREAM_EDGE_CHALLENGED: "https://api.aventure.vc/errors/upstream-edge-challenged",
     UPSTREAM_TARGET_THROTTLED: "https://api.aventure.vc/errors/upstream-target-throttled",
+    UPSTREAM_TARGET_UNREACHABLE: "https://api.aventure.vc/errors/upstream-target-unreachable",
+    LOGO_IMPORT_JOB_ENDED: "https://api.aventure.vc/errors/logo-import-job-ended",
     TEXT_WRITE_JOB_ENDED: "https://api.aventure.vc/errors/text-write-job-ended",
     ACCELERATOR_DETAIL_RESTATES_TARGET: "https://api.aventure.vc/errors/accelerator-detail-restates-target",
 });
