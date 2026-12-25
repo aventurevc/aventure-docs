@@ -1184,6 +1184,18 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "HarnessTaskPlanStepSchema",
     },
     HarnessTaskStep: { modulePath: "harness/task-step", schemaName: "HarnessTaskStepSchema" },
+    HarnessTaskStepFixedField: {
+        modulePath: "harness/task-step-fixed-field",
+        schemaName: "HarnessTaskStepFixedFieldSchema",
+    },
+    HarnessTaskStepInvocation: {
+        modulePath: "harness/task-step-invocation",
+        schemaName: "HarnessTaskStepInvocationSchema",
+    },
+    HarnessTaskStepInvocationFormat: {
+        modulePath: "harness/task-step-invocation-format",
+        schemaName: "HarnessTaskStepInvocationFormatSchema",
+    },
     HarnessTaskWriteGuidance: {
         modulePath: "harness/task-write-guidance",
         schemaName: "HarnessTaskWriteGuidanceSchema",

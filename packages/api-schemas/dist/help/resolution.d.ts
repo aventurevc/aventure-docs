@@ -64,6 +64,26 @@ export declare const HelpResolutionSchema: z.ZodObject<{
         layer: z.ZodOptional<z.ZodArray<z.ZodType<{
             action: {
                 cliCommand: string;
+                cliInvocation?: {
+                    alternative?: {
+                        bodyPath?: string[] | undefined;
+                        command: string;
+                        contentType: string;
+                        note?: string | null | undefined;
+                        requiredBodyPath?: string[] | undefined;
+                    }[] | undefined;
+                    bodyPath?: string[] | undefined;
+                    command: string;
+                    contentType?: string | null | undefined;
+                    fixedBodyField?: {
+                        path: string;
+                        value: string;
+                    }[] | undefined;
+                    jsonTemplate?: string | null | undefined;
+                    note?: string | null | undefined;
+                    requiredBodyPath?: string[] | undefined;
+                    requiredRowPath?: string[] | undefined;
+                } | null | undefined;
                 condition?: string | null | undefined;
                 intent: string;
                 label: string;
@@ -81,6 +101,26 @@ export declare const HelpResolutionSchema: z.ZodObject<{
         }, import("../harness/task-plan-layer.ts").HarnessTaskPlanLayerSchemaInput, z.core.$ZodTypeInternals<{
             action: {
                 cliCommand: string;
+                cliInvocation?: {
+                    alternative?: {
+                        bodyPath?: string[] | undefined;
+                        command: string;
+                        contentType: string;
+                        note?: string | null | undefined;
+                        requiredBodyPath?: string[] | undefined;
+                    }[] | undefined;
+                    bodyPath?: string[] | undefined;
+                    command: string;
+                    contentType?: string | null | undefined;
+                    fixedBodyField?: {
+                        path: string;
+                        value: string;
+                    }[] | undefined;
+                    jsonTemplate?: string | null | undefined;
+                    note?: string | null | undefined;
+                    requiredBodyPath?: string[] | undefined;
+                    requiredRowPath?: string[] | undefined;
+                } | null | undefined;
                 condition?: string | null | undefined;
                 intent: string;
                 label: string;
@@ -115,6 +155,26 @@ export declare const HelpResolutionSchema: z.ZodObject<{
         requiredMutationOperation: z.ZodOptional<z.ZodArray<z.ZodString>>;
         step: z.ZodArray<z.ZodType<{
             cliCommand: string;
+            cliInvocation?: {
+                alternative?: {
+                    bodyPath?: string[] | undefined;
+                    command: string;
+                    contentType: string;
+                    note?: string | null | undefined;
+                    requiredBodyPath?: string[] | undefined;
+                }[] | undefined;
+                bodyPath?: string[] | undefined;
+                command: string;
+                contentType?: string | null | undefined;
+                fixedBodyField?: {
+                    path: string;
+                    value: string;
+                }[] | undefined;
+                jsonTemplate?: string | null | undefined;
+                note?: string | null | undefined;
+                requiredBodyPath?: string[] | undefined;
+                requiredRowPath?: string[] | undefined;
+            } | null | undefined;
             mcpTool?: string | null | undefined;
             step: {
                 childOrder?: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE" | null | undefined;
@@ -140,6 +200,26 @@ export declare const HelpResolutionSchema: z.ZodObject<{
             } | null | undefined;
         }, import("../harness/task-plan-step.ts").HarnessTaskPlanStepSchemaInput, z.core.$ZodTypeInternals<{
             cliCommand: string;
+            cliInvocation?: {
+                alternative?: {
+                    bodyPath?: string[] | undefined;
+                    command: string;
+                    contentType: string;
+                    note?: string | null | undefined;
+                    requiredBodyPath?: string[] | undefined;
+                }[] | undefined;
+                bodyPath?: string[] | undefined;
+                command: string;
+                contentType?: string | null | undefined;
+                fixedBodyField?: {
+                    path: string;
+                    value: string;
+                }[] | undefined;
+                jsonTemplate?: string | null | undefined;
+                note?: string | null | undefined;
+                requiredBodyPath?: string[] | undefined;
+                requiredRowPath?: string[] | undefined;
+            } | null | undefined;
             mcpTool?: string | null | undefined;
             step: {
                 childOrder?: "CHOOSE_ONE" | "IN_ORDER" | "SIDE_BY_SIDE" | null | undefined;

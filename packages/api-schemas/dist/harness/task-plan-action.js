@@ -1,8 +1,11 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
+import { HarnessTaskStepInvocationSchema } from "./task-step-invocation.js";
 const HarnessTaskPlanActionSchemaDefinition = z.object({
     /** CLI command path that runs this action. */
     cliCommand: z.string(),
+    /** Step-specific CLI invocation and permitted request formats when step selection and format selection are proved for this task; null when unproved or bare cliCommand alone applies. */
+    cliInvocation: HarnessTaskStepInvocationSchema.nullish(),
     /** Plain-language branch condition when this action is conditional. */
     condition: z.string().nullish(),
     /** Lowercase operation intent (read, lookup, search, write, delete, status). */

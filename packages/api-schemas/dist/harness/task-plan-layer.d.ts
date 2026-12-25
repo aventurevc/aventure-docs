@@ -2,6 +2,26 @@ import { z } from "zod/v4";
 declare const HarnessTaskPlanLayerSchemaDefinition: z.ZodObject<{
     action: z.ZodArray<z.ZodType<{
         cliCommand: string;
+        cliInvocation?: {
+            alternative?: {
+                bodyPath?: string[] | undefined;
+                command: string;
+                contentType: string;
+                note?: string | null | undefined;
+                requiredBodyPath?: string[] | undefined;
+            }[] | undefined;
+            bodyPath?: string[] | undefined;
+            command: string;
+            contentType?: string | null | undefined;
+            fixedBodyField?: {
+                path: string;
+                value: string;
+            }[] | undefined;
+            jsonTemplate?: string | null | undefined;
+            note?: string | null | undefined;
+            requiredBodyPath?: string[] | undefined;
+            requiredRowPath?: string[] | undefined;
+        } | null | undefined;
         condition?: string | null | undefined;
         intent: string;
         label: string;
@@ -10,6 +30,26 @@ declare const HarnessTaskPlanLayerSchemaDefinition: z.ZodObject<{
         stepKey: string;
     }, import("./task-plan-action.ts").HarnessTaskPlanActionSchemaInput, z.core.$ZodTypeInternals<{
         cliCommand: string;
+        cliInvocation?: {
+            alternative?: {
+                bodyPath?: string[] | undefined;
+                command: string;
+                contentType: string;
+                note?: string | null | undefined;
+                requiredBodyPath?: string[] | undefined;
+            }[] | undefined;
+            bodyPath?: string[] | undefined;
+            command: string;
+            contentType?: string | null | undefined;
+            fixedBodyField?: {
+                path: string;
+                value: string;
+            }[] | undefined;
+            jsonTemplate?: string | null | undefined;
+            note?: string | null | undefined;
+            requiredBodyPath?: string[] | undefined;
+            requiredRowPath?: string[] | undefined;
+        } | null | undefined;
         condition?: string | null | undefined;
         intent: string;
         label: string;

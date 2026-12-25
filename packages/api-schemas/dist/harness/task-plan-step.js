@@ -1,10 +1,13 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
+import { HarnessTaskStepInvocationSchema } from "./task-step-invocation.js";
 import { HarnessTaskStepSchema } from "./task-step.js";
 import { HarnessTaskWriteGuidanceSchema } from "./task-write-guidance.js";
 const HarnessTaskPlanStepSchemaDefinition = z.object({
     /** CLI command path that runs the step's operation; the caller supplies required flags. */
     cliCommand: z.string(),
+    /** Step-specific CLI invocation and permitted request formats derived when step selection and format selection are proved for this task; null when unproved or bare cliCommand alone applies. */
+    cliInvocation: HarnessTaskStepInvocationSchema.nullish(),
     /** MCP tool that runs the step's operation; null for CLI-only operations. Supply arguments matching the tool's schema. */
     mcpTool: z.string().nullish(),
     /** The stored step. */
