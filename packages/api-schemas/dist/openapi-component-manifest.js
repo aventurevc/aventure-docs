@@ -394,6 +394,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "contact/email-addresses",
         schemaName: "ContactEmailAddressesSchema",
     },
+    ContactEmailProvider: {
+        modulePath: "contact/email-provider",
+        schemaName: "ContactEmailProviderSchema",
+    },
     ContactEmailSender: {
         modulePath: "contact/email-sender",
         schemaName: "ContactEmailSenderSchema",

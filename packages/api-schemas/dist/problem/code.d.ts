@@ -53,6 +53,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     email_message_changed: "email_message_changed";
     email_not_configured: "email_not_configured";
     email_recipient_not_proved: "email_recipient_not_proved";
+    email_recipient_unconfirmed: "email_recipient_unconfirmed";
     email_send_in_progress: "email_send_in_progress";
     email_sender_busy: "email_sender_busy";
     email_sender_not_allowed: "email_sender_not_allowed";
@@ -196,6 +197,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         email_message_changed: "email_message_changed";
         email_not_configured: "email_not_configured";
         email_recipient_not_proved: "email_recipient_not_proved";
+        email_recipient_unconfirmed: "email_recipient_unconfirmed";
         email_send_in_progress: "email_send_in_progress";
         email_sender_busy: "email_sender_busy";
         email_sender_not_allowed: "email_sender_not_allowed";

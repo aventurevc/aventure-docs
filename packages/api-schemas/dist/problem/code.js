@@ -261,6 +261,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "email_already_submitted",
     /** Nothing links the caller to this address. Look up the person's contact. */
     "email_recipient_not_proved",
+    /** New address in this conversation. Ask the person, send confirmedRecipient. */
+    "email_recipient_unconfirmed",
     /** This contact cannot be emailed. Keep the caller's text; do not retry. */
     "email_contact_unavailable",
     /** The connected sender lost access. Connect it again before sending. */
