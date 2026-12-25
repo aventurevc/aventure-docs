@@ -19,7 +19,7 @@ const HarnessTaskStepSchemaDefinition = z.object({
     requiresStepKey: z.array(z.string()).optional(),
     /** Step key, unique within its task. */
     stepKey: z.string().optional(),
-    /** True only on the full-enrichment task's unconditional top-level structural-role step: a full run pinned to this catalog revision cannot complete until the server holds a supported structural-role verdict matching the record's type. Omit elsewhere. */
+    /** True only on the full-enrichment task's unconditional top-level structural-role step: a full run pinned to this catalog revision cannot complete until the server holds a supported structural-role verdict matching the record's type, or its asks are spent and no verdict contradicts that type. Omit elsewhere. */
     structuralRoleVerdictRequired: z.boolean().nullish(),
     /** Display title for this step, when the catalog supplies one. */
     title: z.string().nullish(),

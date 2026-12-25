@@ -277,7 +277,7 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "email_share_link_unavailable",
     /** The message lacks the address of what it shares. Add a share link. */
     "email_share_link_required",
-    /** An open draft already covers this person or reply. Finish or delete it. */
+    /** The conversation already has an open reply. Finish or delete it. */
     "email_draft_exists",
     /** The account holds the most drafts it can. Send or delete one first. */
     "email_draft_limit_reached",
