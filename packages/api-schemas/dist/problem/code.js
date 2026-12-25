@@ -13,6 +13,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "harness_structural_role_subject_mismatch",
     /** Type update committed but record held; resend after a lease readback. */
     "harness_completion_retype_committed_lock_held",
+    /** Run changed after completion was prepared; read it, then complete again. */
+    "harness_completion_run_changed",
     /** No verified tax owner for this EIN: retain it; a retry cannot verify it. */
     "ein_tax_owner_unverified",
     /** SEC filing names no office street or ZIP; source the address elsewhere. */

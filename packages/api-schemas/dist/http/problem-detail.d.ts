@@ -98,6 +98,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         geocode_provider_error: "geocode_provider_error";
         github_fetch_failed: "github_fetch_failed";
         harness_completion_retype_committed_lock_held: "harness_completion_retype_committed_lock_held";
+        harness_completion_run_changed: "harness_completion_run_changed";
         harness_structural_role_record_gone: "harness_structural_role_record_gone";
         harness_structural_role_subject_mismatch: "harness_structural_role_subject_mismatch";
         harness_structural_role_type_mismatch: "harness_structural_role_type_mismatch";
@@ -243,6 +244,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             geocode_provider_error: "geocode_provider_error";
             github_fetch_failed: "github_fetch_failed";
             harness_completion_retype_committed_lock_held: "harness_completion_retype_committed_lock_held";
+            harness_completion_run_changed: "harness_completion_run_changed";
             harness_structural_role_record_gone: "harness_structural_role_record_gone";
             harness_structural_role_subject_mismatch: "harness_structural_role_subject_mismatch";
             harness_structural_role_type_mismatch: "harness_structural_role_type_mismatch";
