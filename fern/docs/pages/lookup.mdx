@@ -21,12 +21,18 @@ one record matches, none does, or a person has to decide.
 |-----------|-------------|-----|
 | `POST /v1/lookup` | You hold a name, a URL, or both, and want the record they refer to, added when aVenture does not hold it yet | `aventure lookup` |
 | `GET /v1/entities/lookup-exact` or `/v1/people/lookup-exact` | You hold an exact slug, website, domain, or profile URL and want the full record | `aventure entities lookup-exact get` or `aventure people lookup-exact get` |
+| `POST /v1/lookup/mentions` | You want to match or add a person or company from a LinkedIn or X profile URL | `aventure lookup mentions --source-url <url>` |
 
 Send `POST /v1/lookup` with `kind` set to `ENTITY` for a company or `PERSON`
 for a person.
 
 The `/v1/lookup` operation returns the identification shape shown below. Send
-the clues as a JSON body.
+the clues as a JSON body. It can add a record when none is confirmed and the
+subject's own site is verified. A signed-in reader's lookup can also start
+research at no charge to the reader on newly added records and matched records
+that lack a minimum profile. `scheduleEnrichment` requests additional research;
+setting it to `false` does not stop the separate reader research. Deterministic
+and `verifyUrl` lookups and service credentials do not start that reader research.
 
 A name that is exactly a record's id, handle, registry id, or slug settles on every
 plan. Any other name counts against the free plan's daily lookups; past those it answers `402` with `code` `subscription_required` until the next UTC day, and a [paid plan](/plans-and-usage#included-usage-by-plan) lifts the limit. On every plan, `GET /v1/entities/lookup-exact`
@@ -56,7 +62,7 @@ the answer.
 | Field | What to send | Why it helps |
 |-------|--------------|--------------|
 | `name` | The name exactly as the source writes it, such as `Mercury` or `Patrick Collison` | Starting point for every match |
-| `url` | Up to 10 URLs the subject owns: its website, its LinkedIn company or person profile, or a registry page | A URL the record already holds proves the match without further judgment |
+| `url` | Up to 10 URLs the subject owns, such as its website or a registry page | A URL the record already holds proves the match without further judgment |
 | `location` | City, region, or country, such as `Austin, TX` | Tells namesakes apart; not proof on its own |
 | `context` | Specific facts: product, industry, employer and title, or founder names | Separates companies or people with the same name. Generic words like "startup" add nothing |
 | `sourceUrl` | The URL of the article that mentions the subject | Supplies the surrounding text as evidence |
@@ -74,29 +80,62 @@ ordered most probable first.
 | `status` | Meaning | What to do next |
 |----------|---------|-----------------|
 | `MATCHED` | One record is the subject | Read it by `match.record.id`: `GET /v1/entities/{entityId}` for a company or `GET /v1/people/{personId}` for a person |
-| `NO_MATCH` | No record you can see is the subject | Treat the subject as new. For a company, use `officialUrl` as its website when it is present and is the company's own domain |
+| `NO_MATCH` | No record you can see was confirmed as the subject | Check `created` for the record added, and `enrichmentRunId` for any research run covering it. If `filing` is pending, poll `filing.statusUrl` until the job completes |
 | `NEEDS_REVIEW` | The clues fit more than one record, or cannot rule one in | Research every plausible candidate, refine once with independently evidenced clues, and ask only if the separating fact remains user-held. Never create a record on `NEEDS_REVIEW` |
 
 `duplicate` lists other stored records that appear to be the same subject
-stored again. `NO_MATCH` covers only the records your credential can see.
+stored again. `NO_MATCH` covers only the records your credential can see. When a
+new record is added, a JSON response is `201` and its `Location` header points
+to the record; a text response remains `200`. `created` or `enrichmentRunId`
+can be absent when no record or research run was created.
 
 ## How the Answer Was Settled
 
-`stage` names the step that settled the answer:
-
-- **`DETERMINISTIC`**: exact proof. A URL you sent is already held by the
-  record, or the name is an exact id, slug, or registry id. No judgment is
-  involved.
-- **`JUDGMENT`**: a decision model compared the candidates against your name
-  and clues. Each candidate's `probability`, from 0 to 1, is the confidence
-  to act on.
-- **`WEB_EVIDENCE`**: the judgment also used a web search. `officialUrl` holds
-  the subject's own website or profile when the search found one.
-
-Deterministic answers are the most reliable. Sending the subject's website or
-LinkedIn URL is the best way to reach one.
+`status` says whether a record matched, none was confirmed, or more evidence is
+needed. `detail` explains what settled the answer or what needs a decision.
+`deterministicMatch` indicates a deterministic match when present; its absence
+on an older response does not establish one. `officialUrl` can hold the
+subject's website or profile found through web search. A candidate's
+`probability` is confidence from 0 to 1; it can be absent for an exact match or
+a record that was not compared.
 
 ## Examples
+
+To look up a company from its website, send its URL in `url`:
+
+```bash
+curl -i -X POST "https://api.aventure.vc/v1/lookup" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"ENTITY","url":["https://example.com"]}'
+```
+
+If no visible record is confirmed and the site supports filing, check `created`
+for the added record and `enrichmentRunId` for a research run. If `filing` is
+pending, poll its `statusUrl`; if a new record is added inline, the JSON response
+is `201` with its URL in `Location`.
+
+For a LinkedIn or X profile, send the profile as `sourceUrl` instead:
+
+<CodeBlocks>
+```bash title="curl"
+curl -X POST "https://api.aventure.vc/v1/lookup/mentions" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"sourceUrl":"https://www.linkedin.com/in/patrickcollison"}'
+```
+
+```bash title="CLI"
+aventure lookup mentions --source-url https://www.linkedin.com/in/patrickcollison
+```
+
+```json title="MCP (aventure_job)"
+{ "operationId": "lookupMentions", "body": { "sourceUrl": "https://www.linkedin.com/in/patrickcollison" } }
+```
+</CodeBlocks>
+
+For a full stored person profile instead, use
+`GET /v1/people/lookup-exact?url=linkedin.com%2Fin%2Fpatrickcollison`.
 
 A company with its website and location:
 

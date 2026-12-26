@@ -10,11 +10,24 @@ aVenture profile.
 
 | Operation | Use it for | CLI |
 |-----------|------------|-----|
+| `POST /v1/research/runs` | A company or person identified by URL | `aventure research runs create --url "$SUBJECT_URL"` |
 | `POST /v1/entities/{entityId}/enrichments` | One company, product, or service | `aventure entities enrichments enrich` |
 | `POST /v1/people/{personId}/enrichments` | One person | `aventure people enrichments enrich` |
 | `POST /v1/enrichments` | Many records: a body with `entityId` and `personId` arrays | `aventure enrichments enrich` |
 
-Take the id from `match.owner` on a `MATCHED` answer, from the candidate the
+To research a subject when you have its URL, set `SUBJECT_URL` to a URL that
+identifies the company or person, then run:
+
+```bash
+curl -X POST "https://api.aventure.vc/v1/research/runs" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"'"$SUBJECT_URL"'"}'
+```
+
+The call can also add a profile for a subject that lookup did not find.
+
+For the record-specific operations, take the id from `match.owner` on a `MATCHED` answer, from the candidate the
 user chose on `NEEDS_REVIEW`, or from an [article lookup's](/lookup-articles)
 `shell` that has no `enrichmentRunId`. When you repeat the same request, for
 example after a timeout, and your earlier run for that record is still queued or

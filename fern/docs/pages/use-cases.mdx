@@ -265,11 +265,9 @@ One recorded Series I round in the example snapshot:
 {"id": "1d9e0ca8-6653-40ee-93ac-6c000e08fe98", "round": "Series I", "amountRaised": 6500000000, "currency": "USD", "dateAnnounced": "2023-03-15T00:00:00.000Z", "investorCount": 10}
 ```
 
-Each investor row names the investor by id only, in `investor.entityId` or
-`investor.personId`. Send several firm ids to the company list at once
-(`aventure entities search --entity-id <id> <id> --size 40`) to read their names; for this
-round they include General Catalyst, Thrive Capital, and Goldman Sachs Asset
-Management. `entityId` is always the company that raised, never the investor.
+Each investor row includes `investorName` and `investorSlug` alongside
+`investor.entityId` or `investor.personId`. `entityId` is always the company
+that raised, never the investor.
 Amounts stay in each round's own `currency`; do not add different currencies without conversion.
 A missing amount does not mean zero. Cumulative totals require complete, consistently denominated history.
 
@@ -411,10 +409,10 @@ Call `aventure_read`:
 </Tab>
 </Tabs>
 
-Each row pairs a company with why it is listed:
+Each row pairs a company with its similarity information:
 
 ```json
-{"entity": {"core": {"nameBrand": "Block", "slug": "block-san-francisco-ca-us"}}, "similarity": {"origin": "curated", "curatedRelationshipType": "competitor", "curatedSource": "Stripe competes with Block across payments and financial infrastructure."}}
+{"entity": {"core": {"nameBrand": "Block", "slug": "block-san-francisco-ca-us"}}, "similarity": {"origin": "curated", "curatedRelationshipType": "competitor"}}
 ```
 
 Stripe's stored competitors include Block, Wise, and Visa. Without

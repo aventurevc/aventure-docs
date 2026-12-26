@@ -1,0 +1,176 @@
+---
+title: Find and Contact a Person
+subtitle: Go from a profile URL to a business email address, a sent message, and a record of who you contacted
+slug: contacts
+keywords: contact info, email address, phone number, enrichment, outreach, send email, opt out, sales
+---
+
+Find a person, read or look up their contact details, and send a message from
+your own mailbox when an eligible address is available. Every call needs an
+[API key](/authentication#create-an-api-key) or a CLI or MCP sign-in.
+
+| You want | Call | Plan |
+|---|---|---|
+| The person's record | `GET /v1/people/lookup-exact` | Every plan |
+| Contact details aVenture already holds | `GET /v1/people/{personId}/contact-details` | Every plan |
+| A business email address or phone number looked up now | `POST /v1/people/{personId}/contact-enrichments` | [Paid plans](https://aventure.vc/pricing) |
+| To send a message from your own mailbox | `POST /v1/people/{personId}/emails` | [Paid plans](https://aventure.vc/pricing) |
+
+Prepaid credit alone does not unlock the last two.
+
+## 1. Find the Person
+
+<CodeBlocks>
+```bash title="curl"
+curl -H "Authorization: Bearer $AUTH_TOKEN" \
+  "https://api.aventure.vc/v1/people/lookup-exact?url=linkedin.com/in/patrickcollison"
+```
+
+```bash title="CLI"
+aventure people lookup-exact get --url linkedin.com/in/patrickcollison
+```
+
+```json title="MCP (aventure_read)"
+{ "operationId": "getPersonLookup", "query": { "url": "linkedin.com/in/patrickcollison" } }
+```
+</CodeBlocks>
+
+Keep `core.id` from the answer (`data.response.core.id` in an MCP JSON result);
+the next calls take it as `PERSON_ID`. If you
+have a name instead of a profile URL, [identify the person](/lookup) first.
+
+## 2. Read the Contact Details on File
+
+<CodeBlocks>
+```bash title="curl"
+curl -H "Authorization: Bearer $AUTH_TOKEN" \
+  "https://api.aventure.vc/v1/people/$PERSON_ID/contact-details"
+```
+
+```bash title="CLI"
+aventure people contact-details list --person-id "$PERSON_ID"
+```
+
+```json title="MCP (aventure_read)"
+{ "operationId": "listPersonContactDetails", "pathParams": { "personId": "<person id>" } }
+```
+</CodeBlocks>
+
+Each row has a `contactType`, a `contactValue`, and a `contactUsage` of `WORK`,
+`PERSONAL`, or `UNDETERMINED`. An empty list is free. A list with contacts in it
+shares one charge with the person's profile: opening the profile and reading its
+contacts in the same calendar month (UTC) counts as one view.
+`GET /v1/entities/{entityId}/contact-details` does the same for a company.
+
+## 3. Look Up a Business Email Address
+
+Check first. This call is free and says whether you can run the lookup:
+
+```bash
+curl -H "Authorization: Bearer $AUTH_TOKEN" \
+  "https://api.aventure.vc/v1/people/$PERSON_ID/contact-enrichments"
+```
+
+| `state` | What to do |
+|---|---|
+| `READY` | Run the lookup. If `tregConfirmationRequired` is `true`, Treg needs the person's LinkedIn profile or current employer website on their record first; a connected Apollo server does not |
+| `PLAN_REQUIRED` | [Choose a paid plan](https://aventure.vc/pricing) |
+| `CONNECT_REQUIRED` | Connect a Treg or Apollo server in [Integrations](https://aventure.vc/settings/integrations), or wait until `managedAllowance.resetAt` when the built-in allowance is used up |
+| `AUTHORIZATION_REQUIRED` | Sign in again to the server you connected |
+| `OPTED_OUT` | Stop. The opt-out list withholds this person |
+
+Then run it:
+
+<CodeBlocks>
+```bash title="curl"
+curl -X POST -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/json" -d '{}' \
+  "https://api.aventure.vc/v1/people/$PERSON_ID/contact-enrichments"
+```
+
+```bash title="CLI"
+aventure people contact-enrichments enrich --person-id "$PERSON_ID"
+```
+</CodeBlocks>
+
+`outcome` is `MATCHED`, `NO_MATCH`, or `UNAVAILABLE`. A match has an email
+address, a phone number, or both. `emailStatus` and a phone's `dncStatus` (its
+do-not-call status) appear only when the provider supplies them. You can send
+only when the answer has both `email` and `emailPermit`. The permit is
+short-lived and works only for your account, this person, and this exact address.
+
+A new lookup on aVenture's built-in source counts against your monthly
+allowance even when it finds nothing. A saved answer for the same person, inputs,
+and provider is reused and does not count again.
+
+## 4. Send a Message
+
+Connect a mailbox once in
+[Email Accounts](https://aventure.vc/settings/email-accounts). To send with an API
+key, the CLI, or MCP, choose **Gmail for API & CLI**, Microsoft 365, or an SMTP
+mailbox. Gmail connected only for the website cannot send this way. Then read the
+mailbox's id with the credential you will send with:
+
+```bash
+aventure app email-senders list
+```
+
+Send one plain-text message to the matched address:
+
+```bash
+curl -X POST -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "senderId": "'"$SENDER_ID"'",
+    "recipient": "'"$EMAIL"'",
+    "permit": "'"$EMAIL_PERMIT"'",
+    "subject": "A question about your Series B",
+    "body": "Hello, I would value 15 minutes next week.",
+    "intentId": "'"$INTENT_ID"'"
+  }' \
+  "https://api.aventure.vc/v1/people/$PERSON_ID/emails"
+```
+
+`intentId` is a UUID you create for this message and keep for it. Sending the same
+message with the same `intentId` returns its recorded outcome instead of sending
+again. If the answer never arrives, never create a new `intentId` for the same
+message: it may have gone out. To check, read
+`GET /v1/app/outreach?includeReceipt=true` and look for the `intentId`; a missing
+receipt does not prove the message was not sent. Acceptance is not proof of
+delivery.
+
+## Keep Track of Who You Contacted
+
+<CodeBlocks>
+```bash title="curl"
+curl -H "Authorization: Bearer $AUTH_TOKEN" \
+  "https://api.aventure.vc/v1/app/outreach?personId=$PERSON_ID"
+```
+
+```bash title="CLI"
+aventure app outreach get --person-id "$PERSON_ID"
+```
+
+```json title="MCP (aventure_read)"
+{ "operationId": "getAppOutreach", "query": { "personId": ["<person id>"] } }
+```
+</CodeBlocks>
+
+`acceptedAt` is when a mail provider last accepted your message to this person,
+and `markedAt` is when you last marked them as contacted. To mark people you
+reached another way, send `PATCH /v1/app/outreach` with the header
+`Content-Type: application/merge-patch+json`, up to 100 ids in `personId`, and
+`"contacted": true`.
+
+## People Who Opted Out
+
+Contact lists leave out every email address on the opt-out list, and contact
+lookups and sends check it again before they answer. Opting out of contact does
+not remove a public research profile. Anyone can opt out through
+[Privacy Requests](https://aventure.vc/privacy/faq).
+
+## Next Steps
+
+- [Identify a company or person](/lookup) from a name, website, or profile URL.
+- [Update records with research](/research-updates) when a profile is thin.
+- [API pricing](/plans-and-usage) lists what each plan includes.

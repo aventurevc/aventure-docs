@@ -74,6 +74,8 @@ navigation:
                 path: docs/pages/research-updates.mdx
           - page: Company Brand Lookup
             path: docs/pages/company-brand-lookup.mdx
+          - page: Find and Contact a Person
+            path: docs/pages/contacts.mdx
           - page: News Alerts
             path: docs/pages/news-alerts.mdx
           - page: Call MCP Tools Directly
@@ -196,6 +198,9 @@ navigation:
               - system
 
 navbar-links:
+  - type: minimal
+    text: Developer Dashboard
+    url: https://aventure.vc/dashboard?view=developer
   - type: filled
     text: Get an API key
     url: https://aventure.vc/settings/api-keys

@@ -11,6 +11,16 @@ as the source. It shares the lookup's [plan requirement](/lookup#access-and-limi
 To identify more names than an article job's limit, or a list of names you
 already hold, start a [bulk lookup job](/lookup-jobs) instead.
 
+To identify the person or company behind one LinkedIn or X profile, send the
+profile URL as `sourceUrl` to the same operation:
+
+```bash
+curl -X POST "https://api.aventure.vc/v1/lookup/mentions" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"sourceUrl":"'"$PROFILE_URL"'"}'
+```
+
 ## Choose an Article Path
 
 | Need | CLI | Result |

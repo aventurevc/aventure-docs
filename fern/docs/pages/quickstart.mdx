@@ -7,6 +7,10 @@ slug: quickstart
 Go from an API key to real answers: find a company by website, by name, or by
 description, then a person, then its funding rounds.
 
+To try a request before you create a key, sign in and open the
+[Developer Dashboard](https://aventure.vc/dashboard?view=developer). It runs
+lookup and search requests from your browser and shows the full answer.
+
 ## 1. Create an API Key
 
 The API requires an aVenture account. Free and paid plans both work.
@@ -83,8 +87,11 @@ curl -X POST \
   "https://api.aventure.vc/v1/lookup"
 ```
 
-By LinkedIn profile, pass the profile in `url` instead:
-`{"kind": "PERSON", "url": ["https://www.linkedin.com/in/patrickcollison"]}`.
+For a full stored profile, use `GET /v1/people/lookup-exact?url=linkedin.com%2Fin%2Fpatrickcollison`.
+To match or add a person or company from a LinkedIn or X profile, send
+`{"sourceUrl": "https://www.linkedin.com/in/patrickcollison"}` to
+`POST /v1/lookup/mentions`. [Identify a company or person](/lookup) shows the
+CLI and MCP forms.
 To find people by description, use the same `POST /v1/search` as step 4, such as
 `{"query": "fintech founders who previously worked at PayPal"}`.
 
@@ -100,15 +107,16 @@ curl -H "Authorization: Bearer $AUTH_TOKEN" \
 
 ## Plans and Usage
 
-Metered calls draw on your plan's monthly allowances. When one runs out, the API answers
-`429` with `code` `billing_allowance_exhausted`.
-[Plans and usage](/plans-and-usage) explains what counts and how to upgrade.
+Metered calls draw on your plan's monthly allowances. When an allowance runs out
+and funded Pay as You Go usage does not cover the request, the API can answer
+`429` with `code` `billing_allowance_exhausted`. A free account can pay for
+eligible research with prepaid credit. [Plans and usage](/plans-and-usage)
+explains allowances and payment options.
 
 ## Next Steps
 
 - [Choose a paid plan](https://aventure.vc/pricing) to look up and search
-  past the free daily allowances, search by link, read pages, and request
-  research.
+  past the free daily allowances, search by link, and read pages.
 - [Answer a real question](/first-answer) chains these calls into one result.
 - [Use cases and examples](/use-cases) has a recipe for each common job, from brand kits to investor portfolios.
 - [Pagination and filtering](/pagination-and-filtering) covers paging and filters.

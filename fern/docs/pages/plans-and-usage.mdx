@@ -60,12 +60,10 @@ the recurring price when it is `false`.
 Monthly allowances reset at the start of each calendar month (UTC). Daily
 allowances reset at the start of each UTC day.
 
-Accepted startups hold the AI Plus allowances through an admission-only plan
-that is not sold. Paid plans also include features the Free plan does not, such
-as link search and page reads; the
-[pricing page](https://aventure.vc/pricing) compares plans. Expert adds custom
-reports, a CRM integration, and a dedicated analyst;
-[contact sales](https://aventure.vc/forms/contact) for its price.
+A paid plan is required for link search, page reads, looking up a person's
+contact information with `POST /v1/people/{personId}/contact-enrichments`, and
+sending a person email with `POST /v1/people/{personId}/emails`. The
+[pricing page](https://aventure.vc/pricing) compares plans.
 
 ## Pay as You Go Prices
 
@@ -90,9 +88,9 @@ of the same meter.
   Free plan includes none, so with credit each Free-plan request is paid at its
   `additionalUsage` price. Zero included requests does not mean a request cannot be bought.
 - **Profile views** count one view per record, per calendar month (UTC).
-  Reading the same record again that month is free. The Free plan's profile views
-  are one pool for company and person records together; each paid plan counts
-  company and person views separately.
+  Reading the same record again that month is free. The Free plan has separate
+  daily allowances for company and person views; they reset at the start of each
+  UTC day. Paid plans also count company and person views separately.
 - **Company brand lookups** count one brand view per company, per calendar
   month (UTC), on a separate allowance from profile views. The
   [company brand lookup guide](/company-brand-lookup) covers them.

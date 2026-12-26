@@ -109,8 +109,9 @@ Three inputs look similar and do different things:
 - **`textSearch`** matches company identity text: brand names, legal names,
   slugs, and aliases.
 - **`POST /v1/search`** takes a plain-English request, turns it into filters,
-  and searches companies, people, and news together. It requires a credential
-  and a plan that includes search.
+  and searches companies, people, and news together. It requires a credential.
+  The Free plan includes a daily search allowance; after it is used, search
+  answers [`402`](/errors).
 
 ## Semantic Search
 

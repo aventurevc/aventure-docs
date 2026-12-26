@@ -34,7 +34,7 @@ The remaining fields are aVenture extensions, present only when they apply:
 |---|---|---|
 | `400` | Malformed request or invalid parameter | Read `field` and `hint`, fix the request, and resend |
 | `401` | Missing or unrecognized credential | [Sign in or send an API key](/authentication); [create an account](https://aventure.vc/sign-up) if you don't have one |
-| `402` | Your plan does not include the operation, or your subscription is canceled, past due, or paused | Read `code`, then fix the subscription as described in [subscription refusals](#subscription-refusals) |
+| `402` | Your plan does not include the operation, your free daily allowance is used, or your subscription is canceled, past due, or paused | Read `code` and follow [subscription refusals](#subscription-refusals) |
 | `403` | Valid bearer token that lacks permission for this operation | Check the permission the operation requires |
 | `404` | No record matches | Resolve the record by name or URL before reading it |
 | `406` | The requested content type cannot be served | Send `Accept: application/json` |
@@ -44,18 +44,18 @@ The remaining fields are aVenture extensions, present only when they apply:
 | `429` | You reached your plan's usage limit, or sent requests too fast | Read `code`, then follow [usage limits](#usage-limits) or [rate limits](#rate-limits) |
 | `500`, `503` | Server error or unavailable dependency | Retry with backoff; `503` is usually transient. A `503` with `code` `search_still_running` means the search is still running; retry after `Retry-After`, or send [`Prefer: respond-async`](/async-requests) to get a job to poll |
 
-Retry `500`, `503`, and a `429` from a request-rate limit. Do not retry `400`,
-`401`, `402`, `403`, `404`, `406`, `409`, `415`, or `422`, because the same
-request fails the same way.
+Retry `500`, `503`, and a `429` from a request-rate limit. Do not immediately
+retry `400`, `401`, `402`, `403`, `404`, `406`, `409`, `415`, or `422`; first
+address the cause or wait for the applicable allowance to reset.
 
 ## Subscription Refusals
 
-A `402` means the operation needs a subscription state your account does not
-have. `code` names the cause:
+A `402` can mean the operation needs a different subscription state or that a
+free daily allowance is used. `code` names the cause:
 
 | `code` | Cause | Fix |
 |---|---|---|
-| `subscription_required` | Your plan does not include this feature | Choose a plan that includes it on the [pricing page](https://aventure.vc/pricing) |
+| `subscription_required` | Your plan does not include this feature, or the free daily name-lookup or search allowance is used | Choose a plan that includes the feature on the [pricing page](https://aventure.vc/pricing), or wait until the next UTC day for the daily allowance to reset |
 | `subscription_canceled` | The subscription was canceled | Subscribe again from the [pricing page](https://aventure.vc/pricing) |
 | `subscription_past_due` | A payment failed or is unfinished | Update the payment method from [your subscription settings](https://aventure.vc/settings/subscription) |
 | `subscription_paused` | The subscription is paused | Resume it from [your subscription settings](https://aventure.vc/settings/subscription) |

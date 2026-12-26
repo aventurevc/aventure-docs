@@ -80,3 +80,9 @@ says how to sign in:
 
 A valid credential that lacks permission for an operation returns `403`; signing
 in again does not change it. Both use the standard [error body](/errors).
+
+A Free account registered with a personal email provider must verify its email
+address and phone number before using search, lookup, or CLI sign-in. Otherwise,
+the API returns `403` with code `account_verification_required`. To verify, open
+the [Developer Dashboard](https://aventure.vc/dashboard?view=developer) and ask a
+question under **Ask the Docs**, which confirms both. The check does not apply to paid subscribers.
