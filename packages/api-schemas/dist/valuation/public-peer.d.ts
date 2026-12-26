@@ -1,6 +1,7 @@
 import { z } from "zod/v4";
 declare const ValuationPublicPeerSchemaDefinition: z.ZodObject<{
     entityId: z.ZodUUID;
+    impliedEquityValueUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     marketValueToRevenue: z.ZodNumber;
     name: z.ZodString;
     priceDate: z.ZodISODate;

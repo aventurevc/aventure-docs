@@ -47,6 +47,7 @@ export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
     }, z.core.$strip>;
     peer: z.ZodArray<z.ZodType<{
         entityId: string;
+        impliedEquityValueUsd?: number | null | undefined;
         marketValueToRevenue: number;
         name: string;
         priceDate: string;
@@ -55,6 +56,7 @@ export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
         ticker: string;
     }, import("./public-peer.ts").ValuationPublicPeerSchemaInput, z.core.$ZodTypeInternals<{
         entityId: string;
+        impliedEquityValueUsd?: number | null | undefined;
         marketValueToRevenue: number;
         name: string;
         priceDate: string;
@@ -77,6 +79,11 @@ export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
         postMoneyUsd: z.ZodNumber;
         shareOfPeerBelowPct: z.ZodNumber;
         valueToRevenue: z.ZodNumber;
+    }, z.core.$strip>>>;
+    story: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        detail: z.ZodString;
+        headline: z.ZodString;
+        note: z.ZodString;
     }, z.core.$strip>>>;
 }, z.core.$strip>;
 export interface ValuationPublicEquivalentSchemaInput extends z.input<typeof ValuationPublicEquivalentSchema> {

@@ -2,6 +2,7 @@
 import { z } from "zod/v4";
 import { ValuationBandSchema } from "./band.js";
 import { ValuationComparisonRevenueSchema } from "./comparison-revenue.js";
+import { ValuationComparisonStorySchema } from "./comparison-story.js";
 import { ValuationDatasetSchema } from "./dataset.js";
 import { ValuationPublicComparisonSchema } from "./public-comparison.js";
 import { ValuationPublicPeerSchema } from "./public-peer.js";
@@ -22,4 +23,6 @@ export const ValuationPublicEquivalentSchema = z.object({
     priceDate: z.iso.date(),
     revenue: ValuationComparisonRevenueSchema,
     stated: ValuationPublicComparisonSchema.nullish(),
+    /** The comparison in words. Show its note wherever it is shown. */
+    story: ValuationComparisonStorySchema.nullish(),
 });

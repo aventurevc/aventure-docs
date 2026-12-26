@@ -3,6 +3,8 @@ import { z } from "zod/v4";
 const ValuationPublicPeerSchemaDefinition = z.object({
     /** Entity id (UUID) */
     entityId: z.uuid(),
+    /** What the compared company would be worth at this company's price to revenue. */
+    impliedEquityValueUsd: z.number().nullish(),
     marketValueToRevenue: z.number(),
     name: z.string(),
     priceDate: z.iso.date(),

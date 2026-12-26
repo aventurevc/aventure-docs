@@ -2265,6 +2265,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "valuation/comparison-revenue",
         schemaName: "ValuationComparisonRevenueSchema",
     },
+    ValuationComparisonStory: {
+        modulePath: "valuation/comparison-story",
+        schemaName: "ValuationComparisonStorySchema",
+    },
     ValuationDataset: { modulePath: "valuation/dataset", schemaName: "ValuationDatasetSchema" },
     ValuationEvidence: { modulePath: "valuation/evidence", schemaName: "ValuationEvidenceSchema" },
     ValuationHistory: { modulePath: "valuation/history", schemaName: "ValuationHistorySchema" },

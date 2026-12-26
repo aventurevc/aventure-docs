@@ -119,6 +119,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         }, z.core.$strip>;
         peer: z.ZodArray<z.ZodType<{
             entityId: string;
+            impliedEquityValueUsd?: number | null | undefined;
             marketValueToRevenue: number;
             name: string;
             priceDate: string;
@@ -127,6 +128,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             ticker: string;
         }, import("../valuation/public-peer.ts").ValuationPublicPeerSchemaInput, z.core.$ZodTypeInternals<{
             entityId: string;
+            impliedEquityValueUsd?: number | null | undefined;
             marketValueToRevenue: number;
             name: string;
             priceDate: string;
@@ -149,6 +151,11 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             postMoneyUsd: z.ZodNumber;
             shareOfPeerBelowPct: z.ZodNumber;
             valueToRevenue: z.ZodNumber;
+        }, z.core.$strip>>>;
+        story: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            detail: z.ZodString;
+            headline: z.ZodString;
+            note: z.ZodString;
         }, z.core.$strip>>>;
     }, z.core.$strip>>>;
     round: z.ZodArray<z.ZodType<{
