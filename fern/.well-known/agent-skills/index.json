@@ -34,14 +34,14 @@
       "type": "archive",
       "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, or diligence write-up on a company, startup, public issuer, or small business. For a falsifiable investment thesis memo use investment-memo; for a person use person-investment-dossier; for a sector or theme use sector-research-report.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:872f154da7096a263f40a908de4514a0433cb013459877450e2b47c33aee142b"
+      "digest": "sha256:f931eb13f2c4565a6f7a66e2f74acb67ac00c3369761a91b0ceeb86cabbe2109"
     },
     {
       "name": "comparables-and-valuation",
       "type": "archive",
       "description": "Builds comparable-company and precedent-exit valuation analysis for private or public companies, distinguishing enterprise value, equity observations, and financing terms.",
       "url": "/.well-known/agent-skills/comparables-and-valuation.tgz",
-      "digest": "sha256:9582e519d73c6f6b4bc1b8b6587061ff978742064145a81f00bc615e81121af2"
+      "digest": "sha256:0fc369bee85cc20e6a5912959324d387f98081458ebc201d841350bfbee65641"
     },
     {
       "name": "competitive-landscape",
@@ -62,14 +62,14 @@
       "type": "archive",
       "description": "Identifies a company's customers from public evidence. Use for who buys or uses a product, current adoption, named accounts, buying roles and motives, and evidence-backed purchase rankings. For full buyer persona profiles use buyer-persona-analysis; for a tiered inventory of what a product is used for, use-case-analysis; for what published testimonials and case studies prove, testimonial-case-study-analysis.",
       "url": "/.well-known/agent-skills/customer-analysis.tgz",
-      "digest": "sha256:c965414be675e6eb31f928c656c60243faacb05a64841fd2997c11941df3f0cd"
+      "digest": "sha256:cfde0ecfd31e23174e49ab8d62d8a975885a3148cd0b9672b579f2afd6342dd2"
     },
     {
       "name": "dataroom-financial-diligence",
       "type": "archive",
       "description": "Builds an acquisition diligence report from a seller or broker data room: quality of earnings, bank-statement P&L reconstruction against the seller P&L, revenue rebuilt from membership or customer counts and list prices, the coach or staff schedule priced against payroll, owner add-backs and pro-forma cost cuts in an SDE bridge, and SBA and seller-note financing with DSCR and levered IRR sensitivity. Use when a user shares a data room (Google Drive folder, local directory, or virtual data room) and wants to know what a small or mid-size business really earns and what it can bear to pay. Produces a Markdown report file and a PDF.",
       "url": "/.well-known/agent-skills/dataroom-financial-diligence.tgz",
-      "digest": "sha256:7b9290d03f86e38cddbe4631409c6da44a0ae2402c84596d3dc9703c21e0ab44"
+      "digest": "sha256:a07276b89ceeb685f9468487e3e900cc027d7ab18d8037a99f1dda1cfe984b08"
     },
     {
       "name": "fundraising-environment",
@@ -111,7 +111,7 @@
       "type": "archive",
       "description": "Use only when asked to size the market a company or product sells into: TAM, SAM, and SOM, current spend versus addressable potential, penetration, implied share, and growth, built bottom-up from counted buyers and prices, checked top-down against published totals and a rival-revenue floor, with every input cited or flagged. For the full market report (segments, buyers, pricing, regulation, position), use market-research, which loads this skill for its sizing.",
       "url": "/.well-known/agent-skills/market-sizing.tgz",
-      "digest": "sha256:1f1f91ee36d6ff220b5ebb568a0e580074d35f1daf78ffe931754b5fc793b524"
+      "digest": "sha256:51058ae86c9be454f40a57aa301c918815a70928d2d6571c7ed077dd1d72a790"
     },
     {
       "name": "onboarding",
@@ -125,7 +125,7 @@
       "type": "archive",
       "description": "Produces a diligence dossier on one person (founder, executive, operator, or investor) as one Markdown file that renders to a designed PDF: a verdict and key points, a verified career chronology with tenure attribution, the operating record against named peers, governance and capital alignment, the litigation and regulatory record with a negative-proof ledger, return or earnings sensitivity, and an off-list reference plan. Covers executives of public companies and founder-CEOs of private companies. Use for founder, executive, or investor diligence; use leadership-track-record for a compact track record.",
       "url": "/.well-known/agent-skills/person-investment-dossier.tgz",
-      "digest": "sha256:4290cd2744377e6c0319c27324d25a28fc450b98416dffe4afa07bafefce3ef1"
+      "digest": "sha256:aa0e6d7314a605d3948aef95cbf93532be02acabbe4aeca6e8304d9dfd81784a"
     },
     {
       "name": "porters-five-forces",
@@ -146,7 +146,7 @@
       "type": "archive",
       "description": "Produces a sector, market, or theme research report as one Markdown file that renders to a designed PDF: a verdict and key points, a stated company set built from aVenture with its inclusion rule, capital flows by year and stage, who leads and who funds them, demand and sizing with measured spend kept apart from forecasts, economics and bottlenecks, risks with observable triggers, and a gaps register. Use for a sector map, market landscape, or thematic report; for one company use company-research-report, for one founder or executive use person-investment-dossier.",
       "url": "/.well-known/agent-skills/sector-research-report.tgz",
-      "digest": "sha256:4a4bcbfb290792e9cdef72c97088cfade3ec0b95eab1ab8eb4f6567fc9c8b507"
+      "digest": "sha256:90d3966ce5899b3071f42673697f18461d2d04154fa3ec66ef135f2af1b45521"
     },
     {
       "name": "swot-analysis",
