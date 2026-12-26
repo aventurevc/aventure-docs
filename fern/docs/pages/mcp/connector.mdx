@@ -1,0 +1,55 @@
+---
+title: The aVenture Connector for Claude, Perplexity, and Google
+description: Add the aVenture connector for assistant directories, sign in, see what its tools read, and fix common problems.
+slug: mcp/connector
+---
+
+This page covers the connector made for assistant directories. Its address is `https://mcp.aventure.vc/mcp/directory`, over Streamable HTTP. The [general MCP server](/mcp) at `https://mcp.aventure.vc/mcp` has different tools and its own sign-in, so use one or the other.
+
+## Connect
+
+1. In your assistant, open its connector or plugin directory and choose **aVenture**. If it isn't listed there and your assistant supports custom connectors, add one with the address above. Leave any client ID and secret blank.
+2. Sign in to aVenture in the browser window that opens and approve the connection. You need an [aVenture account](https://aventure.vc/sign-up).
+3. Ask “Show me Ramp's company profile.” The connection works when an aVenture card or a summary of Ramp's record appears.
+
+## What You Can Ask
+
+- “Who invested in Rippling's latest funding round?”
+- “Compare the funding of Ramp and Rippling.”
+- “Write an investment research report on Canva.”
+- “What companies has Sequoia Capital invested in recently?”
+- “Find recent news articles about Anthropic.”
+
+## What the Tools Do
+
+| Tool | Returns |
+| --- | --- |
+| `search_aventure` | Companies, people, and news that match a name, topic, or description |
+| `research_company` | One company's profile, as an interactive card and as text |
+| `aventure_workspace` | A comparison of one company with its peers and, when there is enough financial data, an estimated value. On request, an Excel or PowerPoint file where your assistant supports downloads |
+| `list_company_funding_rounds`, `list_company_investors`, `list_company_valuations` | A company's funding rounds, investors, and recorded valuations |
+| `list_company_people`, `list_company_products`, `list_company_headcount`, `list_company_acquisitions` | A company's team, products, employee counts, and acquisitions |
+| `list_company_competitors`, `list_similar_companies` | Competitors and similar companies |
+| `list_investments_made`, `list_person_investments`, `list_person_roles` | What a firm or person has backed, and a person's roles |
+| `list_news` | News articles, with publisher, date, and link |
+
+The tools cannot edit or delete aVenture's records. Opening a company's profile or a comparison can start aVenture's own research to update an incomplete record. aVenture does not charge you for that research, but the profile view itself still counts.
+
+aVenture provides research data, not investment advice. An estimated value is a calculation from comparable companies.
+
+## Plans and Limits
+
+A free account includes a limited number of searches and profile views each day. A comparison can count a profile view for each company it shows, so it may need a paid plan or credit. See [plans and usage](/plans-and-usage). Each sign-in can send 120 requests a minute.
+
+## Your Data
+
+aVenture receives what a tool needs for each request: search terms, the company or person to look up, and any financial figures you give it for a comparison. It does not ask for your chat history. The [privacy policy](https://aventure.vc/privacy) explains how aVenture logs, keeps, and shares this information, and how aVenture may use it to improve its research and AI models.
+
+## Troubleshooting
+
+- **A tool says your plan does not include this.** Check [which plan includes the feature](/plans-and-usage).
+- **An allowance is used up.** If the reply gives a reset time, try again after that.
+- **A connection that worked before now asks you to sign in.** Sign in again from your assistant's connector settings.
+- **Sign-in finishes but nothing connects.** Check that the address ends in `/mcp/directory`, then remove the connector and add it again.
+
+If that doesn't fix it, [contact support](/support) with the name of your assistant, the step that failed, and the exact error. Leave out tokens, keys, and sign-in links.

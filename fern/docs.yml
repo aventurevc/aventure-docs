@@ -27,6 +27,8 @@ navigation:
             path: docs/pages/mcp-quickstart.mdx
             collapsed: true
             contents:
+              - page: Directory Connector
+                path: docs/pages/mcp/connector.mdx
               - page: Claude
                 path: docs/pages/mcp/claude.mdx
               - page: Claude Code
