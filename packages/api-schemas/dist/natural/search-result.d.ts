@@ -3339,6 +3339,7 @@ declare const NaturalSearchResultSchemaDefinition: z.ZodObject<{
             sharedSectionCount?: number | null | undefined;
         };
     }, import("../entity/similarity-result.ts").EntitySimilarityResultSchemaInput>>>;
+    pendingFiling: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     pendingWebQuery: z.ZodArray<z.ZodString>;
     personLead: z.ZodBoolean;
     result: z.ZodType<{

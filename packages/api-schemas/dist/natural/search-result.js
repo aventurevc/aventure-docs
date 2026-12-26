@@ -28,6 +28,8 @@ const NaturalSearchResultSchemaDefinition = z.object({
     passage: z.array(SearchPassageSchema),
     /** Curated competitors of the single subject entity for `peer` questions; semantic look-alikes are the result page. Empty otherwise. */
     peer: z.array(EntitySimilarityResultSchema),
+    /** True on a streamed `settled` or `revised` page while a company found for this search is still being looked up or filed and may add a row, even once `pendingWebQuery` is empty. Null otherwise, and always on `complete` and in JSON responses. */
+    pendingFiling: z.boolean().nullish(),
     /** Web searches for this question not yet stored; their evidence joins a later request. Empty without the `web` layer. */
     pendingWebQuery: z.array(z.string()),
     /** Whether this search is mainly about people; set only on entity events in the stream. */

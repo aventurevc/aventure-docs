@@ -1680,6 +1680,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     sharedSectionCount?: number | null | undefined;
                 };
             }[];
+            pendingFiling?: boolean | null | undefined;
             pendingWebQuery: string[];
             personLead: boolean;
             result: {
@@ -10009,6 +10010,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     sharedSectionCount?: number | null | undefined;
                 };
             }[];
+            pendingFiling?: boolean | null | undefined;
             pendingWebQuery: string[];
             personLead: boolean;
             result: {

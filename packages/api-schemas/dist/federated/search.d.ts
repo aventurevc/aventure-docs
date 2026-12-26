@@ -1678,6 +1678,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 sharedSectionCount?: number | null | undefined;
             };
         }[];
+        pendingFiling?: boolean | null | undefined;
         pendingWebQuery: string[];
         personLead: boolean;
         result: {
@@ -4989,6 +4990,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
                 sharedSectionCount?: number | null | undefined;
             };
         }[];
+        pendingFiling?: boolean | null | undefined;
         pendingWebQuery: string[];
         personLead: boolean;
         result: {
