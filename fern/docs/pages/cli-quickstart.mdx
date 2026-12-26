@@ -76,16 +76,16 @@ Stripe`.
 
 | You have | Command |
 |---|---|
-| A name | `aventure lookup-from-file --kind ENTITY --name Stripe` |
-| A name that several companies share | `aventure lookup-from-file --kind ENTITY --name Mercury --context "banking for startups" --location "San Francisco"` |
-| A website | `aventure lookup-from-file --name Stripe --url https://stripe.com` |
+| A name | `aventure lookup --kind ENTITY --name Stripe` |
+| A name that several companies share | `aventure lookup --kind ENTITY --name Mercury --context "banking for startups" --location "San Francisco"` |
+| A website | `aventure lookup --name Stripe --url https://stripe.com` |
 | A description | `aventure search natural entities --query "seed-stage climate software companies in Austin" --size 5` |
 
 ## Find a Person
 
 | You have | Command |
 |---|---|
-| A name | `aventure lookup-from-file --kind PERSON --name "Patrick Collison" --context "Stripe co-founder"` |
+| A name | `aventure lookup --kind PERSON --name "Patrick Collison" --context "Stripe co-founder"` |
 | A LinkedIn profile | `aventure people lookup-exact get --url https://www.linkedin.com/in/patrickcollison` |
 | A description | `aventure search natural people --query "fintech founders who previously worked at PayPal" --size 5` |
 
@@ -151,7 +151,7 @@ aventure help entities lookup-exact get
 
 `aventure help` accepts an [API reference](/api-reference) `operationId` or a
 command path, and prints the flags the command needs. For a body-based universal
-lookup, the generated command is `aventure lookup-from-file`; its flags build
+lookup, the generated command is `aventure lookup`; its flags build
 the JSON body for `POST /v1/lookup`.
 
 ## Check Your Setup
@@ -162,7 +162,7 @@ the JSON body for `POST /v1/lookup`.
 
 ## Next Steps
 
-- [Get AI Plus](https://aventure.vc/pricing) to run
+- [Choose a paid plan](https://aventure.vc/pricing) to run
   `aventure search natural` past the free daily allowance, search by link, read
   pages, and request research.
 - [Answer a real question](/first-answer) chains these commands into one result.
