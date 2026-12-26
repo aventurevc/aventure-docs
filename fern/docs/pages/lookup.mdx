@@ -20,6 +20,7 @@ one record matches, none does, or a person has to decide.
 | Operation | Use it when | CLI |
 |-----------|-------------|-----|
 | `POST /v1/lookup` | You hold a name, a URL, or both, and want the record they refer to, added when aVenture does not hold it yet | `aventure lookup` |
+| `POST /v1/lookup` with `email` | You hold an email address and want the [profile it belongs to](#find-a-profile-by-email-address) | `aventure lookup --email <email>` |
 | `GET /v1/entities/lookup-exact` or `/v1/people/lookup-exact` | You hold an exact slug, website, domain, or profile URL and want the full record | `aventure entities lookup-exact get` or `aventure people lookup-exact get` |
 | `POST /v1/lookup/mentions` | You want to match or add a person or company from a LinkedIn or X profile URL | `aventure lookup mentions --source-url <url>` |
 
@@ -55,14 +56,15 @@ company owns.
 
 ## Send Every Clue You Have
 
-Send `name`, `url`, or both. `name` is required only when `url` is absent; a
-subject-owned URL can identify the record by itself. Each other field narrows
-the answer.
+Send at least one of `name`, `url`, or `email`. A subject-owned URL or an email
+address on file can identify the record by itself. Each other field narrows the
+answer.
 
 | Field | What to send | Why it helps |
 |-------|--------------|--------------|
 | `name` | The name exactly as the source writes it, such as `Mercury` or `Patrick Collison` | Starting point for every match |
 | `url` | Up to 10 URLs the subject owns, such as its website or a registry page | A URL the record already holds proves the match without further judgment |
+| `email` | One exact email address, such as `jane@example.com` | Matches the one public record whose contact details list it |
 | `location` | City, region, or country, such as `Austin, TX` | Tells namesakes apart; not proof on its own |
 | `context` | Specific facts: product, industry, employer and title, or founder names | Separates companies or people with the same name. Generic words like "startup" add nothing |
 | `sourceUrl` | The URL of the article that mentions the subject | Supplies the surrounding text as evidence |
@@ -222,6 +224,42 @@ aventure lookup --name Mercury --url https://mercury.com
 To accept only an exact id, handle, registry id, or slug on `POST /v1/lookup`,
 add `exact=true` (`--exact true` in the CLI). The lookup then skips judgment
 and web search and returns `404` when nothing matches exactly.
+
+## Find a Profile by Email Address
+
+Send the address in `email`. When exactly one public record of the requested kind
+lists that address in its contact details, the answer is `MATCHED`, and
+`match.record.publicPath` is the profile's path on `https://aventure.vc`:
+
+<CodeBlocks>
+```bash title="curl"
+curl -X POST "https://api.aventure.vc/v1/lookup" \
+  -H "Authorization: Bearer $AUTH_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"jane@example.com"}'
+```
+
+```bash title="CLI"
+aventure lookup --email jane@example.com
+```
+
+```json title="MCP (aventure_job)"
+{ "operationId": "lookupRecord", "body": { "email": "jane@example.com" } }
+```
+</CodeBlocks>
+
+An address alone never adds a record. When it finds nothing, send what else you
+have:
+
+- **A website:** put it in `url` in the same request. The address is checked first,
+  then the website, which can match a company or add one aVenture does not have.
+- **A LinkedIn or X profile:** send it as `sourceUrl` to `POST /v1/lookup/mentions`,
+  which matches the person or company or adds it and starts research.
+
+`NO_MATCH` also covers an address that several records share, one on a hidden
+record, and one whose owner opted out, so it never says which. Each check spends one
+lookup, whether or not it matches. An email lookup needs a signed-in user, and it
+cannot use `verifyUrl` or an event stream.
 
 ## Access and Limits
 
