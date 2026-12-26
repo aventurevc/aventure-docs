@@ -15,7 +15,7 @@ lookup and search requests from your browser and shows the full answer.
 
 The API requires an aVenture account. Free and paid plans both work.
 
-1. [Create an account](https://aventure.vc/sign-up), or sign in.
+1. [Create an account](https://aventure.vc/sign-up?redirect_url=%2Fsettings%2Fapi-keys), or sign in.
 2. Open [API Keys settings](https://aventure.vc/settings/api-keys) and choose
    **Add new key**.
 3. Load the key from your secret manager into `AUTH_TOKEN`, so it never lands
@@ -32,7 +32,26 @@ curl -H "Authorization: Bearer $AUTH_TOKEN" \
 
 ```bash
 curl -H "Authorization: Bearer $AUTH_TOKEN" \
-  "https://api.aventure.vc/v1/entities/lookup-exact?urlDomain=stripe.com"
+'https://api.aventure.vc/v1/entities/lookup-exact?url=https%3A%2F%2Fstripe.com'
+```
+
+The answer, shortened:
+
+```json
+{
+  "core": {
+    "id": "4eabfc26-3ed9-4ad3-a935-9be07ae3329a",
+    "nameBrand": "Stripe"
+  },
+  "enrichment": {
+    "fundingDetail": {
+      "stage": "Series I",
+      "investorCount": 76,
+      "totalRaisedUsd": 8746149220
+    }
+  },
+  "publicUrl": "https://aventure.vc/companies/stripe-south-san-francisco-ca-us"
+}
 ```
 
 The response is the full company profile: identity in `core`, including the
@@ -46,6 +65,12 @@ searches by description (steps 4 and 5). Past either allowance, the API answers
 a paid plan. [Plans and usage](/plans-and-usage) explains the allowances
 and paid-only features, including link search and page reads. Step 2's website
 lookup and step 6 work on every plan.
+
+A free account on a personal email address, such as Gmail, must verify its email
+and phone once before name lookups and searches run. Until then the API answers
+`403` with `code` `account_verification_required`. To verify, open the
+[Developer Dashboard](https://aventure.vc/dashboard?view=developer) and ask a
+question under **Ask the Docs**. [Errors](/errors) lists the other refusals.
 
 `POST /v1/lookup` decides which company or person a name refers to. Add a
 website, a location, or a few words of context to tell namesakes apart:
@@ -72,10 +97,62 @@ curl -X POST \
   -H "Authorization: Bearer $AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"query": "seed-stage climate software companies in Austin"}' \
-  "https://api.aventure.vc/v1/search?size=10"
+  "https://api.aventure.vc/v1/search"
 ```
 
+The answer, shortened:
+
+```json
+{
+  "entity": {
+    "result": {
+      "content": [
+        {
+          "core": {
+            "id": "1da94406-06fa-405a-aece-7fa9910debff",
+            "nameBrand": "P6 Technologies"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+The `size` query parameter sets how many results come back.
+
 ## 5. Find a Person
+
+To read a full stored profile by URL:
+
+```bash
+curl -H "Authorization: Bearer $AUTH_TOKEN" \
+  'https://api.aventure.vc/v1/people/lookup-exact?url=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fpatrickcollison'
+```
+
+The answer, shortened:
+
+```json
+{
+  "association": [
+    {
+      "entityName": "Arc Institute",
+      "titleName": "Cofounder",
+      "isCurrent": true
+    },
+    {
+      "entityName": "Stripe",
+      "titleName": "Co-Founder & CEO",
+      "isCurrent": true
+    }
+  ],
+  "core": {
+    "id": "44a15937-50df-4970-a32e-130e2c3ca150",
+    "nameFull": "Patrick Collison"
+  },
+  "publicUrl": "https://aventure.vc/people/patrick-collison"
+}
+```
 
 By name, with context:
 
@@ -87,7 +164,6 @@ curl -X POST \
   "https://api.aventure.vc/v1/lookup"
 ```
 
-For a full stored profile, use `GET /v1/people/lookup-exact?url=linkedin.com%2Fin%2Fpatrickcollison`.
 To match or add a person or company from a LinkedIn or X profile, send
 `{"sourceUrl": "https://www.linkedin.com/in/patrickcollison"}` to
 `POST /v1/lookup/mentions`. [Identify a company or person](/lookup) shows the
@@ -119,6 +195,7 @@ explains allowances and payment options.
   past the free daily allowances, search by link, and read pages.
 - [Answer a real question](/first-answer) chains these calls into one result.
 - [Use cases and examples](/use-cases) has a recipe for each common job, from brand kits to investor portfolios.
+- [Contacts](/contacts) explains how to read contact details and send a message.
 - [Pagination and filtering](/pagination-and-filtering) covers paging and filters.
 - [Errors](/errors) covers error bodies and usage limits.
 - [API reference](/api-reference) lists every endpoint, parameter, and schema.

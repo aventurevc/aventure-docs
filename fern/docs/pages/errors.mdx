@@ -35,7 +35,7 @@ The remaining fields are aVenture extensions, present only when they apply:
 | `400` | Malformed request or invalid parameter | Read `field` and `hint`, fix the request, and resend |
 | `401` | Missing or unrecognized credential | [Sign in or send an API key](/authentication); [create an account](https://aventure.vc/sign-up) if you don't have one |
 | `402` | Your plan does not include the operation, your free daily allowance is used, or your subscription is canceled, past due, or paused | Read `code` and follow [subscription refusals](#subscription-refusals) |
-| `403` | Valid bearer token that lacks permission for this operation | Check the permission the operation requires |
+| `403` | Valid bearer token that lacks permission for this operation, or `account_verification_required` when account verification is needed | Check the required permission; for `account_verification_required`, open the [Developer Dashboard](https://aventure.vc/dashboard?view=developer) and ask a question under **Ask the Docs**, which confirms your email and phone |
 | `404` | No record matches | Resolve the record by name or URL before reading it |
 | `406` | The requested content type cannot be served | Send `Accept: application/json` |
 | `409` | Conflict with an existing record, or a lookup that matched more than one record | Choose from `details.candidate` when present; otherwise list records by name |
@@ -94,8 +94,8 @@ limit one feature, so other endpoints can still succeed.
 ## Usage Limits
 
 When you have used a monthly allowance, such as company profile views, person
-profile views, or web searches, the API answers `429` with `code`
-`billing_allowance_exhausted`:
+profile views, or web searches, and Pay as You Go usage is off, the API answers
+`429` with `code` `billing_allowance_exhausted`:
 
 ```json
 {
@@ -150,5 +150,5 @@ With additional usage turned on, a `429` with `code`
 
 `GET /v1/entities/lookup-exact`, `GET /v1/people/lookup-exact`, and `GET /v1/news/lookup`
 can answer `301` instead of `404` when a record's slug has changed. Follow the
-redirect, which `curl -L` and most HTTP clients do by default, and store the
+redirect (`curl` needs `-L`; most HTTP clients do it by default), and store the
 slug you land on.

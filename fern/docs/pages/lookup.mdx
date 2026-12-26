@@ -83,6 +83,28 @@ ordered most probable first.
 | `NO_MATCH` | No record you can see was confirmed as the subject | Check `created` for the record added, and `enrichmentRunId` for any research run covering it. If `filing` is pending, poll `filing.statusUrl` until the job completes |
 | `NEEDS_REVIEW` | The clues fit more than one record, or cannot rule one in | Research every plausible candidate, refine once with independently evidenced clues, and ask only if the separating fact remains user-held. Never create a record on `NEEDS_REVIEW` |
 
+A `MATCHED` answer, shortened:
+
+```json
+{
+  "status": "MATCHED",
+  "match": {
+    "owner": {
+      "entityId": "4eabfc26-3ed9-4ad3-a935-9be07ae3329a"
+    },
+    "website": "https://stripe.com/"
+  }
+}
+```
+
+A `NO_MATCH` answer, shortened:
+
+```json
+{
+  "status": "NO_MATCH"
+}
+```
+
 `duplicate` lists other stored records that appear to be the same subject
 stored again. `NO_MATCH` covers only the records your credential can see. When a
 new record is added, a JSON response is `201` and its `Location` header points
