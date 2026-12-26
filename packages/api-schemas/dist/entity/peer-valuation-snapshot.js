@@ -66,7 +66,7 @@ export const EntityPeerValuationSnapshotSchema = z.object({
     priceToEarnings: z.number().nullish(),
     /** Year-over-year annual revenue growth in percentage points (`25.0 = 25%`). */
     revenueGrowthYoy: z.number().nullish(),
-    /** Latest current common shares outstanding used for market cap. */
+    /** Latest share count used for market cap. For a foreign company listed through depositary shares, it counts those shares, not the company's ordinary shares. */
     sharesOutstanding: z.number().nullish(),
     /** Normalized exchange ticker symbol. */
     ticker: z.string(),

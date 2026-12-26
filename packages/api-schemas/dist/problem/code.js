@@ -287,7 +287,7 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "email_draft_limit_reached",
     /** Account was deleted or revoked. Sign in again with an active account. */
     "account_revoked",
-    /** Accounts using free email services require both a verified email address and a verified phone number before search, lookup, help, or CLI access can proceed. Verify your email and phone number in Account Settings or upgrade to a paid plan. */
+    /** Accounts using free email services require both a verified email address and a verified phone number before search, lookup, help, or CLI access can proceed. Open https://aventure.vc/dashboard?view=developer and run a request to verify them, or upgrade to a paid plan. */
     "account_verification_required",
 ]);
 /**

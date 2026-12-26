@@ -14,6 +14,7 @@ export const ValuationMarketHistorySchema = z.object({
     /** Date of the first public share sale, when it is on record. */
     listedOn: z.iso.date().nullish(),
     sharesAsOf: z.iso.date().nullish(),
+    /** The share count behind the market value. For a foreign company listed through depositary shares, it counts those shares, not the company's ordinary shares. */
     sharesOutstanding: z.number(),
     ticker: z.string(),
 });
