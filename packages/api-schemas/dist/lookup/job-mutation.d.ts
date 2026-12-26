@@ -24,13 +24,17 @@ declare const LookupJobMutationSchemaDefinition: z.ZodObject<{
         filing: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             address: z.ZodOptional<z.ZodArray<z.ZodType<{
                 addressLine1?: string | null | undefined;
+                addressLine2?: string | null | undefined;
                 cityName?: string | null | undefined;
                 postalCode?: string | null | undefined;
+                sourceUrl?: string | null | undefined;
                 stateAbbrev?: string | null | undefined;
             }, import("../registry/filing-address.ts").RegistryFilingAddressSchemaInput, z.core.$ZodTypeInternals<{
                 addressLine1?: string | null | undefined;
+                addressLine2?: string | null | undefined;
                 cityName?: string | null | undefined;
                 postalCode?: string | null | undefined;
+                sourceUrl?: string | null | undefined;
                 stateAbbrev?: string | null | undefined;
             }, import("../registry/filing-address.ts").RegistryFilingAddressSchemaInput>>>>;
             incorporatedYear: z.ZodOptional<z.ZodNullable<z.ZodInt>>;

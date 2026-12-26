@@ -2754,8 +2754,10 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             filing?: {
                 address?: {
                     addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
                     cityName?: string | null | undefined;
                     postalCode?: string | null | undefined;
+                    sourceUrl?: string | null | undefined;
                     stateAbbrev?: string | null | undefined;
                 }[] | undefined;
                 incorporatedYear?: number | null | undefined;
@@ -2823,8 +2825,10 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             filing?: {
                 address?: {
                     addressLine1?: string | null | undefined;
+                    addressLine2?: string | null | undefined;
                     cityName?: string | null | undefined;
                     postalCode?: string | null | undefined;
+                    sourceUrl?: string | null | undefined;
                     stateAbbrev?: string | null | undefined;
                 }[] | undefined;
                 incorporatedYear?: number | null | undefined;

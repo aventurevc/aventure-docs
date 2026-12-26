@@ -1,8 +1,10 @@
 import { z } from "zod/v4";
 declare const RegistryFilingAddressSchemaDefinition: z.ZodObject<{
     addressLine1: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    addressLine2: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     cityName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     postalCode: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    sourceUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     stateAbbrev: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type RegistryFilingAddressDefinition = z.infer<typeof RegistryFilingAddressSchemaDefinition>;
