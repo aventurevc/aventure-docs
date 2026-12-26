@@ -11,7 +11,7 @@ same credit balance.
 ## Use the API Without a Subscription
 
 You do not need a subscription to use the API. A Free account can add prepaid
-credit and spend it on an eligible metered request once that request's monthly
+credit and spend it on an eligible metered request once that request's included
 allowance is used. Credit never changes your plan: a Free account that holds
 credit stays on Free.
 
@@ -30,8 +30,8 @@ credit stays on Free.
    priced at its [Pay as You Go unit price](#pay-as-you-go-prices) and paid
    from your balance.
 
-Credit covers the meters in the [price table](#pay-as-you-go-prices) that a Free
-account can spend on; it does not buy Researchly messages or
+Credit covers the [priced usage](#pay-as-you-go-prices) a Free account can spend
+on; it does not buy Researchly messages or
 [features the plan does not include](#what-counts-and-what-credit-does-not-unlock).
 An eligible paid Stripe plan can instead fund usage by invoice, which needs no
 credit balance.
@@ -55,10 +55,12 @@ the recurring price when it is `false`.
 - Company brand lookups
 - Web searches
 - Researchly messages
-- Name lookups and plain-English searches, which are daily on the Free plan
+- Name lookups and plain-English searches
 
-Monthly allowances reset at the start of each calendar month (UTC). Daily
-allowances reset at the start of each UTC day.
+On the Free plan, company and person profile views, name lookups, and searches are
+daily; other allowances are monthly. Daily allowances reset at the start of each
+UTC day, and monthly allowances at the start of each calendar month (UTC). Opening
+the same record again in the same calendar month is free on every plan.
 
 A paid plan is required for link search, page reads, looking up a person's
 contact information with `POST /v1/people/{personId}/contact-enrichments`, and
@@ -67,13 +69,14 @@ sending a person email with `POST /v1/people/{personId}/emails`. The
 
 ## Pay as You Go Prices
 
-Usage past an included monthly allowance is priced per unit in US dollars.
-`GET /v1/billing/plans` returns the current price of each unit in cents as
-`additionalUsage`, for company research requests, person research requests,
+Usage past an included allowance is priced per unit in US dollars. The
+[API pricing section](https://aventure.vc/mcp-cli#api-pricing-heading) lists the
+current prices. [`GET /v1/billing/plans`](https://api.aventure.vc/v1/billing/plans)
+returns the same prices, in cents, as `unitAmount` in `additionalUsage`, for company research requests, person research requests,
 profile views, web searches, company brand lookups, and Researchly messages
 past a plan's monthly limit.
 
-A Free account can spend prepaid credit on every row except Researchly
+A Free account can spend prepaid credit on all of these except Researchly
 messages: the Free plan includes none, so the Researchly price applies only to a
 paid plan's messages past its monthly limit.
 

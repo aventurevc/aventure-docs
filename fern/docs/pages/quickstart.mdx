@@ -183,8 +183,9 @@ curl -H "Authorization: Bearer $AUTH_TOKEN" \
 
 ## Plans and Usage
 
-Metered calls draw on your plan's monthly allowances. When an allowance runs out
-and funded Pay as You Go usage does not cover the request, the API can answer
+Metered calls draw on the allowances your plan includes: daily for profile views,
+name lookups, and searches on the Free plan, and monthly on paid plans. When one
+runs out and funded Pay as You Go usage does not cover the request, the API can answer
 `429` with `code` `billing_allowance_exhausted`. A free account can pay for
 eligible research with prepaid credit. [Plans and usage](/plans-and-usage)
 explains allowances and payment options.

@@ -82,7 +82,7 @@ ordered most probable first.
 | `status` | Meaning | What to do next |
 |----------|---------|-----------------|
 | `MATCHED` | One record is the subject | Read it by `match.record.id`: `GET /v1/entities/{entityId}` for a company or `GET /v1/people/{personId}` for a person |
-| `NO_MATCH` | No record you can see was confirmed as the subject | Check `created` for the record added, and `enrichmentRunId` for any research run covering it. If `filing` is pending, poll `filing.statusUrl` until the job completes |
+| `NO_MATCH` | No record you can see was confirmed as the subject | Check `created` for the record it was filed as, new or already held under that website, and `enrichmentRunId` for any research run covering it. If `filing` is pending, poll `filing.statusUrl` until the job completes |
 | `NEEDS_REVIEW` | The clues fit more than one record, or cannot rule one in | Research every plausible candidate, refine once with independently evidenced clues, and ask only if the separating fact remains user-held. Never create a record on `NEEDS_REVIEW` |
 
 A `MATCHED` answer, shortened:
@@ -134,8 +134,9 @@ curl -i -X POST "https://api.aventure.vc/v1/lookup" \
   -d '{"kind":"ENTITY","url":["https://example.com"]}'
 ```
 
-If no visible record is confirmed and the site supports filing, check `created`
-for the added record and `enrichmentRunId` for a research run. If `filing` is
+If no visible record is confirmed and the site supports filing, `created` names the
+record it was filed as, new or already held under that website, and
+`enrichmentRunId` any research run. If `filing` is
 pending, poll its `statusUrl`; if a new record is added inline, the JSON response
 is `201` with its URL in `Location`.
 
