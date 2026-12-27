@@ -187,6 +187,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "news_similarity_embedding_unavailable",
     /** The news page could not be read consistently; replay the request. */
     "news_page_changed",
+    /** The names in an article could not be looked up, so no research was filed for it. Retry later when disposition is TRANSIENT. */
+    "article_lookup_failed",
     /** Web search is not configured on this API; stop, retries cannot succeed. */
     "search_provider_not_configured",
     /** Search provider call failed. Agent action: inspect detail and source. Provider credential or credit refusals (401, 402, or 407) are terminal: restore the provider credential or credits first. TERMINAL means refused or already retried: record the outage, never resend. TRANSIENT: retry once per Retry-After. */
@@ -197,6 +199,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "search_still_running",
     /** A lookup was accepted as a lookup job instead of answered in the request: it asked for it with Prefer: respond-async, or its live attempt ran out of time. Agent action: poll the Location status URL after Retry-After. */
     "lookup_still_running",
+    /** A save was not applied yet because a job is finishing one of its checks. Agent action: poll the Location status URL, then send the same save again. */
+    "prerequisite_still_running",
     /** Name and location exceed the web query limit; shorten them or give a URL. */
     "identification_web_query_too_long",
     /** SEC EDGAR read failed (preview, imports, Form D, facts): outage or throttling. */

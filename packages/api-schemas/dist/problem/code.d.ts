@@ -19,6 +19,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     account_exists: "account_exists";
     account_revoked: "account_revoked";
     account_verification_required: "account_verification_required";
+    article_lookup_failed: "article_lookup_failed";
     async_lookup_sign_in_required: "async_lookup_sign_in_required";
     billing_additional_usage_cap_reached: "billing_additional_usage_cap_reached";
     billing_additional_usage_terms_changed: "billing_additional_usage_terms_changed";
@@ -102,6 +103,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     not_authorized: "not_authorized";
     origin_detail_capacity: "origin_detail_capacity";
     origin_detail_shutdown: "origin_detail_shutdown";
+    prerequisite_still_running: "prerequisite_still_running";
     primary_read_saturated: "primary_read_saturated";
     primary_website_missing: "primary_website_missing";
     prose_evidence_too_large: "prose_evidence_too_large";
@@ -165,6 +167,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         account_exists: "account_exists";
         account_revoked: "account_revoked";
         account_verification_required: "account_verification_required";
+        article_lookup_failed: "article_lookup_failed";
         async_lookup_sign_in_required: "async_lookup_sign_in_required";
         billing_additional_usage_cap_reached: "billing_additional_usage_cap_reached";
         billing_additional_usage_terms_changed: "billing_additional_usage_terms_changed";
@@ -248,6 +251,7 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         not_authorized: "not_authorized";
         origin_detail_capacity: "origin_detail_capacity";
         origin_detail_shutdown: "origin_detail_shutdown";
+        prerequisite_still_running: "prerequisite_still_running";
         primary_read_saturated: "primary_read_saturated";
         primary_website_missing: "primary_website_missing";
         prose_evidence_too_large: "prose_evidence_too_large";

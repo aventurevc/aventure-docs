@@ -1696,6 +1696,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     ProblemType: { modulePath: "problem/type", schemaName: "ProblemTypeSchema" },
     ProseProblem: { modulePath: "prose/problem", schemaName: "ProseProblemSchema" },
     ProseViolation: { modulePath: "prose/violation", schemaName: "ProseViolationSchema" },
+    ProvisionedAllocationRefusal: {
+        modulePath: "provisioned/allocation-refusal",
+        schemaName: "ProvisionedAllocationRefusalSchema",
+    },
     Publication: { modulePath: "publication/publication", schemaName: "PublicationSchema" },
     PublicationCapture: {
         modulePath: "publication/capture",

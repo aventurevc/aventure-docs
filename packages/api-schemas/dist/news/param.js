@@ -16,6 +16,8 @@ export const NewsParamSchema = PageParamSchema.extend({
     category: z.string().optional(),
     /** Exclude one news article by id. */
     excludeId: z.int().optional(),
+    /** Send false when only the articles matter: the answer then leaves out totalElements and totalPages, and last still says whether another page follows. Counting a category reads every article it holds. Not supported with owner or preset. */
+    includeTotal: z.boolean().default(true).optional(),
     /** Return only these news article ids. */
     newsId: z.array(z.int()).max(200).optional(),
     /** Owning entity id; set only when personId is absent. */

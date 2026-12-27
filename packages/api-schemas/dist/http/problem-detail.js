@@ -6,6 +6,7 @@ import { IdentificationCampusRefusalSchema } from "../identification/campus-refu
 import { ProblemCodeSchema } from "../problem/code.js";
 import { ProblemResolutionSchema } from "../problem/resolution.js";
 import { ProseViolationSchema } from "../prose/violation.js";
+import { ProvisionedAllocationRefusalSchema } from "../provisioned/allocation-refusal.js";
 import { CurrentSlugOwnerSchema } from "../redirect/current-slug-owner.js";
 import { RedirectSlugPathSchema } from "../redirect/redirect-slug-path.js";
 import { ResearchAllowanceTypeSchema } from "../research/allowance-type.js";
@@ -85,6 +86,8 @@ export const ProblemDetailSchema = z.object({
     properties: z.record(z.string(), JsonValueSchema).optional(),
     /** Every rejected passage of a PROSE_REJECTED write, once per problem it shows; absent for every other problem. */
     proseViolation: z.array(ProseViolationSchema).nullish(),
+    /** On a refused job queue policy change, each worker role whose provisioned queues the change removes (RETIREMENT) or resizes (RESIZE) with every queue the role polls; absent for every other problem. */
+    provisionedAllocationRefusal: z.array(ProvisionedAllocationRefusalSchema).nullish(),
     /** Cap minus used for the limitType meter, never negative. */
     remaining: z.number().int().nullish(),
     requiredRole: z.string().nullish(),

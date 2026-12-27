@@ -6,7 +6,7 @@ const EntityNameAliasPersonAliasTypeSchemaDefinition = z.object({
     displayable: z.boolean().nullish(),
     /** Alternate name text */
     name: z.string(),
-    /** Alias type classification. On an entity alias, writes accept alternativeDba and relatedLegal; another entity kind is refused unless the record already holds it. */
+    /** Alias type classification: an entity alias is one of alternativeDba, relatedLegal, formerName, productBrand, abbreviation or registeredOtherName. */
     type: PersonAliasTypeSchema.nullish(),
 });
 /**
