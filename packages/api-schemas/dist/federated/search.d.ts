@@ -17360,6 +17360,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             scope: "entity" | "news" | "person";
         }[];
         unavailable: ("entity" | "news" | "person")[];
+        webBillingRefused?: boolean | undefined;
     }, import("./search-provenance.ts").FederatedSearchProvenanceSchemaInput, z.core.$ZodTypeInternals<{
         answerUnavailable: boolean;
         entity: {
@@ -17382,6 +17383,7 @@ declare const FederatedSearchSchemaDefinition: z.ZodObject<{
             scope: "entity" | "news" | "person";
         }[];
         unavailable: ("entity" | "news" | "person")[];
+        webBillingRefused?: boolean | undefined;
     }, import("./search-provenance.ts").FederatedSearchProvenanceSchemaInput>>;
     qualifier: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         key: z.ZodString;

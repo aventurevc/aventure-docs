@@ -8320,6 +8320,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                 scope: "entity" | "news" | "person";
             }[];
             unavailable: ("entity" | "news" | "person")[];
+            webBillingRefused?: boolean | undefined;
         };
         qualifier?: {
             key: string;
@@ -16650,6 +16651,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                 scope: "entity" | "news" | "person";
             }[];
             unavailable: ("entity" | "news" | "person")[];
+            webBillingRefused?: boolean | undefined;
         };
         qualifier?: {
             key: string;

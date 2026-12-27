@@ -42,6 +42,7 @@ declare const FederatedSearchProvenanceSchemaDefinition: z.ZodObject<{
         news: "news";
         person: "person";
     }>>;
+    webBillingRefused: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
 type FederatedSearchProvenanceDefinition = z.infer<typeof FederatedSearchProvenanceSchemaDefinition>;
 export interface FederatedSearchProvenanceSchemaInput extends z.input<typeof FederatedSearchProvenanceSchemaDefinition> {

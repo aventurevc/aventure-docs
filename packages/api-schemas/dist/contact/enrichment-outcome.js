@@ -2,7 +2,7 @@
 import { z } from "zod/v4";
 const ContactEnrichmentOutcomeSchemaKnownMembers = z.enum(["MATCHED", "NO_MATCH", "UNAVAILABLE"]);
 /**
- * MATCHED returned a corroborated contact, NO_MATCH found no corroborated contact, and UNAVAILABLE withheld the result because the person is suppressed.
+ * MATCHED returned contact details, NO_MATCH found none, and UNAVAILABLE withheld the result because the person is suppressed.
  *
  * @openapiSchema ContactEnrichmentOutcome
  * @contractShape contact.enrichment-outcome

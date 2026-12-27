@@ -38,7 +38,7 @@ type ContactEnrichmentLookupDefinition = z.infer<typeof ContactEnrichmentLookupS
 export interface ContactEnrichmentLookupSchemaInput extends z.input<typeof ContactEnrichmentLookupSchemaDefinition> {
 }
 /**
- * Contact enrichment answer for one person, fresh from the provider or reused from its kept answer.
+ * Contact details from a provider lookup or the caller's own history. An address from sent mail alone carries no provider verification status.
  *
  * @openapiSchema ContactEnrichmentLookup
  * @contractShape contact.enrichment-lookup

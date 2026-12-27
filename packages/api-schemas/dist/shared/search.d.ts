@@ -8331,6 +8331,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 scope: "entity" | "news" | "person";
             }[];
             unavailable: ("entity" | "news" | "person")[];
+            webBillingRefused?: boolean | undefined;
         };
         qualifier?: {
             key: string;
@@ -16661,6 +16662,7 @@ declare const SharedSearchSchemaDefinition: z.ZodObject<{
                 scope: "entity" | "news" | "person";
             }[];
             unavailable: ("entity" | "news" | "person")[];
+            webBillingRefused?: boolean | undefined;
         };
         qualifier?: {
             key: string;

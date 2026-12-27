@@ -4,13 +4,13 @@ import { ContactEnrichmentOutcomeSchema } from "./enrichment-outcome.js";
 import { ContactEnrichmentPhoneSchema } from "./enrichment-phone.js";
 import { ContactEnrichmentSourceTypeSchema } from "./enrichment-source-type.js";
 const ContactEnrichmentLookupSchemaDefinition = z.object({
-    /** Corroborated business email address, when found */
+    /** Email address found by the provider or previously emailed by this account */
     email: z.string().nullish(),
     /** Short-lived proof of this caller’s matched address, absent without an eligible email match */
     emailPermit: z.string().nullish(),
     /** Provider-reported email verification status, when supplied */
     emailStatus: z.string().nullish(),
-    /** Whether a corroborated contact was found, missed, or withheld as unavailable */
+    /** Whether contact details were found, missing, or withheld as unavailable */
     outcome: ContactEnrichmentOutcomeSchema,
     /** Corroborated phone numbers returned by the provider, if any */
     phone: z.array(ContactEnrichmentPhoneSchema),
@@ -20,7 +20,7 @@ const ContactEnrichmentLookupSchemaDefinition = z.object({
     sourceType: ContactEnrichmentSourceTypeSchema.nullish(),
 });
 /**
- * Contact enrichment answer for one person, fresh from the provider or reused from its kept answer.
+ * Contact details from a provider lookup or the caller's own history. An address from sent mail alone carries no provider verification status.
  *
  * @openapiSchema ContactEnrichmentLookup
  * @contractShape contact.enrichment-lookup

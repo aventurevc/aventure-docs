@@ -5,7 +5,7 @@ const ContactEmailSchemaDefinition = z.object({
     body: z.string(),
     /** UUID you create for this message and keep for every attempt at it. */
     intentId: z.uuid(),
-    /** The emailPermit that POST /v1/people/{personId}/contact-enrichments returned with this address. A stored contact detail has none. */
+    /** The current emailPermit returned with this address when reading a known contact or checking a provider. */
     permit: z.string(),
     /** The matched address, exactly as the contact enrichment returned it. */
     recipient: z.string(),

@@ -19,6 +19,8 @@ const FederatedSearchProvenanceSchemaDefinition = z.object({
     rejection: z.array(FederatedSearchRejectionSchema),
     /** Scopes whose search was temporarily unavailable (an upstream outage, open circuit, full concurrency limit, or expired deadline) and returned an empty page while the other scopes ran; empty when every scope ran. Retrying the same query may succeed, unlike a rejection. */
     unavailable: z.array(z.enum(["entity", "person", "news"])),
+    /** True when a live web search was refused for billing, because the caller's web searches are used up or their account does not cover one, so web results are missing or partial. Returned rows remain usable, and this alone never marks a scope incomplete. Retrying does not help until the caller has web searches again. */
+    webBillingRefused: z.boolean().optional(),
 });
 /**
  * Requested and executed search strategy for every federated scope.
