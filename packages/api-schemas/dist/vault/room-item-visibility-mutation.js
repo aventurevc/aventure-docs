@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 const VaultRoomItemVisibilityMutationSchemaDefinition = z.object({
     /** Target hidden state for the named Data Room items. */
     hidden: z.boolean(),
-    /** Data Room item UUIDs whose hidden state is updated. */
+    /** UUIDs of Data Room items to hide or show. Supply at least one. */
     itemId: z.array(z.uuid()).max(500),
 });
 /**

@@ -1,7 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 const VaultFileRequestSubmissionReviewMutationSchemaDefinition = z.object({
-    /** Review action: ACCEPT or REJECT */
+    /** Required review decision: ACCEPT or REJECT. */
     decision: z.enum(["ACCEPT", "REJECT"]).nullish(),
     /** Optional library folder UUID for accepted documents */
     folderId: z.uuid().nullish(),
