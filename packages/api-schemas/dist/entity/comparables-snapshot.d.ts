@@ -4,6 +4,9 @@ declare const EntityComparablesSnapshotSchemaDefinition: z.ZodObject<{
         acquirerEntityId?: string | null | undefined;
         acquirerName?: string | null | undefined;
         acquirerSlug?: string | null | undefined;
+        annualRevenueBasis?: "ANNUALIZED_REVENUE" | "ANNUAL_RECURRING_REVENUE" | null | undefined;
+        annualRevenueDate?: string | null | undefined;
+        annualRevenueKind?: "ESTIMATED" | "STATED" | null | undefined;
         annualRevenueUsd?: number | null | undefined;
         calculatedStage?: string | null | undefined;
         ebitdaMargin?: number | null | undefined;
@@ -74,6 +77,9 @@ declare const EntityComparablesSnapshotSchemaDefinition: z.ZodObject<{
         acquirerEntityId?: string | null | undefined;
         acquirerName?: string | null | undefined;
         acquirerSlug?: string | null | undefined;
+        annualRevenueBasis?: "ANNUALIZED_REVENUE" | "ANNUAL_RECURRING_REVENUE" | null | undefined;
+        annualRevenueDate?: string | null | undefined;
+        annualRevenueKind?: "ESTIMATED" | "STATED" | null | undefined;
         annualRevenueUsd?: number | null | undefined;
         calculatedStage?: string | null | undefined;
         ebitdaMargin?: number | null | undefined;

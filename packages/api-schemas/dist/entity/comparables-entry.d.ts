@@ -3,6 +3,15 @@ declare const EntityComparablesEntrySchemaDefinition: z.ZodObject<{
     acquirerEntityId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     acquirerName: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     acquirerSlug: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    annualRevenueBasis: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        ANNUALIZED_REVENUE: "ANNUALIZED_REVENUE";
+        ANNUAL_RECURRING_REVENUE: "ANNUAL_RECURRING_REVENUE";
+    }>>>;
+    annualRevenueDate: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    annualRevenueKind: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        ESTIMATED: "ESTIMATED";
+        STATED: "STATED";
+    }>>>;
     annualRevenueUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     calculatedStage: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     ebitdaMargin: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;

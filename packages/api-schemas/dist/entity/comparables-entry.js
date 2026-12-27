@@ -2,6 +2,8 @@
 import { z } from "zod/v4";
 import { EntityPeerValuationSnapshotSchema } from "./peer-valuation-snapshot.js";
 import { EntityValuationSourceSchema } from "./valuation-source.js";
+import { ValuationRevenueBasisSchema } from "../valuation/revenue-basis.js";
+import { ValuationRevenueKindSchema } from "../valuation/revenue-kind.js";
 import { ValuationTypeSchema } from "../valuation/type.js";
 const EntityComparablesEntrySchemaDefinition = z.object({
     /** Canonical UUID of the publicly visible acquirer entity. */
@@ -10,6 +12,15 @@ const EntityComparablesEntrySchemaDefinition = z.object({
     acquirerName: z.string().nullish(),
     /** Canonical slug of the publicly visible acquirer entity. */
     acquirerSlug: z.string().nullish(),
+    /** Set when annualRevenueUsd is a run rate rather than a completed year's revenue. */
+    annualRevenueBasis: ValuationRevenueBasisSchema.nullish(),
+    /** Date annualRevenueUsd describes; absent when aVenture calculated the estimate. */
+    annualRevenueDate: z
+        .string()
+        .regex(/^(?!0000)[0-9]{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12][0-9]|3[01])(?:T(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,9})?)?(?:Z|[+-](?:(?:0[0-9]|1[0-7]):[0-5][0-9]|18:00)))?)?)?$/)
+        .nullish(),
+    /** Whether annualRevenueUsd was reported or is an estimate. */
+    annualRevenueKind: ValuationRevenueKindSchema.nullish(),
     /** Annual or LTM revenue in USD (reported, stated, or calibrated estimate). */
     annualRevenueUsd: z.number().nullish(),
     /** Calculated funding stage from the fundraise rollup. */

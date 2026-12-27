@@ -2328,6 +2328,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "valuation/public-peer",
         schemaName: "ValuationPublicPeerSchema",
     },
+    ValuationRevenueBasis: {
+        modulePath: "valuation/revenue-basis",
+        schemaName: "ValuationRevenueBasisSchema",
+    },
+    ValuationRevenueKind: {
+        modulePath: "valuation/revenue-kind",
+        schemaName: "ValuationRevenueKindSchema",
+    },
     ValuationStakeEvidence: {
         modulePath: "valuation/stake-evidence",
         schemaName: "ValuationStakeEvidenceSchema",
