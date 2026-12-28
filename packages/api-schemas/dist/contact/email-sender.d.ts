@@ -2,6 +2,7 @@ import { z } from "zod/v4";
 declare const ContactEmailSenderSchemaDefinition: z.ZodObject<{
     address: z.ZodString;
     id: z.ZodUUID;
+    isHosted: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     oauthClient: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         AI_AGENT: "AI_AGENT";
         APP: "APP";
