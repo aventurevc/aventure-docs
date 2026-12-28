@@ -20,10 +20,11 @@ const AlertMutationSchemaDefinition = z.object({
     savedListId: z.int().nullish(),
     /** Target saved view ID when targetType is SAVED_VIEW. */
     savedViewId: z.int().nullish(),
+    /** Signals to monitor. ENTITY and SAVED_LIST support every signal and default to all of them. SAVED_VIEW and QUERY support only SAVED_VIEW_MATCH, which is their default; any other signal answers 422. */
     signal: z.array(AlertSignalSchema).min(1).max(16).nullish(),
     /** Minimum cosine similarity threshold (0.0 to 1.0). Defaults to 0.55 for QUERY and SAVED_VIEW targets, whose matches compare a query with companies, and to 0.72 for ENTITY and SAVED_LIST targets. */
     similarityFloor: z.number().min(0).max(1).nullish(),
-    /** Discriminated subject kind (ENTITY, SAVED_LIST, SAVED_VIEW, QUERY). Required on create. */
+    /** Discriminated subject kind (ENTITY, SAVED_LIST, SAVED_VIEW, QUERY). Required on create. SAVED_VIEW and QUERY report newly matching companies only. */
     targetType: AlertTargetTypeSchema.nullish(),
     /** Optional human-readable title for the alert rule. */
     title: z.string().max(120).nullish(),
