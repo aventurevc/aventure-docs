@@ -2115,6 +2115,11 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
             NEEDS_REVIEW: "NEEDS_REVIEW";
             NO_MATCH: "NO_MATCH";
         }>;
+        unreadPage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            detail: z.ZodString;
+            retryAt: z.ZodISODateTime;
+            websiteFailed: z.ZodBoolean;
+        }, z.core.$strip>>>;
         urlHostForm: z.ZodArray<z.ZodType<{
             concluded: boolean;
             crawlCdnProvider?: "akamai" | "awsCloudfront" | "azureCdn" | "bunny" | "cdn77" | "cdnetworks" | "cloudflare" | "digitalocean" | "fastly" | "gcore" | "googlecloudCdn" | "incapsula" | "keycdn" | "leaseweb" | "netlify" | "none" | "stackpath" | "sucuri" | "unknown" | "vercel" | null | undefined;

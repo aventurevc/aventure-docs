@@ -1225,6 +1225,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "identification/subject",
         schemaName: "IdentificationSubjectSchema",
     },
+    IdentificationUnreadPage: {
+        modulePath: "identification/unread-page",
+        schemaName: "IdentificationUnreadPageSchema",
+    },
     ImageContent: { modulePath: "image/content", schemaName: "ImageContentSchema" },
     ImageVariant: { modulePath: "image/variant", schemaName: "ImageVariantSchema" },
     IncomingUpdateCollaboratorInput: {

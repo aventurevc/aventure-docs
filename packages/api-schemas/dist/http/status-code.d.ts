@@ -33,6 +33,7 @@ export declare const HTTP_PRECONDITION_FAILED: 412;
 export declare const HTTP_CONTENT_TOO_LARGE: 413;
 export declare const HTTP_UNSUPPORTED_MEDIA_TYPE: 415;
 export declare const HTTP_UNPROCESSABLE_ENTITY: 422;
+export declare const HTTP_FAILED_DEPENDENCY: 424;
 export declare const HTTP_TOO_EARLY: 425;
 export declare const HTTP_TOO_MANY_REQUESTS: 429;
 export declare const HTTP_CLIENT_CLOSED_REQUEST: 499;

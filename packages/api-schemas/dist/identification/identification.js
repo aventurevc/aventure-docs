@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 import { DomainConflictTypeSchema } from "../domain/conflict-type.js";
 import { EntityPersonOwnerSchema } from "../entity/person-owner.js";
 import { IdentificationCandidateSchema } from "./candidate.js";
+import { IdentificationUnreadPageSchema } from "./unread-page.js";
 import { JobEnqueueSchema } from "../job/enqueue.js";
 import { ProblemResolutionSchema } from "../problem/resolution.js";
 import { UrlHostFormResolutionSchema } from "../url/host-form-resolution.js";
@@ -46,6 +47,8 @@ export const IdentificationSchema = z.object({
     officialUrl: z.string().nullish(),
     /** What to do next: use the match, record that no match exists in this scope, or add evidence to settle an ambiguous identity. */
     status: z.enum(["MATCHED", "NO_MATCH", "NEEDS_REVIEW"]),
+    /** Present when a page this lookup needed could not be read. status and candidate then rest on stored records alone, and nothing was saved: send another source, or repeat the lookup after retryAt. Absent when every page was read or none was needed. */
+    unreadPage: IdentificationUnreadPageSchema.nullish(),
     /** Results of live URL checks the server ran because verifyUrl=true; empty otherwise. */
     urlHostForm: z.array(UrlHostFormResolutionSchema),
 });

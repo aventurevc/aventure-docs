@@ -242,6 +242,11 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             NEEDS_REVIEW: "NEEDS_REVIEW";
             NO_MATCH: "NO_MATCH";
         }>;
+        unreadPage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            detail: z.ZodString;
+            retryAt: z.ZodISODateTime;
+            websiteFailed: z.ZodBoolean;
+        }, z.core.$strip>>>;
         urlHostForm: z.ZodArray<z.ZodType<{
             concluded: boolean;
             crawlCdnProvider?: "akamai" | "awsCloudfront" | "azureCdn" | "bunny" | "cdn77" | "cdnetworks" | "cloudflare" | "digitalocean" | "fastly" | "gcore" | "googlecloudCdn" | "incapsula" | "keycdn" | "leaseweb" | "netlify" | "none" | "stackpath" | "sucuri" | "unknown" | "vercel" | null | undefined;
@@ -1386,6 +1391,11 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             officialUrl?: string | null | undefined;
             status: "MATCHED" | "NEEDS_REVIEW" | "NO_MATCH";
+            unreadPage?: {
+                detail: string;
+                retryAt: string;
+                websiteFailed: boolean;
+            } | null | undefined;
             urlHostForm: {
                 concluded: boolean;
                 crawlCdnProvider?: "akamai" | "awsCloudfront" | "azureCdn" | "bunny" | "cdn77" | "cdnetworks" | "cloudflare" | "digitalocean" | "fastly" | "gcore" | "googlecloudCdn" | "incapsula" | "keycdn" | "leaseweb" | "netlify" | "none" | "stackpath" | "sucuri" | "unknown" | "vercel" | null | undefined;
@@ -2588,6 +2598,11 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             } | null | undefined;
             officialUrl?: string | null | undefined;
             status: "MATCHED" | "NEEDS_REVIEW" | "NO_MATCH";
+            unreadPage?: {
+                detail: string;
+                retryAt: string;
+                websiteFailed: boolean;
+            } | null | undefined;
             urlHostForm: {
                 concluded: boolean;
                 crawlCdnProvider?: "akamai" | "awsCloudfront" | "azureCdn" | "bunny" | "cdn77" | "cdnetworks" | "cloudflare" | "digitalocean" | "fastly" | "gcore" | "googlecloudCdn" | "incapsula" | "keycdn" | "leaseweb" | "netlify" | "none" | "stackpath" | "sucuri" | "unknown" | "vercel" | null | undefined;
@@ -2734,6 +2749,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
         }, import("../news/title-mention.ts").NewsTitleMentionSchemaInput>>>>;
         updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     }, z.core.$strip>>>;
+    runsUntil: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
     source: z.ZodType<{
         deterministic?: boolean | undefined;
         mention?: {

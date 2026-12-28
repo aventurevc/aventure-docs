@@ -29,6 +29,8 @@ const LookupJobSchemaDefinition = z.object({
     namesProcessed: z.int(),
     /** Stored article behind a shared-article lookup, when known. */
     news: NewsSchema.nullish(),
+    /** Latest time at which an unfinished job still works, later attempts included. Most jobs end within minutes: keep reading the status at the Retry-After pace until the state is COMPLETED or FAILED, and start nothing else for the subject before. Absent once the job ended and on bulk lookups. */
+    runsUntil: z.iso.datetime({ offset: true }).nullish(),
     /** The article the job reads or names supplied for a bulk lookup. */
     source: LookupJobMutationSchema,
     /** Reading progress for an accepted, stored lookup of a shared article, post, or profile. */

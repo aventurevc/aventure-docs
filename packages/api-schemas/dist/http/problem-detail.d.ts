@@ -515,6 +515,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
     mediaType: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     moderationReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     mutationNotApplied: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    pageUnread: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     path: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     properties: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodType<import("./json-value.ts").JsonValue, import("./json-value.ts").JsonValue, z.core.$ZodTypeInternals<import("./json-value.ts").JsonValue, import("./json-value.ts").JsonValue>>>>;
     proseViolation: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
