@@ -137,6 +137,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "billing/additional-usage",
         schemaName: "BillingAdditionalUsageSchema",
     },
+    BillingAdditionalUsageFreeQuota: {
+        modulePath: "billing/additional-usage-free-quota",
+        schemaName: "BillingAdditionalUsageFreeQuotaSchema",
+    },
+    BillingAdditionalUsageFreeUnits: {
+        modulePath: "billing/additional-usage-free-units",
+        schemaName: "BillingAdditionalUsageFreeUnitsSchema",
+    },
     BillingAdditionalUsageFundingType: {
         modulePath: "billing/additional-usage-funding-type",
         schemaName: "BillingAdditionalUsageFundingTypeSchema",
@@ -148,6 +156,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     BillingAdditionalUsageMutation: {
         modulePath: "billing/additional-usage-mutation",
         schemaName: "BillingAdditionalUsageMutationSchema",
+    },
+    BillingAdditionalUsagePriceSchedule: {
+        modulePath: "billing/additional-usage-price-schedule",
+        schemaName: "BillingAdditionalUsagePriceScheduleSchema",
+    },
+    BillingAdditionalUsagePriceTerms: {
+        modulePath: "billing/additional-usage-price-terms",
+        schemaName: "BillingAdditionalUsagePriceTermsSchema",
     },
     BillingAdditionalUsageType: {
         modulePath: "billing/additional-usage-type",
@@ -252,6 +268,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "billing/localized-allowance-label",
         schemaName: "BillingLocalizedAllowanceLabelSchema",
     },
+    BillingLookupPolicyHistoryEntry: {
+        modulePath: "billing/lookup-policy-history-entry",
+        schemaName: "BillingLookupPolicyHistoryEntrySchema",
+    },
     BillingNextCharge: { modulePath: "billing/next-charge", schemaName: "BillingNextChargeSchema" },
     BillingOnboardingCredit: {
         modulePath: "billing/onboarding-credit",
@@ -264,6 +284,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     BillingOnboardingTrialCatalog: {
         modulePath: "billing/onboarding-trial-catalog",
         schemaName: "BillingOnboardingTrialCatalogSchema",
+    },
+    BillingPaidLookupPolicy: {
+        modulePath: "billing/paid-lookup-policy",
+        schemaName: "BillingPaidLookupPolicySchema",
     },
     BillingPaymentMethod: {
         modulePath: "billing/payment-method",

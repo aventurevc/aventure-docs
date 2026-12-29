@@ -10,6 +10,23 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         blocked: boolean;
         customInvoiceIncrementAllowed?: boolean | undefined;
         enabled: boolean;
+        freeQuota?: {
+            dailyLimit: number;
+            monthToDate: {
+                company: number;
+                person: number;
+                search: number;
+                total: number;
+            };
+            remaining: number;
+            resetAt: string;
+            today: {
+                company: number;
+                person: number;
+                search: number;
+                total: number;
+            };
+        } | null | undefined;
         funding?: "PREPAID_CREDIT" | "USAGE_INVOICE" | null | undefined;
         invoiceIncrementCents?: number | null | undefined;
         meter: {
@@ -17,6 +34,14 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
             quantity: number;
             type: string;
         }[];
+        priceSchedule?: {
+            applicable: {
+                meter: {
+                    type: string;
+                    unitAmount: number;
+                }[];
+            };
+        } | null | undefined;
         resetAt: string;
         spendCapCents?: number | null | undefined;
         spendLimitUsedCents?: number | null | undefined;
@@ -33,6 +58,23 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
         blocked: boolean;
         customInvoiceIncrementAllowed?: boolean | undefined;
         enabled: boolean;
+        freeQuota?: {
+            dailyLimit: number;
+            monthToDate: {
+                company: number;
+                person: number;
+                search: number;
+                total: number;
+            };
+            remaining: number;
+            resetAt: string;
+            today: {
+                company: number;
+                person: number;
+                search: number;
+                total: number;
+            };
+        } | null | undefined;
         funding?: "PREPAID_CREDIT" | "USAGE_INVOICE" | null | undefined;
         invoiceIncrementCents?: number | null | undefined;
         meter: {
@@ -40,6 +82,14 @@ declare const BillingSubscriptionSchemaDefinition: z.ZodObject<{
             quantity: number;
             type: string;
         }[];
+        priceSchedule?: {
+            applicable: {
+                meter: {
+                    type: string;
+                    unitAmount: number;
+                }[];
+            };
+        } | null | undefined;
         resetAt: string;
         spendCapCents?: number | null | undefined;
         spendLimitUsedCents?: number | null | undefined;

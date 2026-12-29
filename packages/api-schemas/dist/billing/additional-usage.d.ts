@@ -29,6 +29,33 @@ declare const BillingAdditionalUsageSchemaDefinition: z.ZodObject<{
     blocked: z.ZodBoolean;
     customInvoiceIncrementAllowed: z.ZodOptional<z.ZodBoolean>;
     enabled: z.ZodBoolean;
+    freeQuota: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        dailyLimit: z.ZodInt;
+        monthToDate: z.ZodType<{
+            company: number;
+            person: number;
+            search: number;
+            total: number;
+        }, import("./additional-usage-free-units.ts").BillingAdditionalUsageFreeUnitsSchemaInput, z.core.$ZodTypeInternals<{
+            company: number;
+            person: number;
+            search: number;
+            total: number;
+        }, import("./additional-usage-free-units.ts").BillingAdditionalUsageFreeUnitsSchemaInput>>;
+        remaining: z.ZodInt;
+        resetAt: z.ZodISODateTime;
+        today: z.ZodType<{
+            company: number;
+            person: number;
+            search: number;
+            total: number;
+        }, import("./additional-usage-free-units.ts").BillingAdditionalUsageFreeUnitsSchemaInput, z.core.$ZodTypeInternals<{
+            company: number;
+            person: number;
+            search: number;
+            total: number;
+        }, import("./additional-usage-free-units.ts").BillingAdditionalUsageFreeUnitsSchemaInput>>;
+    }, z.core.$strip>>>;
     funding: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         PREPAID_CREDIT: "PREPAID_CREDIT";
         USAGE_INVOICE: "USAGE_INVOICE";
@@ -43,6 +70,19 @@ declare const BillingAdditionalUsageSchemaDefinition: z.ZodObject<{
         quantity: number;
         type: string;
     }, import("./additional-usage-meter.ts").BillingAdditionalUsageMeterSchemaInput>>>;
+    priceSchedule: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        applicable: z.ZodType<{
+            meter: {
+                type: string;
+                unitAmount: number;
+            }[];
+        }, import("./additional-usage-price-terms.ts").BillingAdditionalUsagePriceTermsSchemaInput, z.core.$ZodTypeInternals<{
+            meter: {
+                type: string;
+                unitAmount: number;
+            }[];
+        }, import("./additional-usage-price-terms.ts").BillingAdditionalUsagePriceTermsSchemaInput>>;
+    }, z.core.$strip>>>;
     resetAt: z.ZodISODateTime;
     spendCapCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     spendLimitUsedCents: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;

@@ -3,7 +3,14 @@ import { z } from "zod/v4";
 import { ContactEnrichmentOutcomeSchema } from "./enrichment-outcome.js";
 import { ContactEnrichmentPhoneSchema } from "./enrichment-phone.js";
 import { ContactEnrichmentSourceTypeSchema } from "./enrichment-source-type.js";
-const ContactEnrichmentLookupSchemaDefinition = z.object({
+/**
+ * Contact details from a provider lookup or the caller's own history. An address from sent mail alone carries no provider verification status.
+ *
+ * @openapiSchema ContactEnrichmentLookup
+ * @contractShape contact.enrichment-lookup
+ * @contractRole canonical
+ */
+export const ContactEnrichmentLookupSchema = z.object({
     /** Email address found by the provider or previously emailed by this account */
     email: z.string().nullish(),
     /** Short-lived proof of this caller’s matched address, absent without an eligible email match */
@@ -19,11 +26,3 @@ const ContactEnrichmentLookupSchemaDefinition = z.object({
     /** Source that ran the enrichment, when an enrichment call was made */
     sourceType: ContactEnrichmentSourceTypeSchema.nullish(),
 });
-/**
- * Contact details from a provider lookup or the caller's own history. An address from sent mail alone carries no provider verification status.
- *
- * @openapiSchema ContactEnrichmentLookup
- * @contractShape contact.enrichment-lookup
- * @contractRole canonical
- */
-export const ContactEnrichmentLookupSchema = ContactEnrichmentLookupSchemaDefinition;

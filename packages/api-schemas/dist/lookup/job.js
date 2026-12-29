@@ -1,5 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
+import { ContactEnrichmentLookupSchema } from "../contact/enrichment-lookup.js";
 import { IdentificationSchema } from "../identification/identification.js";
 import { JobStateSchema } from "../job/state.js";
 import { LookupJobMentionSchema } from "./job-mention.js";
@@ -7,6 +8,8 @@ import { LookupJobMutationSchema } from "./job-mutation.js";
 import { LookupSourceReadSchema } from "./source-read.js";
 import { NewsSchema } from "../news/news.js";
 const LookupJobSchemaDefinition = z.object({
+    /** Subject jobs filed with includeContact=true only: live-checked business contact details for the matched or created person once COMPLETED (reuses saved provider answers and enforces opt-out suppression on every status read); absent otherwise. */
+    contact: ContactEnrichmentLookupSchema.nullish(),
     /** When the job was requested. */
     createdAt: z.iso.datetime({ offset: true }),
     /** Whether retrying the failed lookup can succeed: TERMINAL when the job judged the failure not transient, TRANSIENT when a transient failure exhausted or lacked its retry budget; absent unless state is FAILED and the job recorded that decision. */

@@ -5,7 +5,9 @@ import { BillingCatalogCreditPackSchema } from "./catalog-credit-pack.js";
 import { BillingCatalogPlanSchema } from "./catalog-plan.js";
 import { BillingCatalogTierSchema } from "./catalog-tier.js";
 import { BillingCheckoutIntroCatalogSchema } from "./checkout-intro-catalog.js";
+import { BillingLookupPolicyHistoryEntrySchema } from "./lookup-policy-history-entry.js";
 import { BillingOnboardingTrialCatalogSchema } from "./onboarding-trial-catalog.js";
+import { BillingPaidLookupPolicySchema } from "./paid-lookup-policy.js";
 import { BillingRouteOfferSchema } from "./route-offer.js";
 const BillingCatalogSchemaDefinition = z.object({
     additionalUsage: z.array(BillingCatalogAdditionalUsageSchema),
@@ -18,6 +20,10 @@ const BillingCatalogSchemaDefinition = z.object({
     creditPack: z.array(BillingCatalogCreditPackSchema),
     /** Invoice increments a USAGE_INVOICE subscriber may choose, in cents. */
     invoiceIncrementCents: z.array(z.number().int()),
+    /** Active lookup and enrichment limits for Pro subscribers, when configured. */
+    lookupPolicy: BillingPaidLookupPolicySchema.nullish(),
+    /** Changes to the published lookup limits within the most recent 50 billing catalog activations, newest first. */
+    lookupPolicyHistory: z.array(BillingLookupPolicyHistoryEntrySchema).max(50).nullish(),
     /** Onboarding trial configuration (days and target plan). */
     onboardingTrial: BillingOnboardingTrialCatalogSchema.nullish(),
     plan: z.array(BillingCatalogPlanSchema),

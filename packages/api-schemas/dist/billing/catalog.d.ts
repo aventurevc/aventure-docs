@@ -42,6 +42,29 @@ declare const BillingCatalogSchemaDefinition: z.ZodObject<{
         pack: "USD_100" | "USD_25" | "USD_250" | "USD_50";
     }, import("./catalog-credit-pack.ts").BillingCatalogCreditPackSchemaInput>>>;
     invoiceIncrementCents: z.ZodArray<z.ZodNumber>;
+    lookupPolicy: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        extraQueuedEnrichmentsPerUtcDay: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        liveEnrichmentsPerHour: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        liveEnrichmentsPerUtcDay: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+        sharedLookupsPerMinute: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    }, z.core.$strip>>>;
+    lookupPolicyHistory: z.ZodOptional<z.ZodNullable<z.ZodArray<z.ZodType<{
+        effectiveAt: string;
+        lookupPolicy?: {
+            extraQueuedEnrichmentsPerUtcDay?: number | null | undefined;
+            liveEnrichmentsPerHour?: number | null | undefined;
+            liveEnrichmentsPerUtcDay?: number | null | undefined;
+            sharedLookupsPerMinute?: number | null | undefined;
+        } | null | undefined;
+    }, import("./lookup-policy-history-entry.ts").BillingLookupPolicyHistoryEntrySchemaInput, z.core.$ZodTypeInternals<{
+        effectiveAt: string;
+        lookupPolicy?: {
+            extraQueuedEnrichmentsPerUtcDay?: number | null | undefined;
+            liveEnrichmentsPerHour?: number | null | undefined;
+            liveEnrichmentsPerUtcDay?: number | null | undefined;
+            sharedLookupsPerMinute?: number | null | undefined;
+        } | null | undefined;
+    }, import("./lookup-policy-history-entry.ts").BillingLookupPolicyHistoryEntrySchemaInput>>>>>;
     onboardingTrial: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         description: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         eligibleTier: z.ZodUnion<readonly [z.ZodEnum<{

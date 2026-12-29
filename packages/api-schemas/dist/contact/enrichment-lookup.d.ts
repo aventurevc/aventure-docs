@@ -1,5 +1,12 @@
 import { z } from "zod/v4";
-declare const ContactEnrichmentLookupSchemaDefinition: z.ZodObject<{
+/**
+ * Contact details from a provider lookup or the caller's own history. An address from sent mail alone carries no provider verification status.
+ *
+ * @openapiSchema ContactEnrichmentLookup
+ * @contractShape contact.enrichment-lookup
+ * @contractRole canonical
+ */
+export declare const ContactEnrichmentLookupSchema: z.ZodObject<{
     email: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     emailPermit: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     emailStatus: z.ZodOptional<z.ZodNullable<z.ZodString>>;
@@ -34,16 +41,6 @@ declare const ContactEnrichmentLookupSchemaDefinition: z.ZodObject<{
         };
     }>>;
 }, z.core.$strip>;
-type ContactEnrichmentLookupDefinition = z.infer<typeof ContactEnrichmentLookupSchemaDefinition>;
-export interface ContactEnrichmentLookupSchemaInput extends z.input<typeof ContactEnrichmentLookupSchemaDefinition> {
+export interface ContactEnrichmentLookupSchemaInput extends z.input<typeof ContactEnrichmentLookupSchema> {
 }
-/**
- * Contact details from a provider lookup or the caller's own history. An address from sent mail alone carries no provider verification status.
- *
- * @openapiSchema ContactEnrichmentLookup
- * @contractShape contact.enrichment-lookup
- * @contractRole canonical
- */
-export declare const ContactEnrichmentLookupSchema: z.ZodType<ContactEnrichmentLookupDefinition, ContactEnrichmentLookupSchemaInput>;
 export type ContactEnrichmentLookup = z.infer<typeof ContactEnrichmentLookupSchema>;
-export {};
