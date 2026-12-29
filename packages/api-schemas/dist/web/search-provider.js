@@ -8,9 +8,10 @@ const WebSearchProviderSchemaKnownMembers = z.enum([
     "PARALLEL",
     "OXYLABS",
     "CLORO",
+    "GOOGLE_GROUNDING",
 ]);
 /**
- * Upstream web search provider: SERPAPI is Google results through SerpAPI, EXA is Exa's instant search with highlights, EXA_DEEP is Exa's slower, broader deep search, BRIGHT_DATA is Google results through Bright Data's SERP access, PARALLEL is Parallel's web search API, OXYLABS is Oxylabs' real-time Google search API, and CLORO is Google results through Cloro.
+ * Upstream web search provider: SERPAPI is Google results through SerpAPI, EXA is Exa's instant search with highlights, EXA_DEEP is Exa's slower, broader deep search, BRIGHT_DATA is Google results through Bright Data's SERP access, PARALLEL is Parallel's web search API, OXYLABS is Oxylabs' real-time Google search API, CLORO is Google results through Cloro, and GOOGLE_GROUNDING is Google Search Grounding through the shared LLM gateway.
  *
  * @openapiSchema WebSearchProvider
  * @contractShape web.search-provider

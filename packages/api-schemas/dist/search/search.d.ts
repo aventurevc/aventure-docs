@@ -24,6 +24,7 @@ declare const SearchSchemaDefinition: z.ZodObject<{
         CLORO: "CLORO";
         EXA: "EXA";
         EXA_DEEP: "EXA_DEEP";
+        GOOGLE_GROUNDING: "GOOGLE_GROUNDING";
         OXYLABS: "OXYLABS";
         PARALLEL: "PARALLEL";
         SERPAPI: "SERPAPI";
@@ -33,6 +34,7 @@ declare const SearchSchemaDefinition: z.ZodObject<{
             CLORO: "CLORO";
             EXA: "EXA";
             EXA_DEEP: "EXA_DEEP";
+            GOOGLE_GROUNDING: "GOOGLE_GROUNDING";
             OXYLABS: "OXYLABS";
             PARALLEL: "PARALLEL";
             SERPAPI: "SERPAPI";
