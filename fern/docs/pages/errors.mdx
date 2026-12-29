@@ -42,11 +42,18 @@ The remaining fields are aVenture extensions, present only when they apply:
 | `415` | Unsupported request content type | Send `Content-Type: application/json` |
 | `422` | Well-formed but semantically rejected | Read `detail` and `resolution` |
 | `429` | You reached your plan's usage limit, or sent requests too fast | Read `code`, then follow [usage limits](#usage-limits) or [rate limits](#rate-limits) |
-| `500`, `503` | Server error or unavailable dependency | Retry with backoff; `503` is usually transient. A `503` with `code` `search_still_running` means the search is still running; retry after `Retry-After`, or send [`Prefer: respond-async`](/async-requests) to get a job to poll |
+| `500`, `503` | Server error or unavailable dependency | For a safely replayable request, retry with bounded backoff; `503` is usually transient. A `503` with `code` `search_still_running` means the search is still running; wait for `Retry-After` or use the [asynchronous request](/async-requests) workflow |
 
-Retry `500`, `503`, and a `429` from a request-rate limit. Do not immediately
-retry `400`, `401`, `402`, `403`, `404`, `406`, `409`, `415`, or `422`; first
-address the cause or wait for the applicable allowance to reset.
+Retry transient `500`, `503`, and request-rate `429` responses only when the
+operation is safe to replay. Honor `Retry-After`, use bounded exponential
+backoff with jitter, and keep retries within the caller's deadline. Never replay
+a mutation when its outcome is uncertain; check its state first. An operation
+with an explicit idempotency contract may be retried only under that contract,
+using the same key and terms. HTTP method alone does not determine whether an
+operation changes state.
+
+Do not immediately retry `400`, `401`, `402`, `403`, `404`, `406`, `409`, `415`,
+or `422`; first address the cause or wait for the applicable allowance to reset.
 
 ## Subscription Refusals
 
@@ -64,6 +71,15 @@ Plain-English search, link search, and research requests can answer `402`.
 [Plans and usage](/plans-and-usage) explains how plans gate features.
 
 ## Rate Limits
+
+Before sending the next request, coordinate pacing across workers that share a
+rate limit. Inspect response headers even on successful calls:
+`X-RateLimit-Remaining` is the balance of the tightest applicable bucket. When
+it is `0`, pause the affected workers for `X-RateLimit-Reset` seconds, measured
+from receiving that response; this header is a relative duration, not a Unix
+timestamp. Coordinate reservations and resume with jitter, since other callers
+can also consume the shared budget. These headers are not a guarantee that a
+subsequent call will be admitted.
 
 A request-rate limit answers `429` and carries its state in the problem detail
 and in the `Retry-After` header:
@@ -83,9 +99,10 @@ and in the `Retry-After` header:
 }
 ```
 
-Wait `retryAfterSeconds` before retrying, and add random jitter so parallel
-workers do not resume at the same moment. `resetAt` gives the same deadline as
-an absolute timestamp.
+For a safely replayable operation, wait at least `Retry-After` or
+`retryAfterSeconds` before retrying, and add random jitter so parallel workers
+do not resume at the same moment. `resetAt` is an absolute timestamp; unlike
+it, `X-RateLimit-Reset` is a duration in seconds.
 
 `limitType` names the limit you hit. `IP`, `SUBNET`, and `GLOBAL` are
 request-rate limits. `NATURAL_SEARCH`, `WEB_SEARCH`, and `INFERENCE_PROVIDER`

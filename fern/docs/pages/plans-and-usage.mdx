@@ -278,9 +278,19 @@ not a check of your balance: read `additionalUsage` and `creditPurchasable` from
 | Free daily lookup or search allowance used, or a feature the plan does not include | `402`, `code` `subscription_required` | Wait for the daily reset, or move to a plan that includes it. Credit does not change this. |
 | Per-account rate limit | `429` with a `limitType` such as `NATURAL_SEARCH` | Wait the `Retry-After` seconds. |
 
-Stop sending a request that returns `billing_allowance_exhausted` instead of
-retrying it; its `resetAt` can be weeks away. The [errors guide](/errors)
-describes every field.
+Stop requests blocked by an exhausted allowance, credit balance, or spend cap;
+these are not transient failures. Wait for the applicable reset or for the
+account holder to resolve the cause. The [errors guide](/errors#rate-limits)
+explains how to pace shared workers before a rate-limit refusal and when a
+request is safe to retry.
+
+If you're building an assistant, let the client wait in the background. On
+success, return the requested results. If a deadline interrupts the work,
+say what finished, what remains, and when you can continue. Explain limits
+and link to [Additional Usage](https://aventure.vc/settings/subscription#additional-usage)
+only when asked. A request for faster results is not permission to spend money.
+Never buy credit or change plans, funding, or spending limits without explicit
+approval for that action.
 
 ### Upgrade a Plan
 

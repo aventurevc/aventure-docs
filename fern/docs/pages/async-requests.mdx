@@ -24,8 +24,13 @@ Requests without the header behave exactly as before.
 
 The header has no effect anywhere else. To identify a person, use
 `POST /v1/lookup` with `"kind":"PERSON"` in the JSON body; it supports the same
-asynchronous lookup flow. A name on `POST /v1/lookup` that is exactly a record's
-id, handle, or slug still answers `200` at once.
+asynchronous lookup flow. Add `?includeContact=true` alongside
+`Prefer: respond-async` and `"kind":"PERSON"` to run person identification and
+business contact enrichment in one asynchronous job (requires an active
+subscription for contact enrichment; repeat lookups reuse saved provider
+answers and enforce opt-out suppression on every status read). A name on
+`POST /v1/lookup` that is exactly a record's id, handle, or slug still answers
+`200` at once unless `includeContact=true` is requested.
 
 ## The 202 Answer
 
@@ -56,15 +61,20 @@ interval:
 - **`202`**: the job is still running. Wait the new `Retry-After` and read again.
 - **`200`**: the job finished. The body is the result.
 - **`404`**: the job id is unknown.
-- **`503`**: a web search or link search job ended without a result. Send the
-  original request again.
+- **`503`**: a failed status check does not mean the search failed or was free.
+  For a transient error, wait for `Retry-After` and check the same job again
+  within your deadline. Stop on a terminal failure. If you have no status URL,
+  do not submit a second search to check the first. A repeat can incur a new
+  charge unless the operation supports replay with the original idempotency key.
 
 What `200` returns depends on the job:
 
 - **Lookup job**: a `LookupJob` whose `state` is `COMPLETED`, `FAILED`, or
   `CANCELED`. Once `COMPLETED`, `identification` holds exactly the answer the
   original lookup route returns, read as in [Act on the answer](/lookup#act-on-the-answer).
-  `source.subject` echoes the request.
+  When filed with `includeContact=true`, `contact` holds live-checked business
+  contact details for the identified person (`MATCHED`, `NO_MATCH`, or
+  `UNAVAILABLE` when suppressed). `source.subject` echoes the request.
 - **Web search job**: the finished `WebSearch`, the same body the search returns.
 - **Link search job**: the `LinkSearch` result. A refused page or URL answers
   the same `404` or `422` the direct request would.
