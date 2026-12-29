@@ -2013,6 +2013,8 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "SignalEvidenceClassSchema",
     },
     SignalFamilyScore: { modulePath: "signal/family-score", schemaName: "SignalFamilyScoreSchema" },
+    SiteVerdict: { modulePath: "site/verdict", schemaName: "SiteVerdictSchema" },
+    SiteVerdictKind: { modulePath: "site/verdict-kind", schemaName: "SiteVerdictKindSchema" },
     SlugLocation: { modulePath: "slug/location", schemaName: "SlugLocationSchema" },
     SlugResource: { modulePath: "redirect/slug-resource", schemaName: "SlugResourceSchema" },
     SortObject: { modulePath: "sort/object", schemaName: "SortObjectSchema" },

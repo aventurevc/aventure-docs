@@ -6,6 +6,7 @@ import { IdentificationCandidateSchema } from "./candidate.js";
 import { IdentificationUnreadPageSchema } from "./unread-page.js";
 import { JobEnqueueSchema } from "../job/enqueue.js";
 import { ProblemResolutionSchema } from "../problem/resolution.js";
+import { SiteVerdictSchema } from "../site/verdict.js";
 import { UrlHostFormResolutionSchema } from "../url/host-form-resolution.js";
 /**
  * Which existing entity or person satisfies the requested identity, type, and provider scope, how that was settled, and the candidates considered, most probable first.
@@ -45,6 +46,8 @@ export const IdentificationSchema = z.object({
     match: IdentificationCandidateSchema.nullish(),
     /** The subject's own website or profile page found in web search, or a supplied LinkedIn person profile verified against the subject's name and employer for a deterministic match. It may be a profile page on another site rather than the subject's own domain. Only the verified supplied profile may be attached to an existing person matched by name and employer. */
     officialUrl: z.string().nullish(),
+    /** A saved observation of the requested homepage on an unfiled lookup miss. */
+    siteVerdict: SiteVerdictSchema.nullish(),
     /** What to do next: use the match, record that no match exists in this scope, or add evidence to settle an ambiguous identity. */
     status: z.enum(["MATCHED", "NO_MATCH", "NEEDS_REVIEW"]),
     /** Present when a page this lookup needed could not be read. status and candidate then rest on stored records alone, and nothing was saved: send another source, or repeat the lookup after retryAt. Absent when every page was read or none was needed. */

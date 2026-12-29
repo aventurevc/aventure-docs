@@ -237,6 +237,19 @@ export declare const IdentificationSchema: z.ZodObject<{
         website: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     }, z.core.$strip>>>;
     officialUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    siteVerdict: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        kind: z.ZodUnion<readonly [z.ZodEnum<{
+            NO_ORGANIZATION: "NO_ORGANIZATION";
+            PARKED: "PARKED";
+            PERSONAL: "PERSONAL";
+        }>, z.ZodString]> & {
+            enum: {
+                NO_ORGANIZATION: "NO_ORGANIZATION";
+                PARKED: "PARKED";
+                PERSONAL: "PERSONAL";
+            };
+        };
+    }, z.core.$strip>>>;
     status: z.ZodEnum<{
         MATCHED: "MATCHED";
         NEEDS_REVIEW: "NEEDS_REVIEW";

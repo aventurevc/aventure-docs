@@ -1129,6 +1129,9 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 website?: string | null | undefined;
             } | null | undefined;
             officialUrl?: string | null | undefined;
+            siteVerdict?: {
+                kind: string;
+            } | null | undefined;
             status: "MATCHED" | "NEEDS_REVIEW" | "NO_MATCH";
             unreadPage?: {
                 detail: string;
@@ -2336,6 +2339,9 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 website?: string | null | undefined;
             } | null | undefined;
             officialUrl?: string | null | undefined;
+            siteVerdict?: {
+                kind: string;
+            } | null | undefined;
             status: "MATCHED" | "NEEDS_REVIEW" | "NO_MATCH";
             unreadPage?: {
                 detail: string;

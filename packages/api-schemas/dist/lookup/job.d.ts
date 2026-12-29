@@ -237,6 +237,19 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             website: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>>;
         officialUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        siteVerdict: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            kind: z.ZodUnion<readonly [z.ZodEnum<{
+                NO_ORGANIZATION: "NO_ORGANIZATION";
+                PARKED: "PARKED";
+                PERSONAL: "PERSONAL";
+            }>, z.ZodString]> & {
+                enum: {
+                    NO_ORGANIZATION: "NO_ORGANIZATION";
+                    PARKED: "PARKED";
+                    PERSONAL: "PERSONAL";
+                };
+            };
+        }, z.core.$strip>>>;
         status: z.ZodEnum<{
             MATCHED: "MATCHED";
             NEEDS_REVIEW: "NEEDS_REVIEW";
@@ -1390,6 +1403,9 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                 website?: string | null | undefined;
             } | null | undefined;
             officialUrl?: string | null | undefined;
+            siteVerdict?: {
+                kind: string;
+            } | null | undefined;
             status: "MATCHED" | "NEEDS_REVIEW" | "NO_MATCH";
             unreadPage?: {
                 detail: string;
@@ -2597,6 +2613,9 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                 website?: string | null | undefined;
             } | null | undefined;
             officialUrl?: string | null | undefined;
+            siteVerdict?: {
+                kind: string;
+            } | null | undefined;
             status: "MATCHED" | "NEEDS_REVIEW" | "NO_MATCH";
             unreadPage?: {
                 detail: string;

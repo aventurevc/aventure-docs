@@ -10,6 +10,7 @@ import { ProvisionedAllocationRefusalSchema } from "../provisioned/allocation-re
 import { CurrentSlugOwnerSchema } from "../redirect/current-slug-owner.js";
 import { RedirectSlugPathSchema } from "../redirect/redirect-slug-path.js";
 import { ResearchAllowanceTypeSchema } from "../research/allowance-type.js";
+import { SiteVerdictSchema } from "../site/verdict.js";
 /**
  * RFC 9457 problem response with aVenture extensions.
  *
@@ -98,6 +99,8 @@ export const ProblemDetailSchema = z.object({
     resolution: ProblemResolutionSchema.nullish(),
     /** Seconds to wait before the same request can succeed. A BILLING_ALLOWANCE meter resets at its resetAt time, on a UTC day or month boundary; read limitType before treating it as a burst backoff. */
     retryAfterSeconds: z.number().int().nullish(),
+    /** A saved homepage observation on an exact lookup miss with no URL holder. */
+    siteVerdict: SiteVerdictSchema.nullish(),
     spanId: z.string().nullish(),
     status: z.int().optional(),
     suggestion: z.string().nullish(),
