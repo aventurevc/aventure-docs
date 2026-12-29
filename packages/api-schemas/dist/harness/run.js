@@ -74,7 +74,7 @@ export const HarnessRunSchema = z.object({
     nextAttemptAt: z.iso.datetime({ offset: true }).nullish(),
     /** Research allowance this run reserved when it was filed: COMPANY or PERSON; null for a run filed without one */
     researchAllowanceType: ResearchAllowanceTypeSchema.nullish(),
-    /** How unsuccessful research ended: PARTIAL or BLOCKED, from its recorded failure class; null for other outcomes */
+    /** Failed direct research reports PARTIAL or BLOCKED from its recorded failure class. PARTIAL for failed engine research means the run recorded saved research, which may since have been changed or removed. Otherwise null. */
     researchOutcome: HarnessResearchOutcomeSchema.nullish(),
     /** Instant past which resuming the run from where it stopped is no longer guaranteed. A failed or stopped run can resume that way while this is in the future. Null when there is no resume window. */
     resumeSafeUntil: z.iso.datetime({ offset: true }).nullish(),
