@@ -2,7 +2,7 @@
 import { z } from "zod/v4";
 const LookupSourceKindSchemaKnownMembers = z.enum(["ARTICLE", "POST", "PROFILE", "DOCUMENT"]);
 /**
- * What a lookup's source is, so a client names it while it loads: a news article, a LinkedIn or X post, a supplied profile, or the caller's own captured document (sourceDocumentId). An unknown future kind reads as a generic source.
+ * What a lookup's source is, so a client names it while it loads: a news article, a LinkedIn or X post, a supplied profile, or the caller's own captured document named in the request body. An unknown future kind reads as a generic source.
  *
  * @openapiSchema LookupSourceKind
  * @contractShape lookup.source-kind
