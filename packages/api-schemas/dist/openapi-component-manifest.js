@@ -2317,6 +2317,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "valuation/evidence-kind",
         schemaName: "ValuationEvidenceKindSchema",
     },
+    ValuationEvidenceSourceType: {
+        modulePath: "valuation/evidence-source-type",
+        schemaName: "ValuationEvidenceSourceTypeSchema",
+    },
     ValuationHistory: { modulePath: "valuation/history", schemaName: "ValuationHistorySchema" },
     ValuationHistoryLink: {
         modulePath: "valuation/history-link",
@@ -2362,9 +2366,17 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "valuation/mosaic-stated",
         schemaName: "ValuationMosaicStatedSchema",
     },
+    ValuationMultipleType: {
+        modulePath: "valuation/multiple-type",
+        schemaName: "ValuationMultipleTypeSchema",
+    },
     ValuationPathAnchor: {
         modulePath: "valuation/path-anchor",
         schemaName: "ValuationPathAnchorSchema",
+    },
+    ValuationPeerCohort: {
+        modulePath: "valuation/peer-cohort",
+        schemaName: "ValuationPeerCohortSchema",
     },
     ValuationPublicComparison: {
         modulePath: "valuation/public-comparison",
@@ -2394,6 +2406,7 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "valuation/stated-basis",
         schemaName: "ValuationStatedBasisSchema",
     },
+    ValuationTail: { modulePath: "valuation/tail", schemaName: "ValuationTailSchema" },
     ValuationType: { modulePath: "valuation/type", schemaName: "ValuationTypeSchema" },
     VaultDataRoom: { modulePath: "vault/data-room", schemaName: "VaultDataRoomSchema" },
     VaultDataRoomDuplicateMutation: {

@@ -10,6 +10,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
         };
     }>>;
     amountUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    concordanceScore: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     date: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     datePrecision: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         DAY: "DAY";
@@ -23,6 +24,8 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
         };
     }>>;
     estimate: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p10: z.ZodNumber;
         p25: z.ZodNumber;
@@ -34,6 +37,8 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
         p99: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
     estimateWithoutStated: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p10: z.ZodNumber;
         p25: z.ZodNumber;
@@ -46,6 +51,8 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
     }, z.core.$strip>>>;
     evidence: z.ZodArray<z.ZodType<{
         band: {
+            maxBound?: number | null | undefined;
+            minBound?: number | null | undefined;
             p1?: number | null | undefined;
             p10: number;
             p25: number;
@@ -74,17 +81,21 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             periodStart: string;
             sampleCount?: number | null | undefined;
         };
+        evidenceClass?: string | null | undefined;
         kind: string;
+        sourceType?: string | null | undefined;
         stakeForStage?: {
             stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
             stakeP10: number;
             stakeP50: number;
             stakeP90: number;
         } | null | undefined;
-        tail: "CALCULATED" | "MEASURED";
+        tail: string;
         weight: number;
     }, import("./evidence.ts").ValuationEvidenceSchemaInput, z.core.$ZodTypeInternals<{
         band: {
+            maxBound?: number | null | undefined;
+            minBound?: number | null | undefined;
             p1?: number | null | undefined;
             p10: number;
             p25: number;
@@ -113,14 +124,16 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             periodStart: string;
             sampleCount?: number | null | undefined;
         };
+        evidenceClass?: string | null | undefined;
         kind: string;
+        sourceType?: string | null | undefined;
         stakeForStage?: {
             stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
             stakeP10: number;
             stakeP50: number;
             stakeP90: number;
         } | null | undefined;
-        tail: "CALCULATED" | "MEASURED";
+        tail: string;
         weight: number;
     }, import("./evidence.ts").ValuationEvidenceSchemaInput>>>;
     financialInstrumentType: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
@@ -136,6 +149,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
         Token: "Token";
     }>>>;
     fundraiseTransactionId: z.ZodUUID;
+    fxConverted: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     label: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         Accelerator: "Accelerator";
         Acquisition: "Acquisition";

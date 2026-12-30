@@ -1,6 +1,8 @@
 import { z } from "zod/v4";
 declare const ValuationEvidenceSchemaDefinition: z.ZodObject<{
     band: z.ZodObject<{
+        maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p10: z.ZodNumber;
         p25: z.ZodNumber;
@@ -34,6 +36,17 @@ declare const ValuationEvidenceSchemaDefinition: z.ZodObject<{
         periodStart: string;
         sampleCount?: number | null | undefined;
     }, import("./dataset.ts").ValuationDatasetSchemaInput>>;
+    evidenceClass: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        direct: "direct";
+        indirect: "indirect";
+        inferred: "inferred";
+    }>, z.ZodString]> & {
+        enum: {
+            direct: "direct";
+            indirect: "indirect";
+            inferred: "inferred";
+        };
+    }>>;
     kind: z.ZodUnion<readonly [z.ZodEnum<{
         COMPANY_PATH: "COMPANY_PATH";
         STAKE_FOR_STAGE: "STAKE_FOR_STAGE";
@@ -43,6 +56,25 @@ declare const ValuationEvidenceSchemaDefinition: z.ZodObject<{
             STAKE_FOR_STAGE: "STAKE_FOR_STAGE";
         };
     };
+    sourceType: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        ACCELERATOR_TERMS: "ACCELERATOR_TERMS";
+        COMPANY_PATH: "COMPANY_PATH";
+        CONVERTIBLE_CAP: "CONVERTIBLE_CAP";
+        FUND_MARK: "FUND_MARK";
+        MODELED_FUNDAMENTAL: "MODELED_FUNDAMENTAL";
+        STAKE_FOR_STAGE: "STAKE_FOR_STAGE";
+        STATUTORY_ALLOTMENT: "STATUTORY_ALLOTMENT";
+    }>, z.ZodString]> & {
+        enum: {
+            ACCELERATOR_TERMS: "ACCELERATOR_TERMS";
+            COMPANY_PATH: "COMPANY_PATH";
+            CONVERTIBLE_CAP: "CONVERTIBLE_CAP";
+            FUND_MARK: "FUND_MARK";
+            MODELED_FUNDAMENTAL: "MODELED_FUNDAMENTAL";
+            STAKE_FOR_STAGE: "STAKE_FOR_STAGE";
+            STATUTORY_ALLOTMENT: "STATUTORY_ALLOTMENT";
+        };
+    }>>;
     stakeForStage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         stage: z.ZodEnum<{
             angel: "angel";
@@ -59,10 +91,15 @@ declare const ValuationEvidenceSchemaDefinition: z.ZodObject<{
         stakeP50: z.ZodNumber;
         stakeP90: z.ZodNumber;
     }, z.core.$strip>>>;
-    tail: z.ZodEnum<{
+    tail: z.ZodUnion<readonly [z.ZodEnum<{
         CALCULATED: "CALCULATED";
         MEASURED: "MEASURED";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            CALCULATED: "CALCULATED";
+            MEASURED: "MEASURED";
+        };
+    };
     weight: z.ZodNumber;
 }, z.core.$strip>;
 type ValuationEvidenceDefinition = z.infer<typeof ValuationEvidenceSchemaDefinition>;

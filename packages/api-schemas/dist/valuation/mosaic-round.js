@@ -12,6 +12,8 @@ import { ValuationMosaicStatedSchema } from "./mosaic-stated.js";
 const ValuationMosaicRoundSchemaDefinition = z.object({
     amountBasis: ValuationAmountBasisSchema.nullish(),
     amountUsd: z.number().nullish(),
+    /** Agreement across independent valuation evidence pieces from 0 to 1; 1 is full agreement. */
+    concordanceScore: z.number().nullish(),
     /** Source-stated ISO year, year-month, date, or offset timestamp, preserving supplied precision. */
     date: z
         .string()
@@ -26,6 +28,8 @@ const ValuationMosaicRoundSchemaDefinition = z.object({
     financialInstrumentType: FundraiseFinancialInstrumentTypeSchema.nullish(),
     /** Funding round id (UUID) */
     fundraiseTransactionId: z.uuid(),
+    /** True when the round's native currency amount or stated price was converted to USD using stored ECB/World Bank reference rates. */
+    fxConverted: z.boolean().nullish(),
     label: FundraiseRoundLabelSchema.nullish(),
     notEstimatedReason: ValuationMosaicRefusalSchema.nullish(),
     outcome: ValuationMosaicOutcomeSchema,

@@ -7,10 +7,15 @@ import { z } from "zod/v4";
  * @contractRole canonical
  */
 export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
-    cohort: z.ZodEnum<{
+    cohort: z.ZodUnion<readonly [z.ZodEnum<{
         COMPARABLE_PEER: "COMPARABLE_PEER";
         INDUSTRY: "INDUSTRY";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            COMPARABLE_PEER: "COMPARABLE_PEER";
+            INDUSTRY: "INDUSTRY";
+        };
+    };
     dataset: z.ZodType<{
         description: string;
         periodEnd: string;
@@ -23,6 +28,8 @@ export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
         sampleCount?: number | null | undefined;
     }, import("./dataset.ts").ValuationDatasetSchemaInput>>;
     equityValue: z.ZodObject<{
+        maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p10: z.ZodNumber;
         p25: z.ZodNumber;
@@ -35,6 +42,8 @@ export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
     }, z.core.$strip>;
     industry: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     marketValueToRevenue: z.ZodObject<{
+        maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p10: z.ZodNumber;
         p25: z.ZodNumber;
@@ -45,6 +54,23 @@ export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
         p95: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p99: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>;
+    multipleMetric: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+        EV_TO_EBITDA: "EV_TO_EBITDA";
+        GROWTH_ADJUSTED_REVENUE: "GROWTH_ADJUSTED_REVENUE";
+        MARKET_VALUE_TO_REVENUE: "MARKET_VALUE_TO_REVENUE";
+        PERCENT_OF_RAUM: "PERCENT_OF_RAUM";
+        PRICE_TO_BOOK: "PRICE_TO_BOOK";
+        PRICE_TO_EARNINGS: "PRICE_TO_EARNINGS";
+    }>, z.ZodString]> & {
+        enum: {
+            EV_TO_EBITDA: "EV_TO_EBITDA";
+            GROWTH_ADJUSTED_REVENUE: "GROWTH_ADJUSTED_REVENUE";
+            MARKET_VALUE_TO_REVENUE: "MARKET_VALUE_TO_REVENUE";
+            PERCENT_OF_RAUM: "PERCENT_OF_RAUM";
+            PRICE_TO_BOOK: "PRICE_TO_BOOK";
+            PRICE_TO_EARNINGS: "PRICE_TO_EARNINGS";
+        };
+    }>>;
     peer: z.ZodArray<z.ZodType<{
         entityId: string;
         impliedEquityValueUsd?: number | null | undefined;

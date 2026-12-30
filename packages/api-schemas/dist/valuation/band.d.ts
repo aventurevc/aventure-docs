@@ -1,12 +1,14 @@
 import { z } from "zod/v4";
 /**
- * Valuation or multiple percentiles. The outer percentiles require enough observations.
+ * Valuation or multiple percentiles. The outer percentiles require enough observations. minBound and maxBound hold algebraic feasibility bounds distinct from empirical percentiles.
  *
  * @openapiSchema ValuationBand
  * @contractShape valuation.band
  * @contractRole canonical
  */
 export declare const ValuationBandSchema: z.ZodObject<{
+    maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     p10: z.ZodNumber;
     p25: z.ZodNumber;

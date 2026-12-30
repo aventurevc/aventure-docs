@@ -79,10 +79,15 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
     }, z.core.$strip>>>;
     policyRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     publicEquivalent: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        cohort: z.ZodEnum<{
+        cohort: z.ZodUnion<readonly [z.ZodEnum<{
             COMPARABLE_PEER: "COMPARABLE_PEER";
             INDUSTRY: "INDUSTRY";
-        }>;
+        }>, z.ZodString]> & {
+            enum: {
+                COMPARABLE_PEER: "COMPARABLE_PEER";
+                INDUSTRY: "INDUSTRY";
+            };
+        };
         dataset: z.ZodType<{
             description: string;
             periodEnd: string;
@@ -95,6 +100,8 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             sampleCount?: number | null | undefined;
         }, import("../valuation/dataset.ts").ValuationDatasetSchemaInput>>;
         equityValue: z.ZodObject<{
+            maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
             p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
             p10: z.ZodNumber;
             p25: z.ZodNumber;
@@ -107,6 +114,8 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         }, z.core.$strip>;
         industry: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         marketValueToRevenue: z.ZodObject<{
+            maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+            minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
             p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
             p10: z.ZodNumber;
             p25: z.ZodNumber;
@@ -117,6 +126,23 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             p95: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
             p99: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         }, z.core.$strip>;
+        multipleMetric: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
+            EV_TO_EBITDA: "EV_TO_EBITDA";
+            GROWTH_ADJUSTED_REVENUE: "GROWTH_ADJUSTED_REVENUE";
+            MARKET_VALUE_TO_REVENUE: "MARKET_VALUE_TO_REVENUE";
+            PERCENT_OF_RAUM: "PERCENT_OF_RAUM";
+            PRICE_TO_BOOK: "PRICE_TO_BOOK";
+            PRICE_TO_EARNINGS: "PRICE_TO_EARNINGS";
+        }>, z.ZodString]> & {
+            enum: {
+                EV_TO_EBITDA: "EV_TO_EBITDA";
+                GROWTH_ADJUSTED_REVENUE: "GROWTH_ADJUSTED_REVENUE";
+                MARKET_VALUE_TO_REVENUE: "MARKET_VALUE_TO_REVENUE";
+                PERCENT_OF_RAUM: "PERCENT_OF_RAUM";
+                PRICE_TO_BOOK: "PRICE_TO_BOOK";
+                PRICE_TO_EARNINGS: "PRICE_TO_EARNINGS";
+            };
+        }>>;
         peer: z.ZodArray<z.ZodType<{
             entityId: string;
             impliedEquityValueUsd?: number | null | undefined;
@@ -161,9 +187,12 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
     round: z.ZodArray<z.ZodType<{
         amountBasis?: string | null | undefined;
         amountUsd?: number | null | undefined;
+        concordanceScore?: number | null | undefined;
         date?: string | null | undefined;
         datePrecision?: string | null | undefined;
         estimate?: {
+            maxBound?: number | null | undefined;
+            minBound?: number | null | undefined;
             p1?: number | null | undefined;
             p10: number;
             p25: number;
@@ -175,6 +204,8 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             p99?: number | null | undefined;
         } | null | undefined;
         estimateWithoutStated?: {
+            maxBound?: number | null | undefined;
+            minBound?: number | null | undefined;
             p1?: number | null | undefined;
             p10: number;
             p25: number;
@@ -187,6 +218,8 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         } | null | undefined;
         evidence: {
             band: {
+                maxBound?: number | null | undefined;
+                minBound?: number | null | undefined;
                 p1?: number | null | undefined;
                 p10: number;
                 p25: number;
@@ -215,18 +248,21 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
                 periodStart: string;
                 sampleCount?: number | null | undefined;
             };
+            evidenceClass?: string | null | undefined;
             kind: string;
+            sourceType?: string | null | undefined;
             stakeForStage?: {
                 stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
                 stakeP10: number;
                 stakeP50: number;
                 stakeP90: number;
             } | null | undefined;
-            tail: "CALCULATED" | "MEASURED";
+            tail: string;
             weight: number;
         }[];
         financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
         fundraiseTransactionId: string;
+        fxConverted?: boolean | null | undefined;
         label?: string | null | undefined;
         notEstimatedReason?: string | null | undefined;
         outcome: string;
@@ -247,9 +283,12 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
     }, import("../valuation/mosaic-round.ts").ValuationMosaicRoundSchemaInput, z.core.$ZodTypeInternals<{
         amountBasis?: string | null | undefined;
         amountUsd?: number | null | undefined;
+        concordanceScore?: number | null | undefined;
         date?: string | null | undefined;
         datePrecision?: string | null | undefined;
         estimate?: {
+            maxBound?: number | null | undefined;
+            minBound?: number | null | undefined;
             p1?: number | null | undefined;
             p10: number;
             p25: number;
@@ -261,6 +300,8 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             p99?: number | null | undefined;
         } | null | undefined;
         estimateWithoutStated?: {
+            maxBound?: number | null | undefined;
+            minBound?: number | null | undefined;
             p1?: number | null | undefined;
             p10: number;
             p25: number;
@@ -273,6 +314,8 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         } | null | undefined;
         evidence: {
             band: {
+                maxBound?: number | null | undefined;
+                minBound?: number | null | undefined;
                 p1?: number | null | undefined;
                 p10: number;
                 p25: number;
@@ -301,18 +344,21 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
                 periodStart: string;
                 sampleCount?: number | null | undefined;
             };
+            evidenceClass?: string | null | undefined;
             kind: string;
+            sourceType?: string | null | undefined;
             stakeForStage?: {
                 stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
                 stakeP10: number;
                 stakeP50: number;
                 stakeP90: number;
             } | null | undefined;
-            tail: "CALCULATED" | "MEASURED";
+            tail: string;
             weight: number;
         }[];
         financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
         fundraiseTransactionId: string;
+        fxConverted?: boolean | null | undefined;
         label?: string | null | undefined;
         notEstimatedReason?: string | null | undefined;
         outcome: string;

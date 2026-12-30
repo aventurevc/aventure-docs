@@ -4,6 +4,8 @@ import { ValuationBandSchema } from "./band.js";
 import { ValuationComparisonRevenueSchema } from "./comparison-revenue.js";
 import { ValuationComparisonStorySchema } from "./comparison-story.js";
 import { ValuationDatasetSchema } from "./dataset.js";
+import { ValuationMultipleTypeSchema } from "./multiple-type.js";
+import { ValuationPeerCohortSchema } from "./peer-cohort.js";
 import { ValuationPublicComparisonSchema } from "./public-comparison.js";
 import { ValuationPublicPeerSchema } from "./public-peer.js";
 /**
@@ -14,11 +16,13 @@ import { ValuationPublicPeerSchema } from "./public-peer.js";
  * @contractRole canonical
  */
 export const ValuationPublicEquivalentSchema = z.object({
-    cohort: z.enum(["COMPARABLE_PEER", "INDUSTRY"]),
+    cohort: ValuationPeerCohortSchema,
     dataset: ValuationDatasetSchema,
     equityValue: ValuationBandSchema,
     industry: z.string().nullish(),
     marketValueToRevenue: ValuationBandSchema,
+    /** Multiple metric used for this public comparison. */
+    multipleMetric: ValuationMultipleTypeSchema.nullish(),
     peer: z.array(ValuationPublicPeerSchema),
     priceDate: z.iso.date(),
     revenue: ValuationComparisonRevenueSchema,
