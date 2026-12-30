@@ -34,10 +34,15 @@ declare const ValuationEvidenceSchemaDefinition: z.ZodObject<{
         periodStart: string;
         sampleCount?: number | null | undefined;
     }, import("./dataset.ts").ValuationDatasetSchemaInput>>;
-    kind: z.ZodEnum<{
+    kind: z.ZodUnion<readonly [z.ZodEnum<{
         COMPANY_PATH: "COMPANY_PATH";
         STAKE_FOR_STAGE: "STAKE_FOR_STAGE";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            COMPANY_PATH: "COMPANY_PATH";
+            STAKE_FOR_STAGE: "STAKE_FOR_STAGE";
+        };
+    };
     stakeForStage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         stage: z.ZodEnum<{
             angel: "angel";

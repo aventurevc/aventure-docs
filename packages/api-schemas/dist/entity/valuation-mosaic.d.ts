@@ -159,10 +159,10 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         }, z.core.$strip>>>;
     }, z.core.$strip>>>;
     round: z.ZodArray<z.ZodType<{
-        amountBasis?: "ANNOUNCED" | "PRIMARY" | null | undefined;
+        amountBasis?: string | null | undefined;
         amountUsd?: number | null | undefined;
         date?: string | null | undefined;
-        datePrecision?: "DAY" | "MONTH" | "YEAR" | null | undefined;
+        datePrecision?: string | null | undefined;
         estimate?: {
             p1?: number | null | undefined;
             p10: number;
@@ -215,7 +215,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
                 periodStart: string;
                 sampleCount?: number | null | undefined;
             };
-            kind: "COMPANY_PATH" | "STAKE_FOR_STAGE";
+            kind: string;
             stakeForStage?: {
                 stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
                 stakeP10: number;
@@ -227,11 +227,11 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         }[];
         fundraiseTransactionId: string;
         label?: string | null | undefined;
-        notEstimatedReason?: "FUTURE_DATE" | "MISSING_DATE" | "NOT_A_PRICED_EQUITY_ROUND" | "NO_AMOUNT_OR_NEIGHBOR" | "NO_SUPPORTED_EVIDENCE" | "RANGE_TOO_WIDE" | "UNSUPPORTED_CURRENCY" | null | undefined;
-        outcome: "ESTIMATED" | "NOT_ESTIMATED" | "STATED";
+        notEstimatedReason?: string | null | undefined;
+        outcome: string;
         stated?: {
             amount: number;
-            basis: "ASSUMED_POST_MONEY" | "POST_MONEY" | "PRE_MONEY";
+            basis: string;
             currency: string;
             postMoneyUsd?: number | null | undefined;
             source?: {
@@ -243,10 +243,10 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         } | null | undefined;
         usesLaterInformation?: boolean | null | undefined;
     }, import("../valuation/mosaic-round.ts").ValuationMosaicRoundSchemaInput, z.core.$ZodTypeInternals<{
-        amountBasis?: "ANNOUNCED" | "PRIMARY" | null | undefined;
+        amountBasis?: string | null | undefined;
         amountUsd?: number | null | undefined;
         date?: string | null | undefined;
-        datePrecision?: "DAY" | "MONTH" | "YEAR" | null | undefined;
+        datePrecision?: string | null | undefined;
         estimate?: {
             p1?: number | null | undefined;
             p10: number;
@@ -299,7 +299,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
                 periodStart: string;
                 sampleCount?: number | null | undefined;
             };
-            kind: "COMPANY_PATH" | "STAKE_FOR_STAGE";
+            kind: string;
             stakeForStage?: {
                 stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
                 stakeP10: number;
@@ -311,11 +311,11 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
         }[];
         fundraiseTransactionId: string;
         label?: string | null | undefined;
-        notEstimatedReason?: "FUTURE_DATE" | "MISSING_DATE" | "NOT_A_PRICED_EQUITY_ROUND" | "NO_AMOUNT_OR_NEIGHBOR" | "NO_SUPPORTED_EVIDENCE" | "RANGE_TOO_WIDE" | "UNSUPPORTED_CURRENCY" | null | undefined;
-        outcome: "ESTIMATED" | "NOT_ESTIMATED" | "STATED";
+        notEstimatedReason?: string | null | undefined;
+        outcome: string;
         stated?: {
             amount: number;
-            basis: "ASSUMED_POST_MONEY" | "POST_MONEY" | "PRE_MONEY";
+            basis: string;
             currency: string;
             postMoneyUsd?: number | null | undefined;
             source?: {

@@ -3,12 +3,13 @@ import { z } from "zod/v4";
 import { ValuationBandSchema } from "./band.js";
 import { ValuationCompanyPathSchema } from "./company-path.js";
 import { ValuationDatasetSchema } from "./dataset.js";
+import { ValuationEvidenceKindSchema } from "./evidence-kind.js";
 import { ValuationStakeEvidenceSchema } from "./stake-evidence.js";
 const ValuationEvidenceSchemaDefinition = z.object({
     band: ValuationBandSchema,
     companyPath: ValuationCompanyPathSchema.nullish(),
     dataset: ValuationDatasetSchema,
-    kind: z.enum(["STAKE_FOR_STAGE", "COMPANY_PATH"]),
+    kind: ValuationEvidenceKindSchema,
     stakeForStage: ValuationStakeEvidenceSchema.nullish(),
     tail: z.enum(["MEASURED", "CALCULATED"]),
     /** How much this piece counted. Zero means it is shown for comparison only. */

@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Use for multi-step aVenture research: company briefs, funding and investors, portfolios, founder backgrounds, competitors, news monitoring, and resolving name lists.",
       "url": "/.well-known/agent-skills/aventure-cookbook/SKILL.md",
-      "digest": "sha256:58942a7e79942bc04e670fd0f90c1562509ef4d614cb13e262e796f9b41db7e0"
+      "digest": "sha256:49aef6e6c7bbf9f4a48f8b6f8c6ea99362ebe94f2c3090f30ba1b4ab37be65d1"
     },
     {
       "name": "aventure",
@@ -32,9 +32,9 @@
     {
       "name": "company-research-report",
       "type": "archive",
-      "description": "Produces a company research report as one Markdown file that renders to a designed PDF: a verdict and key points on page one, charts and comparable tables built from aVenture funding, people, and peer records, a risk section with observable reversal triggers, and a gaps register. Use when asked for a research report, initiation, or diligence write-up on a company, startup, public issuer, or small business. For a falsifiable investment thesis memo use investment-memo; for a person use person-investment-dossier; for a sector or theme use sector-research-report.",
+      "description": "Use for a research report on one company, startup, public issuer, or small business. Covers what it sells, who buys it, how it makes money, its funding, how it compares with rivals, and what could change the decision. For a focused investment thesis use investment-memo; for a person use person-investment-dossier; for a sector or theme use sector-research-report.",
       "url": "/.well-known/agent-skills/company-research-report.tgz",
-      "digest": "sha256:f931eb13f2c4565a6f7a66e2f74acb67ac00c3369761a91b0ceeb86cabbe2109"
+      "digest": "sha256:12c0b668e7044221ac96d5cedb930a9a98f47f63e52ff61c0e6d4ef9f57618a1"
     },
     {
       "name": "comparables-and-valuation",
@@ -97,7 +97,7 @@
       "type": "skill-md",
       "description": "Use only when asked for a track record of a founder, executive, or investor: a verified, dated role history, outcomes during each tenure with careful attribution, board seats and investments, public record matters, and unverified claims flagged. For a full single-person diligence dossier, use `person-investment-dossier` instead.",
       "url": "/.well-known/agent-skills/leadership-track-record/SKILL.md",
-      "digest": "sha256:bd927a8f878b5c2df8797a346c6d155d950ed709bdc9d53258a6bc8535cdd999"
+      "digest": "sha256:f2df4bb22dcbd4cb12bac04bd47525474a2b07abf602dbed3e4a104fba9343c8"
     },
     {
       "name": "market-research",
@@ -123,9 +123,9 @@
     {
       "name": "person-investment-dossier",
       "type": "archive",
-      "description": "Produces a diligence dossier on one person (founder, executive, operator, or investor) as one Markdown file that renders to a designed PDF: a verdict and key points, a verified career chronology with tenure attribution, the operating record against named peers, governance and capital alignment, the litigation and regulatory record with a negative-proof ledger, return or earnings sensitivity, and an off-list reference plan. Covers executives of public companies and founder-CEOs of private companies. Use for founder, executive, or investor diligence; use leadership-track-record for a compact track record.",
+      "description": "Use for a full report on a founder, executive, operator, or investor when deciding whether to back, hire, or work with them. Covers their roles and results, comparable leaders or companies, ownership and control, documented legal and regulatory matters, and questions for independent references. Use leadership-track-record for a compact track record.",
       "url": "/.well-known/agent-skills/person-investment-dossier.tgz",
-      "digest": "sha256:aa0e6d7314a605d3948aef95cbf93532be02acabbe4aeca6e8304d9dfd81784a"
+      "digest": "sha256:397308d08f990882c783f41eee3ecbc42d3201c9c94b094c8b3891bc0fb02adc"
     },
     {
       "name": "porters-five-forces",

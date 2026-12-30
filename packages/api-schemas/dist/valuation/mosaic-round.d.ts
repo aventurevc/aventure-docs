@@ -1,16 +1,27 @@
 import { z } from "zod/v4";
 declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
-    amountBasis: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+    amountBasis: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         ANNOUNCED: "ANNOUNCED";
         PRIMARY: "PRIMARY";
-    }>>>;
+    }>, z.ZodString]> & {
+        enum: {
+            ANNOUNCED: "ANNOUNCED";
+            PRIMARY: "PRIMARY";
+        };
+    }>>;
     amountUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     date: z.ZodOptional<z.ZodNullable<z.ZodString>>;
-    datePrecision: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+    datePrecision: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         DAY: "DAY";
         MONTH: "MONTH";
         YEAR: "YEAR";
-    }>>>;
+    }>, z.ZodString]> & {
+        enum: {
+            DAY: "DAY";
+            MONTH: "MONTH";
+            YEAR: "YEAR";
+        };
+    }>>;
     estimate: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         p1: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         p10: z.ZodNumber;
@@ -63,7 +74,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             periodStart: string;
             sampleCount?: number | null | undefined;
         };
-        kind: "COMPANY_PATH" | "STAKE_FOR_STAGE";
+        kind: string;
         stakeForStage?: {
             stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
             stakeP10: number;
@@ -102,7 +113,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             periodStart: string;
             sampleCount?: number | null | undefined;
         };
-        kind: "COMPANY_PATH" | "STAKE_FOR_STAGE";
+        kind: string;
         stakeForStage?: {
             stage: "angel" | "preseed" | "sA" | "sB" | "sC" | "sD" | "sE" | "sF+" | "seed";
             stakeP10: number;
@@ -258,7 +269,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             Undisclosed: "Undisclosed";
         };
     }>>;
-    notEstimatedReason: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+    notEstimatedReason: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         FUTURE_DATE: "FUTURE_DATE";
         MISSING_DATE: "MISSING_DATE";
         NOT_A_PRICED_EQUITY_ROUND: "NOT_A_PRICED_EQUITY_ROUND";
@@ -266,19 +277,41 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
         NO_SUPPORTED_EVIDENCE: "NO_SUPPORTED_EVIDENCE";
         RANGE_TOO_WIDE: "RANGE_TOO_WIDE";
         UNSUPPORTED_CURRENCY: "UNSUPPORTED_CURRENCY";
-    }>>>;
-    outcome: z.ZodEnum<{
+    }>, z.ZodString]> & {
+        enum: {
+            FUTURE_DATE: "FUTURE_DATE";
+            MISSING_DATE: "MISSING_DATE";
+            NOT_A_PRICED_EQUITY_ROUND: "NOT_A_PRICED_EQUITY_ROUND";
+            NO_AMOUNT_OR_NEIGHBOR: "NO_AMOUNT_OR_NEIGHBOR";
+            NO_SUPPORTED_EVIDENCE: "NO_SUPPORTED_EVIDENCE";
+            RANGE_TOO_WIDE: "RANGE_TOO_WIDE";
+            UNSUPPORTED_CURRENCY: "UNSUPPORTED_CURRENCY";
+        };
+    }>>;
+    outcome: z.ZodUnion<readonly [z.ZodEnum<{
         ESTIMATED: "ESTIMATED";
         NOT_ESTIMATED: "NOT_ESTIMATED";
         STATED: "STATED";
-    }>;
+    }>, z.ZodString]> & {
+        enum: {
+            ESTIMATED: "ESTIMATED";
+            NOT_ESTIMATED: "NOT_ESTIMATED";
+            STATED: "STATED";
+        };
+    };
     stated: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         amount: z.ZodNumber;
-        basis: z.ZodEnum<{
+        basis: z.ZodUnion<readonly [z.ZodEnum<{
             ASSUMED_POST_MONEY: "ASSUMED_POST_MONEY";
             POST_MONEY: "POST_MONEY";
             PRE_MONEY: "PRE_MONEY";
-        }>;
+        }>, z.ZodString]> & {
+            enum: {
+                ASSUMED_POST_MONEY: "ASSUMED_POST_MONEY";
+                POST_MONEY: "POST_MONEY";
+                PRE_MONEY: "PRE_MONEY";
+            };
+        };
         currency: z.ZodString;
         postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         source: z.ZodOptional<z.ZodNullable<z.ZodObject<{

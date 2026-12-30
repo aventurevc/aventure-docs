@@ -2285,6 +2285,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     },
     UrlMatchMode: { modulePath: "url/match-mode", schemaName: "UrlMatchModeSchema" },
     UrlTypeAlias: { modulePath: "url/type-alias", schemaName: "UrlTypeAliasSchema" },
+    ValuationAmountBasis: {
+        modulePath: "valuation/amount-basis",
+        schemaName: "ValuationAmountBasisSchema",
+    },
     ValuationBand: { modulePath: "valuation/band", schemaName: "ValuationBandSchema" },
     ValuationChapter: { modulePath: "valuation/chapter", schemaName: "ValuationChapterSchema" },
     ValuationChapterKind: {
@@ -2304,7 +2308,15 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         schemaName: "ValuationComparisonStorySchema",
     },
     ValuationDataset: { modulePath: "valuation/dataset", schemaName: "ValuationDatasetSchema" },
+    ValuationDatePrecision: {
+        modulePath: "valuation/date-precision",
+        schemaName: "ValuationDatePrecisionSchema",
+    },
     ValuationEvidence: { modulePath: "valuation/evidence", schemaName: "ValuationEvidenceSchema" },
+    ValuationEvidenceKind: {
+        modulePath: "valuation/evidence-kind",
+        schemaName: "ValuationEvidenceKindSchema",
+    },
     ValuationHistory: { modulePath: "valuation/history", schemaName: "ValuationHistorySchema" },
     ValuationHistoryLink: {
         modulePath: "valuation/history-link",
@@ -2333,6 +2345,14 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     ValuationMarketHistory: {
         modulePath: "valuation/market-history",
         schemaName: "ValuationMarketHistorySchema",
+    },
+    ValuationMosaicOutcome: {
+        modulePath: "valuation/mosaic-outcome",
+        schemaName: "ValuationMosaicOutcomeSchema",
+    },
+    ValuationMosaicRefusal: {
+        modulePath: "valuation/mosaic-refusal",
+        schemaName: "ValuationMosaicRefusalSchema",
     },
     ValuationMosaicRound: {
         modulePath: "valuation/mosaic-round",
@@ -2369,6 +2389,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
     ValuationStakeEvidence: {
         modulePath: "valuation/stake-evidence",
         schemaName: "ValuationStakeEvidenceSchema",
+    },
+    ValuationStatedBasis: {
+        modulePath: "valuation/stated-basis",
+        schemaName: "ValuationStatedBasisSchema",
     },
     ValuationType: { modulePath: "valuation/type", schemaName: "ValuationTypeSchema" },
     VaultDataRoom: { modulePath: "vault/data-room", schemaName: "VaultDataRoomSchema" },

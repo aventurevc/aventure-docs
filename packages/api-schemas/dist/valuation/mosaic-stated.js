@@ -1,6 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 import { EntityResearchPublicSourceSchema } from "../entity/research-public-source.js";
+import { ValuationStatedBasisSchema } from "./stated-basis.js";
 /**
  * The reported valuation, with the source's currency and valuation basis.
  *
@@ -10,7 +11,7 @@ import { EntityResearchPublicSourceSchema } from "../entity/research-public-sour
  */
 export const ValuationMosaicStatedSchema = z.object({
     amount: z.number(),
-    basis: z.enum(["POST_MONEY", "PRE_MONEY", "ASSUMED_POST_MONEY"]),
+    basis: ValuationStatedBasisSchema,
     currency: z.string(),
     postMoneyUsd: z.number().nullish(),
     /** The published page supporting the stated valuation. */
