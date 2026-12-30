@@ -168,6 +168,7 @@ export declare const HarnessTaskPlanSchema: z.ZodObject<{
             reject: string[];
             typeCatalog: string;
         } | null | undefined;
+        writeGuidanceId?: string | null | undefined;
     }, import("./task-plan-step.ts").HarnessTaskPlanStepSchemaInput, z.core.$ZodTypeInternals<{
         cliCommand: string;
         cliInvocation?: {
@@ -213,8 +214,30 @@ export declare const HarnessTaskPlanSchema: z.ZodObject<{
             reject: string[];
             typeCatalog: string;
         } | null | undefined;
+        writeGuidanceId?: string | null | undefined;
     }, import("./task-plan-step.ts").HarnessTaskPlanStepSchemaInput>>>;
     taskKey: z.ZodOptional<z.ZodString>;
+    writeGuidanceCatalog: z.ZodOptional<z.ZodArray<z.ZodType<{
+        id: string;
+        writeGuidance: {
+            body: string;
+            expectation: string;
+            method: string[];
+            override: string;
+            reject: string[];
+            typeCatalog: string;
+        };
+    }, import("./task-write-guidance-entry.ts").HarnessTaskWriteGuidanceEntrySchemaInput, z.core.$ZodTypeInternals<{
+        id: string;
+        writeGuidance: {
+            body: string;
+            expectation: string;
+            method: string[];
+            override: string;
+            reject: string[];
+            typeCatalog: string;
+        };
+    }, import("./task-write-guidance-entry.ts").HarnessTaskWriteGuidanceEntrySchemaInput>>>>;
 }, z.core.$strip>;
 export interface HarnessTaskPlanSchemaInput extends z.input<typeof HarnessTaskPlanSchema> {
 }

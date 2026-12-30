@@ -1224,6 +1224,10 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "harness/task-write-guidance",
         schemaName: "HarnessTaskWriteGuidanceSchema",
     },
+    HarnessTaskWriteGuidanceEntry: {
+        modulePath: "harness/task-write-guidance-entry",
+        schemaName: "HarnessTaskWriteGuidanceEntrySchema",
+    },
     HelpCitation: { modulePath: "help/citation", schemaName: "HelpCitationSchema" },
     HelpResolution: { modulePath: "help/resolution", schemaName: "HelpResolutionSchema" },
     HelpResolutionOutcome: {

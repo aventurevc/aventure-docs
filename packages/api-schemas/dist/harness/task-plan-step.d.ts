@@ -65,6 +65,7 @@ declare const HarnessTaskPlanStepSchemaDefinition: z.ZodObject<{
         reject: z.ZodArray<z.ZodString>;
         typeCatalog: z.ZodString;
     }, z.core.$strip>>>;
+    writeGuidanceId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type HarnessTaskPlanStepDefinition = z.infer<typeof HarnessTaskPlanStepSchemaDefinition>;
 export interface HarnessTaskPlanStepSchemaInput extends z.input<typeof HarnessTaskPlanStepSchemaDefinition> {

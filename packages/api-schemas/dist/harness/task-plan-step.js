@@ -16,6 +16,8 @@ const HarnessTaskPlanStepSchemaDefinition = z.object({
     title: z.string().nullish(),
     /** What the server expects of the prose this step writes, derived from the operation's judged prose type when the plan is read; null when the step writes no judged prose. */
     writeGuidance: HarnessTaskWriteGuidanceSchema.nullish(),
+    /** Identifier of the entry in writeGuidanceCatalog supplying this step's prose write guidance when compact=true; null when inline or no write guidance applies. */
+    writeGuidanceId: z.string().nullish(),
 });
 /**
  * One task step with the CLI command and MCP tool that run its operation.

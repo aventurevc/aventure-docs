@@ -3,6 +3,7 @@ import { z } from "zod/v4";
 import { HarnessTaskNoWriteOutcomeSchema } from "./task-no-write-outcome.js";
 import { HarnessTaskPlanLayerSchema } from "./task-plan-layer.js";
 import { HarnessTaskPlanStepSchema } from "./task-plan-step.js";
+import { HarnessTaskWriteGuidanceEntrySchema } from "./task-write-guidance-entry.js";
 import { HarnessTaskSchema } from "./task.js";
 /**
  * One catalog task's typed inputs and ordered steps with derived CLI commands and MCP tools, read from the stated catalog revision.
@@ -32,4 +33,6 @@ export const HarnessTaskPlanSchema = z.object({
     step: z.array(HarnessTaskPlanStepSchema),
     /** Agent-task catalog key. */
     taskKey: z.string().optional(),
+    /** Deduplicated prose write-guidance catalog referenced by step writeGuidanceId when compact=true; empty otherwise. */
+    writeGuidanceCatalog: z.array(HarnessTaskWriteGuidanceEntrySchema).optional(),
 });
