@@ -20,6 +20,7 @@ export declare const ValuationMosaicStatedSchema: z.ZodObject<{
         };
     };
     currency: z.ZodString;
+    isValuationCap: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     source: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         lastFetchedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;

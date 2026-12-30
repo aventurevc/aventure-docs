@@ -225,6 +225,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             tail: "CALCULATED" | "MEASURED";
             weight: number;
         }[];
+        financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
         fundraiseTransactionId: string;
         label?: string | null | undefined;
         notEstimatedReason?: string | null | undefined;
@@ -233,6 +234,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             amount: number;
             basis: string;
             currency: string;
+            isValuationCap?: boolean | null | undefined;
             postMoneyUsd?: number | null | undefined;
             source?: {
                 lastFetchedAt?: string | null | undefined;
@@ -309,6 +311,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             tail: "CALCULATED" | "MEASURED";
             weight: number;
         }[];
+        financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
         fundraiseTransactionId: string;
         label?: string | null | undefined;
         notEstimatedReason?: string | null | undefined;
@@ -317,6 +320,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
             amount: number;
             basis: string;
             currency: string;
+            isValuationCap?: boolean | null | undefined;
             postMoneyUsd?: number | null | undefined;
             source?: {
                 lastFetchedAt?: string | null | undefined;

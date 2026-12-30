@@ -13,6 +13,8 @@ export const ValuationMosaicStatedSchema = z.object({
     amount: z.number(),
     basis: ValuationStatedBasisSchema,
     currency: z.string(),
+    /** True when this figure is a convertible instrument valuation cap (such as a SAFE or convertible note cap) rather than a priced equity round valuation. */
+    isValuationCap: z.boolean().nullish(),
     postMoneyUsd: z.number().nullish(),
     /** The published page supporting the stated valuation. */
     source: EntityResearchPublicSourceSchema.nullish(),

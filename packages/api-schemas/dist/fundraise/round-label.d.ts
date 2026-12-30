@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 /**
- * Funding-round label, always one of these English values. Send the value exactly as listed. Translate a source's own wording to the closest value: a listed company's numbered share series or directed share issue is Private Placement (or Rights Issue when existing shareholders hold subscription rights), never a Series letter; Series letters name venture rounds only. Use Undisclosed when the source names no round type.
+ * Funding-round label, always one of these English values. Send the value exactly as listed. Translate a source's own wording to the closest value: a listed company's numbered share series or directed share issue is Private Placement (or Rights Issue when existing shareholders hold subscription rights), never a Series letter; Series letters name venture rounds only. Use Undisclosed when the source names no round type. SAFE and Convertible Note are financial instruments (use financialInstrumentType), and Pre-Series A through Pre-Series E, Bridge, and Accelerator are retired and rejected on writes.
  *
  * @openapiSchema FundraiseRoundLabel
  * @contractShape fundraise.round-label

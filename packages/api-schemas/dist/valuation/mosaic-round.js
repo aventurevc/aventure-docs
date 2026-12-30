@@ -1,5 +1,6 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
+import { FundraiseFinancialInstrumentTypeSchema } from "../fundraise/financial-instrument-type.js";
 import { FundraiseRoundLabelSchema } from "../fundraise/round-label.js";
 import { ValuationAmountBasisSchema } from "./amount-basis.js";
 import { ValuationBandSchema } from "./band.js";
@@ -21,6 +22,8 @@ const ValuationMosaicRoundSchemaDefinition = z.object({
     /** What the method would estimate without this round's stated valuation. */
     estimateWithoutStated: ValuationBandSchema.nullish(),
     evidence: z.array(ValuationEvidenceSchema),
+    /** Financial instrument or vehicle (such as SAFE, Convertible Note, Preferred Stock, or Common Stock), disclosed separately from the round stage label. */
+    financialInstrumentType: FundraiseFinancialInstrumentTypeSchema.nullish(),
     /** Funding round id (UUID) */
     fundraiseTransactionId: z.uuid(),
     label: FundraiseRoundLabelSchema.nullish(),

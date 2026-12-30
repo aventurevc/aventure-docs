@@ -123,6 +123,18 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
         tail: "CALCULATED" | "MEASURED";
         weight: number;
     }, import("./evidence.ts").ValuationEvidenceSchemaInput>>>;
+    financialInstrumentType: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        Bond: "Bond";
+        "Common Stock": "Common Stock";
+        "Convertible Note": "Convertible Note";
+        Grant: "Grant";
+        Loan: "Loan";
+        "Other Debt": "Other Debt";
+        "Other Equity": "Other Equity";
+        "Preferred Stock": "Preferred Stock";
+        SAFE: "SAFE";
+        Token: "Token";
+    }>>>;
     fundraiseTransactionId: z.ZodUUID;
     label: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         Accelerator: "Accelerator";
@@ -313,6 +325,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             };
         };
         currency: z.ZodString;
+        isValuationCap: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
         postMoneyUsd: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         source: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             lastFetchedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
