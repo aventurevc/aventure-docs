@@ -73,7 +73,7 @@ const FundraiseRoundLabelSchemaKnownMembers = z.enum([
     "Undisclosed",
 ]);
 /**
- * Funding-round label, always one of these English values. Send the value exactly as listed. Translate a source's own wording to the closest value: a listed company's numbered share series or directed share issue is Private Placement (or Rights Issue when existing shareholders hold subscription rights), never a Series letter; Series letters name venture rounds only. Use Undisclosed when the source names no round type. SAFE and Convertible Note are financial instruments (use financialInstrumentType), and Pre-Series A through Pre-Series E, Bridge, and Accelerator are retired and rejected on writes.
+ * Funding-round label, always one of these English values. Send the value exactly as listed. Translate a source's own wording to the closest value: a listed company's numbered share series or directed share issue is Private Placement (or Rights Issue when existing shareholders hold subscription rights), never a Series letter; Series letters name venture rounds only. Use Undisclosed when the source names no round type. SAFE and Convertible Note are financial instruments (use financialInstrumentType), and Pre-Series A through Pre-Series E, Bridge, and Accelerator are retired. A new round or a PATCH that names one of these is refused.
  *
  * @openapiSchema FundraiseRoundLabel
  * @contractShape fundraise.round-label

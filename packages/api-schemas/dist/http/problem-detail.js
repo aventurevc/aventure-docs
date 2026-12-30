@@ -83,7 +83,7 @@ export const ProblemDetailSchema = z.object({
     moderationReason: z.string().nullish(),
     /** True only when the operation owner proves that none of the requested record mutations committed. Preparation may have stored source documents or temporary assets. Absent when the mutation outcome is unknown; disposition alone makes no such promise. */
     mutationNotApplied: z.boolean().nullish(),
-    /** True when a page this request reads could not be read through aVenture's page services. It says nothing about the website or whom it belongs to: use another source, or try the page again after retryAfterSeconds. Absent for every other problem, including a website that itself failed. */
+    /** True when a page this request reads could not be read through aVenture's page services. It says nothing about the website or whom it belongs to: use another source, or, when retryAfterSeconds is present, try the page again after it. Without it a later try is not expected to help. Absent for every other problem, including a website that itself failed. */
     pageUnread: z.boolean().nullish(),
     path: z.string().nullish(),
     properties: z.record(z.string(), JsonValueSchema).optional(),
