@@ -185,6 +185,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         vault_writers_not_enabled: "vault_writers_not_enabled";
         web_crawl_address_blocked: "web_crawl_address_blocked";
         web_crawl_fetch_failed: "web_crawl_fetch_failed";
+        web_profile_dead_page: "web_profile_dead_page";
         web_profile_identity_mismatch: "web_profile_identity_mismatch";
         website_not_own_live_site: "website_not_own_live_site";
     }>, z.ZodString]> & {
@@ -333,6 +334,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             vault_writers_not_enabled: "vault_writers_not_enabled";
             web_crawl_address_blocked: "web_crawl_address_blocked";
             web_crawl_fetch_failed: "web_crawl_fetch_failed";
+            web_profile_dead_page: "web_profile_dead_page";
             web_profile_identity_mismatch: "web_profile_identity_mismatch";
             website_not_own_live_site: "website_not_own_live_site";
         };

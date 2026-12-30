@@ -6,7 +6,7 @@ const ResearchRunReportParagraphSchemaDefinition = z.object({
     companyId: z.uuid().nullish(),
     /** Whether this paragraph, including its citations, contains personal compensation; absent on older reports */
     containsPersonalCompensation: z.boolean().nullish(),
-    /** Optional heading of one to three words; absent on older reports */
+    /** A section's one-to-three-word heading may repeat only on consecutive paragraphs with the same companyId; older reports omit it. */
     heading: z.string().min(1).max(60).nullish(),
     /** Sources supporting the claims in this paragraph */
     source: z.array(ResearchRunReportSourceSchema),

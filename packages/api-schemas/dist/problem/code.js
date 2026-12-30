@@ -149,6 +149,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "web_crawl_fetch_failed",
     /** aVenture cannot connect to the target website right now, and the website itself is not known to be down. Agent action: leave the page until retryAfterSeconds (also in the Retry-After header) has passed, or cite another source. */
     "web_crawl_address_blocked",
+    /** Bright Data reported dead_page for this LinkedIn company URL. The profile was not readable; this does not establish that it was deleted. Do not retry this URL. */
+    "web_profile_dead_page",
     /** Stored profile URL names another profile; fix or retire it, never retry. */
     "web_profile_identity_mismatch",
     /** A request that must not wait found another request already fetching its source document. Agent action: retry after retryAfterSeconds (also in the Retry-After header); the existing fetch keeps running and this request did not start another. */
