@@ -90,7 +90,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             stakeP50: number;
             stakeP90: number;
         } | null | undefined;
-        tail: string;
+        tail: "CALCULATED" | "MEASURED";
         weight: number;
     }, import("./evidence.ts").ValuationEvidenceSchemaInput, z.core.$ZodTypeInternals<{
         band: {
@@ -133,7 +133,7 @@ declare const ValuationMosaicRoundSchemaDefinition: z.ZodObject<{
             stakeP50: number;
             stakeP90: number;
         } | null | undefined;
-        tail: string;
+        tail: "CALCULATED" | "MEASURED";
         weight: number;
     }, import("./evidence.ts").ValuationEvidenceSchemaInput>>>;
     financialInstrumentType: z.ZodOptional<z.ZodNullable<z.ZodEnum<{

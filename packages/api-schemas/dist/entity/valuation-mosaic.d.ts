@@ -257,7 +257,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
                 stakeP50: number;
                 stakeP90: number;
             } | null | undefined;
-            tail: string;
+            tail: "CALCULATED" | "MEASURED";
             weight: number;
         }[];
         financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;
@@ -353,7 +353,7 @@ declare const EntityValuationMosaicSchemaDefinition: z.ZodObject<{
                 stakeP50: number;
                 stakeP90: number;
             } | null | undefined;
-            tail: string;
+            tail: "CALCULATED" | "MEASURED";
             weight: number;
         }[];
         financialInstrumentType?: "Bond" | "Common Stock" | "Convertible Note" | "Grant" | "Loan" | "Other Debt" | "Other Equity" | "Preferred Stock" | "SAFE" | "Token" | null | undefined;

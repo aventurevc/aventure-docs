@@ -91,15 +91,10 @@ declare const ValuationEvidenceSchemaDefinition: z.ZodObject<{
         stakeP50: z.ZodNumber;
         stakeP90: z.ZodNumber;
     }, z.core.$strip>>>;
-    tail: z.ZodUnion<readonly [z.ZodEnum<{
+    tail: z.ZodEnum<{
         CALCULATED: "CALCULATED";
         MEASURED: "MEASURED";
-    }>, z.ZodString]> & {
-        enum: {
-            CALCULATED: "CALCULATED";
-            MEASURED: "MEASURED";
-        };
-    };
+    }>;
     weight: z.ZodNumber;
 }, z.core.$strip>;
 type ValuationEvidenceDefinition = z.infer<typeof ValuationEvidenceSchemaDefinition>;
