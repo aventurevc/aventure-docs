@@ -198,16 +198,25 @@ declare const HarnessRunDetailSchemaDefinition: z.ZodObject<{
     }, z.core.$strip>>>;
     publicUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     report: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        compensationRequiresPro: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
         paragraph: z.ZodArray<z.ZodType<{
+            companyId?: string | null | undefined;
+            containsPersonalCompensation?: boolean | null | undefined;
+            heading?: string | null | undefined;
             source: {
                 quote: string;
+                sourceDocumentId?: string | null | undefined;
                 title?: string | null | undefined;
                 url: string;
             }[];
             text: string;
         }, import("../research/run-report-paragraph.ts").ResearchRunReportParagraphSchemaInput, z.core.$ZodTypeInternals<{
+            companyId?: string | null | undefined;
+            containsPersonalCompensation?: boolean | null | undefined;
+            heading?: string | null | undefined;
             source: {
                 quote: string;
+                sourceDocumentId?: string | null | undefined;
                 title?: string | null | undefined;
                 url: string;
             }[];

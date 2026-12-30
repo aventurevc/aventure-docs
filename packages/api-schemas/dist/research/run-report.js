@@ -9,6 +9,8 @@ import { ResearchRunReportParagraphSchema } from "./run-report-paragraph.js";
  * @contractRole canonical
  */
 export const ResearchRunReportSchema = z.object({
+    /** True when part of this report needs a Pro subscription */
+    compensationRequiresPro: z.boolean().nullish(),
     /** Cited paragraphs in reading order */
     paragraph: z.array(ResearchRunReportParagraphSchema),
 });

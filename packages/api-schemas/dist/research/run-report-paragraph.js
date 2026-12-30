@@ -2,6 +2,12 @@
 import { z } from "zod/v4";
 import { ResearchRunReportSourceSchema } from "./run-report-source.js";
 const ResearchRunReportParagraphSchemaDefinition = z.object({
+    /** Company linked to the report's person; omit for a section about the person */
+    companyId: z.uuid().nullish(),
+    /** Whether this paragraph, including its citations, contains personal compensation; absent on older reports */
+    containsPersonalCompensation: z.boolean().nullish(),
+    /** Optional heading of one to three words; absent on older reports */
+    heading: z.string().min(1).max(60).nullish(),
     /** Sources supporting the claims in this paragraph */
     source: z.array(ResearchRunReportSourceSchema),
     /** Written finding */

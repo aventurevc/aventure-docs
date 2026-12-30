@@ -7,16 +7,25 @@ import { z } from "zod/v4";
  * @contractRole canonical
  */
 export declare const ResearchRunReportSchema: z.ZodObject<{
+    compensationRequiresPro: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
     paragraph: z.ZodArray<z.ZodType<{
+        companyId?: string | null | undefined;
+        containsPersonalCompensation?: boolean | null | undefined;
+        heading?: string | null | undefined;
         source: {
             quote: string;
+            sourceDocumentId?: string | null | undefined;
             title?: string | null | undefined;
             url: string;
         }[];
         text: string;
     }, import("./run-report-paragraph.ts").ResearchRunReportParagraphSchemaInput, z.core.$ZodTypeInternals<{
+        companyId?: string | null | undefined;
+        containsPersonalCompensation?: boolean | null | undefined;
+        heading?: string | null | undefined;
         source: {
             quote: string;
+            sourceDocumentId?: string | null | undefined;
             title?: string | null | undefined;
             url: string;
         }[];

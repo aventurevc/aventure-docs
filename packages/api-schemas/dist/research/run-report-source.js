@@ -3,6 +3,8 @@ import { z } from "zod/v4";
 const ResearchRunReportSourceSchemaDefinition = z.object({
     /** Verbatim quote from the page that supports the paragraph */
     quote: z.string(),
+    /** Exact retained capture read by this run */
+    sourceDocumentId: z.uuid().nullish(),
     /** Title of the page, when available */
     title: z.string().nullish(),
     /** Absolute HTTP or HTTPS URL of the page quoted */

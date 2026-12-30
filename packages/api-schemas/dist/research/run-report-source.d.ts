@@ -1,6 +1,7 @@
 import { z } from "zod/v4";
 declare const ResearchRunReportSourceSchemaDefinition: z.ZodObject<{
     quote: z.ZodString;
+    sourceDocumentId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     title: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     url: z.ZodString;
 }, z.core.$strip>;

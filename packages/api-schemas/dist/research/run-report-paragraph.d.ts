@@ -1,11 +1,16 @@
 import { z } from "zod/v4";
 declare const ResearchRunReportParagraphSchemaDefinition: z.ZodObject<{
+    companyId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
+    containsPersonalCompensation: z.ZodOptional<z.ZodNullable<z.ZodBoolean>>;
+    heading: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     source: z.ZodArray<z.ZodType<{
         quote: string;
+        sourceDocumentId?: string | null | undefined;
         title?: string | null | undefined;
         url: string;
     }, import("./run-report-source.ts").ResearchRunReportSourceSchemaInput, z.core.$ZodTypeInternals<{
         quote: string;
+        sourceDocumentId?: string | null | undefined;
         title?: string | null | undefined;
         url: string;
     }, import("./run-report-source.ts").ResearchRunReportSourceSchemaInput>>>;
