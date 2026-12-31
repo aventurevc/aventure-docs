@@ -9,6 +9,16 @@ declare const EntityComparablesSnapshotSchemaDefinition: z.ZodObject<{
         annualRevenueKind?: "ESTIMATED" | "STATED" | null | undefined;
         annualRevenueUsd?: number | null | undefined;
         calculatedStage?: string | null | undefined;
+        currentValuation?: {
+            amount: string;
+            asOfDate?: string | null | undefined;
+            basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+            currency?: string | null | undefined;
+            postMoneyUsd?: string | null | undefined;
+            referenceValue?: string | null | undefined;
+            source: string;
+            sourceRef: string;
+        } | null | undefined;
         ebitdaMargin?: number | null | undefined;
         employeeCount?: number | null | undefined;
         enterpriseValueUsd?: number | null | undefined;
@@ -82,6 +92,16 @@ declare const EntityComparablesSnapshotSchemaDefinition: z.ZodObject<{
         annualRevenueKind?: "ESTIMATED" | "STATED" | null | undefined;
         annualRevenueUsd?: number | null | undefined;
         calculatedStage?: string | null | undefined;
+        currentValuation?: {
+            amount: string;
+            asOfDate?: string | null | undefined;
+            basis?: "postMoney" | "preMoney" | "reported" | null | undefined;
+            currency?: string | null | undefined;
+            postMoneyUsd?: string | null | undefined;
+            referenceValue?: string | null | undefined;
+            source: string;
+            sourceRef: string;
+        } | null | undefined;
         ebitdaMargin?: number | null | undefined;
         employeeCount?: number | null | undefined;
         enterpriseValueUsd?: number | null | undefined;

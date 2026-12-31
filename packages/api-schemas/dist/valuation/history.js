@@ -4,6 +4,7 @@ import { ValuationChapterSchema } from "./chapter.js";
 import { ValuationHistoryLinkSchema } from "./history-link.js";
 import { ValuationHistoryPointSchema } from "./history-point.js";
 import { ValuationMarketHistorySchema } from "./market-history.js";
+import { ValuationObservationSchema } from "./observation.js";
 /**
  * A company's value over time: the values on record, the line and likely range between them, its stock market value, and the story told by those figures.
  *
@@ -14,6 +15,8 @@ import { ValuationMarketHistorySchema } from "./market-history.js";
 export const ValuationHistorySchema = z.object({
     /** The story in parts. The first part covers the whole history. */
     chapter: z.array(ValuationChapterSchema),
+    /** Structured prospectus-implied market value for a newly listed company without reported share count. */
+    ipoProspectusValuation: ValuationObservationSchema.nullish(),
     /** The line and likely range between neighboring points, oldest first. None is given where stock market prices exist that are not stored. */
     link: z.array(ValuationHistoryLinkSchema),
     /** Stock market value, for a listed company with stored prices. */

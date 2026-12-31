@@ -18,10 +18,3 @@ const RequestPortalDraftMutationSchemaDefinition = z.object({
  * @contractRole canonical
  */
 export const RequestPortalDraftMutationSchema = RequestPortalDraftMutationSchemaDefinition;
-/**
- * @deprecated Use RequestPortalDraftMutationSchema instead.
- * @openapiSchema RequestPortalDraftMutation
- * @contractShape request.portal-draft-mutation
- * @contractRole projection
- */
-export { RequestPortalDraftMutationSchema as IncomingUpdateDraftMutationSchema, };

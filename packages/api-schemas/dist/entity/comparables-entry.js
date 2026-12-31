@@ -2,6 +2,7 @@
 import { z } from "zod/v4";
 import { EntityPeerValuationSnapshotSchema } from "./peer-valuation-snapshot.js";
 import { EntityValuationSourceSchema } from "./valuation-source.js";
+import { EntityValuationSchema } from "./valuation.js";
 import { ValuationRevenueBasisSchema } from "../valuation/revenue-basis.js";
 import { ValuationRevenueKindSchema } from "../valuation/revenue-kind.js";
 import { ValuationTypeSchema } from "../valuation/type.js";
@@ -25,6 +26,8 @@ const EntityComparablesEntrySchemaDefinition = z.object({
     annualRevenueUsd: z.number().nullish(),
     /** Calculated funding stage from the fundraise rollup. */
     calculatedStage: z.string().nullish(),
+    /** Canonical current eligible valuation observation with its own native amount, currency, basis, date, source, and normalized USD post-money figure. */
+    currentValuation: EntityValuationSchema.nullish(),
     /** EBITDA margin in percentage points. */
     ebitdaMargin: z.number().nullish(),
     /** Latest observed or calibrated headcount. */

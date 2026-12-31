@@ -31,10 +31,4 @@ export interface RequestPortalDraftMutationSchemaInput extends z.input<typeof Re
  */
 export declare const RequestPortalDraftMutationSchema: z.ZodType<RequestPortalDraftMutationDefinition, RequestPortalDraftMutationSchemaInput>;
 export type RequestPortalDraftMutation = z.infer<typeof RequestPortalDraftMutationSchema>;
-/**
- * @deprecated Use RequestPortalDraftMutationSchema instead.
- * @openapiSchema RequestPortalDraftMutation
- * @contractShape request.portal-draft-mutation
- * @contractRole projection
- */
-export { RequestPortalDraftMutationSchema as IncomingUpdateDraftMutationSchema, type RequestPortalDraftMutation as IncomingUpdateDraftMutation, type RequestPortalDraftMutationSchemaInput as IncomingUpdateDraftMutationSchemaInput, };
+export {};

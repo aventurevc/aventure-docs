@@ -2374,6 +2374,19 @@ export const OPENAPI_COMPONENT_MANIFEST = Object.freeze({
         modulePath: "valuation/multiple-type",
         schemaName: "ValuationMultipleTypeSchema",
     },
+    ValuationNature: { modulePath: "valuation/nature", schemaName: "ValuationNatureSchema" },
+    ValuationObservation: {
+        modulePath: "valuation/observation",
+        schemaName: "ValuationObservationSchema",
+    },
+    ValuationObservationBasis: {
+        modulePath: "valuation/observation-basis",
+        schemaName: "ValuationObservationBasisSchema",
+    },
+    ValuationObservationSourceKind: {
+        modulePath: "valuation/observation-source-kind",
+        schemaName: "ValuationObservationSourceKindSchema",
+    },
     ValuationPathAnchor: {
         modulePath: "valuation/path-anchor",
         schemaName: "ValuationPathAnchorSchema",

@@ -9,6 +9,7 @@ import { ValuationEvidenceSchema } from "./evidence.js";
 import { ValuationMosaicOutcomeSchema } from "./mosaic-outcome.js";
 import { ValuationMosaicRefusalSchema } from "./mosaic-refusal.js";
 import { ValuationMosaicStatedSchema } from "./mosaic-stated.js";
+import { ValuationObservationSchema } from "./observation.js";
 const ValuationMosaicRoundSchemaDefinition = z.object({
     amountBasis: ValuationAmountBasisSchema.nullish(),
     amountUsd: z.number().nullish(),
@@ -32,6 +33,8 @@ const ValuationMosaicRoundSchemaDefinition = z.object({
     fxConverted: z.boolean().nullish(),
     label: FundraiseRoundLabelSchema.nullish(),
     notEstimatedReason: ValuationMosaicRefusalSchema.nullish(),
+    /** Reported or estimated observation when a round has a valuation. */
+    observation: ValuationObservationSchema.nullish(),
     outcome: ValuationMosaicOutcomeSchema,
     stated: ValuationMosaicStatedSchema.nullish(),
     /** True when the estimate counts a later round as evidence. */

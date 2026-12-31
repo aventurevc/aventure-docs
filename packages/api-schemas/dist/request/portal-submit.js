@@ -25,10 +25,3 @@ const RequestPortalSubmitSchemaDefinition = z.object({
  * @contractRole canonical
  */
 export const RequestPortalSubmitSchema = RequestPortalSubmitSchemaDefinition;
-/**
- * @deprecated Use RequestPortalSubmitSchema instead.
- * @openapiSchema RequestPortalSubmit
- * @contractShape request.portal-submit
- * @contractRole projection
- */
-export { RequestPortalSubmitSchema as IncomingUpdateSubmitSchema, };

@@ -16,17 +16,12 @@ export declare const ValuationPublicEquivalentSchema: z.ZodObject<{
             INDUSTRY: "INDUSTRY";
         };
     };
-    dataset: z.ZodType<{
-        description: string;
-        periodEnd: string;
-        periodStart: string;
-        sampleCount?: number | null | undefined;
-    }, import("./dataset.ts").ValuationDatasetSchemaInput, z.core.$ZodTypeInternals<{
-        description: string;
-        periodEnd: string;
-        periodStart: string;
-        sampleCount?: number | null | undefined;
-    }, import("./dataset.ts").ValuationDatasetSchemaInput>>;
+    dataset: z.ZodObject<{
+        description: z.ZodString;
+        periodEnd: z.ZodString;
+        periodStart: z.ZodString;
+        sampleCount: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
+    }, z.core.$strip>;
     equityValue: z.ZodObject<{
         maxBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         minBound: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;

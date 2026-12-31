@@ -38,10 +38,4 @@ export interface RequestPortalSubmitSchemaInput extends z.input<typeof RequestPo
  */
 export declare const RequestPortalSubmitSchema: z.ZodType<RequestPortalSubmitDefinition, RequestPortalSubmitSchemaInput>;
 export type RequestPortalSubmit = z.infer<typeof RequestPortalSubmitSchema>;
-/**
- * @deprecated Use RequestPortalSubmitSchema instead.
- * @openapiSchema RequestPortalSubmit
- * @contractShape request.portal-submit
- * @contractRole projection
- */
-export { RequestPortalSubmitSchema as IncomingUpdateSubmitSchema, type RequestPortalSubmit as IncomingUpdateSubmit, type RequestPortalSubmitSchemaInput as IncomingUpdateSubmitSchemaInput, };
+export {};
