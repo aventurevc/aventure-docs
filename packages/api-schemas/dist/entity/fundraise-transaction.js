@@ -49,7 +49,7 @@ export const EntityFundraiseTransactionSchema = z.object({
     rawInvestorCount: z.int().nullish(),
     /** Stored round label, before display derivation. */
     rawRoundLabel: FundraiseRoundLabelSchema.nullish(),
-    /** Display round label: the stored round label, else the calculated stage; absent when the stored label is only a placeholder (Series Unknown, Undisclosed) and no stage is calculated. */
+    /** Display round label: the stored round label, else the calculated stage, else the SAFE or Convertible Note of a round stored without a label; absent when the stored label is only a placeholder (Series Unknown, Undisclosed) and no stage is calculated. rawRoundLabel is the stored label. */
     round: FundraiseRoundLabelSchema.nullish(),
     /** What this round is to the company: an issuer financing, a secondary sale, a take-private, or canceled. A company's latest financing is its newest listed round of kind Issuer Financing, the same choice the stored funding rollup makes. */
     roundKind: FundraiseRoundKindSchema.nullish(),

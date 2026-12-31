@@ -2109,6 +2109,7 @@ declare const LookupJobMentionSchemaDefinition: z.ZodObject<{
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             website: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>>;
+        matchedVia: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         officialUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         siteVerdict: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             kind: z.ZodUnion<readonly [z.ZodEnum<{

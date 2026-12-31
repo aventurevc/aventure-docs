@@ -19,6 +19,7 @@ declare const SearchSchemaDefinition: z.ZodObject<{
         cached: "cached";
     }>>>;
     language: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    maxStalenessSeconds: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     provider: z.ZodOptional<z.ZodNullable<z.ZodUnion<readonly [z.ZodEnum<{
         BRIGHT_DATA: "BRIGHT_DATA";
         CLORO: "CLORO";

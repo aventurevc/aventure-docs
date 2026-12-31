@@ -1,6 +1,6 @@
 import { z } from "zod/v4";
 /**
- * Reasoning effort level, lowest to highest: `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. A model receives the nearest level it supports.
+ * Reasoning effort level, lowest to highest: `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`. A model receives the nearest level it supports.
  *
  * @openapiSchema ReasoningEffort
  * @contractShape reasoning.effort
@@ -12,6 +12,7 @@ export declare const ReasoningEffortSchema: z.ZodUnion<readonly [z.ZodEnum<{
     max: "max";
     medium: "medium";
     minimal: "minimal";
+    none: "none";
     xhigh: "xhigh";
 }>, z.ZodString]> & {
     enum: {
@@ -20,6 +21,7 @@ export declare const ReasoningEffortSchema: z.ZodUnion<readonly [z.ZodEnum<{
         max: "max";
         medium: "medium";
         minimal: "minimal";
+        none: "none";
         xhigh: "xhigh";
     };
 };

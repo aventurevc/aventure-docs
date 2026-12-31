@@ -125,6 +125,7 @@ declare const WebSearchSchemaDefinition: z.ZodObject<{
         deferredAiOverview?: boolean | undefined;
         freshness?: "auto" | "cached" | undefined;
         language?: string | null | undefined;
+        maxStalenessSeconds?: number | null | undefined;
         provider?: string | null | undefined;
         recency?: "DAY" | "MONTH" | "WEEK" | "YEAR" | null | undefined;
         region?: string | null | undefined;
@@ -145,6 +146,7 @@ declare const WebSearchSchemaDefinition: z.ZodObject<{
         deferredAiOverview?: boolean | undefined;
         freshness?: "auto" | "cached" | undefined;
         language?: string | null | undefined;
+        maxStalenessSeconds?: number | null | undefined;
         provider?: string | null | undefined;
         recency?: "DAY" | "MONTH" | "WEEK" | "YEAR" | null | undefined;
         region?: string | null | undefined;

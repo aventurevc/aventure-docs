@@ -1128,6 +1128,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            matchedVia?: string | null | undefined;
             officialUrl?: string | null | undefined;
             siteVerdict?: {
                 kind: string;
@@ -2338,6 +2339,7 @@ declare const MentionLookupSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            matchedVia?: string | null | undefined;
             officialUrl?: string | null | undefined;
             siteVerdict?: {
                 kind: string;

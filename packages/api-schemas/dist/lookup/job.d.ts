@@ -271,6 +271,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
             updatedAt: z.ZodOptional<z.ZodNullable<z.ZodISODateTime>>;
             website: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         }, z.core.$strip>>>;
+        matchedVia: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         officialUrl: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         siteVerdict: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             kind: z.ZodUnion<readonly [z.ZodEnum<{
@@ -1437,6 +1438,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            matchedVia?: string | null | undefined;
             officialUrl?: string | null | undefined;
             siteVerdict?: {
                 kind: string;
@@ -2647,6 +2649,7 @@ declare const LookupJobSchemaDefinition: z.ZodObject<{
                 updatedAt?: string | null | undefined;
                 website?: string | null | undefined;
             } | null | undefined;
+            matchedVia?: string | null | undefined;
             officialUrl?: string | null | undefined;
             siteVerdict?: {
                 kind: string;

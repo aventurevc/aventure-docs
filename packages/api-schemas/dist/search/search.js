@@ -25,6 +25,8 @@ const SearchSchemaDefinition = z.object({
     freshness: SearchFreshnessSchema.default("auto").optional(),
     /** Search language code */
     language: z.string().nullish(),
+    /** Maximum age in seconds (1..31536000) for reusing a cached web search result; older cached captures trigger a live provider refresh in the same request, and empty cached captures are skipped. Explicit cacheMode=bypass/refresh or bypassCache=true still wins. */
+    maxStalenessSeconds: z.int().min(1).max(31536000).nullish(),
     /** Provider to search. Omit it to use the default providers; another one stands in when the first cannot take the search. PARALLEL, CLORO, EXA (instant search with highlights), EXA_DEEP (a slower, broader deep search, about 3-6 s), and BRIGHT_DATA search that provider alone. GOOGLE_GROUNDING (Google Search with a written answer) works only when it is enabled for the caller; otherwise the request answers 503 "not available" and nothing is charged. SERPAPI and OXYLABS are retired: naming one uses the default providers, and a stored SERPAPI result can still answer under cacheSource ANY. Research runs and internal jobs may use the default providers whichever one they name. document.provider names the provider whose result you receive. */
     provider: WebSearchProviderSchema.nullish(),
     /** Return only results dated within this window: Google's result date for CLORO, GOOGLE_GROUNDING, SERPAPI, and BRIGHT_DATA; the page's publication date for PARALLEL, EXA, and EXA_DEEP. OXYLABS does not support recency filtering (skipped during weighted routing and refused with 400 when requested explicitly). Omitted searches every date. */

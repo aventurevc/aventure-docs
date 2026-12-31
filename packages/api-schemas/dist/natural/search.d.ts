@@ -35,6 +35,7 @@ declare const NaturalSearchSchemaDefinition: z.ZodObject<{
         max: "max";
         medium: "medium";
         minimal: "minimal";
+        none: "none";
         xhigh: "xhigh";
     }>, z.ZodString]> & {
         enum: {
@@ -43,6 +44,7 @@ declare const NaturalSearchSchemaDefinition: z.ZodObject<{
             max: "max";
             medium: "medium";
             minimal: "minimal";
+            none: "none";
             xhigh: "xhigh";
         };
     }>>;
