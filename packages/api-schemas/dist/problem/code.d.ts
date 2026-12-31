@@ -53,7 +53,9 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
     email_draft_limit_reached: "email_draft_limit_reached";
     email_message_changed: "email_message_changed";
     email_not_configured: "email_not_configured";
+    email_recipient_list_required: "email_recipient_list_required";
     email_recipient_not_proved: "email_recipient_not_proved";
+    email_recipient_review_required: "email_recipient_review_required";
     email_recipient_unconfirmed: "email_recipient_unconfirmed";
     email_send_in_progress: "email_send_in_progress";
     email_sender_busy: "email_sender_busy";
@@ -202,7 +204,9 @@ export declare const ProblemCodeSchema: z.ZodUnion<readonly [z.ZodEnum<{
         email_draft_limit_reached: "email_draft_limit_reached";
         email_message_changed: "email_message_changed";
         email_not_configured: "email_not_configured";
+        email_recipient_list_required: "email_recipient_list_required";
         email_recipient_not_proved: "email_recipient_not_proved";
+        email_recipient_review_required: "email_recipient_review_required";
         email_recipient_unconfirmed: "email_recipient_unconfirmed";
         email_send_in_progress: "email_send_in_progress";
         email_sender_busy: "email_sender_busy";

@@ -273,6 +273,10 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "email_recipient_not_proved",
     /** New address in this conversation. Ask the person, send confirmedRecipient. */
     "email_recipient_unconfirmed",
+    /** A group draft needs the To list instead of a scalar recipient edit. */
+    "email_recipient_list_required",
+    /** Review the stored draft and submit its exact ordered To, Cc, and Bcc lists. */
+    "email_recipient_review_required",
     /** This contact cannot be emailed. Keep the caller's text; do not retry. */
     "email_contact_unavailable",
     /** The connected sender lost access. Connect it again before sending. */
