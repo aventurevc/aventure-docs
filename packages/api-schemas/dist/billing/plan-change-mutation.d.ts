@@ -21,6 +21,7 @@ declare const BillingPlanChangeMutationSchemaDefinition: z.ZodObject<{
         };
     };
     prorationDate: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    subscriptionRevision: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     timing: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
         IMMEDIATE: "IMMEDIATE";
         PERIOD_END: "PERIOD_END";

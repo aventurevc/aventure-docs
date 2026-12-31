@@ -9,6 +9,8 @@ const BillingPlanChangeMutationSchemaDefinition = z.object({
     plan: BillingPlanTypeSchema,
     /** Unix epoch-second timestamp from an immediate-change preview that pins its prorated amount on confirmation; omit it for period-end changes or without a preview */
     prorationDate: z.number().int().nullish(),
+    /** The subscriptionRevision from GET /v1/billing/subscription. Send the same value when requesting a preview and confirming it. A stale value answers 409; reload the subscription and request a new preview. */
+    subscriptionRevision: z.string().nullish(),
     /** When the change applies: IMMEDIATE prorates now, PERIOD_END schedules for renewal. Defaults to IMMEDIATE for upgrades or metered accounts, PERIOD_END for downgrades. */
     timing: BillingChangeTimingTypeSchema.nullish(),
 });
