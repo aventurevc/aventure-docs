@@ -20,6 +20,7 @@ const DataEngineeringJobKeySchemaKnownMembers = z.enum([
     "signal-linkedin-voi",
     "signal-secondary-sweep",
     "news-intake-review-replay",
+    "discourse-capture-ingest",
     "estimate-revenue-headcount",
 ]);
 /**

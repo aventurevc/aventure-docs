@@ -9,6 +9,7 @@ import { z } from "zod/v4";
 export declare const DataEngineeringJobKeySchema: z.ZodUnion<readonly [z.ZodEnum<{
     "accelerator-portfolio-ingest": "accelerator-portfolio-ingest";
     "agent-suggestions-refresh": "agent-suggestions-refresh";
+    "discourse-capture-ingest": "discourse-capture-ingest";
     "email-action-inbox": "email-action-inbox";
     "estimate-revenue-headcount": "estimate-revenue-headcount";
     "fdic-bank-ingest": "fdic-bank-ingest";
@@ -31,6 +32,7 @@ export declare const DataEngineeringJobKeySchema: z.ZodUnion<readonly [z.ZodEnum
     enum: {
         "accelerator-portfolio-ingest": "accelerator-portfolio-ingest";
         "agent-suggestions-refresh": "agent-suggestions-refresh";
+        "discourse-capture-ingest": "discourse-capture-ingest";
         "email-action-inbox": "email-action-inbox";
         "estimate-revenue-headcount": "estimate-revenue-headcount";
         "fdic-bank-ingest": "fdic-bank-ingest";
