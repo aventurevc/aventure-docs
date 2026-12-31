@@ -29,6 +29,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "research_binding_conflicts_with_run",
     /** Pinned news catalog discarded. Leave the article for the next run. */
     "news_catalog_revision_discarded",
+    /** The judged news article revision changed; read and judge it again. */
+    "news_revision_moved",
     /** Missing required role: report requiredRole and stop; do not retry. */
     "not_authorized",
     /** Request was throttled. Agent action: wait at least retryAfterSeconds (or the Retry-After header), then back off exponentially on repeated 429s; with resetAt, wait until that time instead of retrying the spent monthly allowance. */

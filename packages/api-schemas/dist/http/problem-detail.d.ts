@@ -131,6 +131,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         lookup_still_running: "lookup_still_running";
         news_catalog_revision_discarded: "news_catalog_revision_discarded";
         news_page_changed: "news_page_changed";
+        news_revision_moved: "news_revision_moved";
         news_rss_article_fetch_failed: "news_rss_article_fetch_failed";
         news_rss_feed_fetch_failed: "news_rss_feed_fetch_failed";
         news_similarity_embedding_unavailable: "news_similarity_embedding_unavailable";
@@ -282,6 +283,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             lookup_still_running: "lookup_still_running";
             news_catalog_revision_discarded: "news_catalog_revision_discarded";
             news_page_changed: "news_page_changed";
+            news_revision_moved: "news_revision_moved";
             news_rss_article_fetch_failed: "news_rss_article_fetch_failed";
             news_rss_feed_fetch_failed: "news_rss_feed_fetch_failed";
             news_similarity_embedding_unavailable: "news_similarity_embedding_unavailable";
