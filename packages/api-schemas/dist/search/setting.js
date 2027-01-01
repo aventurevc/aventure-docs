@@ -1,7 +1,7 @@
 // LLM AGENTS MAY NOT EDIT THIS FILE UNDER ANY CIRCUMSTANCES. DO NOT EDIT - generated from Kotlin data classes via OpenAPI. Edit the backend owner and run: make docs-openapi && make docs-zod
 import { z } from "zod/v4";
 const SearchSettingSchemaDefinition = z.object({
-    /** Thin records of each kind (companies and, independently, people) a search researches automatically at the user's own cost, from 0 through 10. For now a signed-in user's search, lookup, or profile open still researches up to five thin records of each kind when this is lower, including 0, and aVenture pays for the runs this count does not cover. Omit to retain the stored value; null resets to 5. */
+    /** A search can use your plan's included research to start research on this many thin companies and, separately, as many thin people (0 through 10). Once your included research runs out, aVenture pays for up to five of each kind. Automatic research never adds a charge. The total per kind is at most five or your setting, whichever is higher. Omit to keep the saved value; null resets it to 5. */
     autoEnrichNewOnSearch: z.int().min(0).max(10).nullish(),
     /** Saved preference for optional synchronous LinkedIn capture and re-import refresh for people and companies, used when a lookup omits refreshLinkedin. False does not disable identification, mandatory supplied-profile adoption, basic URL or image filing, or independent research. Omit to retain the stored value; null resets to true. */
     refreshLinkedin: z.boolean().nullish(),

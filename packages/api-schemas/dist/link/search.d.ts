@@ -5798,7 +5798,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     recordedAt: string;
                     sourceDetail: string;
                 } | null | undefined;
-                relationship: /*elided*/ any[];
+                relationship: /*elided*/ any;
                 relationshipType: string;
                 screenshotUrl?: string | null | undefined;
                 screenshotVariant?: {
@@ -14129,7 +14129,7 @@ declare const LinkSearchSchemaDefinition: z.ZodObject<{
                     recordedAt: string;
                     sourceDetail: string;
                 } | null | undefined;
-                relationship: any[];
+                relationship: any;
                 relationshipType: string;
                 screenshotUrl?: string | null | undefined;
                 screenshotVariant?: {
