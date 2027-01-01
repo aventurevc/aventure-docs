@@ -15,7 +15,7 @@ const ContactDetailSchemaDefinition = z.object({
     isPrimary: z.boolean(),
     /** The company or person this contact reaches. */
     owner: EntityPersonOwnerSchema,
-    /** True when the email is on the sales-lead opt-out list: never contact it for outreach or marketing. Read live from the opt-out list, so an opt-out applies at once. Always false for a phone. */
+    /** True when the email or person phone is on the sales-lead opt-out list. Do not use it for outreach or marketing. A phone opt-out does not apply to company phones. */
     suppressed: z.boolean(),
     updatedAt: z.iso.datetime({ offset: true }),
 });
