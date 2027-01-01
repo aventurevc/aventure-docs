@@ -19,7 +19,7 @@ const ResearchFindingSchemaDefinition = z.object({
     start: z.int().nullish(),
     /** The fact to write, in plain words, adding no name, date, place, figure, cause, or source attribution its quote lacks. May be omitted for a complete sourceDocumentId, start, end span; the server uses that span's exact stored text as the statement. */
     statement: z.string().optional(),
-    /** Surface this sourced claim may enter: durable entity text, point-in-time research snippets, or both. New writer briefs must declare it. */
+    /** Surface a selected prose claim may enter: ENTITY_TEXT or BOTH for entity text, RESEARCH_SNIPPET or BOTH for research snippets. Required on every claim selected into prose; unselected evidence-only claims need not declare it. */
     writerSurface: WriterClaimSurfaceSchema.nullish(),
 });
 /**

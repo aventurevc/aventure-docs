@@ -50,6 +50,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
         JOBRUNR_DISABLED: "JOBRUNR_DISABLED";
         JOBRUNR_STORAGE_UNAVAILABLE: "JOBRUNR_STORAGE_UNAVAILABLE";
         account_exists: "account_exists";
+        account_identity_refused: "account_identity_refused";
         account_revoked: "account_revoked";
         account_verification_required: "account_verification_required";
         article_lookup_failed: "article_lookup_failed";
@@ -202,6 +203,7 @@ export declare const ProblemDetailSchema: z.ZodObject<{
             JOBRUNR_DISABLED: "JOBRUNR_DISABLED";
             JOBRUNR_STORAGE_UNAVAILABLE: "JOBRUNR_STORAGE_UNAVAILABLE";
             account_exists: "account_exists";
+            account_identity_refused: "account_identity_refused";
             account_revoked: "account_revoked";
             account_verification_required: "account_verification_required";
             article_lookup_failed: "article_lookup_failed";

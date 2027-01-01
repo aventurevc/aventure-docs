@@ -196,7 +196,7 @@ export const OpenApiRequestConditionalSchema = z
     defaultActive: z.boolean().optional(),
 })
     .refine(({ require, requireChoice }) => require !== undefined || requireChoice !== undefined, {
-    message: "conditionalGroup must declare require or requireChoice",
+    error: "conditionalGroup must declare require or requireChoice",
 });
 /**
  * @usedByEndpoint none:external-root
@@ -216,7 +216,7 @@ export const OpenApiRequestRuleSchema = z
     .refine(({ createRequired, replaceRequired, identifierAlternative, conditionalGroup }) => createRequired !== undefined ||
     replaceRequired !== undefined ||
     identifierAlternative !== undefined ||
-    conditionalGroup !== undefined, { message: "x-aventure-request-rule must declare at least one rule" });
+    conditionalGroup !== undefined, { error: "x-aventure-request-rule must declare at least one rule" });
 /** Every schema path referenced by a request-rule declaration (for closed-world projection checks). */
 export function requestRuleReferencedPaths(rule) {
     const path = new Set([...(rule.createRequired ?? []), ...(rule.replaceRequired ?? [])]);

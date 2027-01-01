@@ -12,7 +12,7 @@ import { WriterPositioningSchema } from "./positioning.js";
  * @contractRole canonical
  */
 export const WriterBriefSchema = z.object({
-    /** Complete evidence ledger with source page and verbatim quote. */
+    /** Complete evidence ledger with the source page and either a verbatim quote or the complete span of a captured document: its ID, start and end. Never send both. */
     claim: z.array(ResearchFindingSchema),
     /** Finished research question, answer, framework judgments, gaps, and change signals. */
     metaAnalysis: WriterMetaAnalysisSchema.optional(),

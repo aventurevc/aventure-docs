@@ -65,6 +65,8 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "billing_checkout_offer_unavailable",
     /** A signed-out purchase named an email that already belongs to an account. Agent action: sign that account in with its email code, then subscribe signed in; never retry the signed-out purchase for that email. */
     "account_exists",
+    /** The account cannot be admitted until its name or email is corrected. */
+    "account_identity_refused",
     /** Email not confirmed; confirm the Clerk email code, then retry. */
     "email_confirmation_required",
     /** Wrong confirmation code; ask again. Five wrong ones end the code. */
@@ -79,7 +81,7 @@ const ProblemCodeSchemaKnownMembers = z.enum([
     "origin_detail_capacity",
     /** A record-detail read was refused because the serving instance is restarting. Agent action: retry shortly; the retry reaches a healthy instance. */
     "origin_detail_shutdown",
-    /** A read overran its time budget and was shed before answering, so the identical request can be replayed. Agent action: retry after a short backoff; the shed is expected and files no incident. */
+    /** The query timed out. Retry a read after a short delay. For a write, retry only if mutationNotApplied is true. Otherwise check the result before taking further action. */
     "query_deadline_shed",
     /** Read capacity was saturated; retry after retryAfterSeconds. */
     "primary_read_saturated",
