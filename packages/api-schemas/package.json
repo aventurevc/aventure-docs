@@ -1,6 +1,6 @@
 {
   "name": "@aventurevc/api-schemas",
-  "version": "0.8.768",
+  "version": "0.8.769",
   "private": false,
   "description": "Zod v4 schemas and TypeScript types for the aVenture API.",
   "license": "Apache-2.0",
@@ -34,6 +34,6 @@
   },
   "scripts": {},
   "engines": {
-    "node": ">=24.22.1 <25"
+    "node": ">=24.24.0 <25"
   }
 }
