@@ -9,7 +9,7 @@ import { EntityPersonOwnerSchema } from "../entity/person-owner.js";
  * @contractRole canonical
  */
 export const SavedViewChangeSchema = z.object({
-    /** Records that newly match, at most 12; resolve display names with GET /v1/entities/detail or GET /v1/people/{personId} */
+    /** Records that newly match, at most 12; resolve display names with GET /v1/entities/{entityId} or GET /v1/people/{personId} */
     added: z.array(EntityPersonOwnerSchema),
     /** Number of records the saved view matched when the change was found */
     count: z.int(),
