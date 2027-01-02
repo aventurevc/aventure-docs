@@ -1,6 +1,7 @@
 import { z } from "zod/v4";
 declare const VaultTableEntryMutationSchemaDefinition: z.ZodObject<{
     createOnly: z.ZodOptional<z.ZodBoolean>;
+    expectedEntryId: z.ZodOptional<z.ZodNullable<z.ZodUUID>>;
     expectedRevision: z.ZodOptional<z.ZodNullable<z.ZodInt>>;
     periodEnd: z.ZodOptional<z.ZodNullable<z.ZodISODate>>;
     periodKey: z.ZodString;

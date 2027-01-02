@@ -5,6 +5,8 @@ import { VaultTableEntrySourceSchema } from "./table-entry-source.js";
 const VaultTableEntryMutationSchemaDefinition = z.object({
     /** Create only if this company and period have no entry in the table. A duplicate returns 409. Omit expectedRevision when creating this way. */
     createOnly: z.boolean().optional(),
+    /** For an edit, send the original entry ID with expectedRevision. A deleted or replaced entry returns 409. Omit when createOnly is true. */
+    expectedEntryId: z.uuid().nullish(),
     expectedRevision: z.int().nullish(),
     periodEnd: z.iso.date().nullish(),
     periodKey: z.string().max(64),
