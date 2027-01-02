@@ -10,6 +10,7 @@ declare const DuplicateCreateReviewSchemaDefinition: z.ZodObject<{
         score?: number | undefined;
         slug?: string | null | undefined;
         typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+        website?: string | null | undefined;
     }, import("../search/duplicate-candidate-score.ts").SearchDuplicateCandidateScoreSchemaInput, z.core.$ZodTypeInternals<{
         externalId?: string | null | undefined;
         id: string;
@@ -20,6 +21,7 @@ declare const DuplicateCreateReviewSchemaDefinition: z.ZodObject<{
         score?: number | undefined;
         slug?: string | null | undefined;
         typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+        website?: string | null | undefined;
     }, import("../search/duplicate-candidate-score.ts").SearchDuplicateCandidateScoreSchemaInput>>>>>;
     conflictType: z.ZodIntersection<z.ZodUnion<readonly [z.ZodEnum<{
         CLASSIFICATION_INACTIVE_TAG: "CLASSIFICATION_INACTIVE_TAG";

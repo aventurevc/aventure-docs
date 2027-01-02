@@ -24,6 +24,8 @@ const SearchDuplicateCandidateScoreSchemaDefinition = z.object({
         .nullish(),
     /** Candidate entity type from the existing record. */
     typeRecord: EntityTypeSchema.nullish(),
+    /** Current primary website URL for entity candidates when stored. */
+    website: z.string().nullish(),
 });
 /**
  * Duplicate candidate scoring result. Use id/name/slug/typeRecord/reason to decide whether the candidate is the requested record. score ranks review priority; it does not prove absence.

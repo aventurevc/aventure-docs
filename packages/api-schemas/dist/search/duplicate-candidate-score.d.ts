@@ -19,6 +19,7 @@ declare const SearchDuplicateCandidateScoreSchemaDefinition: z.ZodObject<{
         Product: "Product";
         Service: "Service";
     }>>>;
+    website: z.ZodOptional<z.ZodNullable<z.ZodString>>;
 }, z.core.$strip>;
 type SearchDuplicateCandidateScoreDefinition = z.infer<typeof SearchDuplicateCandidateScoreSchemaDefinition>;
 export interface SearchDuplicateCandidateScoreSchemaInput extends z.input<typeof SearchDuplicateCandidateScoreSchemaDefinition> {

@@ -70,6 +70,7 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
         score?: number | undefined;
         slug?: string | null | undefined;
         typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+        website?: string | null | undefined;
     }[] | null | undefined;
     conflictType: "DUPLICATE_CREATE_REVIEW";
     newsCandidate?: {
@@ -93,6 +94,7 @@ export declare const DomainConflictDetailsSchema: z.ZodUnion<readonly [z.ZodType
         score?: number | undefined;
         slug?: string | null | undefined;
         typeRecord?: "Business Line" | "Company" | "Fund" | "Government" | "Investment Firm" | "Nonprofit" | "Organization" | "Product" | "Service" | null | undefined;
+        website?: string | null | undefined;
     }[] | null | undefined;
     conflictType: "DUPLICATE_CREATE_REVIEW";
     newsCandidate?: {
